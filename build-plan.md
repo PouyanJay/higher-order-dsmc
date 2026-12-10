@@ -1,10 +1,12 @@
 # Build plan
 
-This file says what this repository is to hold, in enough detail to start building it without any other context. Nothing is built yet.
+This file says what this repository is to hold, in enough detail to build it without any other context. Section 10 marks what is built so far.
 
 ## 1. Purpose
 
 Build a particle solver for rarefied gas flows that runs the high-order direct simulation Monte Carlo method (H-DSMC) of any order beside the standard collision schemes, and use it to run a fixed set of fifteen tests. The tests answer one question: in which problems does the order of the collision step change the answer, by how much, and at what cost?
+
+This repository is the home of H-DSMC. The solver is built around that method, and the fifteen tests are its first use and not its last: later ideas for the method are to be added to the same core. The standard schemes are here as baselines for the comparisons and nothing more.
 
 The results feed Section 3, "Results and discussion", of this article, which shows them as figures:
 
@@ -56,14 +58,31 @@ Counts that are not whole are rounded at random so that they are right on averag
 
 Every order makes the same number of collisions in a step, $\sum_k N_{c_k}=N\zeta/2$.
 
-## 4. The methods to implement
+**What the solver does beyond this.** The counts above take every round to draw on the groups below it as it does on average, the $2/l$ of the formula. In one step of one cell the draws are not the average, and where a group holds few particles, or is to be left empty (as group $m-1$ is at the longest step), a round then asks for particles that are not there or leaves some that should be gone. The solver does four things about it. None is in the article, and with many particles in every group none changes the step:
 
-Every test compares the same five lines, so the solver needs all of them behind one interface.
+1. *The draws are made before the collisions*, from the last round down. A round then makes what its group is to be left with and what the rounds above it will in fact take: $2N_{c_k}$ is the two together.
+2. *What a group is owed is carried to the next step.* A group holds a whole number of particles and $N a_k$ is not whole. The difference is kept with the cell and made up at its next step, so that over the steps the group holds $N a_k$. A cell begins owed a random part of a collision, so that its first step is right on average too.
+3. *An odd number is made even.* A collision puts two particles into its group, so a group that is asked for an odd number is left with one at the least. For a group whose share is less than a particle that is too many, and in the right part of the cases the round above makes one collision more, or one fewer, by turns, so that the group can be left empty. Where the round has no such collision to leave out, or the cell no room for one more, the number is left odd, and the step says so.
+4. *Particles that have met are kept apart.* The two partners of $P(f_l,f_{k-1-l})$ are taken to be independent. Two particles that have met in this step are not, nor are two that have both met a third, and a partner is drawn among the particles of its group that have not.
 
-1. **Nanbu's scheme**, Eq. (7), in Babovsky's form: $N\zeta/2$ pairs chosen without replacement, so a particle collides at most once in a step. It is H-DSMC of order 1 and needs $\zeta\le1$.
-2. **Bird's DSMC**, the no time counter scheme: $N\zeta/2$ pairs picked one after another from all the particles of the cell, with replacement, so a particle may collide again within the step. It takes any $\zeta$.
-3. **H-DSMC of order $m$**, as in Section 3 above. The tests use $m=2$ and $m=3$; the code must take any order, and the article's figures go to $m=5$.
-4. **The exact weights**, for Test 14 only: the same groups sampled with $e^{-\zeta}(1-e^{-\zeta})^j$, Eq. (24), cut off at a high group. These are the weights of the time relaxed methods and take any $\zeta$.
+The sum of the collisions is then $N\zeta/2$ on average and no longer the same whole number at every step.
+
+## 4. The method and what it is compared with
+
+Every test compares the same five lines: a reference, Bird's DSMC, Nanbu's scheme, and H-DSMC of the second and third order. They are not equals in the code. H-DSMC is the solver's own collision step, and the others are there to be compared with it. Section 9 says how the code keeps them apart.
+
+**The solver's own method**
+
+1. **H-DSMC of order $m$**, as in Section 3 above. The tests use $m=2$ and $m=3$; the code must take any order, and the article's figures go to $m=5$.
+2. **The exact weights**, for Test 14 only: the same groups sampled with $e^{-\zeta}(1-e^{-\zeta})^j$, Eq. (24), cut off at a high group. These are the weights of the time relaxed methods and take any $\zeta$. This is the H-DSMC step with another table of probabilities, and not another scheme. The cut has to be set from the longest step to be taken, for what is above it is lumped into the last group: to lose no more than a millionth of the particles takes 20 groups at $\zeta=0.73$ and 270 at $\zeta=3$.
+
+**The baselines**
+
+3. **Nanbu's scheme**, Eq. (7), in Babovsky's form: $N\zeta/2$ pairs chosen without replacement, so a particle collides at most once in a step. It is H-DSMC of order 1 and needs $\zeta\le1$. It is written a second time, on its own, so that it checks the H-DSMC step at order 1 and does not lean on it.
+4. **Bird's DSMC**, the no time counter scheme: $N\zeta/2$ pairs picked one after another from all the particles of the cell, with replacement, so a particle may collide again within the step. It takes any $\zeta$.
+
+**The yardstick**
+
 5. **The reference**: the exact answer where a test has one, and otherwise a run at a step so short that the method no longer matters.
 
 All of them use the same acceptance test, $\alpha<\sigma_T c_r/(\sigma_T c_r)_{max}$ with $\alpha$ uniform in $[0,1)$, and the same collision models.
@@ -74,7 +93,7 @@ All of them use the same acceptance test, $\alpha<\sigma_T c_r/(\sigma_T c_r)_{m
 |---|---|---|
 | Maxwell molecules, isotropic scattering | Tests 1, 3 to 6, 8, 10, 14, 15 | The collision rate does not depend on the relative speed: $\mu$ is exact and no pair is turned down. A collision keeps the velocity of the centre of mass and turns the relative velocity to a direction uniform on the sphere. |
 | Hard spheres | Tests 2, 5, 6 | Rate proportional to the relative speed: needs the bound and dummy collisions. |
-| Variable hard spheres | Tests 9, 11 | The model of the paper. |
+| Variable hard spheres | Tests 9, 11 | The model of the paper: $\sigma_T=\sigma_{ref}\,(c_{ref}/c_r)^{2\omega-1}$, with $\omega$ the exponent of the temperature in the viscosity, between 1/2 (hard spheres) and 1 (Maxwell molecules). Setting $\sigma_{ref}$ and $c_{ref}$ from a diameter at a reference temperature is left for Tests 9 and 11, where the viscosity checks it. |
 | Argon and helium, a mixture | Tests 7, 12, 13 | Needs H-DSMC for more than one gas, each pair of gases with its own bound of the collision rate. **This version of the method is not derived yet** (see Section 11). |
 
 ## 6. Domains, boundaries and splitting
@@ -141,6 +160,7 @@ These are known answers. Build them as unit tests first.
 
 - Order 2, $N=1000$, $\zeta=0.3$: 105 collisions in round 1 and 45 in round 2.
 - For every order: the counts add up to $N\zeta/2$, and they leave group $k$ with $N a^{(m)}_k$ particles at the end of the step.
+- In the solver, at every step of every cell: no group is asked for more particles than it holds, and each group above the first is left within eight particles of $N a^{(m)}_k$ (within six in a cell of thousands). Over the steps of a cell each holds $N a^{(m)}_k$ to within eight particles in all, at the longest step of the order as inside it, in a cell of 4 particles as in one of 4000, and in a cell whose number of particles changes from step to step. The collisions come to $N\zeta/2$ on average.
 
 **One cell of Maxwell molecules** (time in mean collision times, unit temperature)
 
@@ -155,6 +175,12 @@ $$f(v,t)=\frac{e^{-v^2/2K}}{(2\pi K)^{3/2}}\left[\frac{5K-3}{2K}+\frac{1-K}{2K^2
   Its fourth moment is $\langle v^4\rangle=15K(2-K)$.
 
 - Steps needed to follow the anisotropy over one mean collision time to within 0.1%: 126, 5, 2, 3 and 3 for orders 1 to 5 (the higher orders are held up by $\zeta\le2/(m+1)$).
+- The particles of each group, taken on their own after one step, have the anisotropy of Eq. (31): $\binom{2j}{j}4^{-j}$ of that of the gas before the step, which is 1, 1/2, 3/8, 5/16 and 35/128 for the groups 0 to 4.
+- The share of particles that no step has yet taken falls by $a^{(m)}_0(\zeta)$ in each step.
+- In a cell of few particles that is large enough for its order (Section 11) one step leaves the same share of the anisotropy as in a cell of many, to a few parts in $10^5$, in a cell that has run for long and in a cell at its first step. Checked for second order in 4, 6, 10 and 20 particles, third in 8, 20, 50 and 100, fourth in 100 and fifth in 300, at the longest step of the order and for some inside it.
+- At the first steps of a new cell each group is left with its share on average, and each round makes the collisions of Eq. (29). This holds for every cell that reports nothing, down to 4 particles, and for tables of shares that are not the article's.
+- A cell too small for what is asked of it says so: the step counts the partners that had met, the odd numbers left odd, what was owed and let go, and the collisions not made. No cell that is out reports nothing.
+- What a step leaves in the memory of its cell is what its collisions say, group by group, also where collisions had to be left out.
 
 **Hard spheres**
 
@@ -164,27 +190,58 @@ $$\frac{1}{\tau_b}=\frac{n\pi d^2}{\beta}\left[\frac{e^{-x^2}}{\sqrt\pi}+\left(x
 
   Its mean over the gas must come out as $\sqrt2\,n\pi d^2\bar c$.
 
+- In a gas in equilibrium the collisions that are not dummies come at that mean rate, $\sqrt2\,n\sigma_T\bar c$ for each particle, whatever the order.
+- A small anisotropy of the stress decays at the rate $p/\mu$, which is $(16/5\sqrt\pi)\,n\sigma_T\sqrt{kT/m}$ with the viscosity to the first approximation of Chapman and Enskog.
+
 **Every method**
 
 - Momentum and energy of a cell are kept by every collision step, to rounding.
-- A gas at rest in equilibrium stays as it is, for every method and order.
+- A gas at rest in equilibrium stays as it is, for every method and order, in cells of 20 particles too: over many cells the second and fourth moments of the velocity do not move.
+- H-DSMC of order 1 and the baseline of Nanbu's scheme, which share no code in the collision step, agree within the scatter.
 - The same seed gives the same result, on every platform the code runs on.
 
 ## 9. What gets built
 
-1. **A core library**: particles, cells, the collision models of Section 5, and the collision schemes of Section 4 behind one interface, so that a test names its scheme and nothing else changes.
-2. **Domains and boundaries** of Section 6, with both splittings.
-3. **A browser build** of the core, for the tests that the article runs live in the reader's browser: Tests 1 to 4, 8 and 14. These must run in about a second on a phone, with some $10^4$ to $10^5$ particles.
-4. **A command line runner** for the tests that are run ahead of time: Tests 5 to 7, 9 to 13 and 15. One command for each test, with the method, the step and the seeds as arguments.
-5. **Results as data.** Each run writes one JSON file with the test, the method, $\zeta$, the seeds, every parameter, the version of the code, and the measured quantities with their mean and spread. The article draws its figures from these files and never from numbers typed by hand.
-6. **Tests of the code itself**: the checks of Section 8, run on every change.
+1. **The H-DSMC core**: particles, cells, the collision models of Section 5, and the H-DSMC collision step. The step is kept in the four parts that the method itself has, so that any one can be changed without touching the others:
+   - **the probabilities**: the shares of the groups for a given $\zeta$. The series of order $m$ and the exact weights are two tables of them, and a later idea may bring a third;
+   - **the counts**: the collisions that each round makes on average, from the shares, Eq. (29);
+   - **the rounds**: the groups, the draws of a step and the collisions of each round that follow from them, the choice of partners, and the rule for dummy collisions;
+   - **the collision of one pair**, which belongs to the gas model.
+
+   New ideas for the method go here, and this is the part of the code that is written to last.
+
+   Nothing that the method lets one choose is fixed in the code, and nothing that follows from a choice is typed in:
+
+   | Input | Computed from the inputs, cell by cell and step by step |
+   |---|---|
+   | The order $m$, or another table of probabilities | The longest step it can take, $2/(m+1)$ |
+   | The time step | The collision fraction $\zeta$ |
+   | The gas model and its constants | The bound $(\sigma_T c_r)_{max}$, from the particles of the cell |
+   | The volume of the cell and the molecules that a model particle stands for | The number density |
+   | The margin of the bound, 1 unless set | The shares of the groups and the collisions of each round |
+   | The seed | Every random draw |
+   | The memory of the cell, empty at its first step | What the cell carries to its next step |
+
+   A cell keeps a few numbers from one collision step to the next (three for each group: what the group is owed, and where it stands in the two things done by turns). They belong to the cell and not to the step: the solver holds them for each of its cells, and the step itself keeps nothing of one cell for another.
+
+   A cell whose collision fraction is above the longest step of the order is refused with an error. The step is not cut short and not split.
+2. **The baselines**: Bird's scheme and Nanbu's, in a part of their own. They fill the same slot in the solver as the H-DSMC step (in: one cell, its particles, the gas model, the step and the random numbers; out: the cell after its collisions), so that a test names its collision step and nothing else changes. The core does not know the baselines. They depend on it and never the other way round, and the core builds and runs without them. They get what the comparisons need and no more.
+3. **Domains and boundaries** of Section 6, with both splittings. These belong to the core.
+4. **A browser build** of the core and the baselines, for the tests that the article runs live in the reader's browser: Tests 1 to 4, 8 and 14. These must run in about a second on a phone, with some $10^4$ to $10^5$ particles.
+5. **A command line runner** for the tests that are run ahead of time: Tests 5 to 7, 9 to 13 and 15. One command for each test, with the method, the step and the seeds as arguments.
+6. **Results as data.** Each run writes one JSON file with the test, the method, $\zeta$, the seeds, every parameter, the version of the code, and the measured quantities with their mean and spread. The article draws its figures from these files and never from numbers typed by hand.
+7. **Tests of the code itself**: the checks of Section 8, run on every change.
+
+The fifteen tests sit on top of all of this, and are the only part that knows both the core and the baselines.
+
+**Language.** The core, the baselines, the tests and the runner are written in Rust, compiled natively for the long runs and to WebAssembly for the browser, so that one kernel serves both and the parallel step of Test 15 has real threads. TypeScript is the layer between the WebAssembly build and the page: it loads the kernel, runs a test off the main thread, and hands the article its results with their types. No physics is written in TypeScript.
 
 ## 10. Order of work
 
-1. The probabilities, the counts and the checks on them (no particles yet).
-2. One cell of Maxwell molecules with Nanbu's scheme, Bird's scheme and H-DSMC of any order; the one-cell checks of Section 8.
-3. The browser build, and Tests 1, 3, 4 and 14. This is part 3.1 and 3.2 of the article.
-4. Hard spheres with the bound and dummy collisions; Test 2.
+1. The probabilities, the counts and the checks on them (no particles yet). **Done.**
+2. H-DSMC in full, for one gas in one cell, and nothing beside it: the rounds of any order, the three collision models of one gas, the bound and the dummy collisions, and random numbers that are the same on every platform. Its own one-cell checks of Section 8, and a review of the code against Sections 2.5 to 2.8 of the article. **Done.**
+3. The two baselines beside it, and the checks of Section 8 that are theirs.
+4. The browser build, and Tests 1 to 4 and 14. This is part 3.1 and 3.2 of the article.
 5. One dimension between two planes, walls, both splittings; Tests 5, 6, 8 and 10.
 6. The radial and the axisymmetric domains; Tests 9 and 11.
 7. H-DSMC for a mixture, derived and checked first (Section 11); Tests 7, 12 and 13.
@@ -196,15 +253,51 @@ Each step ends with its results as data files and its checks passing.
 
 These are not settled. Settle each before the work that depends on it.
 
-1. **Language and build.** The core has to run both natively, for the long runs, and in a browser, for the live tests. Recommended: Rust, compiled natively for the runner and to WebAssembly for the browser, so that one kernel serves both and the parallel step of Test 15 has real threads. Alternatives: TypeScript throughout (simplest in the browser, slow for the two-dimensional runs), or C++ with Emscripten.
+1. **What the solver adds to the article's procedure.** Built and checked; what is open is whether the article is to say it. The article asks that the counts leave every group with $N a_k$ particles, and its procedure gives that only where the groups are well filled. Taken as it is written it was out in two places, measured on the anisotropy that one step of Maxwell molecules leaves:
+   - *At the longest step*, $\zeta=2/(m+1)$, where the group $m-1$ must end empty: third order at $\zeta=0.5$ was out by $3\times10^{-4}$ in 1000 particles, $2\times10^{-3}$ in 50 and $9\times10^{-3}$ in 20, against its own error of $1.6\times10^{-4}$.
+   - *In a small cell*, where a round is due less than a collision or two: second order at $\zeta=0.1$ in 10 particles lost 5.5% of its collisions.
+
+   The four additions of Section 3 mend both, and the checks of Section 8 hold them to it: one step of Maxwell molecules is right to the scatter of the measurement ($6\times10^{-5}$) in cells of 4 to 300 particles that are large enough for their order, in a cell at its first step as in one that has run for long. For hard spheres and variable hard spheres the checks in small cells are that the groups hold their shares, that the collisions come to $N\zeta/2$, with a number of particles that changes from step to step, and that a gas in equilibrium stays there. Things learnt on the way, each of which a simpler version got wrong:
+   - To make the draws first is not enough by itself, and is worse than the article's procedure at the longest step ($-1.8\times10^{-2}$ in 20 particles): a collision makes two particles, so a group that must end empty ends with one whenever an odd number is asked of it.
+   - What is carried must be right at the first step of a cell too. A cell that begins with nothing carried is out by $7\times10^{-2}$ at its first step (third order at its longest step, 10 particles), and by 5% in what it leaves after four mean collision times. A cell now begins at a random place in each thing that it carries, which makes its first step right on average.
+   - Particles that have met must be kept apart through the whole step, and not only the two of one collision: at fourth order the narrower rule left $2.8\times10^{-4}$ in 20 particles.
+   - A number is made even by a collision more and a collision fewer by turns, or not at all. To do the one alone and owe the difference went wrong where it could not be paid back: second order in 3 particles made no collision at all, and reported nothing.
+   - Every plan of one step is drawn from the same random numbers, which are the step's own. A plan drawn afresh after one that did not fit is a choice among plans, and the numbers of a plan thrown away must not come up again in the collisions.
+
+   **A cell can be too small for its order.** Where the upper groups hold less than a particle between them the step cannot be made as it is meant: partners that have met are paired, an odd number is left odd, what a group is owed is more than a cell carries, or a collision is not made. The step counts each in its report, and a cell is large enough where all four counts stay at nothing. At the longest step of the order that is so from 4 particles for the second order, 8 for the third, 36 for the fourth, about 275 for the fifth and about 1500 for the sixth (nothing counted in a million steps or more; in 400 000 for the sixth); inside the longest step it takes more (third order at half its longest step: 12). Measured on one step at the longest step of the order, in a cell kept and in a new one:
+
+   | Order, particles | Counted in a step | Out by |
+   |---|---|---|
+   | 2, in 4 and more | nothing | nothing seen ($\pm6\times10^{-5}$) |
+   | 2, in 3 | an odd number left odd, 0.3 to 0.7 | 0.1; a third too many collisions, or too few |
+   | 2, in 2 | a collision not made, 0.2 to 0.4 | 0.28; no collision is made |
+   | 3, in 8 and more | nothing | nothing seen ($\pm7\times10^{-5}$) |
+   | 3, in 7 | partners that had met, 0.007 | $6\times10^{-4}$ |
+   | 3, in 4 to 6 | all four, 0.02 to 0.2 | $2\times10^{-3}$ to $2\times10^{-2}$ |
+   | 4, in 36 and more | nothing | nothing seen ($\pm6\times10^{-5}$) |
+   | 4, in 20 to 30 | partners that had met, 0.003 to 0.008 | $1\times10^{-4}$ at the most |
+   | 4, in 8 to 10 | partners 0.01, odd numbers 0.01 to 0.02 | $2\times10^{-4}$ to $1\times10^{-3}$ |
+   | 5, in 275 and more | nothing | nothing seen ($\pm6\times10^{-5}$) |
+   | 5, in 100 | partners that had met, 0.001 | $1\times10^{-4}$ at the most |
+   | 6, in 1500 | nothing | nothing seen ($\pm6\times10^{-5}$) |
+   | 6, in 300 | partners that had met, 0.0003 | nothing seen ($\pm6\times10^{-5}$) |
+
+   So the counts are a strict test: a few in a thousand steps do no harm that can be measured, and a few in a hundred do. They are to be added up over a run, for a cell too small may take hundreds of steps to its first count. At a short step the upper groups are nearly empty in a cell of any size, and fourth order at a tenth of its longest step still counts a pair that had met now and then in 500 particles, with no error to be seen. The exact weights of Test 14 have many groups and are never without counts: twenty groups at $\zeta=0.5$ leave an odd number odd once in 70 steps even in 1000 particles. A cell kept is right all the same, to the $1\times10^{-4}$ that was looked for, but a new cell is out at its first step: by $8\times10^{-4}$ in 20 particles and $5\times10^{-4}$ in 50 at $\zeta=0.5$, and by $2\times10^{-3}$ at $\zeta=1$ in 50 particles and at $\zeta=3$ in 1000. With five groups and 300 particles nothing is counted and nothing is out. The tests are to keep their cells above the numbers of the table, and to add up the counts.
+
+   **A cell whose steps repeat can fall in step.** What a cell carries is not random. Where its number of particles, or its collision fraction, goes through the same few values over and over, it can come to round the same way at every step of a kind: with 10 and 500 particles by turns, second order at its longest step made a tenth too few collisions at each step of 10 and made them up at the steps of 500, and third order 1.7% too few. Nothing is counted. Over many cells it averages out, since each begins at random, and a number of particles that changes at random shows nothing of it. No test of Section 7 has such a cell, but a solver that takes steps of two lengths by turns would.
+
+   Apart from this, any scheme of this kind relaxes too slowly in a small cell, because partners of an earlier step meet again: at $t=4$ first order leaves 0.185 of the anisotropy in cells of 10 particles, 0.159 in 20 and 0.145 in 50, against 0.135 in a large cell. The high orders are slower again by a little. At $\zeta=0.1$ the second order leaves 0.189, 0.164 and 0.147, and the third and fourth the same to within the scatter of 0.0003; third order at its longest step leaves 0.184, 0.161 and 0.146. Against the first order that is 0.004 more in 10 and in 20 particles and 0.002 in 50: a fifth of what the small cell costs the first order itself in 20 and in 50, and less in 10. Both are a matter of the number of particles and not of the step, both go as $1/N$, and they set how many particles a cell of the tests in space needs.
+
+   A cell keeps a few numbers from one step to the next, which the article's procedure does not.
 2. **H-DSMC for a mixture.** The article derives the method for one gas. For Tests 7, 12 and 13 the derivation has to be carried through for several gases, with a bound of the collision rate for each pair, and checked as the single-gas method was: the probabilities add up to one, the method reduces to the single-gas one when the gases are alike, and the drift between two gases of Maxwell molecules decays at the exact rate. It is to be added to the article before those tests are run.
-3. **Kuhlthau's data.** Test 9 needs the measured torques and the gas of the experiment from the original report (A.R. Kuhlthau, "Recent low density experiments using rotating cylinder techniques", Proc. First Int. Symp. on Rarefied Gas Dynamics, 1960).
-4. **The size of Test 12.** At 2.76 Pa the mean free path is of the order of millimetres and the cylinder is a metre across. Decide whether to run it at full size or scaled down, with cells no larger than a mean free path either way.
-5. **Hardware for Test 15.** It needs a machine with many cores, or a GPU, and a decision on which.
-6. **Licence.** None is chosen yet.
+3. **The number density of a cell among many.** The collision fraction is set from the particles that the cell holds at that step, so the pairs go as $N^2$. In one cell of a fixed $N$ that is the article's $N\zeta/2$. In a domain where $N$ scatters from step to step, the mean of $N^2$ is above the square of the mean, and the collision rate comes out too high by a share $1/N$: 5% at 20 particles a cell. The usual cures are $N(N-1)$ or a density averaged in time. Decide with the domains.
+4. **Kuhlthau's data.** Test 9 needs the measured torques and the gas of the experiment from the original report (A.R. Kuhlthau, "Recent low density experiments using rotating cylinder techniques", Proc. First Int. Symp. on Rarefied Gas Dynamics, 1960).
+5. **The size of Test 12.** At 2.76 Pa the mean free path is of the order of millimetres and the cylinder is a metre across. Decide whether to run it at full size or scaled down, with cells no larger than a mean free path either way.
+6. **Hardware for Test 15.** It needs a machine with many cores, or a GPU, and a decision on which.
+7. **Licence.** None is chosen yet.
 
 ## 12. Out of scope
 
 - Chemistry, internal energy of molecules, ionisation, and dense-gas effects.
 - Complex geometry and unstructured grids. The domains of Section 6 are all that the tests need.
-- A general-purpose DSMC code. This solver exists to run the fifteen tests well and to make them reproducible.
+- A general-purpose DSMC code. This solver is for H-DSMC: for the fifteen tests first, run well and made reproducible, and then for what is added to the method.

@@ -181,6 +181,8 @@ $$f(v,t)=\frac{e^{-v^2/2K}}{(2\pi K)^{3/2}}\left[\frac{5K-3}{2K}+\frac{1-K}{2K^2
 - At the first steps of a new cell each group is left with its share on average, and each round makes the collisions of Eq. (29). This holds for every cell that reports nothing, down to 4 particles, and for tables of shares that are not the article's.
 - A cell too small for what is asked of it says so: the step counts the partners that had met, the odd numbers left odd, what was owed and let go, and the collisions not made. No cell that is out reports nothing.
 - What a step leaves in the memory of its cell is what its collisions say, group by group, also where collisions had to be left out.
+- The tally of a run adds up what its steps report, and passes a run that counted no more than one in a thousand collisions. It passes third order in 20 particles, fifth in 100 and sixth in 300, and fails fourth order in 20 and in 10, third in 7 and second in 3 and in 2.
+- The fewest particles given for each order (4, 8, 36, 275 and 1500 for the orders 2 to 6) are borne out by the step: a cell of that many counts nothing at its longest step over 100 000 to a million steps, kept or new, and a cell of clearly fewer does.
 
 **Hard spheres**
 
@@ -228,8 +230,8 @@ $$\frac{1}{\tau_b}=\frac{n\pi d^2}{\beta}\left[\frac{e^{-x^2}}{\sqrt\pi}+\left(x
 2. **The baselines**: Bird's scheme and Nanbu's, in a part of their own. They fill the same slot in the solver as the H-DSMC step (in: one cell, its particles, the gas model, the step and the random numbers; out: the cell after its collisions), so that a test names its collision step and nothing else changes. The core does not know the baselines. They depend on it and never the other way round, and the core builds and runs without them. They get what the comparisons need and no more.
 3. **Domains and boundaries** of Section 6, with both splittings. These belong to the core.
 4. **A browser build** of the core and the baselines, for the tests that the article runs live in the reader's browser: Tests 1 to 4, 8 and 14. These must run in about a second on a phone, with some $10^4$ to $10^5$ particles.
-5. **A command line runner** for the tests that are run ahead of time: Tests 5 to 7, 9 to 13 and 15. One command for each test, with the method, the step and the seeds as arguments.
-6. **Results as data.** Each run writes one JSON file with the test, the method, $\zeta$, the seeds, every parameter, the version of the code, and the measured quantities with their mean and spread. The article draws its figures from these files and never from numbers typed by hand.
+5. **A command line runner** for the tests that are run ahead of time: Tests 5 to 7, 9 to 13 and 15. One command for each test, with the method, the step and the seeds as arguments. Before a run it warns if the cells hold fewer particles on average than the order has room in. It does not refuse them: the number holds at the longest step only, and the tally of the run is the judge.
+6. **Results as data.** Each run writes one JSON file with the test, the method, $\zeta$, the seeds, every parameter, the version of the code, and the measured quantities with their mean and spread. With them goes the tally of the run: what its collision steps counted, and how much of it in a thousand collisions. A run that counted more than one in a thousand had cells too small for its order, and its test fails. The article draws its figures from these files and never from numbers typed by hand.
 7. **Tests of the code itself**: the checks of Section 8, run on every change.
 
 The fifteen tests sit on top of all of this, and are the only part that knows both the core and the baselines.
@@ -282,7 +284,21 @@ These are not settled. Settle each before the work that depends on it.
    | 6, in 1500 | nothing | nothing seen ($\pm6\times10^{-5}$) |
    | 6, in 300 | partners that had met, 0.0003 | nothing seen ($\pm6\times10^{-5}$) |
 
-   So the counts are a strict test: a few in a thousand steps do no harm that can be measured, and a few in a hundred do. They are to be added up over a run, for a cell too small may take hundreds of steps to its first count. At a short step the upper groups are nearly empty in a cell of any size, and fourth order at a tenth of its longest step still counts a pair that had met now and then in 500 particles, with no error to be seen. The exact weights of Test 14 have many groups and are never without counts: twenty groups at $\zeta=0.5$ leave an odd number odd once in 70 steps even in 1000 particles. A cell kept is right all the same, to the $1\times10^{-4}$ that was looked for, but a new cell is out at its first step: by $8\times10^{-4}$ in 20 particles and $5\times10^{-4}$ in 50 at $\zeta=0.5$, and by $2\times10^{-3}$ at $\zeta=1$ in 50 particles and at $\zeta=3$ in 1000. With five groups and 300 particles nothing is counted and nothing is out. The tests are to keep their cells above the numbers of the table, and to add up the counts.
+   So the counts are a strict test: a few in a thousand steps do no harm that can be measured, and a few in a hundred do. They are to be added up over a run, for a cell too small may take hundreds of steps to its first count. At a short step the upper groups are nearly empty in a cell of any size, and fourth order at a tenth of its longest step still counts a pair that had met now and then in 500 particles, with no error to be seen. The exact weights of Test 14 have many groups and are never without counts: twenty groups at $\zeta=0.5$ leave an odd number odd once in 70 steps even in 1000 particles. A cell kept is right all the same, to the $1\times10^{-4}$ that was looked for, but a new cell is out at its first step: by $8\times10^{-4}$ in 20 particles and $5\times10^{-4}$ in 50 at $\zeta=0.5$, and by $2\times10^{-3}$ at $\zeta=1$ in 50 particles and at $\zeta=3$ in 1000. With five groups and 300 particles nothing is counted and nothing is out.
+
+   **The step does not refuse a small cell. It counts, and the run is judged.** A fixed least number of particles would be the wrong rule three times over: the number changes with the step as well as with the order, a cell that counts something now and then is still right to all that can be measured (sixth order in 300 particles), and in a flow one thin cell would stop a whole run. So there are two checks, both in the solver (`tally`). Before a run, a warning if the cells hold fewer particles than the order has room in at its longest step. After it, the tally: all that was counted, as a share of the collisions. Measured at the longest step of each order:
+
+   | Order, particles | Counted in a thousand collisions | One step is out by |
+   |---|---|---|
+   | 6, in 300 | 0.009 | nothing seen |
+   | 5, in 100 | 0.07 | $1\times10^{-4}$ at the most |
+   | 4, in 30 | 0.5 | $1\times10^{-4}$ at the most |
+   | 4, in 20 | 2 | $1\times10^{-4}$ at the most |
+   | 3, in 7 | 4 | $6\times10^{-4}$ |
+   | 4, in 8 to 10 | 11 to 24 | $2\times10^{-4}$ to $1\times10^{-3}$ |
+   | 2, in 3 | 500 to 1000 | 0.1 |
+
+   A run passes with one in a thousand or less. The line is on the safe side: nothing below it was found to be out by more than a part in ten thousand, and a run just above it may be right all the same. The exact weights at a long step in small cells are above it (twenty groups at $\zeta=0.5$: 9 in a thousand in 20 particles, 3 in 50, 0.06 in 1000; 270 groups at $\zeta=3$: 3 in a thousand in 1000 particles, 0.25 in 5000), so Test 14 is to use cells of thousands.
 
    **A cell whose steps repeat can fall in step.** What a cell carries is not random. Where its number of particles, or its collision fraction, goes through the same few values over and over, it can come to round the same way at every step of a kind: with 10 and 500 particles by turns, second order at its longest step made a tenth too few collisions at each step of 10 and made them up at the steps of 500, and third order 1.7% too few. Nothing is counted. Over many cells it averages out, since each begins at random, and a number of particles that changes at random shows nothing of it. No test of Section 7 has such a cell, but a solver that takes steps of two lengths by turns would.
 

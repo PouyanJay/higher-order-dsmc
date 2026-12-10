@@ -13,7 +13,9 @@
 //! - [`rounds`]: the groups, the draws of a step, the choice of partners and
 //!   the rule for dummy collisions, which together are the step itself,
 //!   [`HDsmc`], and what a cell keeps from one step to the next, [`Carry`];
-//! - [`gas`]: the collision of one pair, which belongs to the gas model.
+//! - [`gas`]: the collision of one pair, which belongs to the gas model;
+//! - [`tally`]: the reports of the steps of a run, added up, and whether
+//!   its cells were large enough for its order, [`Tally`].
 //!
 //! [`step`] is the slot that a collision step fills in the solver, and
 //! [`random`] and [`math`] make a seed give the same result on every
@@ -38,6 +40,8 @@ pub mod probabilities;
 pub mod random;
 pub mod rounds;
 pub mod step;
+pub mod tally;
 pub mod vector;
 
 pub use rounds::{Carry, HDsmc};
+pub use tally::Tally;

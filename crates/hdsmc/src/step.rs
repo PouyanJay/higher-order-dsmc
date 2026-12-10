@@ -52,9 +52,10 @@ impl<'a> Cell<'a> {
 ///
 /// The last four, `kin_paired`, `collisions_not_made`, `left_odd` and
 /// `owed_let_go`, are counted only in a cell that has too few particles for
-/// what the step asks of it. They are to be added up over the steps of a run:
-/// where they stay at nothing the cell is large enough, and where they are
-/// counted often the step is not what its order promises.
+/// what the step asks of it. They are to be added up over the steps of a run,
+/// which [`crate::Tally`] does: where they stay at nothing the cell is large
+/// enough, and where they are counted often the step is not what its order
+/// promises.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Report {
     /// The bound of the collision rate that the step used, `(σ_T c_r)_max`.

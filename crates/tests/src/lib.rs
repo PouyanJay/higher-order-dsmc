@@ -1,0 +1,143 @@
+//! The tests of the article: H-DSMC beside Bird's DSMC and Nanbu's scheme.
+//!
+//! Section 3 of the article,
+//! <https://pouyan.ai/publications/high-order-dsmc>, sets out fifteen
+//! tests. Each is run here with the same methods and at the same steps,
+//! and hands back its measurements with their spread, the exact answer
+//! beside them, and what its collision steps counted. This crate is the
+//! only part that knows both the solver and the baselines.
+//!
+//! The tests that are here are the ones of one cell that the article runs
+//! in the reader's browser, [`TESTS`]:
+//!
+//! | Test | What | Module |
+//! |---|---|---|
+//! | 1 | A beam into a gas at rest | [`test_1`] |
+//! | 2 | The same beam among hard spheres | [`test_2`] |
+//! | 3 | A relaxation known for all time | [`test_3`] |
+//! | 4 | One map of the error | [`test_4`] |
+//! | 14 | Longer and longer steps | [`test_14`] |
+//!
+//! A test is asked for with a [`Request`], of which only the number of the
+//! test is needed, and gives a [`TestResult`]. Both are written as JSON,
+//! [`run_json`], which is how a page asks and is answered, and
+//! [`describe`] lists the tests with what each runs with.
+//!
+//! # The rules of every comparison
+//!
+//! - **Equal work.** Every method selects `N ζ / 2` pairs a step.
+//! - **Runs.** Every number is the mean of several runs that differ only
+//!   in their seed, and is given with its spread. Every method of a run
+//!   starts from the same gas, and draws its collisions from a stream of
+//!   its own.
+//! - **Units.** The number density and the temperature are one, and the
+//!   thermal speed is `√(kT/m)`. For Maxwell molecules the collision rate
+//!   is one, so time is in mean collision times and the collision
+//!   fraction of a step is its length.
+//! - **The same result everywhere.** A request gives the same result, to
+//!   the last digit, on a laptop and in a browser.
+
+pub mod exact;
+pub mod gas;
+pub mod method;
+pub mod request;
+pub mod result;
+pub mod test_1;
+pub mod test_14;
+pub mod test_2;
+pub mod test_3;
+pub mod test_4;
+
+pub use method::Method;
+pub use request::Request;
+pub use result::TestResult;
+
+/// The tests that can be run.
+pub const TESTS: [u32; 5] = [1, 2, 3, 4, 14];
+
+/// Runs the test that the request asks for.
+pub fn run(request: &Request) -> Result<TestResult, String> {
+    match request.test {
+        1 => test_1::run(request),
+        2 => test_2::run(request),
+        3 => test_3::run(request),
+        4 => test_4::run(request),
+        14 => test_14::run(request),
+        other => Err(format!(
+            "there is no test {other} to run: the tests are {TESTS:?}"
+        )),
+    }
+}
+
+/// A test that can be run: what it is, and the request that it runs with
+/// when nothing else is asked for.
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Described {
+    /// The number of the test in the article.
+    pub test: u32,
+    /// The name of the test.
+    pub title: String,
+    /// The gas.
+    pub gas: String,
+    /// The request of the test, with nothing left out. A number that the
+    /// test does not use, such as the speed of a beam in a test without
+    /// one, is there all the same and changes nothing.
+    pub request: Request,
+}
+
+/// The version of the code, and the tests that can be run.
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Description {
+    /// The version of the code.
+    pub version: String,
+    /// The tests.
+    pub tests: Vec<Described>,
+}
+
+/// What can be run.
+pub fn describe() -> Description {
+    let test = |test: u32, title: &str, gas: &str, settings: request::Settings| Described {
+        test,
+        title: title.to_string(),
+        gas: gas.to_string(),
+        request: settings.as_request(test),
+    };
+    Description {
+        version: env!("CARGO_PKG_VERSION").to_string(),
+        tests: vec![
+            test(1, test_1::TITLE, test_1::GAS, test_1::settings()),
+            test(2, test_2::TITLE, test_2::GAS, test_2::settings()),
+            test(3, test_3::TITLE, test_3::GAS, test_3::settings()),
+            test(4, test_4::TITLE, test_4::GAS, test_4::settings()),
+            test(14, test_14::TITLE, test_14::GAS, test_14::settings()),
+        ],
+    }
+}
+
+/// Runs the test that a request written as JSON asks for, and writes the
+/// answer as JSON: `{"ok": result}`, or `{"error": "why not"}`.
+pub fn run_json(request: &str) -> String {
+    let answer = serde_json::from_str::<Request>(request)
+        .map_err(|unread| format!("the request cannot be read: {unread}"))
+        .and_then(|request| run(&request));
+    let answer = match &answer {
+        Ok(result) => Answer::Ok(result),
+        Err(why) => Answer::Error(why),
+    };
+    serde_json::to_string(&answer)
+        .unwrap_or_else(|_| r#"{"error":"the result cannot be written"}"#.to_string())
+}
+
+/// The answer to a request, as it is written.
+#[derive(serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+enum Answer<'a> {
+    Ok(&'a TestResult),
+    Error(&'a str),
+}
+
+/// [`describe`], written as JSON.
+pub fn describe_json() -> String {
+    serde_json::to_string(&describe())
+        .unwrap_or_else(|_| r#"{"version":"","tests":[]}"#.to_string())
+}

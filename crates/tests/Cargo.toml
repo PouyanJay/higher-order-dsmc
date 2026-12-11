@@ -1,0 +1,20 @@
+[package]
+name = "hdsmc-tests"
+description = "The fifteen tests of the article: H-DSMC beside Bird's DSMC and Nanbu's scheme"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hdsmc = { path = "../hdsmc" }
+baselines = { path = "../baselines" }
+# Pinned as in the solver: the exact answers are computed with it.
+libm = "=0.2.16"
+serde = { version = "1", features = ["derive"] }
+# A number in a request is read as the number that was written, to the
+# last digit: without this feature a long one may be read one digit off.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[[bin]]
+name = "hdsmc-tests"
+path = "src/bin/run.rs"

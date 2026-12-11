@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hdsmc", "crates/baselines"]
+members = ["crates/hdsmc", "crates/baselines", "crates/tests", "crates/browser"]
 
 [workspace.package]
 version = "0.1.0"
@@ -9,3 +9,9 @@ publish = false
 
 [profile.test]
 opt-level = 3
+
+# The browser build is this profile: one unit and link time optimisation
+# let the collision step be compiled as a whole across the crates.
+[profile.release]
+lto = "fat"
+codegen-units = 1

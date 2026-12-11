@@ -1,0 +1,25 @@
+{
+  "name": "hdsmc-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runs the tests of the H-DSMC article in a browser: loads the WebAssembly kernel, runs a test off the main thread, and hands back its result with its types",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build:kernel": "sh build-kernel.sh",
+    "build:types": "tsc -p tsconfig.json",
+    "build": "npm run build:kernel && npm run build:types",
+    "check": "tsc -p tsconfig.test.json",
+    "pretest": "npm run build:kernel",
+    "test": "node --test test/*.test.ts",
+    "serve": "node demo/serve.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

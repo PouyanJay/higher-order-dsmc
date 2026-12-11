@@ -20,6 +20,9 @@ fn refused(json: &str) -> String {
     }
 }
 
+/// The tests of one cell. Those of a flow are asked for in `flows.rs`.
+const OF_ONE_CELL: [u32; 5] = [1, 2, 3, 4, 14];
+
 /// A small request for each test.
 fn small(test: u32) -> String {
     format!(r#"{{"test": {test}, "particles": 3000, "runs": 3, "seed": 21}}"#)
@@ -27,7 +30,7 @@ fn small(test: u32) -> String {
 
 #[test]
 fn the_same_request_gives_the_same_result() {
-    for test in TESTS {
+    for test in OF_ONE_CELL {
         let first = ask(&small(test));
         assert_eq!(first, ask(&small(test)), "test {test}");
         assert_eq!(first.test, test);
@@ -45,7 +48,7 @@ fn the_same_request_gives_the_same_result() {
 fn a_run_is_known_by_its_seed_alone() {
     // Two runs together are the two runs apart: the mean of both is the
     // mean of each.
-    for test in TESTS {
+    for test in OF_ONE_CELL {
         let both = ask(&format!(
             r#"{{"test": {test}, "particles": 3000, "runs": 2, "seed": 50}}"#
         ));
@@ -75,7 +78,7 @@ fn a_run_is_known_by_its_seed_alone() {
 
 #[test]
 fn a_method_is_not_changed_by_what_is_run_beside_it() {
-    for test in TESTS {
+    for test in OF_ONE_CELL {
         let all = ask(&small(test));
         let alone = ask(&small(test).replace(
             '}',
@@ -139,7 +142,19 @@ fn what_is_left_out_is_what_the_test_gives() {
             .collect::<Vec<_>>(),
         TESTS
     );
+    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 8, 10, 14]);
     for test in &described.tests {
+        if !OF_ONE_CELL.contains(&test.test) {
+            continue;
+        }
+        assert!(test.browser);
+        // A test of one cell gives no number of a flow.
+        assert!(test.request.cells.is_none() && test.request.gas.is_none());
+        assert!(
+            !serde_json::to_string(&test.request)
+                .unwrap()
+                .contains("cells")
+        );
         // The request of a test with nothing left out, made small, gives
         // what the bare request made small gives.
         let mut whole = test.request.clone();
@@ -183,7 +198,7 @@ fn what_is_left_out_is_what_the_test_gives() {
 #[test]
 fn a_request_that_cannot_be_run_is_refused_with_the_reason() {
     let reasons = [
-        (r#"{"test": 5}"#, "there is no test 5 to run"),
+        (r#"{"test": 7}"#, "there is no test 7 to run"),
         (r#"{"test": 0}"#, "there is no test 0 to run"),
         (r#"{}"#, "there is no test 0 to run"),
         (r#"{"test": 1, "particles": 99}"#, "the particles must be"),
@@ -331,7 +346,7 @@ fn the_methods_are_written_as_they_are_read() {
 
 #[test]
 fn a_result_is_read_back_as_it_was_written() {
-    for test in TESTS {
+    for test in OF_ONE_CELL {
         let json = run_json(&small(test));
         let answer: serde_json::Value = serde_json::from_str(&json).unwrap();
         let read: TestResult = serde_json::from_value(answer["ok"].clone()).unwrap();

@@ -18,7 +18,9 @@ const nativeRunner = fileURLToPath(
   new URL("../../target/release/hdsmc-tests", import.meta.url),
 );
 
-const TESTS: TestNumber[] = [1, 2, 3, 4, 14];
+/** Every test, and those that are sized for a page as they stand. */
+const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 8, 10, 14];
+const TESTS: TestNumber[] = [1, 2, 3, 4, 8, 14];
 
 const kernel = await Kernel.load(readFileSync(kernelFile));
 
@@ -89,6 +91,10 @@ test("the kernel says what it runs", () => {
   assert.match(description.version, /^\d+\.\d+\.\d+$/);
   assert.deepEqual(
     description.tests.map((described) => described.test),
+    ALL_TESTS,
+  );
+  assert.deepEqual(
+    description.tests.filter((described) => described.browser).map((described) => described.test),
     TESTS,
   );
   for (const described of description.tests) {
@@ -100,6 +106,11 @@ test("the kernel says what it runs", () => {
     assert.ok(isNumber(request.beam_speed));
     assert.ok(Array.isArray(request.methods) && request.methods.length > 0);
     assert.ok(Array.isArray(request.collision_fractions));
+    // A test of a flow gives its cells and its length, and a test of one
+    // cell does not.
+    const ofAFlow = [5, 6, 8, 10].includes(described.test);
+    assert.equal(isNumber(request.cells) && isNumber(request.length), ofAFlow);
+    assert.equal("gas" in request, ofAFlow);
   }
 });
 
@@ -128,7 +139,7 @@ test("a result has the shape that the types give it", () => {
 });
 
 test("a request with nothing left out is the test as it stands", () => {
-  for (const described of kernel.describe().tests) {
+  for (const described of kernel.describe().tests.filter((described) => described.browser)) {
     const request = { ...described.request, particles: 3000, runs: 2 };
     const short: Request = { test: described.test, particles: 3000, runs: 2 };
     assert.deepEqual(kernel.run(request), kernel.run(short));
@@ -184,7 +195,10 @@ test("the kernel gives to the last digit what this machine gives", () => {
 
 test("what cannot be run is refused with the reason, and the kernel goes on", () => {
   const refused: [unknown, RegExp][] = [
-    [{ test: 5 }, /there is no test 5 to run/],
+    [{ test: 7 }, /there is no test 7 to run/],
+    [{ test: 8, runs: 1 }, /the runs must be between 2/],
+    [{ test: 8, cells: 1 }, /the cells must be between 2/],
+    [{ test: 8, gas: "argon" }, /the request cannot be read/],
     [{ test: 1, particles: 10 }, /the particles must be between/],
     [{ test: 1, runs: 0 }, /the runs must be between/],
     [{ test: 1, seed: 2 ** 53 }, /the seed must be below 2\^53/],
@@ -225,6 +239,17 @@ test("a step too long for a method is left out, and not refused", () => {
     result.curves.map((curve) => `${curve.method} ${curve.collision_fraction}`),
     ["nanbu 0.5", "nanbu 0.75", "hdsmc-3 0.5", "bird 0.5", "bird 0.75", "bird 2"],
   );
+});
+
+test("a flow leaves out a method that has no room at a step, and says so", () => {
+  const result = kernel.run({ test: 8, particles: 4000, runs: 2, time: 20, settle: 10 });
+  const run = result.curves.map((curve) => `${curve.method} ${curve.collision_fraction}`);
+  assert.ok(run.includes("hdsmc-3 0.3") && run.includes("hdsmc-2 0.5"));
+  assert.ok(!run.includes("hdsmc-3 0.5"));
+  assert.ok(result.notes.some((note) => /third order is left out at a step of 0.5/.test(note)));
+  // One point for each cell of the slab, against the depth.
+  assert.equal(result.curves[0]?.points.length, result.parameters["cells"]);
+  assert.match(result.x, /depth/);
 });
 
 test("another kernel can be loaded from one that is compiled", async () => {

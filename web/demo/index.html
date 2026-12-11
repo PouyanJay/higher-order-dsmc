@@ -82,7 +82,8 @@
       try {
         const description = await hdsmc.describe();
         status.textContent = `The kernel is loaded, version ${description.version}.`;
-        for (const described of description.tests) {
+        // The tests that are sized for a page: the others take minutes.
+        for (const described of description.tests.filter((described) => described.browser)) {
           const button = Object.assign(document.createElement("button"), {
             textContent: `Test ${described.test}: ${described.title}`,
           });

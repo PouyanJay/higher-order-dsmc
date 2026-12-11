@@ -89,6 +89,14 @@ pub fn settings() -> Settings {
     }
 }
 
+/// The errors of its own by which the error of a method is to be off zero,
+/// to be said to stand clear of the scatter.
+const CLEAR_OF_THE_SCATTER: f64 = 4.0;
+
+/// The runs from which that is said at all: the scatter of a few runs is
+/// itself not known well enough.
+const RUNS_THAT_KNOW_THEIR_SCATTER: usize = 100;
+
 pub fn run(request: &Request) -> Result<TestResult, String> {
     let settings = request.settings(settings())?;
     let gas = MaxwellMolecules::new(1.0);
@@ -111,11 +119,9 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         }
     };
 
-    // What one step left of each quantity, for each case, in each run.
-    let mut left: Vec<[Vec<f64>; 5]> = vec![Default::default(); cases.len()];
-    let mut tallies = vec![Tally::new(); cases.len()];
-
-    for seed in settings.seeds() {
+    // What one step left of each quantity, for each case, in one run, and
+    // what its steps counted.
+    let one_run = |&seed: &u64| -> Result<Vec<([f64; 5], Tally)>, String> {
         // The gas of each quantity. The last two are of the same gas.
         let mut starts: Vec<Vec<Vector>> = Vec::with_capacity(4);
         starts.push(a_beam_in_a_gas(
@@ -141,46 +147,62 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         bring_to_rest_at_unit_temperature(&mut far_from_equilibrium);
         starts.push(far_from_equilibrium);
 
-        for (case, &(method, zeta)) in cases.iter().enumerate() {
+        let mut of_the_cases = Vec::with_capacity(cases.len());
+        for &(method, zeta) in &cases {
+            let mut left = [0.0; 5];
+            let mut tally = Tally::new();
             for (which, start) in starts.iter().enumerate() {
                 let mut rng = stream_of(seed, method, zeta, which as u64);
                 let mut velocities = start.clone();
                 let report = Scheme::new(method, zeta)
                     .collide(&mut velocities, zeta, &gas, &mut rng)
                     .map_err(|refused| refused.to_string())?;
-                tallies[case].add(&report);
+                tally.add(&report);
                 match which {
                     BEAM => {
-                        left[case][BEAM].push(share_not_yet_collided(&velocities, start, beam));
+                        left[BEAM] = share_not_yet_collided(&velocities, start, beam);
                     }
                     STRESS => {
-                        left[case][STRESS].push(anisotropy(&velocities) / anisotropy(start));
+                        left[STRESS] = anisotropy(&velocities) / anisotropy(start);
                     }
                     HEAT_FLUX => {
-                        left[case][HEAT_FLUX].push(heat_flux(&velocities) / heat_flux(start));
+                        left[HEAT_FLUX] = heat_flux(&velocities) / heat_flux(start);
                     }
                     _ => {
                         // The fourth moment, as its distance from the one
                         // that the gas has in equilibrium.
                         let in_equilibrium = fourth_moment_in_equilibrium(start);
-                        left[case][FOURTH_MOMENT].push(
-                            (in_equilibrium - fourth_moment(&velocities))
-                                / (in_equilibrium - fourth_moment(start)),
-                        );
+                        left[FOURTH_MOMENT] = (in_equilibrium - fourth_moment(&velocities))
+                            / (in_equilibrium - fourth_moment(start));
                         // The fast particles, by how many the step added:
                         // the way from the start to equilibrium is taken
                         // from the exact solution, so that a run with few
                         // fast particles is not divided by its own
                         // scatter.
                         let added = share_beyond(&velocities, FAST) - share_beyond(start, FAST);
-                        left[case][FAST_PARTICLES].push(1.0 - added / way_of_the_fast);
+                        left[FAST_PARTICLES] = 1.0 - added / way_of_the_fast;
                     }
                 }
             }
+            of_the_cases.push((left, tally));
+        }
+        Ok(of_the_cases)
+    };
+
+    // The runs, several at once where the machine has the processors: a
+    // run is known by its seed alone, so the result is the same.
+    let mut left: Vec<[Vec<f64>; 5]> = vec![Default::default(); cases.len()];
+    let mut tallies = vec![Tally::new(); cases.len()];
+    for run in crate::parallel::map(&settings.seeds(), one_run) {
+        for (case, (of_the_run, tally)) in run?.into_iter().enumerate() {
+            for (which, value) in of_the_run.into_iter().enumerate() {
+                left[case][which].push(value);
+            }
+            tallies[case].add_tally(&tally);
         }
     }
 
-    let curves = cases
+    let curves: Vec<Curve> = cases
         .iter()
         .enumerate()
         .map(|(case, &(method, zeta))| {
@@ -250,6 +272,35 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         parameters.insert(format!("rate of {name}"), rate);
     }
 
+    // Where the error of a method in the fast particles stands clear of
+    // the scatter: by four of its own errors, in a hundred runs or more.
+    let clear: Vec<String> = curves
+        .iter()
+        .filter(|curve| {
+            let off = &curve.points[FAST_PARTICLES].off;
+            off.runs >= RUNS_THAT_KNOW_THEIR_SCATTER
+                && off.error > 0.0
+                && off.mean.abs() >= CLEAR_OF_THE_SCATTER * off.error
+        })
+        .map(|curve| {
+            format!(
+                "{} at a step of {}",
+                curve.label,
+                curve.collision_fraction.unwrap_or_default()
+            )
+        })
+        .collect();
+    let of_the_tail = if clear.is_empty() {
+        "A step adds so few fast particles that their error is below the scatter of these runs."
+            .to_string()
+    } else {
+        format!(
+            "A step adds few fast particles, and in these runs the error of a method stands \
+             clear of its scatter, by {CLEAR_OF_THE_SCATTER} of its own errors or more, for {}.",
+            clear.join(", ")
+        )
+    };
+
     let mut result = TestResult {
         test: 4,
         title: TITLE.to_string(),
@@ -266,11 +317,12 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
             "The error of a step is what the step left, less what the collision equation leaves: \
              the field named off."
                 .to_string(),
-            "The fast particles do not relax at one rate, and Eq. (34) is not their error. They \
-             are put at a sixth of the collision rate and measured against the exact solution; \
-             what a method is to give is the series of that solution up to its order. A step \
-             adds so few fast particles that their error is below the scatter of these runs."
-                .to_string(),
+            format!(
+                "The fast particles do not relax at one rate, and Eq. (34) is not their error. \
+                 They are put at a sixth of the collision rate and measured against the exact \
+                 solution; what a method is to give is the series of that solution up to its \
+                 order. {of_the_tail}"
+            ),
         ],
     };
     result.judge_the_cells();

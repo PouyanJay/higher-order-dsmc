@@ -7,16 +7,24 @@
 //! beside them, and what its collision steps counted. This crate is the
 //! only part that knows both the solver and the baselines.
 //!
-//! The tests that are here are the ones of one cell that the article runs
-//! in the reader's browser, [`TESTS`]:
+//! The tests that are here, [`TESTS`], are those of one cell and those of a
+//! gas between two planes:
 //!
-//! | Test | What | Module |
-//! |---|---|---|
-//! | 1 | A beam into a gas at rest | [`test_1`] |
-//! | 2 | The same beam among hard spheres | [`test_2`] |
-//! | 3 | A relaxation known for all time | [`test_3`] |
-//! | 4 | One map of the error | [`test_4`] |
-//! | 14 | Longer and longer steps | [`test_14`] |
+//! | Test | What | Module | Run |
+//! |---|---|---|---|
+//! | 1 | A beam into a gas at rest | [`test_1`] | in the browser |
+//! | 2 | The same beam among hard spheres | [`test_2`] | in the browser |
+//! | 3 | A relaxation known for all time | [`test_3`] | in the browser |
+//! | 4 | One map of the error | [`test_4`] | in the browser |
+//! | 5 | Viscosity: a gas sheared between two walls | [`test_5`] | ahead of time |
+//! | 6 | Heat conduction between a hot and a cold wall | [`test_6`] | ahead of time |
+//! | 8 | A beam through a slab of gas | [`test_8`] | in the browser |
+//! | 10 | A wall set suddenly in motion | [`test_10`] | ahead of time |
+//! | 14 | Longer and longer steps | [`test_14`] | in the browser |
+//!
+//! What the tests of a flow share is in [`flow`]: the two gases, the
+//! number density that a cell is given, and what a time step does to a
+//! coefficient of transport.
 //!
 //! A test is asked for with a [`Request`], of which only the number of the
 //! test is needed, and gives a [`TestResult`]. Both are written as JSON,
@@ -38,22 +46,64 @@
 //!   the last digit, on a laptop and in a browser.
 
 pub mod exact;
+pub mod flow;
 pub mod gas;
 pub mod method;
+pub mod parallel;
 pub mod request;
 pub mod result;
 pub mod test_1;
+pub mod test_10;
 pub mod test_14;
 pub mod test_2;
 pub mod test_3;
 pub mod test_4;
+pub mod test_5;
+pub mod test_6;
+pub mod test_8;
 
 pub use method::Method;
 pub use request::Request;
 pub use result::TestResult;
 
 /// The tests that can be run.
-pub const TESTS: [u32; 5] = [1, 2, 3, 4, 14];
+pub const TESTS: [u32; 9] = [1, 2, 3, 4, 5, 6, 8, 10, 14];
+
+/// The tests that are sized for a browser as they stand.
+pub const BROWSER_TESTS: [u32; 6] = [1, 2, 3, 4, 8, 14];
+
+/// What a test of a gas between two planes runs with, when nothing else is
+/// asked for. Nothing, for a test of one cell.
+fn flow_of(test: u32) -> Option<request::Flow> {
+    match test {
+        5 => Some(test_5::settings()),
+        6 => Some(test_6::settings()),
+        8 => Some(test_8::settings()),
+        10 => Some(test_10::settings()),
+        _ => None,
+    }
+}
+
+/// What is to be said before a request is run: the methods whose cells
+/// hold fewer particles on average than their order has room in. A run
+/// is not refused for it: the number holds at the longest step only, and
+/// what the collision steps count is the judge.
+pub fn warnings(request: &Request) -> Vec<String> {
+    let Some(Ok(flow)) = flow_of(request.test).map(|given| request.flow(given)) else {
+        return Vec::new();
+    };
+    let particles_of_a_cell = flow.particles_of_a_cell();
+    flow.methods
+        .iter()
+        .filter_map(|method| match method {
+            Method::HDsmc(order) => {
+                hdsmc::tally::check_particles(*order, particles_of_a_cell).err()
+            }
+            _ => None,
+        })
+        .map(|too_few| too_few.to_string())
+        .collect()
+}
 
 /// Runs the test that the request asks for.
 pub fn run(request: &Request) -> Result<TestResult, String> {
@@ -62,6 +112,10 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         2 => test_2::run(request),
         3 => test_3::run(request),
         4 => test_4::run(request),
+        5 => test_5::run(request),
+        6 => test_6::run(request),
+        8 => test_8::run(request),
+        10 => test_10::run(request),
         14 => test_14::run(request),
         other => Err(format!(
             "there is no test {other} to run: the tests are {TESTS:?}"
@@ -83,6 +137,10 @@ pub struct Described {
     /// test does not use, such as the speed of a beam in a test without
     /// one, is there all the same and changes nothing.
     pub request: Request,
+    /// Whether the test as it stands is sized for a browser: it runs in
+    /// about a second. The others are run ahead of time, and take minutes
+    /// on a laptop.
+    pub browser: bool,
 }
 
 /// The version of the code, and the tests that can be run.
@@ -96,11 +154,18 @@ pub struct Description {
 
 /// What can be run.
 pub fn describe() -> Description {
-    let test = |test: u32, title: &str, gas: &str, settings: request::Settings| Described {
+    let described = |test: u32, title: &str, gas: &str, request: Request| Described {
         test,
         title: title.to_string(),
         gas: gas.to_string(),
-        request: settings.as_request(test),
+        request,
+        browser: BROWSER_TESTS.contains(&test),
+    };
+    let test = |test: u32, title: &str, gas: &str, settings: request::Settings| {
+        described(test, title, gas, settings.as_request(test))
+    };
+    let flow = |test: u32, title: &str, gas: &str, settings: request::Flow| {
+        described(test, title, gas, settings.as_request(test))
     };
     Description {
         version: env!("CARGO_PKG_VERSION").to_string(),
@@ -109,6 +174,10 @@ pub fn describe() -> Description {
             test(2, test_2::TITLE, test_2::GAS, test_2::settings()),
             test(3, test_3::TITLE, test_3::GAS, test_3::settings()),
             test(4, test_4::TITLE, test_4::GAS, test_4::settings()),
+            flow(5, test_5::TITLE, test_5::GAS, test_5::settings()),
+            flow(6, test_6::TITLE, test_6::GAS, test_6::settings()),
+            flow(8, test_8::TITLE, test_8::GAS, test_8::settings()),
+            flow(10, test_10::TITLE, test_10::GAS, test_10::settings()),
             test(14, test_14::TITLE, test_14::GAS, test_14::settings()),
         ],
     }

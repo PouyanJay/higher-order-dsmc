@@ -1,0 +1,12 @@
+[package]
+name = "hdsmc-browser"
+description = "The tests of the article as a WebAssembly kernel, for the reader's browser"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdsmc-tests = { path = "../tests" }

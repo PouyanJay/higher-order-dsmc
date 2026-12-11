@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The tests of the H-DSMC article, in this browser</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 70rem; padding: 0 1rem; }
+      h1 { font-size: 1.3rem; }
+      button { font: inherit; margin: 0 0.4rem 0.4rem 0; padding: 0.35rem 0.8rem; }
+      table { border-collapse: collapse; margin-top: 1rem; width: 100%; }
+      th, td { border-bottom: 1px solid #ddd; padding: 0.25rem 0.6rem; text-align: right; }
+      th:first-child, td:first-child, th:nth-child(3), td:nth-child(3) { text-align: left; }
+      td { font-variant-numeric: tabular-nums; }
+      #status { min-height: 1.5rem; margin: 0.6rem 0; }
+      .small { color: #666; font-size: 0.9rem; }
+      .bad { color: #b00020; }
+    </style>
+  </head>
+  <body>
+    <h1>The tests of the H-DSMC article, in this browser</h1>
+    <p class="small">
+      A check of the kernel and its worker, not a figure of the article. Each button runs a test
+      as it stands, off the main thread, and the table gives the last point of every curve.
+    </p>
+    <div id="tests"></div>
+    <div id="status">Loading the kernel.</div>
+    <div id="notes" class="small"></div>
+    <table id="curves"></table>
+
+    <script type="module">
+      import { Hdsmc } from "../dist/index.js";
+
+      const hdsmc = new Hdsmc({ kernel: new URL("../dist/hdsmc.wasm", import.meta.url) });
+      const status = document.querySelector("#status");
+      const table = document.querySelector("#curves");
+      const notes = document.querySelector("#notes");
+
+      // What the last run gave, for whoever looks from outside the page.
+      window.lastRun = null;
+
+      const digits = (number) => (number === null ? "" : number.toPrecision(5));
+
+      function show({ result, seconds }) {
+        window.lastRun = { result, seconds };
+        status.textContent =
+          `Test ${result.test}, ${result.title}: ${seconds.toFixed(2)} s in the kernel, ` +
+          `${result.seeds.length} runs of ${result.particles} particles, version ${result.version}.`;
+        status.className = result.cells_large_enough ? "" : "bad";
+        notes.replaceChildren(
+          ...result.notes.map((note) => Object.assign(document.createElement("p"), { textContent: note })),
+        );
+        const rows = [
+          ["method", "step", "quantity", "at", "measured", "± error", "exact", "predicted", "counted in 1000"],
+        ];
+        for (const curve of result.curves) {
+          for (const point of result.test === 4 || result.test === 14 ? curve.points : curve.points.slice(-1)) {
+            rows.push([
+              curve.label,
+              curve.collision_fraction ?? "",
+              point.quantity ?? curve.quantity,
+              digits(point.x),
+              digits(point.measured.mean),
+              digits(point.measured.error),
+              digits(point.exact),
+              digits(point.predicted),
+              digits(curve.counted.in_a_thousand),
+            ]);
+          }
+        }
+        table.replaceChildren(
+          ...rows.map((cells, row) => {
+            const line = document.createElement("tr");
+            for (const cell of cells) {
+              line.append(Object.assign(document.createElement(row === 0 ? "th" : "td"), { textContent: cell }));
+            }
+            return line;
+          }),
+        );
+      }
+
+      try {
+        const description = await hdsmc.describe();
+        status.textContent = `The kernel is loaded, version ${description.version}.`;
+        for (const described of description.tests) {
+          const button = Object.assign(document.createElement("button"), {
+            textContent: `Test ${described.test}: ${described.title}`,
+          });
+          button.addEventListener("click", async () => {
+            status.textContent = `Running test ${described.test}.`;
+            try {
+              show(await hdsmc.run({ test: described.test }));
+            } catch (failure) {
+              status.textContent = String(failure);
+              status.className = "bad";
+            }
+          });
+          document.querySelector("#tests").append(button);
+        }
+        // For checks from outside the page.
+        window.hdsmc = hdsmc;
+      } catch (failure) {
+        status.textContent = String(failure);
+        status.className = "bad";
+      }
+    </script>
+  </body>
+</html>

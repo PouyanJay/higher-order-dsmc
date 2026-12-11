@@ -3,7 +3,7 @@
 #![allow(dead_code)]
 
 use hdsmc::random::Rng;
-use hdsmc::vector::{Vector, dot, sub};
+use hdsmc::vector::{Vector, dot, scale, sub};
 
 #[track_caller]
 pub fn assert_close(actual: f64, expected: f64, tolerance: f64) {
@@ -24,6 +24,44 @@ pub fn gas_at_rest(particles: usize, temperatures: [f64; 3], rng: &mut Rng) -> V
                 widths[1] * rng.normal(),
                 widths[2] * rng.normal(),
             ]
+        })
+        .collect()
+}
+
+/// A gas at rest with a heat flux along x: two streams of equal weight
+/// that move against each other, one colder than the other.
+pub fn gas_with_a_heat_flux(particles: usize, rng: &mut Rng) -> Vec<Vector> {
+    let mut velocities = gas_at_rest(particles / 2, [0.5; 3], rng);
+    velocities.extend(gas_at_rest(particles - particles / 2, [1.5; 3], rng));
+    for (i, velocity) in velocities.iter_mut().enumerate() {
+        velocity[0] += if i < particles / 2 { 1.0 } else { -1.0 };
+    }
+    velocities
+}
+
+/// A gas distributed as the BKW solution at the parameter `k`,
+///
+/// `f = e^{-v²/2K} / (2πK)^{3/2} [(5K - 3) / 2K + (1 - K) / 2K² v²]`
+///
+/// which is a mixture: a share `(5K - 3) / 2K` of a Maxwellian of
+/// temperature `K`, and the rest of the density `v² e^{-v²/2K}`, whose speed
+/// is the length of five normal numbers of variance `K`.
+pub fn bkw_gas(particles: usize, k: f64, rng: &mut Rng) -> Vec<Vector> {
+    let share_of_the_maxwellian = (5.0 * k - 3.0) / (2.0 * k);
+    assert!(share_of_the_maxwellian >= 0.0);
+    let width = k.sqrt();
+    (0..particles)
+        .map(|_| {
+            if rng.uniform() < share_of_the_maxwellian {
+                [
+                    width * rng.normal(),
+                    width * rng.normal(),
+                    width * rng.normal(),
+                ]
+            } else {
+                let squares: f64 = (0..5).map(|_| rng.normal().powi(2)).sum();
+                scale(rng.direction(), width * squares.sqrt())
+            }
         })
         .collect()
 }

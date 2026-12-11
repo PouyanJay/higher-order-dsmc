@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hdsmc"]
+members = ["crates/hdsmc", "crates/baselines"]
 
 [workspace.package]
 version = "0.1.0"

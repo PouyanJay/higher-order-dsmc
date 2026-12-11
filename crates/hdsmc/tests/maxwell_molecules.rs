@@ -9,14 +9,15 @@
 mod common;
 
 use common::{
-    anisotropy, assert_close, assert_measured, assert_ruled_out, fourth_moment, gas_at_rest,
-    heat_flux, mean_and_error, mean_of, series_of_the_exponential,
+    anisotropy, assert_close, assert_measured, assert_ruled_out, bkw_gas, fourth_moment,
+    gas_at_rest, gas_with_a_heat_flux, heat_flux, mean_and_error, mean_of,
+    series_of_the_exponential,
 };
 use hdsmc::gas::MaxwellMolecules;
 use hdsmc::probabilities::{Exact, Probabilities, Series};
 use hdsmc::random::Rng;
 use hdsmc::step::{Cell, CollisionStep};
-use hdsmc::vector::{Vector, scale};
+use hdsmc::vector::Vector;
 use hdsmc::{Carry, HDsmc};
 
 /// Takes `steps` steps of the given order and collision fraction.
@@ -69,44 +70,6 @@ fn steps_needed(order: usize, tolerance: f64) -> usize {
             (left - exact).abs() / exact <= tolerance
         })
         .unwrap()
-}
-
-/// A gas at rest with a heat flux along x: two streams of equal weight
-/// that move against each other, one colder than the other.
-fn gas_with_a_heat_flux(particles: usize, rng: &mut Rng) -> Vec<Vector> {
-    let mut velocities = gas_at_rest(particles / 2, [0.5; 3], rng);
-    velocities.extend(gas_at_rest(particles - particles / 2, [1.5; 3], rng));
-    for (i, velocity) in velocities.iter_mut().enumerate() {
-        velocity[0] += if i < particles / 2 { 1.0 } else { -1.0 };
-    }
-    velocities
-}
-
-/// A gas distributed as the BKW solution at the parameter `k`,
-///
-/// `f = e^{-v²/2K} / (2πK)^{3/2} [(5K - 3) / 2K + (1 - K) / 2K² v²]`
-///
-/// which is a mixture: a share `(5K - 3) / 2K` of a Maxwellian of
-/// temperature `K`, and the rest of the density `v² e^{-v²/2K}`, whose speed
-/// is the length of five normal numbers of variance `K`.
-fn bkw_gas(particles: usize, k: f64, rng: &mut Rng) -> Vec<Vector> {
-    let share_of_the_maxwellian = (5.0 * k - 3.0) / (2.0 * k);
-    assert!(share_of_the_maxwellian >= 0.0);
-    let width = k.sqrt();
-    (0..particles)
-        .map(|_| {
-            if rng.uniform() < share_of_the_maxwellian {
-                [
-                    width * rng.normal(),
-                    width * rng.normal(),
-                    width * rng.normal(),
-                ]
-            } else {
-                let squares: f64 = (0..5).map(|_| rng.normal().powi(2)).sum();
-                scale(rng.direction(), width * squares.sqrt())
-            }
-        })
-        .collect()
 }
 
 #[test]

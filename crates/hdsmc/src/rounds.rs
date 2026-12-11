@@ -67,9 +67,10 @@
 //! order in 100 particles pairs two that have met once in 800 steps, and
 //! is out by less than the one part in ten thousand that was looked for.
 //! Where they are counted often it is out by much: second order in 3
-//! particles at its longest step makes a third too many collisions. The counts are to be added up over the steps
-//! of a run. One step says little, and a cell too small may take hundreds
-//! of steps to its first count.
+//! particles at its longest step makes a third too many collisions. The
+//! counts are to be added up over the steps of a run. One step says
+//! little, and a cell too small may take hundreds of steps to its first
+//! count.
 //!
 //! # A cell whose steps repeat
 //!
@@ -79,9 +80,9 @@
 //! same way at every step of a kind. With 10 and 500 particles by turns,
 //! second order at its longest step has been seen to make a tenth too few
 //! collisions at each step of 10, and to make them up at the steps of 500;
-//! nothing is counted. Over many cells it averages out, since each begins at random.
-//! Where particles come and go as they do in a flow, there is nothing to
-//! fall in step with.
+//! nothing is counted. Over many cells it averages out, since each begins
+//! at random. Where particles come and go as they do in a flow, there is
+//! nothing to fall in step with.
 
 use crate::gas::GasModel;
 use crate::probabilities::{Probabilities, Series};

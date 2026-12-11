@@ -1,0 +1,9 @@
+[package]
+name = "baselines"
+description = "Bird's DSMC and Nanbu's scheme, the collision steps that H-DSMC is compared with"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hdsmc = { path = "../hdsmc" }

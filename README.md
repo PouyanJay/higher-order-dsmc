@@ -2,7 +2,13 @@
 
 A solver for the high-order direct simulation Monte Carlo method (H-DSMC) for rarefied gas flows, and the tests that show what the order of its collision step is worth.
 
-**Status: planning. Nothing is built yet.** [build-plan.md](build-plan.md) says what will be built, in what order, and how it will be checked.
+**Status: three steps of eight are built.** The collision step of H-DSMC is in [crates/hdsmc](crates/hdsmc), in full for one gas in one cell: any order, Maxwell molecules, hard spheres and variable hard spheres, with its checks against the exact answers of Section 2.9 of the article, in cells of a hundred thousand particles and in cells of four. In small cells, and at the longest step of an order, the step does four things that the article does not describe; [build-plan.md](build-plan.md) says what they are and why (Section 3, and the first of the open decisions). A cell can be too small for its order. The step does not refuse it: it counts, the tally of a run adds the counts up, and a run that counted more than one in a thousand collisions is failed. The two schemes it is compared with, Bird's DSMC and Nanbu's scheme, are in [crates/baselines](crates/baselines), written apart from it and checked against the same exact answers. The browser build, the domains and the fifteen tests are yet to come. [build-plan.md](build-plan.md) says what will be built, in what order, and how it will be checked.
+
+To run the checks, with [Rust](https://www.rust-lang.org/tools/install) installed:
+
+```bash
+cargo test
+```
 
 ## The method and the tests
 

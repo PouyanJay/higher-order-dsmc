@@ -26,7 +26,7 @@ To try it in a browser, with the worker:
 npm run serve
 ```
 
-and open the address it prints. The page in [demo](demo) runs each test as it stands and lists the last point of every curve. It is a check of the kernel, not a figure of the article.
+and open the address it prints. The page in [demo](demo) runs each test that is sized for a page as it stands, and lists the last point of every curve. It is a check of the kernel, not a figure of the article.
 
 ## Use
 
@@ -51,6 +51,7 @@ for (const curve of result.curves) {
 }
 ```
 
+- `describe()` lists every test of the kernel, and marks with `browser` the ones that are sized for a page as they stand: Tests 1 to 4, 8 and 14, which take a second or less. The others (the viscosity, the heat conduction and the wall set in motion) can be asked for too, but as they stand they take minutes, and the article shows them from runs made ahead of time.
 - Requests are run one after another in a worker, so a test does not hold up the page. `stop()` ends the worker, in the middle of a test if need be.
 - A request that cannot be run is rejected with a `KernelError` that says why, and the next request is run as usual.
 - `result.cells_large_enough` is false if a cell was too small for the steps of a method. Such a result is not to be shown as a result of the method; `result.notes` says which method it was.

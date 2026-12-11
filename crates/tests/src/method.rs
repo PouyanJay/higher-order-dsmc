@@ -218,3 +218,61 @@ impl Scheme {
         }
     }
 }
+
+/// What a cell among many keeps from one step to the next, whichever the
+/// method: each method uses its own part.
+#[derive(Debug, Clone, Default)]
+pub struct Kept {
+    remainder: Remainder,
+    carry: Carry,
+}
+
+/// The collision step of a method for the cells of a domain, which holds
+/// for each cell what the method keeps.
+#[derive(Debug, Clone)]
+pub struct InCells {
+    step: OfCells,
+}
+
+#[derive(Debug, Clone)]
+enum OfCells {
+    Bird(Bird),
+    Nanbu(Nanbu),
+    Series(HDsmc<Series>),
+    Exact(HDsmc<Exact>),
+}
+
+impl InCells {
+    /// The collision step of `method`, for steps of the collision fraction
+    /// `zeta` at the most. Only the exact weights need the step: their
+    /// highest group is set from it.
+    pub fn new(method: Method, zeta: f64) -> Self {
+        let step = match method {
+            Method::Bird => OfCells::Bird(Bird::new()),
+            Method::Nanbu => OfCells::Nanbu(Nanbu::new()),
+            Method::HDsmc(order) => OfCells::Series(HDsmc::of_order(order)),
+            Method::ExactWeights => OfCells::Exact(HDsmc::new(Exact::up_to(zeta, LUMPED_SHARE))),
+        };
+        Self { step }
+    }
+}
+
+impl CollisionStep for InCells {
+    type Memory = Kept;
+
+    fn collide<G: GasModel + ?Sized>(
+        &mut self,
+        cell: Cell<'_>,
+        memory: &mut Kept,
+        time_step: f64,
+        gas: &G,
+        rng: &mut Rng,
+    ) -> Result<Report, StepError> {
+        match &mut self.step {
+            OfCells::Bird(step) => step.collide(cell, &mut memory.remainder, time_step, gas, rng),
+            OfCells::Nanbu(step) => step.collide(cell, &mut memory.remainder, time_step, gas, rng),
+            OfCells::Series(step) => step.collide(cell, &mut memory.carry, time_step, gas, rng),
+            OfCells::Exact(step) => step.collide(cell, &mut memory.carry, time_step, gas, rng),
+        }
+    }
+}

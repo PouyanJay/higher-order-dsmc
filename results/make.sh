@@ -1,0 +1,58 @@
+#!/bin/sh
+# Makes the results of this folder again: the tests that are run ahead of
+# time, each with the command line runner, one file for each.
+#
+#   sh results/make.sh            every result
+#   sh results/make.sh 5 10       those of Tests 5 and 10
+#
+# The same commands give the same files on every machine: a run is known
+# by its seed alone. They take about an hour and a half together on a
+# laptop of ten processors.
+set -eu
+cd "$(dirname "$0")/.."
+cargo build --release -p hdsmc-tests
+run=target/release/hdsmc-tests
+asked=" ${*:-4 5 6 8 10} "
+
+wanted() {
+    case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
+}
+
+# The tail of Test 4: the fast particles that one step adds, in as many
+# runs as it takes to see the error of the method above its scatter.
+if wanted 4; then
+    $run 4 --methods nanbu --steps 0.5 --runs 600 --out results/test-4-tail-nanbu-0.5.json
+    $run 4 --methods nanbu --steps 0.3 --runs 4000 --out results/test-4-tail-nanbu-0.3.json
+    $run 4 --methods nanbu --steps 0.1 --runs 100000 --out results/test-4-tail-nanbu-0.1.json
+    $run 4 --methods hdsmc-2 --steps 0.5 --runs 40000 --out results/test-4-tail-hdsmc-2-0.5.json
+fi
+
+# The beam through a slab, with more runs and particles than a page has
+# time for, and at the three steps.
+if wanted 8; then
+    $run 8 --runs 64 --particles 20000 --steps 0.1,0.3,0.5 --out results/test-8.json
+fi
+
+# With hard spheres a step of the same collision fraction is 3.7 times
+# shorter than with Maxwell molecules: a step of 0.1 is 0.027 mean
+# collision times. So the methods are run at 0.3 and 0.5, and 0.1 is the
+# very short step.
+spheres="--gas hard-spheres --steps 0.3,0.5 --short-step 0.1"
+
+# The wall set in motion.
+if wanted 10; then
+    $run 10 --out results/test-10-maxwell-molecules.json
+    $run 10 $spheres --out results/test-10-hard-spheres.json
+fi
+
+# The viscosity.
+if wanted 5; then
+    $run 5 --out results/test-5-maxwell-molecules.json
+    $run 5 $spheres --time 3000 --out results/test-5-hard-spheres.json
+fi
+
+# The heat conduction and the Prandtl number.
+if wanted 6; then
+    $run 6 --out results/test-6-maxwell-molecules.json
+    $run 6 $spheres --particles 200000 --out results/test-6-hard-spheres.json
+fi

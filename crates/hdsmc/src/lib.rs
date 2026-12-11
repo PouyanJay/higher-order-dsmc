@@ -21,6 +21,10 @@
 //! [`random`] and [`math`] make a seed give the same result on every
 //! platform.
 //!
+//! [`planes`] is a domain: a gas between two planes, in which the
+//! particles move, meet the walls, and collide cell by cell with whatever
+//! scheme fills that slot.
+//!
 //! # Inputs, and what is computed from them
 //!
 //! | Input | Computed |
@@ -36,6 +40,7 @@
 pub mod counts;
 pub mod gas;
 pub mod math;
+pub mod planes;
 pub mod probabilities;
 pub mod random;
 pub mod rounds;

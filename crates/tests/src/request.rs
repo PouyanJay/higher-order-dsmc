@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use hdsmc::random::Rng;
 use serde::{Deserialize, Serialize};
 
+use crate::flow::{Gas, ROOM_FOR_THE_DENSEST_CELL, Turns};
 use crate::method::Method;
 
 /// The largest whole number that a page can hand over without loss: seeds
@@ -12,7 +13,8 @@ use crate::method::Method;
 const LARGEST_SEED: u64 = 1 << 53;
 
 /// A request for a test. Only the number of the test is needed: whatever
-/// else is left out is what the test itself gives in [`Settings`].
+/// else is left out is what the test itself gives, in [`Settings`] for a
+/// test of one cell and in [`Flow`] for a test of a gas between two planes.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Request {
@@ -35,6 +37,39 @@ pub struct Request {
     pub beam_share: Option<f64>,
     /// The speed of the beam, in thermal speeds `√(kT/m)`.
     pub beam_speed: Option<f64>,
+    /// The cells between the two planes. This and what follows are of the
+    /// tests of a flow alone, and a test of one cell does not write them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cells: Option<usize>,
+    /// The distance between the two planes, or the length of a wave.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    /// How long a steady flow is left to settle before it is measured.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub settle: Option<f64>,
+    /// The gas.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gas: Option<Gas>,
+    /// The speed of the sliding wall, or of the wave.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_speed: Option<f64>,
+    /// The temperatures of the two walls: of the one at `x = 0` first.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_temperatures: Option<[f64; 2]>,
+    /// How the free flight and the collisions take their turns.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub turns: Option<Vec<Turns>>,
+    /// The collision fraction of the run at a step so short that the
+    /// method no longer matters, made with Bird's scheme. Nothing, written
+    /// as 0, for no such run.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub short_step: Option<f64>,
+    /// The runs of the shear wave of Test 5, and the length of the wave.
+    /// No runs, for the sheared flow alone.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_runs: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wave_length: Option<f64>,
 }
 
 /// What a test runs with: a request, with everything left out filled in.
@@ -145,26 +180,212 @@ impl Settings {
             time: Some(self.time),
             beam_share: Some(self.beam_share),
             beam_speed: Some(self.beam_speed),
+            ..Request::default()
         }
     }
 
     /// The methods and the steps of the test: every method with every
     /// collision fraction that it can take.
     pub fn cases(&self) -> Vec<(Method, f64)> {
-        let mut cases = Vec::new();
-        for &method in &self.methods {
-            for &zeta in &self.collision_fractions {
-                if method.takes(zeta) {
-                    cases.push((method, zeta));
-                }
-            }
-        }
-        cases
+        cases(&self.methods, &self.collision_fractions)
     }
 
     /// The seed of each run.
     pub fn seeds(&self) -> Vec<u64> {
         (0..self.runs as u64).map(|run| self.seed + run).collect()
+    }
+}
+
+/// Every method with every collision fraction that it can take.
+fn cases(methods: &[Method], collision_fractions: &[f64]) -> Vec<(Method, f64)> {
+    let mut cases = Vec::new();
+    for &method in methods {
+        for &zeta in collision_fractions {
+            if method.takes(zeta) {
+                cases.push((method, zeta));
+            }
+        }
+    }
+    cases
+}
+
+/// What a test of a gas between two planes runs with: a request, with
+/// everything left out filled in. A number that a test does not use is
+/// there all the same, and changes nothing.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Flow {
+    /// All the particles between the planes.
+    pub particles: usize,
+    pub runs: usize,
+    pub seed: u64,
+    pub collision_fractions: Vec<f64>,
+    pub methods: Vec<Method>,
+    /// How long a steady flow is measured, or an unsteady one followed.
+    pub time: f64,
+    pub settle: f64,
+    pub cells: usize,
+    pub length: f64,
+    pub gas: Gas,
+    pub wall_speed: f64,
+    pub wall_temperatures: [f64; 2],
+    pub turns: Vec<Turns>,
+    /// Zero for no run at a very short step.
+    pub short_step: f64,
+    pub beam_share: f64,
+    pub beam_speed: f64,
+    pub wave_runs: usize,
+    pub wave_length: f64,
+}
+
+impl Request {
+    /// Fills in what the request leaves out from `given`, and checks every
+    /// number.
+    pub fn flow(&self, given: Flow) -> Result<Flow, String> {
+        let flow = Flow {
+            particles: self.particles.unwrap_or(given.particles),
+            runs: self.runs.unwrap_or(given.runs),
+            seed: self.seed.unwrap_or(given.seed),
+            collision_fractions: self
+                .collision_fractions
+                .clone()
+                .unwrap_or(given.collision_fractions),
+            methods: self.methods.clone().unwrap_or(given.methods),
+            time: self.time.unwrap_or(given.time),
+            settle: self.settle.unwrap_or(given.settle),
+            cells: self.cells.unwrap_or(given.cells),
+            length: self.length.unwrap_or(given.length),
+            gas: self.gas.unwrap_or(given.gas),
+            wall_speed: self.wall_speed.unwrap_or(given.wall_speed),
+            wall_temperatures: self.wall_temperatures.unwrap_or(given.wall_temperatures),
+            turns: self.turns.clone().unwrap_or(given.turns),
+            short_step: self.short_step.unwrap_or(given.short_step),
+            beam_share: self.beam_share.unwrap_or(given.beam_share),
+            beam_speed: self.beam_speed.unwrap_or(given.beam_speed),
+            wave_runs: self.wave_runs.unwrap_or(given.wave_runs),
+            wave_length: self.wave_length.unwrap_or(given.wave_length),
+        };
+
+        let within = |name: &str, value: f64, least: f64, most: f64| -> Result<(), String> {
+            if value.is_finite() && value >= least && value <= most {
+                Ok(())
+            } else {
+                Err(format!("{name} must be between {least} and {most}"))
+            }
+        };
+        if !(100..=10_000_000).contains(&flow.particles) {
+            return Err("the particles must be between 100 and 10 000 000".to_string());
+        }
+        if !(2..=100_000).contains(&flow.runs) {
+            return Err("the runs must be between 2 and 100 000".to_string());
+        }
+        if flow.wave_runs == 1 || flow.wave_runs > 100_000 {
+            return Err("the runs of the wave must be none, or between 2 and 100 000".to_string());
+        }
+        if flow.seed > LARGEST_SEED - flow.runs.max(flow.wave_runs) as u64 {
+            return Err("the seed must be below 2^53".to_string());
+        }
+        if !(2..=100_000).contains(&flow.cells) || flow.cells > flow.particles {
+            return Err(
+                "the cells must be between 2 and 100 000, and no more than the particles"
+                    .to_string(),
+            );
+        }
+        if flow.collision_fractions.is_empty() || flow.methods.is_empty() || flow.turns.is_empty() {
+            return Err(
+                "a test needs a method, a collision fraction and a turn of flight and collisions"
+                    .to_string(),
+            );
+        }
+        for &zeta in &flow.collision_fractions {
+            if !(zeta.is_finite() && zeta > 0.0 && zeta <= 20.0) {
+                return Err(format!(
+                    "{zeta} is not a collision fraction: above 0, and 20 at the most"
+                ));
+            }
+        }
+        let bits: BTreeSet<u64> = flow
+            .collision_fractions
+            .iter()
+            .map(|zeta| zeta.to_bits())
+            .collect();
+        let methods: BTreeSet<Method> = flow.methods.iter().copied().collect();
+        let turns: BTreeSet<Turns> = flow.turns.iter().copied().collect();
+        if bits.len() != flow.collision_fractions.len()
+            || methods.len() != flow.methods.len()
+            || turns.len() != flow.turns.len()
+        {
+            return Err("a method, a collision fraction or a turn is given twice".to_string());
+        }
+        within("the time", flow.time, 1e-6, 1e7)?;
+        within("the time to settle", flow.settle, 0.0, 1e7)?;
+        within("the length", flow.length, 1e-3, 1e5)?;
+        within("the length of the wave", flow.wave_length, 1e-3, 1e5)?;
+        within("the speed of the wall", flow.wall_speed, 0.0, 5.0)?;
+        for temperature in flow.wall_temperatures {
+            within("the temperature of a wall", temperature, 0.01, 100.0)?;
+        }
+        within("the short step", flow.short_step, 0.0, 1.0)?;
+        within("the share of the beam", flow.beam_share, 1e-6, 0.9)?;
+        within("the speed of the beam", flow.beam_speed, 0.1, 20.0)?;
+        Ok(flow)
+    }
+}
+
+impl Flow {
+    /// The request that asks for the test `test` with exactly these
+    /// settings.
+    pub fn as_request(&self, test: u32) -> Request {
+        Request {
+            test,
+            particles: Some(self.particles),
+            runs: Some(self.runs),
+            seed: Some(self.seed),
+            collision_fractions: Some(self.collision_fractions.clone()),
+            methods: Some(self.methods.clone()),
+            time: Some(self.time),
+            beam_share: Some(self.beam_share),
+            beam_speed: Some(self.beam_speed),
+            cells: Some(self.cells),
+            length: Some(self.length),
+            settle: Some(self.settle),
+            gas: Some(self.gas),
+            wall_speed: Some(self.wall_speed),
+            wall_temperatures: Some(self.wall_temperatures),
+            turns: Some(self.turns.clone()),
+            short_step: Some(self.short_step),
+            wave_runs: Some(self.wave_runs),
+            wave_length: Some(self.wave_length),
+        }
+    }
+
+    /// The methods and the steps of the test: every method with every
+    /// collision fraction that it can take in a flow, where its longest
+    /// step must leave room for the densest cell,
+    /// [`ROOM_FOR_THE_DENSEST_CELL`].
+    pub fn cases(&self) -> Vec<(Method, f64)> {
+        cases(&self.methods, &self.collision_fractions)
+            .into_iter()
+            .filter(|&(method, zeta)| method.takes(ROOM_FOR_THE_DENSEST_CELL * zeta))
+            .collect()
+    }
+
+    /// The methods and the steps that are asked for and left out: the
+    /// method takes the step in one cell, and has no room in a flow.
+    pub fn left_out(&self) -> Vec<(Method, f64)> {
+        cases(&self.methods, &self.collision_fractions)
+            .into_iter()
+            .filter(|&(method, zeta)| !method.takes(ROOM_FOR_THE_DENSEST_CELL * zeta))
+            .collect()
+    }
+
+    /// The seed of each run.
+    pub fn seeds(&self) -> Vec<u64> {
+        (0..self.runs as u64).map(|run| self.seed + run).collect()
+    }
+
+    /// The particles of a cell, on average.
+    pub fn particles_of_a_cell(&self) -> f64 {
+        self.particles as f64 / self.cells as f64
     }
 }
 

@@ -5,7 +5,17 @@
 // used there. Nothing is computed on this side.
 
 /** The numbers of the tests that the kernel runs. */
-export type TestNumber = 1 | 2 | 3 | 4 | 14;
+export type TestNumber = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 14;
+
+/** The gas of a test of a flow. */
+export type Gas = "maxwell-molecules" | "hard-spheres";
+
+/**
+ * How the free flight and the collisions of a time step take their turns:
+ * the flight of the whole step and then its collisions, or Strang's
+ * splitting, half the flight on either side of the collisions.
+ */
+export type Turns = "in-turn" | "strang";
 
 /** The orders of H-DSMC that a test takes. */
 export type Order = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
@@ -42,6 +52,31 @@ export interface Request {
   beam_share?: number | null;
   /** The speed of the beam, in thermal speeds. */
   beam_speed?: number | null;
+  /**
+   * The cells between the two planes. This and what follows are of the
+   * tests of a flow alone (5, 6, 8 and 10): a test of one cell does not
+   * give them, and `particles` is then all the particles of the flow.
+   */
+  cells?: number | null;
+  /** The distance between the two planes. */
+  length?: number | null;
+  /** How long a steady flow is left to settle before it is measured. */
+  settle?: number | null;
+  gas?: Gas | null;
+  /** The speed of the sliding wall, or of the wave. */
+  wall_speed?: number | null;
+  /** The temperatures of the two walls: of the one at x = 0 first. */
+  wall_temperatures?: [number, number] | null;
+  turns?: Turns[] | null;
+  /**
+   * The collision fraction of the run at a step so short that the method
+   * no longer matters, made with Bird's scheme: 0 for no such run.
+   */
+  short_step?: number | null;
+  /** The runs of the shear wave of Test 5: 0 for the sheared gas alone. */
+  wave_runs?: number | null;
+  /** The length of that wave. */
+  wave_length?: number | null;
 }
 
 /** A number measured in several runs that differ only in their seed. */
@@ -155,8 +190,17 @@ export interface Described {
   test: TestNumber;
   title: string;
   gas: string;
-  /** The request of the test, with nothing left out. */
-  request: Required<Request>;
+  /**
+   * The request of the test, with nothing left out. A test of one cell
+   * gives no number of a flow.
+   */
+  request: Request;
+  /**
+   * Whether the test as it stands is sized for a browser: it runs in
+   * about a second. The others are run ahead of time, and take minutes on
+   * a laptop.
+   */
+  browser: boolean;
 }
 
 /** The version of the code, and the tests that can be run. */

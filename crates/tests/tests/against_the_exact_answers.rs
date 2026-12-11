@@ -286,6 +286,34 @@ fn test_4_the_error_of_one_step_is_that_of_eq_34() {
 }
 
 #[test]
+fn test_4_the_tail_shows_the_error_of_nanbus_scheme_in_hundreds_of_runs() {
+    // One step of a half adds some 60 fast particles to 50 000, and the
+    // error of Nanbu's scheme in them is four, under a scatter of twenty:
+    // it takes hundreds of runs to see. The third order is out by a
+    // thousandth of that, which no number of runs shows.
+    let result = ask(
+        r#"{"test": 4, "runs": 1000, "methods": ["nanbu", "hdsmc-3"],
+            "collision_fractions": [0.5]}"#,
+    );
+    let nanbu = &curve(&result, "nanbu", Some(0.5), "").points[4];
+    assert_eq!(nanbu.quantity.as_deref(), Some("the fast particles"));
+    assert_eq!(nanbu.measured.runs, 1000);
+    assert!(errors_from(nanbu, nanbu.exact) > 4.5, "{nanbu:?}");
+    assert!(errors_from(nanbu, nanbu.predicted.unwrap()).abs() < 4.0);
+    let third = &curve(&result, "hdsmc-3", Some(0.5), "").points[4];
+    assert!(errors_from(third, third.exact).abs() < 4.0, "{third:?}");
+    let of_the_tail = &result.notes[1];
+    assert!(
+        of_the_tail.contains("stands clear of its scatter")
+            && of_the_tail.ends_with("for Nanbu's scheme at a step of 0.5."),
+        "{of_the_tail}"
+    );
+    // The runs of a page show the error of no method there.
+    let of_a_page = ask(r#"{"test": 4}"#);
+    assert!(of_a_page.notes[1].ends_with("below the scatter of these runs."));
+}
+
+#[test]
 fn test_14_each_method_goes_as_far_as_it_can() {
     let result = ask(r#"{"test": 14, "particles": 20000, "runs": 48, "seed": 1400}"#);
     assert_as_predicted(&result);

@@ -120,7 +120,7 @@ The tests form a chain: measure, predict, confirm. Parts 3.1 to 3.3 measure the 
 | 1 | 3.1 | A beam into a gas at rest | Maxwell | 0D | Share of the beam not yet collided | $e^{-t}$, exact |
 | 2 | 3.1 | The same beam among hard spheres | Hard spheres | 0D | Share of the beam not yet collided | $e^{-t/\tau_b}$, exact |
 | 3 | 3.1 | A relaxation known for all time | Maxwell | 0D | Fourth moment of the speed; share of particles beyond 3.5 thermal speeds | The BKW solution, exact |
-| 4 | 3.2 | One map of the error | Maxwell | 0D | Error of one step in four quantities, against their rates of relaxation | Eq. (34) |
+| 4 | 3.2 | One map of the error | Maxwell | 0D | Error of one step in four quantities, against their rates of relaxation; beside it, in the tail | Eq. (34); the series of the BKW solution |
 | 5 | 3.3 | Viscosity: a gas sheared between two walls | Maxwell, hard spheres | Planes | Shear stress over rate of shear; decay of a shear wave | Chapman-Enskog; a very short step |
 | 6 | 3.3 | Heat conduction between a hot and a cold wall | Maxwell, hard spheres | Planes | Heat flux over temperature gradient; Prandtl number | Chapman-Enskog; Pr = 2/3 |
 | 7 | 3.3 | Diffusion: argon drifting through helium | Ar and He | 0D | Decay of the drift between the two gases | Exponential decay at a known rate |
@@ -137,7 +137,28 @@ The article's card for each test has its full description and a schematic. Numbe
 
 - **Test 9 and 11**: Kuhlthau's two geometries. Inner radius 5.08 or 5.73 cm, outer radius 6.35 cm, length 3.81 cm, gas at 13.3 Pa, inner cylinder at 400 to 1400 revolutions per second.
 - **Test 12**: a cylinder of radius 1.0 m and height 0.1 m, filled at 200 K and 2.76 Pa with equal parts of argon and helium, spun at 1000 rad/s. The final state is each gas turning with the cylinder as one body, with $n_i(r)\propto\exp(m_i\omega^2r^2/2kT)$ and as many atoms of each gas as were filled.
-- **Rates of relaxation for Test 4**, in units of the collision rate: the unscattered beam 1, the stress 1/2, the heat flux 1/3, the fourth moment 1/3, the parameter of the BKW solution 1/6.
+- **Rates of relaxation for Test 4**, in units of the collision rate: the unscattered beam 1, the stress 1/2, the heat flux 1/3, the fourth moment 1/3. The parameter $K$ of the BKW solution goes to 1 at the rate 1/6, but $K$ is not a mean over the particles and no quantity of the map relaxes at 1/6: see Section 11, item 8.
+
+### Tests 1 to 4 and 14, as built
+
+These are the tests of one cell, in `crates/tests`. Number density and temperature are one, the thermal speed is $\sqrt{kT/m}$, and for Maxwell molecules the collision rate is one, so that time is in mean collision times and the collision fraction of a step is its length. Every number below can be set in the request of a test; these are what a test runs with when nothing is asked for, sized for a browser.
+
+| Test | Cell | Runs | What is run |
+|---|---|---|---|
+| 1 | 50 000 particles, a tenth of them the beam, at 4 thermal speeds | 8 | Each method at each step, to $t=3$ |
+| 2 | 20 000 particles, 2% of them the beam, at 4 thermal speeds | 8 | Each method at each step, to $2\tau_b$ |
+| 3 | 40 000 particles, the BKW solution at $K=3/5$ | 4 | Each method at each step, to $t=9$ |
+| 4 | 50 000 particles for each of four gases | 16 | One step of each method at each step |
+| 14 | 50 000 particles, temperatures 2.2 and 0.4 along and across | 8 | One step, at $\zeta$ = 0.1 to 3, each method as far as it goes |
+
+- **The methods** are Bird's scheme, Nanbu's, and H-DSMC of the second and third order, at $\zeta$ = 0.1, 0.3 and 0.5. Test 14 adds the exact weights, with their highest group set so that a millionth of the particles at the most is above it. A method is left out at a step that it cannot take.
+- **Every method of a run starts from the same gas** and draws its collisions from a stream of random numbers of its own, so a method gives the same curve whatever is run beside it. A run is known by its seed alone: run $i$ of a request has the seed of the first run plus $i$.
+- **A gas is brought to rest and to unit temperature exactly** before its first step, by taking off its mean velocity and scaling its velocities. A collision step keeps both, so the exact answers, which are for such a gas, are the answers for this one and not for one that is at rest only to within its scatter.
+- **Test 1: the particles of the beam differ by a millionth of the thermal speed.** A particle has not yet collided as long as it has its first velocity. Two particles of exactly one velocity are left as they were by a collision with each other, and would be counted as not yet collided: with a tenth of the gas in the beam the measured share came out as $1/(0.9\,e^{t}+0.1)$ and not $e^{-t}$, 7% too high at $t=1$. With the spread every collision of a beam particle is seen.
+- **Test 2: every step is taken at its collision fraction.** The bound of the collision rate is found from the particles before each step and the length of the step is $\zeta/n(\sigma_Tc_r)_{max}$, some 0.04 to 0.2 of $\tau_b$. The bound rises by a few percent as the beam is scattered, so the steps shorten, and they differ a little from run to run. The first run goes on until the time asked for and the others take as many steps; each run is set against the exact answer at its own time. Here the beam has one velocity exactly, since hard spheres at rest to each other do not collide, and $\tau_b$ is taken for the density of the rest of the cell.
+- **Test 3** measures at every step. The fourth moment relaxes at one rate and has a prediction for every order; the share of fast particles has none after the first step, since the gas of a method is then no longer a BKW solution.
+- **Test 4** has five quantities: the four of the rates above, which are the map, and the share of fast particles of the gas of Test 3, which is kept beside the map (Section 11, item 8). The stress, the heat flux and the fourth moment are measured as the share that a step leaves of what the gas started with, and the fast particles by how many the step adds, over the way from the start to equilibrium of the exact solution.
+- **A result** carries, for each method and step, the points of its curve (the mean of the runs, their spread, the error of the mean, the exact answer, what the method is to give by its order, and the error of the method taken run by run), and what its collision steps counted. With it go the lines that are known, the seeds, every parameter, and the version of the code.
 
 ### Rules of every comparison
 
@@ -206,6 +227,19 @@ $$\frac{1}{\tau_b}=\frac{n\pi d^2}{\beta}\left[\frac{e^{-x^2}}{\sqrt\pi}+\left(x
 - Both baselines select $N\zeta/2$ pairs a step, to within the one pair that a cell has left over, in a cell whose particles come and go.
 - The same seed gives the same result, on every platform the code runs on.
 
+**The tests of one cell**
+
+- Each of Tests 1 to 4 and 14, run with more runs than a page has time for, agrees with what every method is to give by its order within five of its own errors, at every point of every curve, and tells Nanbu's scheme and the second order from the exact answer.
+- One step of a half leaves 1/2, 5/8 and 29/48 of the beam for Nanbu's scheme and the second and third order, where the collision equation leaves $e^{-1/2}$.
+- The rate at which a beam of four thermal speeds collides among hard spheres is the closed form of Section 7, which taken over the speeds of a gas in equilibrium gives $\sqrt2\,n\sigma_T\bar c$.
+- The gas of Test 3 starts as the BKW solution: unit temperature, a fourth moment of 12.6, and its share of fast particles.
+- The share of fast particles that one step of order $m$ gives is the series of the exact solution in the step up to $\zeta^m$. The series is checked against the solution itself and against its slopes at the start.
+- The exact weights and Bird's scheme have no error at any step up to $\zeta=3$, every method selects $\zeta/2$ pairs for each particle, and each method stops at its longest step.
+- The same request gives the same result; two runs together are the two runs apart; a method is not changed by what is run beside it; a result written as JSON is read back as it was, and so is every number of a request.
+- A request that cannot be run is refused with the reason, and a cell too small for its steps is said to be: the result is marked, and a note names the method.
+- **The kernel in a browser gives, to the last digit, what the same tests give on a laptop**, for every test as it stands. Checked in Node on every run of `npm test`, and by hand in Chromium, through the worker.
+- Thirty-four deliberate faults in the tests themselves (a wrong order, rate, clock, seed, stream, exact answer, spread or count) are each caught by these checks.
+
 ## 9. What gets built
 
 1. **The H-DSMC core**: particles, cells, the collision models of Section 5, and the H-DSMC collision step. The step is kept in the four parts that the method itself has, so that any one can be changed without touching the others:
@@ -233,7 +267,7 @@ $$\frac{1}{\tau_b}=\frac{n\pi d^2}{\beta}\left[\frac{e^{-x^2}}{\sqrt\pi}+\left(x
    A cell whose collision fraction is above the longest step of the order is refused with an error. The step is not cut short and not split.
 2. **The baselines**: Bird's scheme and Nanbu's, in a part of their own. They fill the same slot in the solver as the H-DSMC step (in: one cell, its particles, the gas model, the step and the random numbers; out: the cell after its collisions), so that a test names its collision step and nothing else changes. The core does not know the baselines. They depend on it and never the other way round, and the core builds and runs without them. They get what the comparisons need and no more. Built, in `crates/baselines`: the collision step is written there a second time, down to the collision of one pair, and takes from the core only the gas models, the random numbers and the slot.
 3. **Domains and boundaries** of Section 6, with both splittings. These belong to the core.
-4. **A browser build** of the core and the baselines, for the tests that the article runs live in the reader's browser: Tests 1 to 4, 8 and 14. These must run in about a second on a phone, with some $10^4$ to $10^5$ particles.
+4. **A browser build** of the core and the baselines, for the tests that the article runs live in the reader's browser: Tests 1 to 4, 8 and 14. These must run in about a second on a phone, with some $10^4$ to $10^5$ particles. Built for the tests of one cell, in three parts. `crates/tests` holds the tests: a request in, a result out, both as JSON, and the same on every platform. `crates/browser` is the kernel: it compiles the tests to WebAssembly (370 KB) and passes the two texts across the border with the page, and adds nothing. `web/` is the TypeScript: the types of a request and a result, a loader for the kernel, a worker that holds it, and a client that a page calls (`new Hdsmc({ kernel }).run({ test: 1 })`). With the sizes of Section 7 the five tests take 0.25 to 0.4 s each in Chromium on a laptop with an Apple processor; they have not been timed on a phone. Test 8 follows with the planes, in step 5.
 5. **A command line runner** for the tests that are run ahead of time: Tests 5 to 7, 9 to 13 and 15. One command for each test, with the method, the step and the seeds as arguments. Before a run it warns if the cells hold fewer particles on average than the order has room in. It does not refuse them: the number holds at the longest step only, and the tally of the run is the judge.
 6. **Results as data.** Each run writes one JSON file with the test, the method, $\zeta$, the seeds, every parameter, the version of the code, and the measured quantities with their mean and spread. With them goes the tally of the run: what its collision steps counted, and how much of it in a thousand collisions. A run that counted more than one in a thousand had cells too small for its order, and its test fails. The article draws its figures from these files and never from numbers typed by hand.
 7. **Tests of the code itself**: the checks of Section 8, run on every change.
@@ -247,8 +281,8 @@ The fifteen tests sit on top of all of this, and are the only part that knows bo
 1. The probabilities, the counts and the checks on them (no particles yet). **Done.**
 2. H-DSMC in full, for one gas in one cell, and nothing beside it: the rounds of any order, the three collision models of one gas, the bound and the dummy collisions, and random numbers that are the same on every platform. Its own one-cell checks of Section 8, and a review of the code against Sections 2.5 to 2.8 of the article. **Done.**
 3. The two baselines beside it, and the checks of Section 8 that are theirs. **Done.**
-4. The browser build, and Tests 1 to 4 and 14. This is part 3.1 and 3.2 of the article.
-5. One dimension between two planes, walls, both splittings; Tests 5, 6, 8 and 10.
+4. The browser build, and Tests 1 to 4 and 14. This is part 3.1 and 3.2 of the article. **Done.**
+5. One dimension between two planes, walls, both splittings; Tests 5, 6, 8 and 10. With the command line runner come the long runs of the tail of Test 4 (Section 11, item 8).
 6. The radial and the axisymmetric domains; Tests 9 and 11.
 7. H-DSMC for a mixture, derived and checked first (Section 11); Tests 7, 12 and 13.
 8. The parallel collision step; Test 15.
@@ -315,6 +349,35 @@ These are not settled. Settle each before the work that depends on it.
 5. **The size of Test 12.** At 2.76 Pa the mean free path is of the order of millimetres and the cylinder is a metre across. Decide whether to run it at full size or scaled down, with cells no larger than a mean free path either way.
 6. **Hardware for Test 15.** It needs a machine with many cores, or a GPU, and a decision on which.
 7. **Licence.** None is chosen yet.
+8. **The fourth quantity of Test 4.** Settled: both, each where it can be shown (the last paragraph of this item). The article puts the filling of the tail on the map of the error at the rate 1/6, the slowest of the four, and says that the error is smaller still there. Two things stand against that.
+
+   **The tail does not relax at one rate, and Eq. (34) is not its error.** The parameter $K$ of the BKW solution goes to 1 as $e^{-t/6}$, but the share of the particles beyond 3.5 thermal speeds is not $K$: it starts at about a seventh of the collision rate and ends at a third. A step of order $m$ gives the series of the exact solution in the step up to $\zeta^m$, which is computed (`Bkw::share_beyond_by_order`). Its error, as a share of the way from the start to equilibrium, is that of Eq. (34) at a rate of 0.19 for the first order, 0.32 for the second and 0.25 for the third: no one point on the axis of the map. For the second order the tail is as exposed as the heat flux, not less.
+
+   | One step of $\zeta=0.5$ | Order 1 | Order 2 | Order 3 |
+   |---|---|---|---|
+   | Error in the tail | $4.0\times10^{-3}$ | $6.7\times10^{-4}$ | $4.6\times10^{-6}$ |
+   | Eq. (34) at $\nu=1/6$ | $3.5\times10^{-3}$ | $9.6\times10^{-5}$ | $2.0\times10^{-6}$ |
+   | Eq. (34) at $\nu=1/3$ | $1.4\times10^{-2}$ | $7.7\times10^{-4}$ | $3.2\times10^{-5}$ |
+
+   **A browser cannot measure it.** One step of a tenth adds four fast particles to a cell of 50 000, and the error of Nanbu's scheme in it is a twentieth of a particle, under a scatter of two. To see that error at five times its scatter takes some 50 000 runs; at a step of a half, some 500. In 400 runs of 20 000 particles the measured errors agree with the series and none stands clear of zero.
+
+   The fourth moment of the same gas relaxes at one rate, 1/3, is measured in a second and lies on Eq. (34) for every method.
+
+   **Decided: the fourth moment goes on the map, and the tail is kept beside it.**
+
+   - *The map*, run in the reader's browser, has the beam, the stress, the heat flux and the fourth moment, at the rates 1, 1/2, 1/3 and 1/3. All four lie on Eq. (34) for every method and step.
+   - *The tail* is a result of its own beside the map, from runs made ahead of time with the command line runner of step 5, against its own line from the series of the exact solution and not against Eq. (34). Only the errors that can be measured are shown. By the scatter measured so far, in runs of 50 000 particles, these are Nanbu's scheme at every step (some 500 runs at $\zeta=0.5$, some 80 000 at $\zeta=0.1$) and the second order at $\zeta=0.5$ (some 20 000 runs). The second order at $\zeta=0.1$ and the third order at any step would take a hundred million runs or more, and are given by the series alone. These numbers of runs are estimates, and the runs are yet to be made.
+   - *The article* is to change with it: the map of Test 4 loses its point at 1/6, the card names the fourth moment as the fourth quantity, and the sentence that the error is smaller still in the tail gives way to one that says the tail does not relax at one rate and is, for the second order, about as exposed as the heat flux.
+
+   The code gives all five quantities in one result, and a page draws the four of the map by their names.
+9. **The beams of Tests 1 and 2 are thin, not infinitely thin.** Built as Section 7 has it; what is open is whether the article says so. In Test 1 the beam is a tenth of the gas and its particles differ by a millionth of the thermal speed. In Test 2 it is 2% of the gas, and $\tau_b$ is taken for the density of the rest. The beam also heats the gas that it is scattered in, which the closed form does not have: 2% of the particles at four thermal speeds carry a tenth of the energy of the gas. The warmer gas meets the beam a little more often, so the beam dies out faster than the closed form says, for every method alike. Measured with Bird's scheme, which has no error of the time step here, in 3000 runs of 50 000 particles:
+
+   | Beam, as a share of the gas | Below $e^{-t/\tau_b}$ at $t=1.2\,\tau_b$ | at $t=1.9\,\tau_b$ |
+   |---|---|---|
+   | 2% | 0.4% of the share (0.0013) | 0.75% (0.0011) |
+   | 10% | 2% (0.006) | 4.5% (0.006) |
+
+   It goes as the share of the beam. At 2% it is a fifth of the scatter of the eight runs that a page makes, half the error of the second order at $\zeta=0.5$, and far above that of the third. So the test as a page runs it shows Nanbu's scheme against the others, which is what the article asks of it; a run that is to tell the second order from the third needs a beam of a few parts in a thousand, and the particles for it. The other choice is to measure every method against Bird's scheme at a very short step in the same cell, and not against the closed form.
 
 ## 12. Out of scope
 

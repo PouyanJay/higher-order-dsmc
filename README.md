@@ -36,8 +36,8 @@ The classic schemes let the time step of the collisions set their accuracy. H-DS
 
 The solver will run five methods side by side on every test: an exact answer or a reference run, Bird's DSMC, Nanbu's scheme, and H-DSMC of the second and third order.
 
-## Paper
+## Article
 
-P. Jahangiri, A. Nejat, J. Samadi, A. Aboutalebi, "A high-order Monte Carlo algorithm for the direct simulation of Boltzmann equation", Journal of Computational Physics 231 (2012) 4578-4596. [doi:10.1016/j.jcp.2012.02.029](https://doi.org/10.1016/j.jcp.2012.02.029)
+[A high-order Monte Carlo algorithm for the direct simulation of Boltzmann equation](https://pouyan.ai/publications/high-order-dsmc), at pouyan.ai.
 
-The article above is adapted from this paper and is the specification for this code.
+The article is the specification for this code.

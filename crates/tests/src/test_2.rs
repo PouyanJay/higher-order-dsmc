@@ -26,7 +26,6 @@
 //! runs that a page makes. A run that is to tell the second order from the
 //! third needs a thinner beam.
 
-use std::cell::Cell;
 use std::collections::BTreeMap;
 
 use hdsmc::Tally;
@@ -72,22 +71,19 @@ pub fn settings() -> Settings {
 /// step, so the one that the test found is handed to the step.
 struct BoundOnce {
     gas: HardSpheres,
-    bound: Cell<f64>,
+    bound: f64,
 }
 
 impl BoundOnce {
     fn new(gas: HardSpheres) -> Self {
-        Self {
-            gas,
-            bound: Cell::new(0.0),
-        }
+        Self { gas, bound: 0.0 }
     }
 
     /// Finds the bound of the cell as it is now, and keeps it for the
     /// step that follows.
-    fn find(&self, velocities: &[Vector]) -> f64 {
-        self.bound.set(self.gas.bound(velocities));
-        self.bound.get()
+    fn find(&mut self, velocities: &[Vector]) -> f64 {
+        self.bound = self.gas.bound(velocities);
+        self.bound
     }
 }
 
@@ -97,7 +93,7 @@ impl GasModel for BoundOnce {
     }
 
     fn bound(&self, _velocities: &[Vector]) -> f64 {
-        self.bound.get()
+        self.bound
     }
 
     fn scatter(&self, relative_velocity: Vector, relative_speed: f64, rng: &mut Rng) -> Vector {
@@ -119,7 +115,7 @@ struct Sample {
 pub fn run(request: &Request) -> Result<TestResult, String> {
     let settings = request.settings(settings())?;
     // Unit cross section and unit number density.
-    let gas = BoundOnce::new(HardSpheres::new(1.0));
+    let mut gas = BoundOnce::new(HardSpheres::new(1.0));
     let beam = particles_of_the_beam(&settings);
     let of_the_beam = [settings.beam_speed, 0.0, 0.0];
     let rest_of_the_cell = (settings.particles - beam) as f64 / settings.particles as f64;

@@ -19,7 +19,7 @@ const nativeRunner = fileURLToPath(
 );
 
 /** Every test, and those that are sized for a page as they stand. */
-const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 const TESTS: TestNumber[] = [1, 2, 3, 4, 7, 8, 14];
 
 const kernel = await Kernel.load(readFileSync(kernelFile));
@@ -53,7 +53,7 @@ function checkMeasured(measured: TestResult["curves"][number]["points"][number][
 
 function checkCurve(curve: Curve, result: TestResult) {
   assert.equal(typeof curve.quantity, "string");
-  assert.match(curve.method, /^(bird|nanbu|exact-weights|hdsmc-[1-8])$/);
+  assert.match(curve.method, /^(bird|nanbu|exact-weights|bird-in-batches|hdsmc-[1-8])$/);
   assert.ok(curve.label.length > 0);
   assert.ok(curve.collision_fraction === null || isNumber(curve.collision_fraction));
   assert.ok(curve.longest_step === null || isNumber(curve.longest_step));

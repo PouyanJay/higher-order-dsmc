@@ -7,8 +7,7 @@
 //! beside them, and what its collision steps counted. This crate is the
 //! only part that knows both the solver and the baselines.
 //!
-//! The tests that are here, [`TESTS`], are those of one cell, those of a
-//! gas between two planes and the first two of a gas between two cylinders:
+//! The tests that are here, [`TESTS`], are all fifteen:
 //!
 //! | Test | What | Module | Run |
 //! |---|---|---|---|
@@ -18,11 +17,15 @@
 //! | 4 | One map of the error | [`test_4`] | in the browser |
 //! | 5 | Viscosity: a gas sheared between two walls | [`test_5`] | ahead of time |
 //! | 6 | Heat conduction between a hot and a cold wall | [`test_6`] | ahead of time |
+//! | 7 | Diffusion: argon drifting through helium | [`test_7`] | in the browser |
 //! | 8 | A beam through a slab of gas | [`test_8`] | in the browser |
 //! | 9 | The torque between two cylinders | [`test_9`] | ahead of time |
 //! | 10 | A wall set suddenly in motion | [`test_10`] | ahead of time |
 //! | 11 | Vortices between two cylinders | [`test_11`] | ahead of time |
+//! | 12 | A mixture spun up | [`test_12`] | ahead of time |
+//! | 13 | Two gases left to mix | [`test_13`] | ahead of time |
 //! | 14 | Longer and longer steps | [`test_14`] | in the browser |
+//! | 15 | The same collisions, side by side | [`test_15`] | ahead of time |
 //!
 //! What the tests of a flow share is in [`flow`]: the gases, the
 //! number density that a cell is given, and what a time step does to a
@@ -45,7 +48,8 @@
 //!   is one, so time is in mean collision times and the collision
 //!   fraction of a step is its length.
 //! - **The same result everywhere.** A request gives the same result, to
-//!   the last digit, on a laptop and in a browser.
+//!   the last digit, on a laptop and in a browser. Test 15 is the one
+//!   exception: it measures time, which is of the machine.
 
 pub mod exact;
 pub mod flow;
@@ -61,6 +65,7 @@ pub mod test_11;
 pub mod test_12;
 pub mod test_13;
 pub mod test_14;
+pub mod test_15;
 pub mod test_2;
 pub mod test_3;
 pub mod test_4;
@@ -75,7 +80,7 @@ pub use request::Request;
 pub use result::TestResult;
 
 /// The tests that can be run.
-pub const TESTS: [u32; 14] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+pub const TESTS: [u32; 15] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
 /// The tests that are sized for a browser as they stand.
 pub const BROWSER_TESTS: [u32; 7] = [1, 2, 3, 4, 7, 8, 14];
@@ -133,6 +138,7 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         12 => test_12::run(request),
         13 => test_13::run(request),
         14 => test_14::run(request),
+        15 => test_15::run(request),
         other => Err(format!(
             "there is no test {other} to run: the tests are {TESTS:?}"
         )),
@@ -200,6 +206,7 @@ pub fn describe() -> Description {
             flow(12, test_12::TITLE, test_12::GAS, test_12::settings()),
             flow(13, test_13::TITLE, test_13::GAS, test_13::settings()),
             test(14, test_14::TITLE, test_14::GAS, test_14::settings()),
+            described(15, test_15::TITLE, test_15::GAS, test_15::request()),
         ],
     }
 }

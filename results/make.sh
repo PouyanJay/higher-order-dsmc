@@ -6,7 +6,9 @@
 #   sh results/make.sh 5 10       those of Tests 5 and 10
 #
 # The same commands give the same files on every machine: a run is known
-# by its seed alone. They take about nine hours together on a laptop of
+# by its seed alone. Test 15 is the one exception: its numbers are times,
+# and belong to the machine and the moment. Run it on a machine that does
+# nothing else. They take about nine hours together on a laptop of
 # ten processors: three hours without Tests 9 and 11 (of which Test 13
 # is an hour and Test 12 forty minutes for its two files), an hour for
 # Test 9 and five for Test 11.
@@ -14,7 +16,7 @@ set -eu
 cd "$(dirname "$0")/.."
 cargo build --release -p hdsmc-tests
 run=target/release/hdsmc-tests
-asked=" ${*:-4 5 6 7 8 9 10 11 12 13} "
+asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15} "
 
 wanted() {
     case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
@@ -89,4 +91,13 @@ fi
 # Argon and helium left to mix along a tube.
 if wanted 13; then
     $run 13 --out results/test-13.json
+fi
+
+# The same collisions, side by side: the time of a step on more and
+# more processors, in one cell of 4 million particles at the three steps,
+# and at the step 0.3 in a smaller cell and in a larger one. Four minutes.
+if wanted 15; then
+    $run 15 --processors 1,2,3,4,6,8,10 --steps 0.1,0.3,0.5 --runs 5 --out results/test-15.json
+    $run 15 --particles 400000 --runs 5 --out results/test-15-small-cell.json
+    $run 15 --particles 10000000 --out results/test-15-large-cell.json
 fi

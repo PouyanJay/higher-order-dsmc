@@ -13,6 +13,10 @@
 //! - [`rounds`]: the groups, the draws of a step, the choice of partners and
 //!   the rule for dummy collisions, which together are the step itself,
 //!   [`HDsmc`], and what a cell keeps from one step to the next, [`Carry`];
+//! - [`side_by_side`]: the same step with the collisions of a round made
+//!   at once on several processors, [`SideBySide`];
+//! - [`at_once`]: the threads that share out the work of such a step, and
+//!   the velocities of a cell as several threads hold them.
 //! - [`gas`]: the collision of one pair, which belongs to the gas model;
 //! - [`tally`]: the reports of the steps of a run, added up, and whether
 //!   its cells were large enough for its order, [`Tally`].
@@ -40,6 +44,7 @@
 //! | The seed | Every random draw |
 //! | The memory of the cell, empty at its first step | What the cell carries to its next step |
 
+pub mod at_once;
 pub mod counts;
 pub mod cylinders;
 pub mod domain;
@@ -50,9 +55,11 @@ pub mod planes;
 pub mod probabilities;
 pub mod random;
 pub mod rounds;
+pub mod side_by_side;
 pub mod step;
 pub mod tally;
 pub mod vector;
 
 pub use rounds::{Carry, HDsmc};
+pub use side_by_side::SideBySide;
 pub use tally::Tally;

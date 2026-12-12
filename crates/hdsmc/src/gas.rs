@@ -25,7 +25,7 @@ use crate::random::Rng;
 use crate::vector::{Vector, norm, scale, sub};
 
 /// A collision model of one gas.
-pub trait GasModel {
+pub trait GasModel: Sync {
     /// The collision rate `σ_T c_r` of a pair at the relative speed `c_r`.
     fn collision_rate(&self, relative_speed: f64) -> f64;
 

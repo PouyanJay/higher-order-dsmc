@@ -26,10 +26,10 @@ use crate::pairs::{OfGases, Remainder, begin, checked_margin, collide_a_pair, pa
 /// gases: the pairs selected are those of a bound for each pair of gases.
 #[derive(Debug, Clone)]
 pub struct Bird {
-    bound_margin: f64,
+    pub(crate) bound_margin: f64,
     /// The bounds of the pairs of gases of the cell at hand. Kept only to
     /// save the making of it.
-    bounds: Bounds,
+    pub(crate) bounds: Bounds,
 }
 
 impl Bird {

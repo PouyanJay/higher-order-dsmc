@@ -13,6 +13,15 @@
 //!   may be picked again and collide twice or more in one step. It takes a
 //!   step of any length.
 //!
+//! And a third that is Bird's scheme made another way:
+//!
+//! - [`BirdInBatches`]: Bird's scheme with its collisions made on several
+//!   processors. The pairs of a step are sorted into batches of which no
+//!   particle is in two pairs, and the pairs of a batch are made at once.
+//!   It is there so that the step of H-DSMC that is made on several
+//!   processors is timed against the best that Bird's scheme does on
+//!   them, and not against Bird's scheme on one.
+//!
 //! Each fills the slot that the H-DSMC step fills in the solver,
 //! [`hdsmc::step::CollisionStep`], so that a test names its collision step
 //! and nothing else changes. They depend on the solver, and the solver does
@@ -43,9 +52,11 @@
 //! of a pair, so that its first step makes the right number on average too.
 
 mod bird;
+mod bird_in_batches;
 mod nanbu;
 mod pairs;
 
 pub use bird::Bird;
+pub use bird_in_batches::BirdInBatches;
 pub use nanbu::Nanbu;
 pub use pairs::Remainder;

@@ -156,12 +156,12 @@ pub struct Exchange {
 }
 
 impl Exchange {
-    fn add(&mut self, radius: f64, came: Vector, left: Vector) {
+    fn add(&mut self, radius: f64, mass: f64, came: Vector, left: Vector) {
         self.hits += 1;
-        self.radial_momentum += came[0] - left[0];
-        self.angular_momentum += radius * (came[1] - left[1]);
-        self.axial_momentum += came[2] - left[2];
-        self.energy += 0.5 * (dot(came, came) - dot(left, left));
+        self.radial_momentum += mass * (came[0] - left[0]);
+        self.angular_momentum += mass * radius * (came[1] - left[1]);
+        self.axial_momentum += mass * (came[2] - left[2]);
+        self.energy += 0.5 * mass * (dot(came, came) - dot(left, left));
     }
 
     fn and(mut self, other: &Exchange) -> Exchange {
@@ -200,19 +200,26 @@ pub struct Crossed {
 /// between them. A flight that comes nearer the axis and goes away again
 /// crosses a surface twice and carries nothing across it, so only the
 /// shells that it began and ended in are looked at.
-fn cross(crossed: &mut [Crossed], from: usize, to: usize, radius: f64, velocity: Vector) {
+fn cross(
+    crossed: &mut [Crossed],
+    from: usize,
+    to: usize,
+    radius: f64,
+    mass: f64,
+    velocity: Vector,
+) {
     let (faces, towards) = if to > from {
         (from + 1..to + 1, 1.0)
     } else {
         (to + 1..from + 1, -1.0)
     };
-    let angular_momentum = radius * velocity[1];
-    let energy = 0.5 * dot(velocity, velocity);
+    let angular_momentum = mass * radius * velocity[1];
+    let energy = 0.5 * mass * dot(velocity, velocity);
     for face in faces {
         let crossed = &mut crossed[face];
         crossed.particles += towards;
         crossed.angular_momentum += towards * angular_momentum;
-        crossed.axial_momentum += towards * velocity[2];
+        crossed.axial_momentum += towards * mass * velocity[2];
         crossed.energy += towards * energy;
     }
 }
@@ -273,6 +280,11 @@ pub struct Cylinders<M> {
     radii: Vec<f64>,
     heights: Vec<f64>,
     velocities: Vec<Vector>,
+    /// The gas of each particle, in a mixture. Empty for one gas.
+    gases: Vec<u8>,
+    /// The mass of a molecule of each gas of a mixture. Empty for one
+    /// gas, whose molecules have the mass one.
+    masses: Vec<f64>,
     /// Where the particles of each cell begin, and after the last cell
     /// where they end. True of the particles as they were last sorted.
     starts: Vec<usize>,
@@ -293,6 +305,7 @@ pub struct Cylinders<M> {
     radii_sorted: Vec<f64>,
     heights_sorted: Vec<f64>,
     velocities_sorted: Vec<Vector>,
+    gases_sorted: Vec<u8>,
 }
 
 impl<M: Default + Clone> Cylinders<M> {
@@ -361,6 +374,8 @@ impl<M: Default + Clone> Cylinders<M> {
             radii: Vec::new(),
             heights: Vec::new(),
             velocities: Vec::new(),
+            gases: Vec::new(),
+            masses: Vec::new(),
             starts: vec![0; cells + 1],
             collisions: Collisions::new(cells),
             exchange: vec![Exchange::default(); 2 * layers],
@@ -371,6 +386,7 @@ impl<M: Default + Clone> Cylinders<M> {
             radii_sorted: Vec::new(),
             heights_sorted: Vec::new(),
             velocities_sorted: Vec::new(),
+            gases_sorted: Vec::new(),
         }
     }
 
@@ -402,6 +418,52 @@ impl<M: Default + Clone> Cylinders<M> {
         self.radii.push(radius);
         self.heights.push(height);
         self.velocities.push(velocity);
+        if !self.masses.is_empty() {
+            self.gases.push(0);
+        }
+    }
+
+    /// Adds a particle of the gas `gas` of a mixture, counted from 0.
+    ///
+    /// # Panics
+    ///
+    /// If the domain is not of a mixture ([`Cylinders::of_gases`]) or has
+    /// no such gas, or if the particle is not between the cylinders and
+    /// the ends.
+    pub fn add_of_gas(&mut self, gas: usize, radius: f64, height: f64, velocity: Vector) {
+        assert!(gas < self.masses.len(), "the mixture has no such gas");
+        self.add(radius, height, velocity);
+        *self.gases.last_mut().expect("a particle was added") = gas as u8;
+    }
+
+    /// The domain for a mixture of gases whose molecules have the masses
+    /// `masses`: every particle is of one of them, and the collision step
+    /// of a cell is given the gas of each
+    /// ([`crate::step::Cell::of_gases`]). A wall at the temperature `T`
+    /// sends a molecule of the mass `m` back with the thermal speed
+    /// `√(T/m)`: the temperature of a wall is `kT` then, and what the
+    /// walls are given and what crosses a surface is counted with the
+    /// masses.
+    ///
+    /// # Panics
+    ///
+    /// If there are particles already, no gas or more than 255, or a mass
+    /// that is not positive.
+    pub fn of_gases(mut self, masses: &[f64]) -> Self {
+        assert!(
+            self.radii.is_empty(),
+            "the gases are given before the particles"
+        );
+        assert!(
+            !masses.is_empty() && masses.len() <= u8::MAX as usize,
+            "a mixture has between 1 and 255 gases"
+        );
+        assert!(
+            masses.iter().all(|&mass| mass > 0.0 && mass.is_finite()),
+            "the mass of a molecule must be positive"
+        );
+        self.masses = masses.to_vec();
+        self
     }
 
     /// Adds `particles` particles, each at a place drawn evenly over the
@@ -481,6 +543,17 @@ impl<M: Default + Clone> Cylinders<M> {
     /// The velocities of the particles, to be changed.
     pub fn velocities_mut(&mut self) -> &mut [Vector] {
         &mut self.velocities
+    }
+
+    /// The gas of each particle of a mixture, in the order of
+    /// [`Cylinders::radii`]. Empty for one gas.
+    pub fn gases(&self) -> &[u8] {
+        &self.gases
+    }
+
+    /// The mass of a molecule of each gas of a mixture. Empty for one gas.
+    pub fn masses(&self) -> &[f64] {
+        &self.masses
     }
 
     /// The shell that a radius is in, counted from the inner cylinder.
@@ -604,6 +677,34 @@ impl<M: Default + Clone> Cylinders<M> {
         }
     }
 
+    /// Adds the particles of one gas of a mixture as they are now to a
+    /// profile.
+    ///
+    /// # Panics
+    ///
+    /// If the profile is not of this domain, or the mixture has no such
+    /// gas.
+    pub fn sample_gas(&self, gas: usize, profile: &mut Profile) {
+        assert_eq!(
+            profile.cells(),
+            self.cells(),
+            "the profile is of another domain"
+        );
+        assert!(gas < self.masses.len(), "the mixture has no such gas");
+        profile.count_a_sample();
+        for (((&radius, &height), &velocity), &of) in self
+            .radii
+            .iter()
+            .zip(&self.heights)
+            .zip(&self.velocities)
+            .zip(&self.gases)
+        {
+            if of as usize == gas {
+                profile.add_particle(self.grid.cell_of(radius, height), velocity);
+            }
+        }
+    }
+
     /// One time step: free flight and collisions, in the turns that
     /// `splitting` says.
     pub fn advance<S, G>(
@@ -648,12 +749,16 @@ impl<M: Default + Clone> Cylinders<M> {
         let walls = self.walls;
         let crossed = &mut self.crossed;
         let exchange = &mut self.exchange;
-        for ((radius, height), velocity) in self
+        // The mass of each particle: one, but in a mixture.
+        let (gases, masses) = (&self.gases, &self.masses);
+        for (particle, ((radius, height), velocity)) in self
             .radii
             .iter_mut()
             .zip(&mut self.heights)
             .zip(&mut self.velocities)
+            .enumerate()
         {
+            let mass = gases.get(particle).map_or(1.0, |&gas| masses[gas as usize]);
             let mut left = time;
             loop {
                 let [along, around, _] = *velocity;
@@ -702,7 +807,14 @@ impl<M: Default + Clone> Cylinders<M> {
                     if to != from {
                         // What it carries is kept in flight: taken at the
                         // place that the flight began at.
-                        cross(crossed, from, to, came_from, [along, around, velocity[2]]);
+                        cross(
+                            crossed,
+                            from,
+                            to,
+                            came_from,
+                            mass,
+                            [along, around, velocity[2]],
+                        );
                     }
                     break;
                 };
@@ -711,7 +823,14 @@ impl<M: Default + Clone> Cylinders<M> {
                     Side::Outer => (walls.outer, outer_radius, shells - 1, -1.0),
                 };
                 if shell != from {
-                    cross(crossed, from, shell, *radius, [along, around, velocity[2]]);
+                    cross(
+                        crossed,
+                        from,
+                        shell,
+                        *radius,
+                        mass,
+                        [along, around, velocity[2]],
+                    );
                 }
                 let came = [
                     (along * x + around * y) / at_radius,
@@ -725,9 +844,9 @@ impl<M: Default + Clone> Cylinders<M> {
                     *velocity = came;
                     break;
                 }
-                *velocity = send_back(&wall, into_the_gas, came, rng);
+                *velocity = send_back(&wall, into_the_gas, mass, came, rng);
                 let layer = grid.layer_of(*height);
-                exchange[side as usize * layers + layer].add(at_radius, came, *velocity);
+                exchange[side as usize * layers + layer].add(at_radius, mass, came, *velocity);
                 left -= flight;
             }
         }
@@ -752,6 +871,7 @@ impl<M: Default + Clone> Cylinders<M> {
         self.collisions.collide(
             Sorted {
                 velocities: &mut self.velocities,
+                gases: &self.gases,
                 starts: &self.starts,
             },
             |cell| molecules / grid.volume_of(cell),
@@ -781,16 +901,21 @@ impl<M: Default + Clone> Cylinders<M> {
         self.radii_sorted.resize(particles, 0.0);
         self.heights_sorted.resize(particles, 0.0);
         self.velocities_sorted.resize(particles, [0.0; 3]);
+        self.gases_sorted.resize(self.gases.len(), 0);
         for (particle, &cell) in self.cell_of.iter().enumerate() {
             let place = self.next[cell as usize];
             self.radii_sorted[place] = self.radii[particle];
             self.heights_sorted[place] = self.heights[particle];
             self.velocities_sorted[place] = self.velocities[particle];
+            if let Some(&gas) = self.gases.get(particle) {
+                self.gases_sorted[place] = gas;
+            }
             self.next[cell as usize] += 1;
         }
         std::mem::swap(&mut self.radii, &mut self.radii_sorted);
         std::mem::swap(&mut self.heights, &mut self.heights_sorted);
         std::mem::swap(&mut self.velocities, &mut self.velocities_sorted);
+        std::mem::swap(&mut self.gases, &mut self.gases_sorted);
     }
 }
 
@@ -828,15 +953,15 @@ fn fold(height: f64, top: f64, ends: Ends, velocity: &mut Vector) -> f64 {
 /// The velocity that a wall sends a particle back with, from the one that
 /// it came with. `into_the_gas` is the direction along the radius that
 /// leads from the wall into the gas: 1 for the inner cylinder, and -1 for
-/// the outer.
-fn send_back(wall: &Cylinder, into_the_gas: f64, came: Vector, rng: &mut Rng) -> Vector {
+/// the outer. `mass` is the mass of the molecule: one, but in a mixture.
+fn send_back(wall: &Cylinder, into_the_gas: f64, mass: f64, came: Vector, rng: &mut Rng) -> Vector {
     match *wall {
         Cylinder::Specular => [-came[0], came[1], came[2]],
         Cylinder::Diffuse { temperature, speed } => {
             // Of the gas at the wall, the particles that leave it in a
             // given time are the fast ones more often than the slow: the
             // component into the gas has the density v e^{-v²/2T}.
-            let width = temperature.sqrt();
+            let width = (temperature / mass).sqrt();
             let into = width * (-2.0 * math::ln(1.0 - rng.uniform())).sqrt();
             [
                 into_the_gas * into,

@@ -1,10 +1,11 @@
 //! Nanbu's scheme: the first order scheme of Eq. (7), in Babovsky's form.
 
 use hdsmc::gas::GasModel;
+use hdsmc::mixture::Bounds;
 use hdsmc::random::Rng;
 use hdsmc::step::{Cell, CollisionStep, Report, StepError};
 
-use crate::pairs::{Remainder, begin, checked_margin, collide_a_pair, pairs_of_a_step};
+use crate::pairs::{OfGases, Remainder, begin, checked_margin, collide_a_pair, pairs_of_a_step};
 
 /// Nanbu's scheme, in the form that Babovsky gave it: the `N ζ / 2` pairs
 /// of a step are chosen so that no particle is in two of them. A particle
@@ -14,9 +15,19 @@ use crate::pairs::{Remainder, begin, checked_margin, collide_a_pair, pairs_of_a_
 /// It is the first order scheme of Eq. (7) of the article, and H-DSMC of
 /// order 1. It takes a collision fraction of 1 at the most, where every
 /// particle is selected.
+///
+/// In a mixture the pairs are drawn with the largest bound of the cell,
+/// and a pair is selected with the probability `K_st / K_max` of its two
+/// gases: the pairs selected are those of a bound for each pair of gases.
+/// The two particles of a pair that is not selected are not drawn again
+/// in the step, so that every gas keeps its share among the ones not yet
+/// drawn.
 #[derive(Debug, Clone)]
 pub struct Nanbu {
     bound_margin: f64,
+    /// The bounds of the pairs of gases of the cell at hand. Kept only to
+    /// save the making of it.
+    bounds: Bounds,
     /// The particles of the cell at hand, by their place in it, in the
     /// order in which they are drawn. Kept only to save the making of it.
     drawn: Vec<u32>,
@@ -30,6 +41,7 @@ impl Nanbu {
     pub fn new() -> Self {
         Self {
             bound_margin: 1.0,
+            bounds: Bounds::default(),
             drawn: Vec::new(),
         }
     }
@@ -64,24 +76,23 @@ impl CollisionStep for Nanbu {
         gas: &G,
         rng: &mut Rng,
     ) -> Result<Report, StepError> {
-        let Cell {
-            velocities,
-            number_density,
-        } = cell;
-        let particles = velocities.len();
         assert!(
-            u32::try_from(particles).is_ok(),
+            u32::try_from(cell.velocities.len()).is_ok(),
             "a cell holds 2^32 - 1 particles at most"
         );
 
         let mut report = begin(
-            velocities,
-            number_density,
+            &cell,
             time_step,
             gas,
             self.bound_margin,
             Self::LONGEST_STEP,
+            &mut self.bounds,
         )?;
+        let Cell {
+            velocities, gases, ..
+        } = cell;
+        let particles = velocities.len();
         if particles < 2 || report.collision_fraction == 0.0 {
             return Ok(report);
         }
@@ -103,7 +114,11 @@ impl CollisionStep for Nanbu {
             }
             let first = self.drawn[2 * pair] as usize;
             let second = self.drawn[2 * pair + 1] as usize;
-            collide_a_pair(velocities, first, second, gas, rng, &mut report);
+            let of_gases = OfGases {
+                gases,
+                bounds: &self.bounds,
+            };
+            collide_a_pair(velocities, of_gases, first, second, gas, rng, &mut report);
         }
 
         Ok(report)

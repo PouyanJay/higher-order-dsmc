@@ -1,10 +1,11 @@
 //! Bird's DSMC: the no time counter scheme.
 
 use hdsmc::gas::GasModel;
+use hdsmc::mixture::Bounds;
 use hdsmc::random::Rng;
 use hdsmc::step::{Cell, CollisionStep, Report, StepError};
 
-use crate::pairs::{Remainder, begin, checked_margin, collide_a_pair, pairs_of_a_step};
+use crate::pairs::{OfGases, Remainder, begin, checked_margin, collide_a_pair, pairs_of_a_step};
 
 /// Bird's DSMC, the no time counter scheme: the `N ζ / 2` pairs of a step
 /// are picked one after another, each from all the particles of the cell.
@@ -19,15 +20,25 @@ use crate::pairs::{Remainder, begin, checked_margin, collide_a_pair, pairs_of_a_
 /// programs differ from this in two things that are not of the scheme:
 /// they count `N (N - 1)` or `N` times a mean of `N` where this counts
 /// `N²`, and they keep the largest rate met so far as the bound.
+///
+/// In a mixture the pairs are drawn with the largest bound of the cell,
+/// and a pair is selected with the probability `K_st / K_max` of its two
+/// gases: the pairs selected are those of a bound for each pair of gases.
 #[derive(Debug, Clone)]
 pub struct Bird {
     bound_margin: f64,
+    /// The bounds of the pairs of gases of the cell at hand. Kept only to
+    /// save the making of it.
+    bounds: Bounds,
 }
 
 impl Bird {
     /// Bird's scheme, with the bound as the gas model gives it.
     pub fn new() -> Self {
-        Self { bound_margin: 1.0 }
+        Self {
+            bound_margin: 1.0,
+            bounds: Bounds::default(),
+        }
     }
 
     /// Multiplies the bound that the gas model gives by `margin`, which is 1
@@ -60,20 +71,18 @@ impl CollisionStep for Bird {
         gas: &G,
         rng: &mut Rng,
     ) -> Result<Report, StepError> {
-        let Cell {
-            velocities,
-            number_density,
-        } = cell;
-        let particles = velocities.len();
-
         let mut report = begin(
-            velocities,
-            number_density,
+            &cell,
             time_step,
             gas,
             self.bound_margin,
             f64::INFINITY,
+            &mut self.bounds,
         )?;
+        let Cell {
+            velocities, gases, ..
+        } = cell;
+        let particles = velocities.len();
         if particles < 2 || report.collision_fraction == 0.0 {
             return Ok(report);
         }
@@ -87,7 +96,11 @@ impl CollisionStep for Bird {
             if second >= first {
                 second += 1;
             }
-            collide_a_pair(velocities, first, second, gas, rng, &mut report);
+            let of_gases = OfGases {
+                gases,
+                bounds: &self.bounds,
+            };
+            collide_a_pair(velocities, of_gases, first, second, gas, rng, &mut report);
         }
 
         Ok(report)

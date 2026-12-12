@@ -51,18 +51,22 @@ pub mod exact;
 pub mod flow;
 pub mod gas;
 pub mod method;
+pub mod mixture;
 pub mod parallel;
 pub mod request;
 pub mod result;
 pub mod test_1;
 pub mod test_10;
 pub mod test_11;
+pub mod test_12;
+pub mod test_13;
 pub mod test_14;
 pub mod test_2;
 pub mod test_3;
 pub mod test_4;
 pub mod test_5;
 pub mod test_6;
+pub mod test_7;
 pub mod test_8;
 pub mod test_9;
 
@@ -71,10 +75,10 @@ pub use request::Request;
 pub use result::TestResult;
 
 /// The tests that can be run.
-pub const TESTS: [u32; 11] = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14];
+pub const TESTS: [u32; 14] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
 /// The tests that are sized for a browser as they stand.
-pub const BROWSER_TESTS: [u32; 6] = [1, 2, 3, 4, 8, 14];
+pub const BROWSER_TESTS: [u32; 7] = [1, 2, 3, 4, 7, 8, 14];
 
 /// What a test of a flow runs with, when nothing else is asked for. Nothing, for a test of one cell.
 fn flow_of(test: u32) -> Option<request::Flow> {
@@ -85,6 +89,8 @@ fn flow_of(test: u32) -> Option<request::Flow> {
         9 => Some(test_9::settings()),
         10 => Some(test_10::settings()),
         11 => Some(test_11::settings()),
+        12 => Some(test_12::settings()),
+        13 => Some(test_13::settings()),
         _ => None,
     }
 }
@@ -119,10 +125,13 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         4 => test_4::run(request),
         5 => test_5::run(request),
         6 => test_6::run(request),
+        7 => test_7::run(request),
         8 => test_8::run(request),
         9 => test_9::run(request),
         10 => test_10::run(request),
         11 => test_11::run(request),
+        12 => test_12::run(request),
+        13 => test_13::run(request),
         14 => test_14::run(request),
         other => Err(format!(
             "there is no test {other} to run: the tests are {TESTS:?}"
@@ -183,10 +192,13 @@ pub fn describe() -> Description {
             test(4, test_4::TITLE, test_4::GAS, test_4::settings()),
             flow(5, test_5::TITLE, test_5::GAS, test_5::settings()),
             flow(6, test_6::TITLE, test_6::GAS, test_6::settings()),
+            test(7, test_7::TITLE, test_7::GAS, test_7::settings()),
             flow(8, test_8::TITLE, test_8::GAS, test_8::settings()),
             flow(9, test_9::TITLE, test_9::GAS, test_9::settings()),
             flow(10, test_10::TITLE, test_10::GAS, test_10::settings()),
             flow(11, test_11::TITLE, test_11::GAS, test_11::settings()),
+            flow(12, test_12::TITLE, test_12::GAS, test_12::settings()),
+            flow(13, test_13::TITLE, test_13::GAS, test_13::settings()),
             test(14, test_14::TITLE, test_14::GAS, test_14::settings()),
         ],
     }

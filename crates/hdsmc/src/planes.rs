@@ -147,26 +147,26 @@ pub struct Crossed {
 }
 
 impl Crossed {
-    fn add(&mut self, velocity: Vector, towards: f64) {
+    fn add(&mut self, mass: f64, velocity: Vector, towards: f64) {
         self.particles += towards;
         for axis in 0..3 {
-            self.momentum[axis] += towards * velocity[axis];
+            self.momentum[axis] += towards * mass * velocity[axis];
         }
-        self.energy += towards * 0.5 * dot(velocity, velocity);
+        self.energy += towards * 0.5 * mass * dot(velocity, velocity);
     }
 }
 
 /// Counts a flight from the cell `from` to the cell `to` at the faces that
 /// it crosses. The cells are counted on from the domain where its ends are
 /// periodic: the face `k` and the face `k + cells` are one.
-fn cross(crossed: &mut [Crossed], cells: i64, from: i64, to: i64, velocity: Vector) {
+fn cross(crossed: &mut [Crossed], cells: i64, from: i64, to: i64, mass: f64, velocity: Vector) {
     if to > from {
         for face in from + 1..=to {
-            crossed[face.rem_euclid(cells) as usize].add(velocity, 1.0);
+            crossed[face.rem_euclid(cells) as usize].add(mass, velocity, 1.0);
         }
     } else {
         for face in to + 1..=from {
-            crossed[face.rem_euclid(cells) as usize].add(velocity, -1.0);
+            crossed[face.rem_euclid(cells) as usize].add(mass, velocity, -1.0);
         }
     }
 }
@@ -182,6 +182,11 @@ pub struct Planes<M> {
 
     positions: Vec<f64>,
     velocities: Vec<Vector>,
+    /// The gas of each particle, in a mixture. Empty for one gas.
+    gases: Vec<u8>,
+    /// The mass of a molecule of each gas of a mixture. Empty for one
+    /// gas, whose molecules have the mass one.
+    masses: Vec<f64>,
     /// Where the particles of each cell begin, and after the last cell
     /// where they end. True of the particles as they were last sorted.
     starts: Vec<usize>,
@@ -199,6 +204,7 @@ pub struct Planes<M> {
     next: Vec<usize>,
     positions_sorted: Vec<f64>,
     velocities_sorted: Vec<Vector>,
+    gases_sorted: Vec<u8>,
 }
 
 impl<M: Default + Clone> Planes<M> {
@@ -251,6 +257,8 @@ impl<M: Default + Clone> Planes<M> {
             molecules_per_particle,
             positions: Vec::new(),
             velocities: Vec::new(),
+            gases: Vec::new(),
+            masses: Vec::new(),
             starts: vec![0; cells + 1],
             collisions: Collisions::new(cells),
             exchange: [Exchange::default(); 2],
@@ -260,6 +268,7 @@ impl<M: Default + Clone> Planes<M> {
             next: vec![0; cells],
             positions_sorted: Vec::new(),
             velocities_sorted: Vec::new(),
+            gases_sorted: Vec::new(),
         }
     }
 
@@ -275,7 +284,37 @@ impl<M: Default + Clone> Planes<M> {
         self
     }
 
-    /// Adds a particle.
+    /// The domain for a mixture of gases whose molecules have the masses
+    /// `masses`: every particle is of one of them, and the collision step
+    /// of a cell is given the gas of each
+    /// ([`crate::step::Cell::of_gases`]). A wall at the temperature `T`
+    /// sends a molecule of the mass `m` back with the thermal speed
+    /// `√(T/m)`: the temperature of a wall is `kT` then, and what the
+    /// walls are given and what crosses a surface is counted with the
+    /// masses.
+    ///
+    /// # Panics
+    ///
+    /// If there are particles already, no gas or more than 255, or a mass
+    /// that is not positive.
+    pub fn of_gases(mut self, masses: &[f64]) -> Self {
+        assert!(
+            self.positions.is_empty(),
+            "the gases are given before the particles"
+        );
+        assert!(
+            !masses.is_empty() && masses.len() <= u8::MAX as usize,
+            "a mixture has between 1 and 255 gases"
+        );
+        assert!(
+            masses.iter().all(|&mass| mass > 0.0 && mass.is_finite()),
+            "the mass of a molecule must be positive"
+        );
+        self.masses = masses.to_vec();
+        self
+    }
+
+    /// Adds a particle: of the first gas, in a mixture.
     ///
     /// # Panics
     ///
@@ -287,6 +326,21 @@ impl<M: Default + Clone> Planes<M> {
         );
         self.positions.push(position);
         self.velocities.push(velocity);
+        if !self.masses.is_empty() {
+            self.gases.push(0);
+        }
+    }
+
+    /// Adds a particle of the gas `gas` of a mixture, counted from 0.
+    ///
+    /// # Panics
+    ///
+    /// If the domain is not of a mixture ([`Planes::of_gases`]) or has no
+    /// such gas, or if `position` is not between the planes.
+    pub fn add_of_gas(&mut self, gas: usize, position: f64, velocity: Vector) {
+        assert!(gas < self.masses.len(), "the mixture has no such gas");
+        self.add(position, velocity);
+        *self.gases.last_mut().expect("a particle was added") = gas as u8;
     }
 
     /// Adds `particles` particles, each at a place drawn evenly between
@@ -351,6 +405,17 @@ impl<M: Default + Clone> Planes<M> {
     /// The velocities of the particles, to be changed.
     pub fn velocities_mut(&mut self) -> &mut [Vector] {
         &mut self.velocities
+    }
+
+    /// The gas of each particle of a mixture, in the order of
+    /// [`Planes::positions`]. Empty for one gas.
+    pub fn gases(&self) -> &[u8] {
+        &self.gases
+    }
+
+    /// The mass of a molecule of each gas of a mixture. Empty for one gas.
+    pub fn masses(&self) -> &[f64] {
+        &self.masses
     }
 
     /// The cell that the place `position` is in.
@@ -421,6 +486,30 @@ impl<M: Default + Clone> Planes<M> {
         }
     }
 
+    /// Adds the particles of one gas of a mixture as they are now to a
+    /// profile.
+    ///
+    /// # Panics
+    ///
+    /// If the profile is not of this domain, or the mixture has no such
+    /// gas.
+    pub fn sample_gas(&self, gas: usize, profile: &mut Profile) {
+        assert_eq!(
+            profile.cells(),
+            self.cells(),
+            "the profile is of another domain"
+        );
+        assert!(gas < self.masses.len(), "the mixture has no such gas");
+        profile.count_a_sample();
+        for ((&position, &velocity), &of) in
+            self.positions.iter().zip(&self.velocities).zip(&self.gases)
+        {
+            if of as usize == gas {
+                profile.add_particle(self.cell_of(position), velocity);
+            }
+        }
+    }
+
     /// One time step: free flight and collisions, in the turns that
     /// `splitting` says.
     pub fn advance<S, G>(
@@ -459,9 +548,15 @@ impl<M: Default + Clone> Planes<M> {
         // The cell of a place between the planes, as `cell_of` has it.
         let cell = |position: f64| ((position / width) as i64).min(cells - 1);
         let crossed = &mut self.crossed;
+        // The mass of each particle: one, but in a mixture.
+        let (gases, masses) = (&self.gases, &self.masses);
+        let mass_of =
+            |particle: usize| gases.get(particle).map_or(1.0, |&gas| masses[gas as usize]);
         match self.ends {
             Ends::Periodic => {
-                for (position, velocity) in self.positions.iter_mut().zip(&self.velocities) {
+                for (particle, (position, velocity)) in
+                    self.positions.iter_mut().zip(&self.velocities).enumerate()
+                {
                     let to = *position + velocity[0] * time;
                     // The place is `wrapped`, in the domain counted on
                     // `wraps` times from this one.
@@ -479,36 +574,42 @@ impl<M: Default + Clone> Planes<M> {
                     let from = cell(*position);
                     let reached = cell(wrapped) + wraps as i64 * cells;
                     if reached != from {
-                        cross(crossed, cells, from, reached, *velocity);
+                        cross(crossed, cells, from, reached, mass_of(particle), *velocity);
                     }
                     *position = wrapped;
                 }
             }
             Ends::Walls(low, high) => {
                 let [exchange_low, exchange_high] = &mut self.exchange;
-                for (position, velocity) in self.positions.iter_mut().zip(&mut self.velocities) {
+                for (particle, (position, velocity)) in self
+                    .positions
+                    .iter_mut()
+                    .zip(&mut self.velocities)
+                    .enumerate()
+                {
+                    let mass = mass_of(particle);
                     let mut left = time;
                     loop {
                         let from = cell(*position);
                         let to = *position + velocity[0] * left;
                         if to < 0.0 {
                             if from != 0 {
-                                cross(crossed, cells, from, 0, *velocity);
+                                cross(crossed, cells, from, 0, mass, *velocity);
                             }
                             left = (left + *position / velocity[0]).max(0.0);
                             *position = 0.0;
-                            send_back(&low, 1.0, velocity, exchange_low, rng);
+                            send_back(&low, 1.0, mass, velocity, exchange_low, rng);
                         } else if to > length {
                             if from != cells - 1 {
-                                cross(crossed, cells, from, cells - 1, *velocity);
+                                cross(crossed, cells, from, cells - 1, mass, *velocity);
                             }
                             left = (left - (length - *position) / velocity[0]).max(0.0);
                             *position = length;
-                            send_back(&high, -1.0, velocity, exchange_high, rng);
+                            send_back(&high, -1.0, mass, velocity, exchange_high, rng);
                         } else {
                             let reached = cell(to);
                             if reached != from {
-                                cross(crossed, cells, from, reached, *velocity);
+                                cross(crossed, cells, from, reached, mass, *velocity);
                             }
                             *position = to;
                             break;
@@ -538,6 +639,7 @@ impl<M: Default + Clone> Planes<M> {
         self.collisions.collide(
             Sorted {
                 velocities: &mut self.velocities,
+                gases: &self.gases,
                 starts: &self.starts,
             },
             |_| per_volume,
@@ -566,24 +668,31 @@ impl<M: Default + Clone> Planes<M> {
         self.next.copy_from_slice(&self.starts[..cells]);
         self.positions_sorted.resize(particles, 0.0);
         self.velocities_sorted.resize(particles, [0.0; 3]);
+        self.gases_sorted.resize(self.gases.len(), 0);
         for (particle, &cell) in self.cell_of.iter().enumerate() {
             let place = self.next[cell as usize];
             self.positions_sorted[place] = self.positions[particle];
             self.velocities_sorted[place] = self.velocities[particle];
+            if let Some(&gas) = self.gases.get(particle) {
+                self.gases_sorted[place] = gas;
+            }
             self.next[cell as usize] += 1;
         }
         std::mem::swap(&mut self.positions, &mut self.positions_sorted);
         std::mem::swap(&mut self.velocities, &mut self.velocities_sorted);
+        std::mem::swap(&mut self.gases, &mut self.gases_sorted);
     }
 }
 
 /// What a wall does with a particle that hits it: the velocity it came
 /// with is replaced by the one it leaves with, and the wall is given the
 /// difference. `into_the_gas` is the direction of the normal of the wall
-/// along x: 1 for the wall at `x = 0`, and -1 for the other.
+/// along x: 1 for the wall at `x = 0`, and -1 for the other. `mass` is
+/// the mass of the molecule: one, but in a mixture.
 fn send_back(
     wall: &Wall,
     into_the_gas: f64,
+    mass: f64,
     velocity: &mut Vector,
     exchange: &mut Exchange,
     rng: &mut Rng,
@@ -606,7 +715,7 @@ fn send_back(
                 // Of the gas at the wall, the particles that leave it in a
                 // given time are the fast ones more often than the slow:
                 // the component into the gas has the density v e^{-v²/2T}.
-                let width = wall.temperature.sqrt();
+                let width = (wall.temperature / mass).sqrt();
                 let into = width * (-2.0 * math::ln(1.0 - rng.uniform())).sqrt();
                 *velocity = [
                     into_the_gas * into,
@@ -618,7 +727,7 @@ fn send_back(
     }
     exchange.hits += 1;
     for axis in 0..3 {
-        exchange.momentum[axis] += came[axis] - velocity[axis];
+        exchange.momentum[axis] += mass * (came[axis] - velocity[axis]);
     }
-    exchange.energy += 0.5 * (dot(came, came) - dot(*velocity, *velocity));
+    exchange.energy += 0.5 * mass * (dot(came, came) - dot(*velocity, *velocity));
 }

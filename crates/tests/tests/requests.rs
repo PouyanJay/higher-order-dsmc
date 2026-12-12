@@ -21,7 +21,7 @@ fn refused(json: &str) -> String {
 }
 
 /// The tests of one cell. Those of a flow are asked for in `flows.rs`.
-const OF_ONE_CELL: [u32; 5] = [1, 2, 3, 4, 14];
+const OF_ONE_CELL: [u32; 6] = [1, 2, 3, 4, 7, 14];
 
 /// A small request for each test.
 fn small(test: u32) -> String {
@@ -87,12 +87,16 @@ fn a_method_is_not_changed_by_what_is_run_beside_it() {
         assert!(!alone.curves.is_empty());
         for curve in &alone.curves {
             assert_eq!(curve.method, Method::HDsmc(2));
-            if test == 14 {
+            if curve.collision_fraction.is_none() {
                 // Along the steps: the one point that was asked for.
                 let beside = all
                     .curves
                     .iter()
-                    .find(|other| other.method == curve.method)
+                    .find(|other| {
+                        other.method == curve.method
+                            && other.collision_fraction.is_none()
+                            && other.quantity == curve.quantity
+                    })
                     .unwrap();
                 let point = beside.points.iter().find(|point| point.x == 0.3).unwrap();
                 assert_eq!(curve.points, std::slice::from_ref(point));
@@ -142,7 +146,7 @@ fn what_is_left_out_is_what_the_test_gives() {
             .collect::<Vec<_>>(),
         TESTS
     );
-    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14]);
+    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
     for test in &described.tests {
         if !OF_ONE_CELL.contains(&test.test) {
             continue;
@@ -198,7 +202,7 @@ fn what_is_left_out_is_what_the_test_gives() {
 #[test]
 fn a_request_that_cannot_be_run_is_refused_with_the_reason() {
     let reasons = [
-        (r#"{"test": 7}"#, "there is no test 7 to run"),
+        (r#"{"test": 20}"#, "there is no test 20 to run"),
         (r#"{"test": 0}"#, "there is no test 0 to run"),
         (r#"{}"#, "there is no test 0 to run"),
         (r#"{"test": 1, "particles": 99}"#, "the particles must be"),

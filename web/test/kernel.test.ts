@@ -19,8 +19,8 @@ const nativeRunner = fileURLToPath(
 );
 
 /** Every test, and those that are sized for a page as they stand. */
-const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14];
-const TESTS: TestNumber[] = [1, 2, 3, 4, 8, 14];
+const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const TESTS: TestNumber[] = [1, 2, 3, 4, 7, 8, 14];
 
 const kernel = await Kernel.load(readFileSync(kernelFile));
 
@@ -108,7 +108,7 @@ test("the kernel says what it runs", () => {
     assert.ok(Array.isArray(request.collision_fractions));
     // A test of a flow gives its cells and its length, and a test of one
     // cell does not.
-    const ofAFlow = [5, 6, 8, 9, 10, 11].includes(described.test);
+    const ofAFlow = [5, 6, 8, 9, 10, 11, 12, 13].includes(described.test);
     assert.equal(isNumber(request.cells) && isNumber(request.length), ofAFlow);
     assert.equal("gas" in request, ofAFlow);
   }
@@ -195,7 +195,7 @@ test("the kernel gives to the last digit what this machine gives", () => {
 
 test("what cannot be run is refused with the reason, and the kernel goes on", () => {
   const refused: [unknown, RegExp][] = [
-    [{ test: 7 }, /there is no test 7 to run/],
+    [{ test: 20 }, /there is no test 20 to run/],
     [{ test: 8, runs: 1 }, /the runs must be between 2/],
     [{ test: 8, cells: 1 }, /the cells must be between 2/],
     [{ test: 8, gas: "argon" }, /the request cannot be read/],

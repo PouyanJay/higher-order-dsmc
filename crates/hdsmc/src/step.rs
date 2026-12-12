@@ -18,8 +18,12 @@ pub struct Cell<'a> {
     /// The velocities of the model particles of the cell. They are taken
     /// to be finite numbers: a collision step does not look.
     pub velocities: &'a mut [Vector],
-    /// The number of real molecules in a unit of volume.
+    /// The number of real molecules in a unit of volume, of every gas
+    /// together.
     pub number_density: f64,
+    /// The gas that each particle is of, counted from 0, in a mixture
+    /// ([`crate::gas::Mixture`]). Empty for one gas.
+    pub gases: &'a [u8],
 }
 
 impl<'a> Cell<'a> {
@@ -43,7 +47,23 @@ impl<'a> Cell<'a> {
         Self {
             velocities,
             number_density,
+            gases: &[],
         }
+    }
+
+    /// The same cell of a mixture: `gases[i]` is the gas that particle `i`
+    /// is of.
+    ///
+    /// # Panics
+    ///
+    /// If there is not one gas for each particle.
+    pub fn of_gases(self, gases: &'a [u8]) -> Self {
+        assert_eq!(
+            gases.len(),
+            self.velocities.len(),
+            "a mixture has one gas for each particle"
+        );
+        Self { gases, ..self }
     }
 }
 

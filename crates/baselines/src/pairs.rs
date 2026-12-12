@@ -1,9 +1,15 @@
 //! What the two schemes share: the collision fraction of a cell, the
 //! number of pairs of a step, and the collision of one pair.
+//!
+//! In a mixture both schemes draw the pairs of a step with the largest
+//! bound of the cell and select each in proportion to the bound of its
+//! two gases ([`collide_a_pair`]): the pairs selected, and counted, are
+//! those of a bound for each pair of gases.
 
 use hdsmc::gas::GasModel;
+use hdsmc::mixture::Bounds;
 use hdsmc::random::Rng;
-use hdsmc::step::{Report, StepError};
+use hdsmc::step::{Cell, Report, StepError};
 use hdsmc::vector::{Vector, add, norm, scale, sub};
 
 /// A step as long as the scheme takes is taken, and a rate at the bound is
@@ -40,15 +46,36 @@ pub(crate) fn checked_margin(margin: f64) -> f64 {
 /// The bound and the collision fraction of a cell, in the report that the
 /// step will fill in. The step is refused if the collision fraction is not
 /// a number that a step can be made with, or is above `longest_step`.
+///
+/// In a mixture each pair of gases has a bound of its own, which `bounds`
+/// is filled with, and the bound of the report is the largest of them:
+/// the pairs of a step are drawn with it, from all the particles of the
+/// cell, and [`collide_a_pair`] then selects each in proportion to the
+/// bound of its two gases.
 pub(crate) fn begin<G: GasModel + ?Sized>(
-    velocities: &[Vector],
-    number_density: f64,
+    cell: &Cell<'_>,
     time_step: f64,
     gas: &G,
     bound_margin: f64,
     longest_step: f64,
+    bounds: &mut Bounds,
 ) -> Result<Report, StepError> {
-    let bound = bound_margin * gas.bound(velocities);
+    let (velocities, gases, number_density) = (&*cell.velocities, cell.gases, cell.number_density);
+    let mixture = gas.gases() > 1;
+    assert!(
+        if mixture {
+            gases.len() == velocities.len()
+        } else {
+            gases.is_empty()
+        },
+        "a mixture has one gas for each particle, and one gas has none"
+    );
+    let bound = if mixture {
+        bounds.fill(gas, velocities, gases, bound_margin);
+        bounds.largest()
+    } else {
+        bound_margin * gas.bound(velocities)
+    };
     let collision_fraction = number_density * bound * time_step;
     if !(collision_fraction.is_finite() && collision_fraction >= 0.0) {
         return Err(StepError::NotANumber { collision_fraction });
@@ -85,32 +112,72 @@ pub(crate) fn pairs_of_a_step(
     pairs as usize
 }
 
+/// The gas of each particle of a cell, empty for one gas, and the bounds
+/// of the pairs of gases, which [`begin`] has filled.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct OfGases<'a> {
+    pub gases: &'a [u8],
+    pub bounds: &'a Bounds,
+}
+
 /// Puts one pair to the acceptance test and, if it holds, lets the two
 /// collide: the velocity of their centre of mass is kept, and their
 /// relative velocity is turned as the gas model says.
+///
+/// In a mixture each of the two has the share of the relative velocity
+/// that the mass of the other gives it.
+///
+/// In a mixture the pair is first selected, or not, by its two gases:
+/// with the probability `K_st / K_max`, the bound of the two over the
+/// largest bound of the cell. So the pairs selected are those of a bound
+/// for each pair of gases, as many and of the same gases as in Bird's
+/// programs with each gas a group of its own. A pair that is not selected
+/// is not counted: it is no dummy collision, and costs no more than the
+/// drawing of it. The pair that is selected is put to the test with the
+/// bound of its two gases, `α < σ_T c_r / K_st`. H-DSMC selects and counts
+/// its pairs in the same way (the build plan, Section 3), so the pairs of
+/// the two can be set side by side.
 pub(crate) fn collide_a_pair<G: GasModel + ?Sized>(
     velocities: &mut [Vector],
+    of_gases: OfGases<'_>,
     first: usize,
     second: usize,
     gas: &G,
     rng: &mut Rng,
     report: &mut Report,
 ) {
+    let gases = of_gases.gases;
+    let of = (!gases.is_empty()).then(|| (gases[first] as usize, gases[second] as usize));
+    let bound = match of {
+        Some((a, b)) => {
+            let of_the_pair = of_gases.bounds.between(a, b);
+            // With the largest bound the pair is selected whatever α is,
+            // and none is drawn.
+            if of_the_pair < report.bound && rng.uniform() * report.bound >= of_the_pair {
+                return;
+            }
+            of_the_pair
+        }
+        None => report.bound,
+    };
     let relative = sub(velocities[first], velocities[second]);
     let relative_speed = norm(relative);
-    let rate = gas.collision_rate(relative_speed);
+    let rate = match of {
+        Some((a, b)) => gas.rate_between(a, b, relative_speed),
+        None => gas.collision_rate(relative_speed),
+    };
 
     // The test: α (σ_T c_r)_max < σ_T c_r. At the bound and above it the
     // test holds whatever α is, and none is drawn.
-    let collides = if rate >= report.bound {
+    let collides = if rate >= bound {
         // A collision earlier in the step can leave a particle faster than
         // any was when the bound was set.
-        if rate > report.bound * (1.0 + ROUNDING) {
+        if rate > bound * (1.0 + ROUNDING) {
             report.above_the_bound += 1;
         }
         true
     } else {
-        rng.uniform() * report.bound < rate
+        rng.uniform() * bound < rate
     };
     report.collisions += 1;
     if !collides {
@@ -118,6 +185,17 @@ pub(crate) fn collide_a_pair<G: GasModel + ?Sized>(
         return;
     }
 
+    if let Some((a, b)) = of {
+        let turned = gas.scatter_between(a, b, relative, relative_speed, rng);
+        let share = gas.share_between(a, b);
+        let centre_of_mass = add(
+            scale(velocities[first], 1.0 - share),
+            scale(velocities[second], share),
+        );
+        velocities[first] = add(centre_of_mass, scale(turned, share));
+        velocities[second] = sub(centre_of_mass, scale(turned, 1.0 - share));
+        return;
+    }
     let turned = gas.scatter(relative, relative_speed, rng);
     let centre_of_mass = scale(add(velocities[first], velocities[second]), 0.5);
     velocities[first] = add(centre_of_mass, scale(turned, 0.5));

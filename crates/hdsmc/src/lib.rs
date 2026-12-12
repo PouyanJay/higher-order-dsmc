@@ -45,6 +45,7 @@ pub mod cylinders;
 pub mod domain;
 pub mod gas;
 pub mod math;
+pub mod mixture;
 pub mod planes;
 pub mod probabilities;
 pub mod random;

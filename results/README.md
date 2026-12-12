@@ -2,7 +2,7 @@
 
 The results of the tests that are run ahead of time, each as the command line runner wrote it: one JSON file for each run of a test, with the test, the gas, the seeds, every parameter, the version of the code, and for each method and step the measured numbers with their mean, their spread and the error of the mean, the exact answer, what the method is to give, and what its collision steps counted. [../web/src/types.ts](../web/src/types.ts) has the shape of a file, under `TestResult`.
 
-To make them again, which takes about eight hours on a laptop of ten processors (an hour and a half without Tests 9 and 11):
+To make them again, which takes about nine hours on a laptop of ten processors (three hours without Tests 9 and 11):
 
 ```bash
 sh results/make.sh
@@ -29,7 +29,15 @@ The same commands give the same files on every machine, whatever the number of i
 | `test-10-hard-spheres.json` | 10 | The same over hard spheres |
 | `test-9.json` | 9 | The torque between Kuhlthau's cylinders with the wider gap, in variable hard spheres, for each method at each step and at a very short step, at four speeds of the inner cylinder |
 | `test-11.json` | 11 | The vortices between the same cylinders in a gas twice as dense: their strength, their growth rate, the torque and the critical speed, for each method at the step 0.3 and at a very short step, at four speeds |
+| `test-7.json` | 7 | The drift of argon through helium in one cell, with 96 runs of 200 000 particles where a page makes 4 of 40 000, for each method at each step |
+| `test-12.json` | 12 | Argon and helium spun up in a cylinder: how nearly the gas turns with the cylinder and how far the gases have come apart along the run, the time that each takes, and the gas at the end, for each method at each step and at a very short step |
+| `test-12-fast.json` | 12 | The same at the speed of the article's wall, 3.635 thermal speeds, in a cylinder of the radius 20: the separation of a fast rotation, where the argon ends 160 000 times denser at the wall than at the axis, against the exact final state |
+| `test-13.json` | 13 | Argon and helium left to mix along a tube: the first mode of the share of argon along the run, the share along the tube at three times, and the diffusion coefficient, for each method at each step and at a very short step |
 
 With hard spheres a step of the same collision fraction is 3.7 times shorter than with Maxwell molecules (build-plan.md, Section 11, item 3), so the methods are run at 0.3 and 0.5 there, and 0.1 is the very short step.
 
-The tests of one cell and the beam through a slab are run in the reader's browser, and need no file here; `test-8.json` is the longer run of the same test.
+The tests of one cell and the beam through a slab are run in the reader's browser, and need no file here; `test-7.json` and `test-8.json` are longer runs of two of them.
+
+The gas of Tests 7, 12 and 13 is argon and helium as Maxwell molecules (build-plan.md, Section 7); Tests 12 and 13 refuse a request for another gas.
+
+In a mixture every method selects a pair in proportion to the bound of its two gases, and `collisions` counts the pairs selected, so the counts of two methods can be set side by side (build-plan.md, Section 3).

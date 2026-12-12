@@ -6,14 +6,15 @@
 #   sh results/make.sh 5 10       those of Tests 5 and 10
 #
 # The same commands give the same files on every machine: a run is known
-# by its seed alone. They take about eight hours together on a laptop of
-# ten processors: an hour and a half without Tests 9 and 11, an hour for
+# by its seed alone. They take about nine hours together on a laptop of
+# ten processors: three hours without Tests 9 and 11 (of which Test 13
+# is an hour and Test 12 forty minutes for its two files), an hour for
 # Test 9 and five for Test 11.
 set -eu
 cd "$(dirname "$0")/.."
 cargo build --release -p hdsmc-tests
 run=target/release/hdsmc-tests
-asked=" ${*:-4 5 6 8 9 10 11} "
+asked=" ${*:-4 5 6 7 8 9 10 11 12 13} "
 
 wanted() {
     case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
@@ -67,4 +68,25 @@ fi
 # The vortices between the same cylinders, in a gas twice as dense.
 if wanted 11; then
     $run 11 --out results/test-11.json
+fi
+
+# The drift of argon through helium, with more runs and particles than
+# a page has time for.
+if wanted 7; then
+    $run 7 --runs 96 --particles 200000 --out results/test-7.json
+fi
+
+# A mixture of argon and helium spun up in a cylinder.
+# And the same at the speed of the article's wall, 3.635 thermal speeds,
+# in a cylinder small enough for its shells to be thinner than the layer
+# of argon at the wall: the separation of a fast rotation.
+if wanted 12; then
+    $run 12 --out results/test-12.json
+    $run 12 --wall-speed 3.635 --radii "[0,20]" --cells 160 --time 160 --runs 8 \
+        --out results/test-12-fast.json
+fi
+
+# Argon and helium left to mix along a tube.
+if wanted 13; then
+    $run 13 --out results/test-13.json
 fi

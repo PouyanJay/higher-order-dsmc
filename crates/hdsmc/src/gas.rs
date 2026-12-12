@@ -39,6 +39,147 @@ pub trait GasModel {
         let _ = relative_velocity;
         scale(rng.direction(), relative_speed)
     }
+
+    /// How many gases the model is of. One, unless it is a mixture.
+    fn gases(&self) -> usize {
+        1
+    }
+
+    /// The collision rate `σ_T c_r` of a particle of the gas `first` with
+    /// one of the gas `second`, at the relative speed `c_r`.
+    fn rate_between(&self, first: usize, second: usize, relative_speed: f64) -> f64 {
+        let _ = (first, second);
+        self.collision_rate(relative_speed)
+    }
+
+    /// An upper bound of the collision rate over the pairs of the cell, for
+    /// each pair of gases: `bounds[first * gases + second]`, the same both
+    /// ways round. `gases_of[i]` is the gas that particle `i` is of.
+    fn bounds_between(&self, velocities: &[Vector], gases_of: &[u8], bounds: &mut Vec<f64>) {
+        let _ = gases_of;
+        bounds.clear();
+        bounds.push(self.bound(velocities));
+    }
+
+    /// The share of the relative velocity of a pair that a particle of the
+    /// gas `first` has about their centre of mass: the mass of `second`
+    /// over the two masses together. A half, for two of one gas.
+    fn share_between(&self, first: usize, second: usize) -> f64 {
+        let _ = (first, second);
+        0.5
+    }
+
+    /// The relative velocity of a particle of the gas `first` and one of
+    /// the gas `second` after their collision.
+    fn scatter_between(
+        &self,
+        first: usize,
+        second: usize,
+        relative_velocity: Vector,
+        relative_speed: f64,
+        rng: &mut Rng,
+    ) -> Vector {
+        let _ = (first, second);
+        self.scatter(relative_velocity, relative_speed, rng)
+    }
+}
+
+/// A mixture of gases: each has its mass, and each pair of gases its own
+/// collision model.
+///
+/// The models of the pairs are of one kind, `G`. Their collision rate must
+/// not fall as the relative speed grows, as that of none of the models of
+/// this module does: the bound of a pair of gases is its rate at the
+/// largest relative speed that a pair of them can have in the cell.
+///
+/// As one gas ([`GasModel::collision_rate`] and the rest) a mixture is its
+/// first gas alone.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Mixture<G> {
+    masses: Vec<f64>,
+    /// `pairs[first * gases + second]`, the same both ways round.
+    pairs: Vec<G>,
+}
+
+impl<G: GasModel + Clone> Mixture<G> {
+    /// Two gases of the masses `masses`: `alike[i]` is the model of two
+    /// particles of gas `i`, and `unlike` that of one of each.
+    ///
+    /// # Panics
+    ///
+    /// If a mass is not a positive number.
+    pub fn of_two(masses: [f64; 2], alike: [G; 2], unlike: G) -> Self {
+        assert!(
+            masses.iter().all(|&mass| mass > 0.0 && mass.is_finite()),
+            "a mass must be positive"
+        );
+        let [first, second] = alike;
+        Self {
+            masses: masses.to_vec(),
+            pairs: vec![first, unlike.clone(), unlike, second],
+        }
+    }
+}
+
+impl<G> Mixture<G> {
+    /// The mass of a molecule of each gas.
+    pub fn masses(&self) -> &[f64] {
+        &self.masses
+    }
+
+    /// The model of a pair of the gases `first` and `second`.
+    pub fn pair(&self, first: usize, second: usize) -> &G {
+        &self.pairs[first * self.masses.len() + second]
+    }
+}
+
+impl<G: GasModel> GasModel for Mixture<G> {
+    fn collision_rate(&self, relative_speed: f64) -> f64 {
+        self.pairs[0].collision_rate(relative_speed)
+    }
+
+    fn bound(&self, velocities: &[Vector]) -> f64 {
+        self.pairs[0].bound(velocities)
+    }
+
+    fn scatter(&self, relative_velocity: Vector, relative_speed: f64, rng: &mut Rng) -> Vector {
+        self.pairs[0].scatter(relative_velocity, relative_speed, rng)
+    }
+
+    fn gases(&self) -> usize {
+        self.masses.len()
+    }
+
+    fn rate_between(&self, first: usize, second: usize, relative_speed: f64) -> f64 {
+        self.pair(first, second).collision_rate(relative_speed)
+    }
+
+    fn bounds_between(&self, velocities: &[Vector], gases_of: &[u8], bounds: &mut Vec<f64>) {
+        let gases = self.masses.len();
+        relative_speed_bounds(velocities, gases_of, gases, bounds);
+        for first in 0..gases {
+            for second in 0..gases {
+                let at = first * gases + second;
+                bounds[at] = self.pairs[at].collision_rate(bounds[at]);
+            }
+        }
+    }
+
+    fn share_between(&self, first: usize, second: usize) -> f64 {
+        self.masses[second] / (self.masses[first] + self.masses[second])
+    }
+
+    fn scatter_between(
+        &self,
+        first: usize,
+        second: usize,
+        relative_velocity: Vector,
+        relative_speed: f64,
+        rng: &mut Rng,
+    ) -> Vector {
+        self.pair(first, second)
+            .scatter(relative_velocity, relative_speed, rng)
+    }
 }
 
 /// Maxwell molecules: the collision rate does not depend on the relative
@@ -200,4 +341,70 @@ pub fn relative_speed_bound(velocities: &[Vector]) -> f64 {
     }
 
     diagonal.min(2.0 * farthest_squared.sqrt())
+}
+
+/// An upper bound of the relative speed of a particle of one gas and a
+/// particle of another, for each pair of gases, in two passes over the
+/// particles: `bounds[first * gases + second]`.
+///
+/// For two gases the smaller of two bounds is taken: the diagonal of the
+/// box that holds the particles of both, and the distance between the
+/// centres of their two boxes with the largest distance of a particle of
+/// each from the centre of its own. For two particles of one gas that is
+/// [`relative_speed_bound`]. A gas that the cell has no particle of has a
+/// bound of nothing with every gas.
+pub fn relative_speed_bounds(
+    velocities: &[Vector],
+    gases_of: &[u8],
+    gases: usize,
+    bounds: &mut Vec<f64>,
+) {
+    let nowhere = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
+    let mut boxes = vec![nowhere; gases];
+    for (velocity, &gas) in velocities.iter().zip(gases_of) {
+        let (low, high) = &mut boxes[gas as usize];
+        for axis in 0..3 {
+            low[axis] = low[axis].min(velocity[axis]);
+            high[axis] = high[axis].max(velocity[axis]);
+        }
+    }
+    let centres: Vec<Vector> = boxes
+        .iter()
+        .map(|(low, high)| {
+            [
+                0.5 * (low[0] + high[0]),
+                0.5 * (low[1] + high[1]),
+                0.5 * (low[2] + high[2]),
+            ]
+        })
+        .collect();
+    let mut farthest_squared = vec![0.0_f64; gases];
+    for (&velocity, &gas) in velocities.iter().zip(gases_of) {
+        let from_centre = sub(velocity, centres[gas as usize]);
+        let squared = from_centre[0] * from_centre[0]
+            + from_centre[1] * from_centre[1]
+            + from_centre[2] * from_centre[2];
+        farthest_squared[gas as usize] = farthest_squared[gas as usize].max(squared);
+    }
+    bounds.clear();
+    bounds.resize(gases * gases, 0.0);
+    for first in 0..gases {
+        for second in first..gases {
+            let ((low_a, high_a), (low_b, high_b)) = (boxes[first], boxes[second]);
+            if low_a[0] > high_a[0] || low_b[0] > high_b[0] {
+                // The cell has no particle of one of the two.
+                continue;
+            }
+            let mut diagonal = [0.0; 3];
+            for axis in 0..3 {
+                diagonal[axis] = high_a[axis].max(high_b[axis]) - low_a[axis].min(low_b[axis]);
+            }
+            let between = norm(sub(centres[first], centres[second]))
+                + farthest_squared[first].sqrt()
+                + farthest_squared[second].sqrt();
+            let bound = norm(diagonal).min(between);
+            bounds[first * gases + second] = bound;
+            bounds[second * gases + first] = bound;
+        }
+    }
 }

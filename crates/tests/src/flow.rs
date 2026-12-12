@@ -335,7 +335,12 @@ pub fn runs_of_every_case<R: Send>(
         .collect();
     let mut made = crate::parallel::map(&jobs, |&(case, seed)| run(case, seed)).into_iter();
     (0..cases)
-        .map(|_| made.by_ref().take(seeds.len()).collect())
+        .map(|_| {
+            // Every run of the case is taken, also after one that was
+            // refused: the runs after it are those of the next case.
+            let of_the_case: Vec<Result<R, String>> = made.by_ref().take(seeds.len()).collect();
+            of_the_case.into_iter().collect()
+        })
         .collect()
 }
 
@@ -383,6 +388,24 @@ pub fn slope(xs: &[f64], ys: &[f64]) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_run_that_is_refused_leaves_the_other_cases_their_own_runs() {
+        // The first run of the second case is refused: the case is, and
+        // the cases after it have the runs that are theirs.
+        let made = runs_of_every_case(4, &[10, 11, 12], |case, seed| {
+            if case == 1 && seed == 10 {
+                Err("refused".to_string())
+            } else {
+                Ok((case, seed))
+            }
+        });
+        assert_eq!(made.len(), 4);
+        assert_eq!(made[0], Ok(vec![(0, 10), (0, 11), (0, 12)]));
+        assert_eq!(made[1], Err("refused".to_string()));
+        assert_eq!(made[2], Ok(vec![(2, 10), (2, 11), (2, 12)]));
+        assert_eq!(made[3], Ok(vec![(3, 10), (3, 11), (3, 12)]));
+    }
 
     #[track_caller]
     fn assert_close(actual: f64, expected: f64, tolerance: f64) {

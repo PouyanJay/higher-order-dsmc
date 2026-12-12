@@ -314,6 +314,61 @@ fn test_4_the_tail_shows_the_error_of_nanbus_scheme_in_hundreds_of_runs() {
 }
 
 #[test]
+fn test_7_the_drift_of_argon_through_helium_dies_away_at_the_exact_rate() {
+    let result = ask(r#"{"test": 7, "particles": 60000, "runs": 48, "seed": 700}"#);
+    assert_as_predicted(&result);
+    // The drift of each method at each step, and the rate of each method.
+    assert_eq!(result.curves.len(), 12 + 4);
+    let rate = result.parameters["rate_of_the_drift"];
+    // In equal parts: half the collision rate of two unlike atoms.
+    assert!((rate - 0.5 * result.parameters["rate_of_one_of_each"]).abs() < 1e-12);
+
+    // Bird's scheme and the third order decay at the exact rate, at every
+    // step.
+    for method in ["bird", "hdsmc-3"] {
+        for point in &curve(&result, method, None, "rate").points {
+            assert!(
+                errors_from(point, 1.0).abs() <= WITHIN,
+                "{method} at {}: {} ± {}",
+                point.x,
+                point.measured.mean,
+                point.measured.error
+            );
+        }
+    }
+    // Nanbu's scheme lets the drift die too fast, by the half of ν Δt and
+    // more, and the second order too slowly, by a sixth of its square.
+    let nanbu = at(curve(&result, "nanbu", None, "rate"), 0.5);
+    assert!((nanbu.predicted.unwrap() - 1.1817).abs() < 1e-3);
+    assert!(
+        errors_from(nanbu, 1.0) > 20.0,
+        "{}",
+        errors_from(nanbu, 1.0)
+    );
+    let second = at(curve(&result, "hdsmc-2", None, "rate"), 0.5);
+    assert!((second.predicted.unwrap() - 0.9825).abs() < 1e-3);
+    assert!(
+        errors_from(second, 1.0) < -4.0,
+        "{}",
+        errors_from(second, 1.0)
+    );
+
+    // Every method selects a pair in proportion to the bound of its two
+    // gases, and its pairs are counted alike. For the same collisions
+    // H-DSMC selects more pairs than Bird's scheme by what its levelling
+    // adds: the rate of the argon over the mean rate, 1.2% in equal parts.
+    let of_bird = &curve(&result, "bird", Some(0.3), "drift").counted;
+    let of_the_third = &curve(&result, "hdsmc-3", Some(0.3), "drift").counted;
+    let made = |counted: &hdsmc_tests::result::Counted| {
+        (counted.collisions - counted.dummy_collisions) as f64
+    };
+    assert!((made(of_bird) / made(of_the_third) - 1.0).abs() < 0.01);
+    assert_eq!(of_bird.dummy_collisions, 0);
+    let more = of_the_third.collisions as f64 / of_bird.collisions as f64;
+    assert!((more - 1.0124).abs() < 0.005, "{more}");
+}
+
+#[test]
 fn test_14_each_method_goes_as_far_as_it_can() {
     let result = ask(r#"{"test": 14, "particles": 20000, "runs": 48, "seed": 1400}"#);
     assert_as_predicted(&result);

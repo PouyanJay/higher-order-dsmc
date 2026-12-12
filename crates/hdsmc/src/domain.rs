@@ -83,6 +83,8 @@ impl Error for Refused {}
 /// them.
 pub(crate) struct Sorted<'a> {
     pub velocities: &'a mut [Vector],
+    /// The gas of each particle, in a mixture. Empty for one gas.
+    pub gases: &'a [u8],
     pub starts: &'a [usize],
 }
 
@@ -161,6 +163,11 @@ impl<M: Default + Clone> Collisions<M> {
                     Cell {
                         velocities: &mut sorted.velocities[from..to],
                         number_density,
+                        gases: if sorted.gases.is_empty() {
+                            &[]
+                        } else {
+                            &sorted.gases[from..to]
+                        },
                     },
                     &mut self.memories[cell],
                     time_step,
@@ -221,6 +228,11 @@ impl Sums {
 /// the mean velocity of a cell is that of all its samples together. The
 /// first axis of a velocity is the one that the cells are cut along: x
 /// between two planes, the radius between two cylinders.
+///
+/// In a mixture a profile is of one gas, or of all the particles whatever
+/// their gas. The mass of a molecule is not in it: a temperature is the
+/// mean square of a component of the velocity, `kT/m`, and a stress and a
+/// heat flux are those of molecules of the mass one.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Profile {
     /// Molecules for each unit of volume, for each model particle of a

@@ -209,7 +209,31 @@ impl Scheme {
         rng: &mut Rng,
     ) -> Result<Report, StepError> {
         let volume = velocities.len().max(1) as f64;
-        let cell = Cell::new(velocities, volume, 1.0);
+        self.collide_in(Cell::new(velocities, volume, 1.0), time_step, gas, rng)
+    }
+
+    /// One collision step in the cell of a test of a mixture, whose number
+    /// density is one: `gases[i]` is the gas of particle `i`.
+    pub fn collide_a_mixture<G: GasModel + ?Sized>(
+        &mut self,
+        velocities: &mut [Vector],
+        gases: &[u8],
+        time_step: f64,
+        gas: &G,
+        rng: &mut Rng,
+    ) -> Result<Report, StepError> {
+        let volume = velocities.len().max(1) as f64;
+        let cell = Cell::new(velocities, volume, 1.0).of_gases(gases);
+        self.collide_in(cell, time_step, gas, rng)
+    }
+
+    fn collide_in<G: GasModel + ?Sized>(
+        &mut self,
+        cell: Cell<'_>,
+        time_step: f64,
+        gas: &G,
+        rng: &mut Rng,
+    ) -> Result<Report, StepError> {
         match &mut self.step {
             Step::Bird(step, memory) => step.collide(cell, memory, time_step, gas, rng),
             Step::Nanbu(step, memory) => step.collide(cell, memory, time_step, gas, rng),

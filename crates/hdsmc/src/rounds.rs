@@ -85,6 +85,7 @@
 //! nothing to fall in step with.
 
 use crate::gas::GasModel;
+use crate::mixture::Bounds;
 use crate::probabilities::{Probabilities, Series};
 use crate::random::Rng;
 use crate::step::{Cell, CollisionStep, Report, StepError};
@@ -103,6 +104,12 @@ const MOST_OWED: f64 = 4.0;
 /// A partner that has met the first particle is drawn again this often
 /// before the group is gone through for the ones that have not.
 const DRAWS_OF_A_PARTNER: usize = 8;
+
+/// In a mixture a pair is drawn again while its gases turn it down, this
+/// many times at the most. The bounds are levelled so that half of the
+/// pairs or more are kept at each draw, and the last pair drawn is taken
+/// as it is, with the largest bound of the cell.
+const DRAWS_OF_A_PAIR: usize = 64;
 
 /// What a cell keeps from one step of H-DSMC to the next: for each group,
 /// the part of a particle that it is owed, and where it stands in the
@@ -147,6 +154,11 @@ pub struct HDsmc<P> {
     bound_margin: f64,
 
     // What follows is kept between calls only to save the making of it.
+    /// In a mixture, whether the largest bound of the cell is taken for
+    /// every pair of gases.
+    one_bound: bool,
+    /// The bounds of the pairs of gases in the cell at hand, levelled.
+    bounds: Bounds,
     /// The shares of the groups in the cell at hand.
     shares: Vec<f64>,
     /// The draws of the cell at hand.
@@ -188,6 +200,8 @@ impl<P: Probabilities> HDsmc<P> {
         Self {
             probabilities,
             bound_margin: 1.0,
+            one_bound: false,
+            bounds: Bounds::default(),
             shares: vec![0.0; highest_group + 1],
             plan: Plan::new(highest_group),
             members: vec![Vec::new(); highest_group + 1],
@@ -224,6 +238,21 @@ impl<P: Probabilities> HDsmc<P> {
         &self.probabilities
     }
 
+    /// In a mixture, takes the largest bound of the cell for every pair
+    /// of gases, where each pair has its own bound otherwise
+    /// ([`crate::mixture`]). The gas is the same either way; with one
+    /// bound the step has more dummy collisions.
+    pub fn with_one_bound(mut self, one_bound: bool) -> Self {
+        self.one_bound = one_bound;
+        self
+    }
+
+    /// The bounds of the pairs of gases in the last cell of a mixture, as
+    /// they were levelled.
+    pub fn bounds(&self) -> &Bounds {
+        &self.bounds
+    }
+
     /// The margin of the bound.
     pub fn bound_margin(&self) -> f64 {
         self.bound_margin
@@ -256,6 +285,7 @@ impl<P: Probabilities> CollisionStep for HDsmc<P> {
         let Cell {
             velocities,
             number_density,
+            gases,
         } = cell;
         let particles = velocities.len();
         assert!(
@@ -263,6 +293,17 @@ impl<P: Probabilities> CollisionStep for HDsmc<P> {
             "a cell holds 2^32 - 1 particles at most"
         );
         let highest_group = self.probabilities.highest_group();
+        // A mixture: the particles carry the names of their gases, and
+        // each pair of gases has its own bound.
+        let mixture = gas.gases() > 1;
+        assert!(
+            if mixture {
+                gases.len() == particles
+            } else {
+                gases.is_empty()
+            },
+            "a mixture has one gas for each particle, and one gas has none"
+        );
 
         // Every particle starts the step in group 0.
         self.groups.clear();
@@ -270,7 +311,17 @@ impl<P: Probabilities> CollisionStep for HDsmc<P> {
         self.made.fill(0);
 
         // The bound, and the collision fraction that it sets.
-        let bound = self.bound_margin * gas.bound(velocities);
+        // In a mixture it is the rate at which a particle of any gas
+        // meets others, over the number density: the bounds are levelled.
+        let mut largest_bound = 0.0;
+        let bound = if mixture {
+            self.bounds.fill(gas, velocities, gases, self.bound_margin);
+            let levelled = self.bounds.level(self.one_bound);
+            largest_bound = levelled.largest;
+            levelled.mean
+        } else {
+            self.bound_margin * gas.bound(velocities)
+        };
         let collision_fraction = number_density * bound * time_step;
         if !(collision_fraction.is_finite() && collision_fraction >= 0.0) {
             return Err(StepError::NotANumber { collision_fraction });
@@ -335,16 +386,54 @@ impl<P: Probabilities> CollisionStep for HDsmc<P> {
                     continue;
                 }
 
-                let first = take_one(&mut self.members[l], rng);
-                let second = if keep_apart {
-                    let (second, kin) =
-                        take_a_stranger(&mut self.members[other], first, &self.families, rng);
-                    report.kin_paired += usize::from(kin);
-                    second
-                } else {
-                    take_one(&mut self.members[other], rng)
+                let mut draws = 0;
+                let (first, second, kin) = loop {
+                    let first = take_one(&mut self.members[l], rng);
+                    let (second, kin) = if keep_apart {
+                        take_a_stranger(&mut self.members[other], first, &self.families, rng)
+                    } else {
+                        (take_one(&mut self.members[other], rng), false)
+                    };
+                    if !mixture {
+                        break (first, second, kin);
+                    }
+                    // A pair of two gases is kept in proportion to their
+                    // bound, and drawn again if it is not.
+                    draws += 1;
+                    let of_the_pair = self
+                        .bounds
+                        .between(gases[first] as usize, gases[second] as usize);
+                    if of_the_pair >= largest_bound
+                        || draws > DRAWS_OF_A_PAIR
+                        || rng.uniform() * largest_bound < of_the_pair
+                    {
+                        break (first, second, kin);
+                    }
+                    self.members[l].push(first as u32);
+                    self.members[other].push(second as u32);
                 };
-                collide_a_pair(velocities, first, second, bound, gas, rng, &mut report);
+                report.kin_paired += usize::from(kin);
+                if mixture {
+                    let of = (gases[first] as usize, gases[second] as usize);
+                    // A pair that its gases kept in no draw is taken with
+                    // the largest bound, as one bound has it.
+                    let of_the_pair = if draws > DRAWS_OF_A_PAIR {
+                        largest_bound
+                    } else {
+                        self.bounds.between(of.0, of.1)
+                    };
+                    collide_a_pair_of_two_gases(
+                        velocities,
+                        (first, second),
+                        of,
+                        of_the_pair,
+                        gas,
+                        rng,
+                        &mut report,
+                    );
+                } else {
+                    collide_a_pair(velocities, first, second, bound, gas, rng, &mut report);
+                }
                 if keep_apart && round < highest_group {
                     self.families.join(first, second);
                 }
@@ -812,6 +901,50 @@ fn collide_a_pair<G: GasModel + ?Sized>(
     let half = scale(relative, 0.5);
     velocities[first] = add(centre, half);
     velocities[second] = sub(centre, half);
+}
+
+/// Lets a particle of one gas meet one of another, as [`collide_a_pair`]
+/// does two of one gas: `of` is the gases of the two, and `bound` the
+/// bound of that pair of gases. The velocity of the centre of mass is
+/// kept, and each particle has the share of the relative velocity that
+/// the mass of the other gives it.
+fn collide_a_pair_of_two_gases<G: GasModel + ?Sized>(
+    velocities: &mut [Vector],
+    (first, second): (usize, usize),
+    of: (usize, usize),
+    bound: f64,
+    gas: &G,
+    rng: &mut Rng,
+    report: &mut Report,
+) {
+    let relative = sub(velocities[first], velocities[second]);
+    let relative_speed = norm(relative);
+    let rate = gas.rate_between(of.0, of.1, relative_speed);
+
+    let accepted = if rate >= bound {
+        if rate > bound * (1.0 + ROUNDING) {
+            report.above_the_bound += 1;
+        }
+        true
+    } else {
+        rng.uniform() * bound < rate
+    };
+
+    if !accepted {
+        report.dummy_collisions += 1;
+        return;
+    }
+
+    let turned = gas.scatter_between(of.0, of.1, relative, relative_speed, rng);
+    // The first has the share `m_2 / (m_1 + m_2)` of the relative velocity
+    // about the centre of mass, and the second the rest.
+    let share = gas.share_between(of.0, of.1);
+    let centre = add(
+        scale(velocities[first], 1.0 - share),
+        scale(velocities[second], share),
+    );
+    velocities[first] = add(centre, scale(turned, share));
+    velocities[second] = sub(centre, scale(turned, 1.0 - share));
 }
 
 #[cfg(test)]

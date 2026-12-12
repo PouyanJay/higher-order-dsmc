@@ -1,11 +1,11 @@
-//! What the tests of a gas between two planes share: the two gases with
-//! their coefficients from the theory, the length of a step, and what a
-//! time step does to a coefficient.
+//! What the tests of a flow share: the gases with their coefficients from
+//! the theory, the length of a step, and what a time step does to a
+//! coefficient.
 //!
 //! # Units
 //!
 //! The number density and the temperature of the gas at rest are one, and
-//! the thermal speed is `√(kT/m)`. Both gases have one collision for each
+//! the thermal speed is `√(kT/m)`. Every gas has one collision for each
 //! molecule in a unit of time at rest, so time is in mean collision times,
 //! and a length is in thermal speeds times that: the mean free path, the
 //! mean speed over the collision rate, is `√(8/π)`, [`MEAN_FREE_PATH`].
@@ -14,15 +14,17 @@
 //!
 //! `ζ = n (σ_T c_r)_max Δt`. For Maxwell molecules the bound is the
 //! collision rate itself, and `ζ = Δt` where the number density is one.
-//! For hard spheres the bound is set once for the whole flow, at a
+//! For the other gases the bound is set once for the whole flow, at a
 //! relative speed of [`FASTEST`] thermal speeds of the hottest gas, so
 //! that every cell takes the same step and none is refused. A step of
 //! hard spheres at a given `ζ` is then some 3.7 times shorter than one of
-//! Maxwell molecules: most of its pairs are turned down.
+//! Maxwell molecules, and one of the variable hard spheres 1.8 times:
+//! many of their pairs are turned down.
 
 use std::f64::consts::PI;
 
-use hdsmc::gas::{GasModel, HardSpheres, MaxwellMolecules};
+use hdsmc::gas::{GasModel, HardSpheres, MaxwellMolecules, VariableHardSpheres};
+use hdsmc::math::pow;
 use hdsmc::planes::{Density, Splitting};
 use hdsmc::vector::Vector;
 use serde::{Deserialize, Serialize};
@@ -55,12 +57,20 @@ pub const ROOM_FOR_THE_DENSEST_CELL: f64 = 1.2;
 const SERIES_OF_THE_VISCOSITY: f64 = 1.016_034;
 const SERIES_OF_THE_CONDUCTION: f64 = 1.025_218;
 
+/// The power of the temperature with which the viscosity of the variable
+/// hard spheres rises: that of air (Bird, Molecular Gas Dynamics and the
+/// Direct Simulation of Gas Flows, 1994, Table A1). The gas of Kuhlthau's
+/// experiment, which Tests 9 and 11 take their cylinders from, was air.
+pub const EXPONENT_OF_AIR: f64 = 0.77;
+
 /// The gas of a flow.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Gas {
     MaxwellMolecules,
     HardSpheres,
+    /// The model of the article, with the exponent [`EXPONENT_OF_AIR`].
+    VariableHardSpheres,
 }
 
 impl Gas {
@@ -69,6 +79,7 @@ impl Gas {
         match self {
             Self::MaxwellMolecules => "Maxwell molecules",
             Self::HardSpheres => "hard spheres",
+            Self::VariableHardSpheres => "variable hard spheres",
         }
     }
 
@@ -78,12 +89,24 @@ impl Gas {
         PI.sqrt() / 4.0
     }
 
+    /// The collision rate of two variable hard spheres at the relative
+    /// speed one, `σ_ref c_ref^(2ω-1)`: the rate is that times
+    /// `c_r^(2-2ω)`, and the mean of it over the pairs of a gas at unit
+    /// temperature is one, so that each molecule has one collision in a
+    /// unit of time. The mean of `c_r^p` over the pairs is
+    /// `2^p Γ((p+3)/2) / Γ(3/2)`.
+    pub fn rate_of_the_variable_spheres() -> f64 {
+        let power = 2.0 - 2.0 * EXPONENT_OF_AIR;
+        libm::tgamma(1.5) / (pow(2.0, power) * libm::tgamma(0.5 * (power + 3.0)))
+    }
+
     /// The power of the temperature with which the viscosity and the heat
     /// conduction of the gas rise.
     pub fn exponent(self) -> f64 {
         match self {
             Self::MaxwellMolecules => 1.0,
             Self::HardSpheres => 0.5,
+            Self::VariableHardSpheres => EXPONENT_OF_AIR,
         }
     }
 
@@ -92,7 +115,10 @@ impl Gas {
     ///
     /// For Maxwell molecules the shear stress relaxes at half the collision
     /// rate, and the viscosity is the pressure over that: 2. For hard
-    /// spheres it is `(5/16) √π / σ`, and the series.
+    /// spheres it is `(5/16) √π / σ`, and the series. For the variable hard
+    /// spheres the first term is `(15/8) √π 4^(ω-1/2) / Γ(9/2 - ω)` over
+    /// their rate at the relative speed one, which is both of the others
+    /// at the two ends of `ω`, and the series is [`series_between`].
     pub fn viscosity(self) -> f64 {
         match self {
             Self::MaxwellMolecules => 2.0,
@@ -100,7 +126,17 @@ impl Gas {
                 SERIES_OF_THE_VISCOSITY * (5.0 / 16.0) * PI.sqrt()
                     / Self::cross_section_of_the_spheres()
             }
+            Self::VariableHardSpheres => {
+                series_between(SERIES_OF_THE_VISCOSITY, 202.0, 6.0) * Self::first_term()
+            }
         }
+    }
+
+    /// The first term of the viscosity of the variable hard spheres.
+    fn first_term() -> f64 {
+        let omega = EXPONENT_OF_AIR;
+        (15.0 / 8.0) * PI.sqrt() * pow(4.0, omega - 0.5)
+            / (libm::tgamma(4.5 - omega) * Self::rate_of_the_variable_spheres())
     }
 
     /// The heat conduction of the gas at unit temperature.
@@ -108,12 +144,17 @@ impl Gas {
     /// For Maxwell molecules the heat flux relaxes at a third of the
     /// collision rate, and the conduction is `5/2` of the pressure over
     /// that: 7.5. For hard spheres it is `(75/64) √π / σ`, and the series.
+    /// For the variable hard spheres the first term is `15/4` of that of
+    /// the viscosity.
     pub fn conduction(self) -> f64 {
         match self {
             Self::MaxwellMolecules => 7.5,
             Self::HardSpheres => {
                 SERIES_OF_THE_CONDUCTION * (75.0 / 64.0) * PI.sqrt()
                     / Self::cross_section_of_the_spheres()
+            }
+            Self::VariableHardSpheres => {
+                series_between(SERIES_OF_THE_CONDUCTION, 44.0, 2.0) * 3.75 * Self::first_term()
             }
         }
     }
@@ -147,8 +188,36 @@ impl Gas {
                     bound: cross_section * FASTEST * hottest.sqrt(),
                 }
             }
+            Self::VariableHardSpheres => {
+                let gas = VariableHardSpheres::new(
+                    Self::rate_of_the_variable_spheres(),
+                    1.0,
+                    EXPONENT_OF_AIR,
+                );
+                let bound = gas.collision_rate(FASTEST * hottest.sqrt());
+                Model::Variable { gas, bound }
+            }
         }
     }
+}
+
+/// The factor by which the series of Chapman and Enskog raises a
+/// coefficient of the variable hard spheres above its first term.
+///
+/// The second term of the series is known in closed form for molecules
+/// whose collision rate goes as a power of the relative speed (Chapman
+/// and Cowling, The Mathematical Theory of Non-Uniform Gases, Section
+/// 10.31): with `s = 2ω - 1`, the viscosity is raised by
+/// `3 (1 - s)² / (202 - 6 s)` and the heat conduction by
+/// `(1 - s)² / (44 - 2 s)`. That is nothing for Maxwell molecules and
+/// 3/202 and 1/44 for hard spheres, whose whole series gives a little
+/// more, `of_hard_spheres`. The same share more is taken here: for air
+/// the factor is 1.0034 for the viscosity and 1.0055 for the heat
+/// conduction, and what the terms after the second would change in them
+/// is a few parts in ten thousand.
+pub fn series_between(of_hard_spheres: f64, a: f64, b: f64) -> f64 {
+    let s = 2.0 * EXPONENT_OF_AIR - 1.0;
+    1.0 + (of_hard_spheres - 1.0) * a * (1.0 - s) * (1.0 - s) / (a - b * s)
 }
 
 /// A gas with a bound of its collision rate that is the same in every cell
@@ -156,7 +225,14 @@ impl Gas {
 #[derive(Debug, Clone)]
 pub enum Model {
     Maxwell(MaxwellMolecules),
-    Spheres { gas: HardSpheres, bound: f64 },
+    Spheres {
+        gas: HardSpheres,
+        bound: f64,
+    },
+    Variable {
+        gas: VariableHardSpheres,
+        bound: f64,
+    },
 }
 
 impl Model {
@@ -164,7 +240,7 @@ impl Model {
     pub fn bound_of_the_flow(&self) -> f64 {
         match self {
             Self::Maxwell(gas) => gas.bound(&[]),
-            Self::Spheres { bound, .. } => *bound,
+            Self::Spheres { bound, .. } | Self::Variable { bound, .. } => *bound,
         }
     }
 
@@ -180,6 +256,7 @@ impl GasModel for Model {
         match self {
             Self::Maxwell(gas) => gas.collision_rate(relative_speed),
             Self::Spheres { gas, .. } => gas.collision_rate(relative_speed),
+            Self::Variable { gas, .. } => gas.collision_rate(relative_speed),
         }
     }
 
@@ -327,6 +404,63 @@ mod tests {
             MEAN_FREE_PATH,
             1e-14,
         );
+    }
+
+    #[test]
+    fn the_variable_hard_spheres_are_between_the_other_two() {
+        // One collision for each molecule in a unit of time: the mean of
+        // the rate over the pairs of a gas at rest, whose relative speeds
+        // are those of a gas at twice the temperature. By the rule of
+        // Simpson over the speeds, with the density 4π c² e^{-c²/4} / (4π)^{3/2}.
+        let rate = Gas::rate_of_the_variable_spheres();
+        let power = 2.0 - 2.0 * EXPONENT_OF_AIR;
+        let (steps, to) = (4000, 40.0);
+        let mean: f64 = (0..=steps)
+            .map(|i| {
+                let c = to * i as f64 / steps as f64;
+                let weight = if i == 0 || i == steps {
+                    1.0
+                } else if i % 2 == 1 {
+                    4.0
+                } else {
+                    2.0
+                };
+                let density = 4.0 * PI * c * c * (-c * c / 4.0).exp() / (4.0 * PI).powf(1.5);
+                weight * density * rate * c.powf(power)
+            })
+            .sum::<f64>()
+            * to
+            / steps as f64
+            / 3.0;
+        assert_close(mean, 1.0, 1e-9);
+
+        let gas = Gas::VariableHardSpheres;
+        assert_close(gas.exponent(), 0.77, 0.0);
+        // Less viscous than Maxwell molecules and more than hard spheres,
+        // at one collision rate.
+        assert_close(gas.viscosity(), 1.5935, 2e-4);
+        assert!(gas.viscosity() < Gas::MaxwellMolecules.viscosity());
+        assert!(gas.viscosity() > Gas::HardSpheres.viscosity());
+        // The series: 1.0034 and 1.0055, and a Prandtl number between 2/3
+        // and that of hard spheres.
+        assert_close(
+            series_between(SERIES_OF_THE_VISCOSITY, 202.0, 6.0),
+            1.003_448,
+            1e-6,
+        );
+        assert_close(
+            series_between(SERIES_OF_THE_CONDUCTION, 44.0, 2.0),
+            1.005_470,
+            1e-6,
+        );
+        assert_close(gas.prandtl(), 2.0 / 3.0 * 1.003_448 / 1.005_470, 1e-6);
+        assert!(gas.prandtl() < 2.0 / 3.0 && gas.prandtl() > Gas::HardSpheres.prandtl());
+
+        // The bound of the flow, and the length of a step.
+        let model = gas.model(1.0);
+        assert_close(model.bound(&[]), rate * 8.0_f64.powf(power), 1e-12);
+        assert_close(model.collision_rate(2.0), rate * 2.0_f64.powf(power), 1e-12);
+        assert_close(model.time_step(1.0), 0.5455, 2e-4);
     }
 
     #[test]

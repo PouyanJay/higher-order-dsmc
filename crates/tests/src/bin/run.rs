@@ -23,11 +23,13 @@ use std::time::Instant;
 use serde_json::{Map, Value};
 
 /// The numbers of a request that are lists.
-const LISTS: [&str; 4] = [
+const LISTS: [&str; 6] = [
     "collision_fractions",
     "methods",
     "turns",
     "wall_temperatures",
+    "radii",
+    "wall_speeds",
 ];
 
 fn usage() -> ExitCode {

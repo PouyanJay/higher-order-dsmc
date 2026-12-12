@@ -6,13 +6,14 @@
 #   sh results/make.sh 5 10       those of Tests 5 and 10
 #
 # The same commands give the same files on every machine: a run is known
-# by its seed alone. They take about an hour and a half together on a
-# laptop of ten processors.
+# by its seed alone. They take about eight hours together on a laptop of
+# ten processors: an hour and a half without Tests 9 and 11, an hour for
+# Test 9 and five for Test 11.
 set -eu
 cd "$(dirname "$0")/.."
 cargo build --release -p hdsmc-tests
 run=target/release/hdsmc-tests
-asked=" ${*:-4 5 6 8 10} "
+asked=" ${*:-4 5 6 8 9 10 11} "
 
 wanted() {
     case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
@@ -55,4 +56,15 @@ fi
 if wanted 6; then
     $run 6 --out results/test-6-maxwell-molecules.json
     $run 6 $spheres --particles 200000 --out results/test-6-hard-spheres.json
+fi
+
+# The torque between two cylinders: Kuhlthau's cylinders with the wider
+# gap, at four speeds of the inner one.
+if wanted 9; then
+    $run 9 --out results/test-9.json
+fi
+
+# The vortices between the same cylinders, in a gas twice as dense.
+if wanted 11; then
+    $run 11 --out results/test-11.json
 fi

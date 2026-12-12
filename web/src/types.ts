@@ -5,10 +5,10 @@
 // used there. Nothing is computed on this side.
 
 /** The numbers of the tests that the kernel runs. */
-export type TestNumber = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 14;
+export type TestNumber = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | 11 | 14;
 
 /** The gas of a test of a flow. */
-export type Gas = "maxwell-molecules" | "hard-spheres";
+export type Gas = "maxwell-molecules" | "hard-spheres" | "variable-hard-spheres";
 
 /**
  * How the free flight and the collisions of a time step take their turns:
@@ -54,7 +54,7 @@ export interface Request {
   beam_speed?: number | null;
   /**
    * The cells between the two planes. This and what follows are of the
-   * tests of a flow alone (5, 6, 8 and 10): a test of one cell does not
+   * tests of a flow alone (5, 6, 8, 9, 10 and 11): a test of one cell does not
    * give them, and `particles` is then all the particles of the flow.
    */
   cells?: number | null;
@@ -77,6 +77,17 @@ export interface Request {
   wave_runs?: number | null;
   /** The length of that wave. */
   wave_length?: number | null;
+  /**
+   * The radii of the inner and the outer cylinder, in the tests of a gas
+   * between two cylinders, where `cells` are the shells between them.
+   */
+  radii?: [number, number] | null;
+  /** The speeds of the surface of the inner cylinder: one flow for each. */
+  wall_speeds?: number[] | null;
+  /** The height of the gas along the axis of the cylinders. */
+  height?: number | null;
+  /** The layers that the height is cut into. */
+  layers?: number | null;
 }
 
 /** A number measured in several runs that differ only in their seed. */

@@ -19,7 +19,7 @@ const nativeRunner = fileURLToPath(
 );
 
 /** Every test, and those that are sized for a page as they stand. */
-const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 8, 10, 14];
+const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14];
 const TESTS: TestNumber[] = [1, 2, 3, 4, 8, 14];
 
 const kernel = await Kernel.load(readFileSync(kernelFile));
@@ -108,7 +108,7 @@ test("the kernel says what it runs", () => {
     assert.ok(Array.isArray(request.collision_fractions));
     // A test of a flow gives its cells and its length, and a test of one
     // cell does not.
-    const ofAFlow = [5, 6, 8, 10].includes(described.test);
+    const ofAFlow = [5, 6, 8, 9, 10, 11].includes(described.test);
     assert.equal(isNumber(request.cells) && isNumber(request.length), ofAFlow);
     assert.equal("gas" in request, ofAFlow);
   }

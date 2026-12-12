@@ -23,15 +23,15 @@
 //! particles of a cell come and go. [`Density`] says which number density
 //! is given.
 
-use std::error::Error;
-use std::fmt;
-
+use crate::domain::{Collisions, Sorted};
 use crate::gas::GasModel;
 use crate::math;
 use crate::random::Rng;
-use crate::step::{Cell, CollisionStep, StepError};
+use crate::step::CollisionStep;
 use crate::tally::Tally;
 use crate::vector::{Vector, dot};
+
+pub use crate::domain::{Density, Profile, Refused, Splitting};
 
 /// A beam that a wall sends into the gas: particles of one velocity along
 /// the normal of the wall.
@@ -109,43 +109,6 @@ pub enum Side {
     High,
 }
 
-/// How the free flight and the collisions of a time step take their turns.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Splitting {
-    /// The particles move for the whole step, and then collide: of the
-    /// first order in the time step.
-    InTurn,
-    /// Strang's splitting: the particles move for half the step, collide
-    /// for the whole of it, and move for the other half. Of the second
-    /// order in the time step.
-    Strang,
-}
-
-/// The number density that the collision step of a cell is given.
-///
-/// With `N` particles in the cell, each standing for `w` molecules, in a
-/// cell of the volume `V`:
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub enum Density {
-    /// `N w / V`: the particles that the cell holds at this step. The
-    /// pairs of a step then go as `N²`, and where `N` scatters from step
-    /// to step the gas collides too often, by a share `1/N`.
-    OfTheStep,
-    /// `(N - 1) w / V`: the pairs go as `N (N - 1)`, which has the right
-    /// mean. The collision fraction of a cell still scatters with `N`.
-    LessOne,
-    /// `N̄ w / V`, with `N̄` the mean of the particles that the cell held
-    /// at the steps before this one, the latest of them counting most: a
-    /// step counts `1/steps` and each step before it less by the factor
-    /// `1 - 1/steps`. At the first step `N̄` is the mean over the cells.
-    /// The pairs go as `N N̄`, and the collision fraction of a cell does
-    /// not scatter.
-    Averaged {
-        /// The number of steps that the mean looks back over.
-        steps: f64,
-    },
-}
-
 /// What a wall was given by the particles that hit it, since the count
 /// was last cleared: summed over the model particles, each with mass one.
 /// Times the molecules that a particle stands for, and over the time, it
@@ -208,32 +171,6 @@ fn cross(crossed: &mut [Crossed], cells: i64, from: i64, to: i64, velocity: Vect
     }
 }
 
-/// A collision step refused a cell of the domain.
-///
-/// The cells before it have collided and the cells after it have not: the
-/// run is to be stopped.
-#[derive(Debug, Clone, PartialEq)]
-pub struct Refused {
-    /// The cell, counted from `x = 0`.
-    pub cell: usize,
-    /// The particles in it.
-    pub particles: usize,
-    /// Why it was refused.
-    pub why: StepError,
-}
-
-impl fmt::Display for Refused {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "cell {} of the domain, with {} particles: {}",
-            self.cell, self.particles, self.why
-        )
-    }
-}
-
-impl Error for Refused {}
-
 /// A gas between two planes, with the memory `M` that the scheme of its
 /// collision step keeps for each cell.
 #[derive(Debug, Clone)]
@@ -242,7 +179,6 @@ pub struct Planes<M> {
     width: f64,
     ends: Ends,
     molecules_per_particle: f64,
-    density: Density,
 
     positions: Vec<f64>,
     velocities: Vec<Vector>,
@@ -250,15 +186,12 @@ pub struct Planes<M> {
     /// where they end. True of the particles as they were last sorted.
     starts: Vec<usize>,
 
-    memories: Vec<M>,
-    /// The mean number of particles of each cell, for [`Density::Averaged`].
-    mean_particles: Vec<f64>,
+    collisions: Collisions<M>,
     exchange: [Exchange; 2],
     /// What crossed each face: the face `k` is at `x = k × width`. With
     /// walls, the first and the last are the walls and nothing crosses
     /// them; with periodic ends the last is the first, and not used.
     crossed: Vec<Crossed>,
-    tally: Tally,
     time: f64,
 
     // Room that the sorting uses.
@@ -316,15 +249,12 @@ impl<M: Default + Clone> Planes<M> {
             width: length / cells as f64,
             ends,
             molecules_per_particle,
-            density: Density::OfTheStep,
             positions: Vec::new(),
             velocities: Vec::new(),
             starts: vec![0; cells + 1],
-            memories: vec![M::default(); cells],
-            mean_particles: Vec::new(),
+            collisions: Collisions::new(cells),
             exchange: [Exchange::default(); 2],
             crossed: vec![Crossed::default(); cells + 1],
-            tally: Tally::new(),
             time: 0.0,
             cell_of: Vec::new(),
             next: vec![0; cells],
@@ -341,13 +271,7 @@ impl<M: Default + Clone> Planes<M> {
     /// If the mean of [`Density::Averaged`] looks back over less than one
     /// step.
     pub fn with_density(mut self, density: Density) -> Self {
-        if let Density::Averaged { steps } = density {
-            assert!(
-                steps >= 1.0 && steps.is_finite(),
-                "the mean must look back over one step or more"
-            );
-        }
-        self.density = density;
+        self.collisions.set_density(density);
         self
     }
 
@@ -464,7 +388,7 @@ impl<M: Default + Clone> Planes<M> {
     /// What the collision steps of the domain reported, added up since the
     /// counts were last cleared.
     pub fn tally(&self) -> &Tally {
-        &self.tally
+        &self.collisions.tally
     }
 
     /// Clears the counts: what the walls were given, what crossed the
@@ -472,16 +396,12 @@ impl<M: Default + Clone> Planes<M> {
     pub fn clear_counts(&mut self) {
         self.exchange = [Exchange::default(); 2];
         self.crossed.fill(Crossed::default());
-        self.tally = Tally::new();
+        self.collisions.tally = Tally::new();
     }
 
     /// A profile with nothing in it, for [`Planes::sample`].
     pub fn profile(&self) -> Profile {
-        Profile {
-            scale: self.molecules_per_particle / self.width,
-            samples: 0,
-            sums: vec![Sums::default(); self.cells()],
-        }
+        Profile::new(vec![self.molecules_per_particle / self.width; self.cells()])
     }
 
     /// Adds the particles as they are now to a profile.
@@ -491,13 +411,13 @@ impl<M: Default + Clone> Planes<M> {
     /// If the profile is not of this domain.
     pub fn sample(&self, profile: &mut Profile) {
         assert_eq!(
-            profile.sums.len(),
+            profile.cells(),
             self.cells(),
             "the profile is of another domain"
         );
-        profile.samples += 1;
+        profile.count_a_sample();
         for (&position, &velocity) in self.positions.iter().zip(&self.velocities) {
-            profile.sums[self.cell_of(position)].add(velocity);
+            profile.add_particle(self.cell_of(position), velocity);
         }
     }
 
@@ -614,45 +534,18 @@ impl<M: Default + Clone> Planes<M> {
         G: GasModel + ?Sized,
     {
         self.sort();
-        let cells = self.cells();
-        if self.mean_particles.is_empty() {
-            let mean = self.positions.len() as f64 / cells as f64;
-            self.mean_particles = vec![mean; cells];
-        }
         let per_volume = self.molecules_per_particle / self.width;
-        for cell in 0..cells {
-            let (from, to) = (self.starts[cell], self.starts[cell + 1]);
-            let particles = to - from;
-            let number_density = per_volume
-                * match self.density {
-                    Density::OfTheStep => particles as f64,
-                    Density::LessOne => particles.saturating_sub(1) as f64,
-                    Density::Averaged { .. } => self.mean_particles[cell],
-                };
-            let report = scheme
-                .collide(
-                    Cell {
-                        velocities: &mut self.velocities[from..to],
-                        number_density,
-                    },
-                    &mut self.memories[cell],
-                    time_step,
-                    gas,
-                    rng,
-                )
-                .map_err(|why| Refused {
-                    cell,
-                    particles,
-                    why,
-                })?;
-            self.tally.add(&report);
-            if let Density::Averaged { steps } = self.density {
-                // After the step: the mean that a step is given is of the
-                // steps before it.
-                self.mean_particles[cell] += (particles as f64 - self.mean_particles[cell]) / steps;
-            }
-        }
-        Ok(())
+        self.collisions.collide(
+            Sorted {
+                velocities: &mut self.velocities,
+                starts: &self.starts,
+            },
+            |_| per_volume,
+            scheme,
+            gas,
+            time_step,
+            rng,
+        )
     }
 
     /// Puts the particles in the order of their cells, those of a cell in
@@ -728,135 +621,4 @@ fn send_back(
         exchange.momentum[axis] += came[axis] - velocity[axis];
     }
     exchange.energy += 0.5 * (dot(came, came) - dot(*velocity, *velocity));
-}
-
-/// The sums over the particles of a cell that the moments are made from.
-#[derive(Debug, Clone, Copy, PartialEq, Default)]
-struct Sums {
-    particles: f64,
-    /// `Σ v`.
-    first: Vector,
-    /// `Σ v_x v`, which has the three squares along x and the two products
-    /// with it.
-    with_x: Vector,
-    /// `Σ v_y²` and `Σ v_z²`.
-    squares: [f64; 2],
-    /// `Σ v_x v²`.
-    third: f64,
-}
-
-impl Sums {
-    fn add(&mut self, velocity: Vector) {
-        self.particles += 1.0;
-        for axis in 0..3 {
-            self.first[axis] += velocity[axis];
-            self.with_x[axis] += velocity[0] * velocity[axis];
-        }
-        self.squares[0] += velocity[1] * velocity[1];
-        self.squares[1] += velocity[2] * velocity[2];
-        self.third += velocity[0] * dot(velocity, velocity);
-    }
-}
-
-/// The moments of the gas in each cell, from the particles of one moment
-/// or of many added up: a time average of a steady flow, or an average
-/// over runs.
-///
-/// A moment of a cell is taken from the sums over all that was added, so
-/// the mean velocity of a cell is that of all its samples together.
-#[derive(Debug, Clone, PartialEq)]
-pub struct Profile {
-    /// Molecules for each unit of volume, for each model particle of a
-    /// cell.
-    scale: f64,
-    samples: u64,
-    sums: Vec<Sums>,
-}
-
-impl Profile {
-    /// The number of cells.
-    pub fn cells(&self) -> usize {
-        self.sums.len()
-    }
-
-    /// The number of times that the particles were added.
-    pub fn samples(&self) -> u64 {
-        self.samples
-    }
-
-    /// Adds another profile of the same domain to this one.
-    ///
-    /// # Panics
-    ///
-    /// If the two are not of the same domain.
-    pub fn add(&mut self, other: &Profile) {
-        assert!(
-            self.sums.len() == other.sums.len() && self.scale == other.scale,
-            "the profiles are of different domains"
-        );
-        self.samples += other.samples;
-        for (sums, more) in self.sums.iter_mut().zip(&other.sums) {
-            sums.particles += more.particles;
-            sums.third += more.third;
-            for axis in 0..3 {
-                sums.first[axis] += more.first[axis];
-                sums.with_x[axis] += more.with_x[axis];
-            }
-            sums.squares[0] += more.squares[0];
-            sums.squares[1] += more.squares[1];
-        }
-    }
-
-    /// The model particles that the cell held, added up over the samples.
-    pub fn particles(&self, cell: usize) -> f64 {
-        self.sums[cell].particles
-    }
-
-    /// The number density of the cell.
-    pub fn number_density(&self, cell: usize) -> f64 {
-        self.scale * self.sums[cell].particles / self.samples as f64
-    }
-
-    /// The mean velocity of the gas in the cell.
-    pub fn velocity(&self, cell: usize) -> Vector {
-        let sums = &self.sums[cell];
-        sums.first.map(|sum| sum / sums.particles)
-    }
-
-    /// The temperature along each axis: the mean square of that component
-    /// of the velocity, relative to the gas of the cell.
-    pub fn temperatures(&self, cell: usize) -> Vector {
-        let sums = &self.sums[cell];
-        let mean = self.velocity(cell);
-        let squares = [sums.with_x[0], sums.squares[0], sums.squares[1]];
-        [0, 1, 2].map(|axis| squares[axis] / sums.particles - mean[axis] * mean[axis])
-    }
-
-    /// The temperature: the mean of the three.
-    pub fn temperature(&self, cell: usize) -> f64 {
-        let [x, y, z] = self.temperatures(cell);
-        (x + y + z) / 3.0
-    }
-
-    /// The shear stress `P_xy = n ⟨c_x c_y⟩`: the momentum along y that the
-    /// molecules carry across a plane of the cell, towards larger x, in a
-    /// unit of time, relative to the gas of the cell.
-    pub fn shear_stress(&self, cell: usize) -> f64 {
-        let sums = &self.sums[cell];
-        let mean = self.velocity(cell);
-        self.number_density(cell) * (sums.with_x[1] / sums.particles - mean[0] * mean[1])
-    }
-
-    /// The heat flux along x, `q_x = n ⟨c_x c²⟩ / 2`, relative to the gas
-    /// of the cell.
-    pub fn heat_flux(&self, cell: usize) -> f64 {
-        let sums = &self.sums[cell];
-        let mean = self.velocity(cell);
-        let with_x = sums.with_x.map(|sum| sum / sums.particles);
-        let square = (sums.with_x[0] + sums.squares[0] + sums.squares[1]) / sums.particles;
-        // ⟨c_x c²⟩ with c = v - u, written out in the moments of v.
-        let third = sums.third / sums.particles - 2.0 * dot(mean, with_x) - mean[0] * square
-            + 2.0 * mean[0] * dot(mean, mean);
-        0.5 * self.number_density(cell) * third
-    }
 }

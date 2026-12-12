@@ -29,6 +29,17 @@
 //! `κ₁ = -(ω + 1) q / (d T^{ω+1} / dx)`. For Maxwell molecules the law of
 //! Fourier holds in this flow whatever the gradient.
 //!
+//! # The jump of the temperature at a wall
+//!
+//! The gas at a wall is not at the temperature of the wall: carried on
+//! to the wall, the straight line of the middle of the gap misses it by
+//! the gradient there times a length, the jump length, as the velocity of
+//! a sheared gas misses that of its wall by the slip length (Test 5). The
+//! length goes as the mean free path of the gas at the wall, which is
+//! `T^{ω+1/2} / p` of that of a gas of unit temperature and number density,
+//! with `p = nT` the pressure. It is given for that gas, the mean of the
+//! two walls, and the cylinders of Test 9 take it from here.
+//!
 //! # What a method is to give
 //!
 //! [`coefficient_by_the_step`], with the time step in relaxation times of
@@ -90,6 +101,36 @@ pub fn settings() -> Flow {
         beam_speed: 4.0,
         wave_runs: 0,
         wave_length: 100.0,
+        radii: [1.0, 2.0],
+        wall_speeds: vec![1.0],
+        height: 1.0,
+        layers: 1,
+    }
+}
+
+/// The jump length of Maxwell molecules at a wall that sends every
+/// molecule back with its own temperature, for a gas of unit temperature
+/// and number density: 5.41 (3.39 mean free paths), from the temperature
+/// of the run at a very short step, 5.49 at the hot wall and 5.34 at the
+/// cold one.
+pub const JUMP_OF_MAXWELL_MOLECULES: f64 = 5.41;
+
+/// The same for hard spheres: 3.36 (2.11 mean free paths), 3.49 at the
+/// hot wall and 3.23 at the cold one. The linearised Boltzmann equation
+/// has 2.4001 √π/2 mean free paths, which is 3.394 (Sone, Ohwada and
+/// Aoki 1989).
+pub const JUMP_OF_HARD_SPHERES: f64 = 3.36;
+
+/// The same for the variable hard spheres of Tests 9 and 11: 4.37 ± 0.07
+/// in 20 runs (2.74 mean free paths).
+pub const JUMP_OF_VARIABLE_HARD_SPHERES: f64 = 4.37;
+
+/// The jump length of a gas.
+pub fn jump_of(gas: Gas) -> f64 {
+    match gas {
+        Gas::MaxwellMolecules => JUMP_OF_MAXWELL_MOLECULES,
+        Gas::HardSpheres => JUMP_OF_HARD_SPHERES,
+        Gas::VariableHardSpheres => JUMP_OF_VARIABLE_HARD_SPHERES,
     }
 }
 
@@ -98,6 +139,8 @@ struct Heated {
     /// The heat conduction at unit temperature.
     conduction: f64,
     heat_flux: f64,
+    /// The jump length of a gas of unit temperature and number density.
+    jump: f64,
     temperature: Vec<f64>,
     number_density: Vec<f64>,
     tally: Tally,
@@ -163,14 +206,32 @@ fn heated(flow: &Flow, method: Method, zeta: f64, seed: u64) -> Result<Heated, S
     let middle = flow.cells / 4..flow.cells - flow.cells / 4;
     let places: Vec<f64> = middle.clone().map(|cell| planes.middle_of(cell)).collect();
     let raised: Vec<f64> = middle
+        .clone()
         .map(|cell| pow(temperature[cell], exponent + 1.0))
         .collect();
+    let number_density: Vec<f64> = (0..flow.cells)
+        .map(|cell| profile.number_density(cell))
+        .collect();
+    let slope = slope(&places, &raised);
+
+    // The line of the middle of the gap, carried on to each wall.
+    let mean = |of: &[f64]| of.iter().sum::<f64>() / of.len() as f64;
+    let pressure = middle
+        .clone()
+        .map(|cell| number_density[cell] * temperature[cell])
+        .sum::<f64>()
+        / middle.len() as f64;
+    let at_zero = mean(&raised) - slope * mean(&places);
+    let jump_at = |wall: f64, place: f64, into_the_gas: f64| {
+        let of_the_gas = pow(at_zero + slope * place, 1.0 / (exponent + 1.0));
+        let gradient = into_the_gas * slope / ((exponent + 1.0) * pow(of_the_gas, exponent));
+        (of_the_gas - wall) * pressure / (pow(of_the_gas, exponent + 0.5) * gradient)
+    };
     Ok(Heated {
-        conduction: -(exponent + 1.0) * heat_flux / slope(&places, &raised),
+        conduction: -(exponent + 1.0) * heat_flux / slope,
         heat_flux,
-        number_density: (0..flow.cells)
-            .map(|cell| profile.number_density(cell))
-            .collect(),
+        jump: 0.5 * (jump_at(low, 0.0, 1.0) + jump_at(high, flow.length, -1.0)),
+        number_density,
         temperature,
         tally: planes.tally().clone(),
     })
@@ -392,6 +453,18 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
             100.0 * 32.0 / (225.0 * PI) * (width / MEAN_FREE_PATH) * (width / MEAN_FREE_PATH),
         ),
     ];
+    notes.push(format!(
+        "Carried on to the walls, the line of the middle of the gap misses their temperatures by \
+         its gradient there times a jump length of {:.2}, for a gas of unit temperature and \
+         number density ({:.2} mean free paths): the mean of the two walls, in the run {}.",
+        mean_of(&|run| run.jump),
+        mean_of(&|run| run.jump) / MEAN_FREE_PATH,
+        if cases.iter().any(|case| case.at_a_very_short_step) {
+            "at a very short step"
+        } else {
+            "that is shown"
+        },
+    ));
     notes.extend(notes_on_what_is_left_out(&flow.left_out(), &left_out));
 
     let mut result = TestResult {
@@ -433,6 +506,15 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
                 step_of_unit_fraction,
             ),
             ("heat_flux".to_string(), mean_of(&|run| run.heat_flux)),
+            ("jump".to_string(), mean_of(&|run| run.jump)),
+            ("error_of_the_jump".to_string(), {
+                let mean = mean_of(&|run| run.jump);
+                let squares: f64 = shown
+                    .iter()
+                    .map(|run| (run.jump - mean) * (run.jump - mean))
+                    .sum();
+                (squares / (shown.len() * (shown.len() - 1).max(1)) as f64).sqrt()
+            }),
             (
                 "strang".to_string(),
                 f64::from(flow.turns[0] == Turns::Strang),

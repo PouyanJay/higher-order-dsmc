@@ -14,7 +14,7 @@ const LARGEST_SEED: u64 = 1 << 53;
 
 /// A request for a test. Only the number of the test is needed: whatever
 /// else is left out is what the test itself gives, in [`Settings`] for a
-/// test of one cell and in [`Flow`] for a test of a gas between two planes.
+/// test of one cell and in [`Flow`] for a test of a flow.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Request {
@@ -70,6 +70,20 @@ pub struct Request {
     pub wave_runs: Option<usize>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub wave_length: Option<f64>,
+    /// The radii of the inner and the outer cylinder. This and what
+    /// follows are of the tests of a gas between two cylinders, where
+    /// `cells` are the shells between them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub radii: Option<[f64; 2]>,
+    /// The speeds of the surface of the inner cylinder: one flow for each.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wall_speeds: Option<Vec<f64>>,
+    /// The height of the gas along the axis of the cylinders, and the
+    /// layers that it is cut into.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layers: Option<usize>,
 }
 
 /// What a test runs with: a request, with everything left out filled in.
@@ -209,12 +223,12 @@ fn cases(methods: &[Method], collision_fractions: &[f64]) -> Vec<(Method, f64)> 
     cases
 }
 
-/// What a test of a gas between two planes runs with: a request, with
-/// everything left out filled in. A number that a test does not use is
-/// there all the same, and changes nothing.
+/// What a test of a flow runs with: a request, with everything left out
+/// filled in. A number that a test does not use is there all the same,
+/// and changes nothing.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Flow {
-    /// All the particles between the planes.
+    /// All the particles of the flow.
     pub particles: usize,
     pub runs: usize,
     pub seed: u64,
@@ -235,6 +249,12 @@ pub struct Flow {
     pub beam_speed: f64,
     pub wave_runs: usize,
     pub wave_length: f64,
+    /// The radii of the inner and the outer cylinder.
+    pub radii: [f64; 2],
+    /// The speeds of the surface of the inner cylinder.
+    pub wall_speeds: Vec<f64>,
+    pub height: f64,
+    pub layers: usize,
 }
 
 impl Request {
@@ -263,6 +283,10 @@ impl Request {
             beam_speed: self.beam_speed.unwrap_or(given.beam_speed),
             wave_runs: self.wave_runs.unwrap_or(given.wave_runs),
             wave_length: self.wave_length.unwrap_or(given.wave_length),
+            radii: self.radii.unwrap_or(given.radii),
+            wall_speeds: self.wall_speeds.clone().unwrap_or(given.wall_speeds),
+            height: self.height.unwrap_or(given.height),
+            layers: self.layers.unwrap_or(given.layers),
         };
 
         let within = |name: &str, value: f64, least: f64, most: f64| -> Result<(), String> {
@@ -327,6 +351,31 @@ impl Request {
         within("the short step", flow.short_step, 0.0, 1.0)?;
         within("the share of the beam", flow.beam_share, 1e-6, 0.9)?;
         within("the speed of the beam", flow.beam_speed, 0.1, 20.0)?;
+        within("the radius of the outer cylinder", flow.radii[1], 1e-3, 1e5)?;
+        within("the radius of the inner cylinder", flow.radii[0], 0.0, 1e5)?;
+        if flow.radii[0] >= flow.radii[1] {
+            return Err("the outer cylinder must be outside the inner one".to_string());
+        }
+        within("the height", flow.height, 1e-3, 1e5)?;
+        if !(1..=100_000).contains(&flow.layers)
+            || flow.layers.saturating_mul(flow.cells) > flow.particles
+        {
+            return Err(
+                "the layers must be between 1 and 100 000, and the cells of all of them no more \
+                 than the particles"
+                    .to_string(),
+            );
+        }
+        if flow.wall_speeds.is_empty() {
+            return Err("a test needs a speed of the inner cylinder".to_string());
+        }
+        for &speed in &flow.wall_speeds {
+            within("a speed of the inner cylinder", speed, 0.0, 5.0)?;
+        }
+        let speeds: BTreeSet<u64> = flow.wall_speeds.iter().map(|u| u.to_bits()).collect();
+        if speeds.len() != flow.wall_speeds.len() {
+            return Err("a speed of the inner cylinder is given twice".to_string());
+        }
         Ok(flow)
     }
 }
@@ -355,6 +404,10 @@ impl Flow {
             short_step: Some(self.short_step),
             wave_runs: Some(self.wave_runs),
             wave_length: Some(self.wave_length),
+            radii: Some(self.radii),
+            wall_speeds: Some(self.wall_speeds.clone()),
+            height: Some(self.height),
+            layers: Some(self.layers),
         }
     }
 
@@ -385,7 +438,7 @@ impl Flow {
 
     /// The particles of a cell, on average.
     pub fn particles_of_a_cell(&self) -> f64 {
-        self.particles as f64 / self.cells as f64
+        self.particles as f64 / (self.cells * self.layers) as f64
     }
 }
 

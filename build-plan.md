@@ -1,6 +1,6 @@
 # Build plan
 
-This file says what this repository is to hold, in enough detail to build it without any other context. Section 10 marks what is built so far.
+This file says what this repository is to hold, in enough detail to build it without any other context. Section 10 marks what is built so far, and has the steps that come after the article's fifteen tests.
 
 ## 1. Purpose
 
@@ -93,7 +93,7 @@ All of them use the same acceptance test, $\alpha<\sigma_T c_r/(\sigma_T c_r)_{m
 |---|---|---|
 | Maxwell molecules, isotropic scattering | Tests 1, 3 to 6, 8, 10, 14, 15 | The collision rate does not depend on the relative speed: $\mu$ is exact and no pair is turned down. A collision keeps the velocity of the centre of mass and turns the relative velocity to a direction uniform on the sphere. |
 | Hard spheres | Tests 2, 5, 6 | Rate proportional to the relative speed: needs the bound and dummy collisions. |
-| Variable hard spheres | Tests 9, 11 | The model of the paper: $\sigma_T=\sigma_{ref}\,(c_{ref}/c_r)^{2\omega-1}$, with $\omega$ the exponent of the temperature in the viscosity, between 1/2 (hard spheres) and 1 (Maxwell molecules). Setting $\sigma_{ref}$ and $c_{ref}$ from a diameter at a reference temperature is left for Tests 9 and 11, where the viscosity checks it. |
+| Variable hard spheres | Tests 9, 11 | The model of the paper: $\sigma_T=\sigma_{ref}\,(c_{ref}/c_r)^{2\omega-1}$, with $\omega$ the exponent of the temperature in the viscosity, between 1/2 (hard spheres) and 1 (Maxwell molecules). In the tests $\omega=0.77$, that of air, and $\sigma_{ref}c_{ref}^{2\omega-1}$ is set so that a molecule has one collision in a unit of time, as with the other two gases (Section 7, Tests 9 and 11 as built). |
 | Argon and helium, a mixture | Tests 7, 12, 13 | Needs H-DSMC for more than one gas, each pair of gases with its own bound of the collision rate. **This version of the method is not derived yet** (see Section 11). |
 
 ## 6. Domains, boundaries and splitting
@@ -122,6 +122,17 @@ In the solver, `crates/hdsmc/src/planes.rs`. A particle has a place along $x$ an
 - **The number density of a cell** is set by one of three rules, of which the tests use the second (Section 11, item 3).
 - **A cell whose collision fraction is above the longest step of its method stops the run**, and is named: the cell, its particles and its collision fraction. Empty cells and cells of one particle are stepped over.
 
+### The gas between two cylinders, as built
+
+In the solver, `crates/hdsmc/src/cylinders.rs`. One domain serves both rows of the table: the gap is cut into shells along the radius and into layers along the axis, and a cell is a ring. With one layer and periodic ends it is the radial domain. A particle has a radius, a height and the three components of its velocity, along the radius, around the axis and along the axis. An inner radius of zero is a cylinder filled to its axis, for Test 12.
+
+- **Free flight is exact.** A particle flies in a straight line, which in these coordinates is a curve: its new radius and its new velocity along the radius and around the axis follow from the old ones in closed form, and its angular momentum about the axis is kept. The time at which it meets a cylinder is the root of a quadratic.
+- **A cylinder** is a mirror, or it sends every molecule back with its own temperature and the speed of its surface (a diffuse wall, at rest or turning). **The ends** are periodic or two mirrors.
+- **The shells** are of equal width or of equal volume.
+- **What a cylinder was given** (molecules, and the angular momentum, the momentum along the axis and the energy that came less what left) is counted at the wall, layer by layer, and **what crossed each surface between two shells** during the flight. In a steady flow the torque is read from the surfaces, as the stress of the gas between two planes is read from its faces.
+- **What the two domains share** is in `crates/hdsmc/src/domain.rs`: the collisions of the cells with the memory of each, the three rules for the number density of a cell, the cell that is refused, and the moments of the cells. The gas between two planes was moved onto it and behaves as before.
+- **A shell that is thick takes angular momentum from the gas.** Two particles of one cell collide as if they were at one place. If they are at different radii, the collision keeps their momentum and not their angular momentum. Measured in a gas that turns with both cylinders as one body, in 6 shells 0.9 mean free paths thick: the outer cylinder is given $-0.0012\pm0.0001$ of its radius in angular momentum for each molecule that hits it, where 30 thin shells give none. It goes as the square of the thickness, and is the same for every method.
+
 ## 7. The tests
 
 The tests form a chain: measure, predict, confirm. Parts 3.1 to 3.3 measure the error of a step and the coefficients it gives the gas; parts 3.4 and 3.5 predict flows from those coefficients and check the predictions; part 3.6 sets the bounds.
@@ -143,6 +154,15 @@ The tests form a chain: measure, predict, confirm. Parts 3.1 to 3.3 measure the 
 | 13 | 3.5 | Two gases left to mix | Ar and He | Planes | Mixing front in time | Equation of diffusion with the coefficient of Test 7 |
 | 14 | 3.6 | Longer and longer steps | Maxwell | 0D | Error and collisions made, against the step | The exact relaxation |
 | 15 | 3.6 | The same collisions, side by side | Maxwell | 0D | Time of a step against the number of processors | Bird's method on the same machine |
+
+**Beyond the article.** Four more tests come after the fifteen (Section 10, steps 9 to 11, which say why). They are not in the article and have no cards: each is written out in this plan before it is built.
+
+| # | Step | Test | Gas | Domain | Measured | Against |
+|---|---|---|---|---|---|---|
+| 16 | 9 | The exact weights in a flow | Maxwell, VHS | Planes, radial, axisymmetric | What Tests 5, 9 and 11 measure, with the exact weights as a fifth line, at $\zeta$ = 0.1, 0.3 and 0.5 and at steps of one and two mean collision times | Bird's scheme at the same step; the viscosity of the step |
+| 17 | 9 | The time relaxed Monte Carlo method beside H-DSMC | Maxwell | 0D, planes | The error of the relaxation of Test 3 and of the viscosity of Test 5, and the collisions made, against the step, from a tenth of a mean collision time to five | The BKW solution, exact; Chapman-Enskog |
+| 18 | 10 | The order, proved and shown | Maxwell, hard spheres | 0D | The error of one step and the error at a fixed time, against the step, for the orders 1 to 5 | The bound of the proof: slopes of $m+1$ and of $m$ |
+| 19 | 11 | A plasma coming to rest | Charged particles | 0D | The decay of a difference between the temperatures along and across an axis, and between those of electrons and ions | The known rates of relaxation; the schemes of Takizuka and Abe and of Nanbu |
 
 The article's card for each test has its full description and a schematic. Numbers that the cards give and the code needs:
 
@@ -334,6 +354,107 @@ All 88 points are on what the step of their method is to give: 0.95 of their err
 - **The two splittings cannot be told apart**, at any step: over the 18 pairs of the two tables they differ by 0.9 of the errors of their difference on average and 1.7 at the worst, with errors of 0.3%. In this flow Strang's splitting is the other shifted by half a flight, which at $\zeta=0.5$ is 0.15% of the momentum.
 - The velocity at each height and at each of the three times is on what the method is to give: over the 3780 points of the two gases, 1.0 of the errors of the two runs on average, and 3.5 at the worst.
 
+### Tests 9 and 11, as built
+
+These are the tests of the gas between two cylinders, in `crates/tests`. They are run ahead of time: Test 9 takes an hour on a laptop of ten processors and Test 11 five.
+
+**The gas** is variable hard spheres with $\omega=0.77$, that of air (Bird 1994), which was the gas of Kuhlthau's experiment. The units are those of the other tests: a molecule has one collision in a unit of time and the mean free path is 1.596. Its coefficients at unit temperature, by the theory of Chapman and Enskog:
+
+$$\mu_1=\frac{15}{8}\sqrt\pi\;\frac{4^{\,\omega-1/2}}{\Gamma(9/2-\omega)}\Big/\sigma_{ref}c_{ref}^{2\omega-1}=1.5880,\qquad \kappa_1=\tfrac{15}{4}\mu_1$$
+
+to the first approximation, which is that of hard spheres at $\omega=1/2$ and of Maxwell molecules at 1. The second approximation is known in closed form for such molecules (Chapman and Cowling, Section 10.31): with $s=2\omega-1$ it raises the viscosity by $3(1-s)^2/(202-6s)$ and the heat conduction by $(1-s)^2/(44-2s)$. For hard spheres the whole series gives a little more than its second term, and the same share more is taken here: factors of 1.0034 and 1.0055, so $\mu=1.5935\,T^{0.77}$, $\kappa=5.988\,T^{0.77}$ and a Prandtl number of 0.6653. Measured at a very short step as in Tests 5 and 6: the viscosity is $0.9987\pm0.0012$ of that and the heat conduction $1.001\pm0.004$. The bound of the collision rate is set at 8 thermal speeds of the hottest gas, as for hard spheres, and a step of the collision fraction $\zeta$ is $0.55\,\zeta$ mean collision times long in a gas at unit temperature.
+
+**The cylinders** are Kuhlthau's, with the wider gap: radii of 5.08 and 6.35 cm, a radius ratio of 0.8. With air at 13.3 Pa, taken at 293 K (the temperature is not in the article), the mean free path is 0.40 mm, and in the units of the tests the radii are 204.0 and 255.0: the gap is 32 mean free paths. A thermal speed is 290 m/s, so 400 to 1400 turns a second are 0.44 to 1.54 thermal speeds at the surface of the inner cylinder. The narrower gap, 15.6 mean free paths, is asked for by its radii.
+
+| Test | The gas | Runs | What is run |
+|---|---|---|---|
+| 9 | 100 000 particles in 200 shells (0.16 mean free paths wide), one layer, periodic ends. The inner cylinder at 0.4403, 0.8805, 1.2107 and 1.5409 thermal speeds (400, 800, 1100 and 1400 turns a second) | 8 | Each method at each step, for 1600 mean collision times after 400 to settle; Bird's scheme at $\zeta=0.05$ as the very short step |
+| 11 | The same cylinders in a gas twice as dense: radii 407.9 and 509.9, a gap 64 mean free paths wide, between mirrors one gap apart. 600 000 particles in 120 shells and 120 layers. The inner cylinder at 1.5, 1.9, 2.1 and 2.3 thermal speeds | 2 | Each method at $\zeta=0.3$, for 20 000 mean collision times from the flow without vortices; Bird's scheme at $\zeta=0.1$ |
+
+- **Two more things were measured for the walls**, as the slip was for Test 10. The slip length of the variable hard spheres, from Test 5 at a very short step: $2.22\pm0.02$ (1.39 mean free paths). And the jump of the temperature at a wall, which Test 6 now gives: carried on to a wall, the line of the temperature in the middle of the gap misses the temperature of the wall by its gradient times a jump length. For a gas of unit temperature and number density it is 5.41 for Maxwell molecules, 3.36 for hard spheres (2.11 mean free paths, where the linearised Boltzmann equation has 2.13) and $4.37\pm0.07$ for the variable hard spheres. Both lengths go as the mean free path of the gas at the wall, $T^{\omega+1/2}/p$.
+- **Test 9, what the viscosity predicts.** A slow flow of a gas that slips by the length $\ell$ at both walls has the torque $G_0/(1+2\ell K)$ on a unit of height, with $G_0=4\pi\mu UR_1R_2^2/(R_2^2-R_1^2)$ that of a gas that sticks and $K=(R_1^3+R_2^3)/(R_1R_2(R_2^2-R_1^2))$: 0.916 of $G_0$ here. But the flow is not slow. At 1400 turns a second the shear heats the gas by 11%, which makes it 8% more viscous, and the gas is thrown outwards, 7% thinner at the inner cylinder and 9% denser at the outer one. So the prediction is the steady flow of a gas with the viscosity of Test 5 and the heat conduction of Test 6, both rising as $T^\omega$, that slips and whose temperature jumps at the walls. With $\omega_g=u/r$, $g$ the torque over $2\pi$ and $C$ the energy that crosses a surface over $2\pi$, both the same at every radius,
+
+$$\frac{d\omega_g}{dr}=-\frac{g}{\mu(T)\,r^3},\qquad\frac{dT}{dr}=\frac{g\,\omega_g-C}{\kappa(T)\,r},\qquad\frac{dp}{dr}=n\,\omega_g^2\,r,$$
+
+  integrated from one cylinder to the other, with $g$, $C$ and the pressure at the inner cylinder found by Newton's method from the slip, the jump and the amount of gas. Checked against the closed forms that there are: the torque and the temperature of a gas with even coefficients that sticks, and the slow flow with slip. It gives 0.9206, 0.9337, 0.9492 and 0.9695 of $G_0$ at the four speeds.
+- **Test 9, what a method is to give.** The same flow with the viscosity and the heat conduction of the step of the method ($x/2\cdot(1+r)/(1-r)$, Tests 5 and 6 as built), and a slip and a jump longer or shorter by as much. As in Test 10 it is set from the run at a very short step at the same speed, times what the prediction changes by from the coefficients of that run to those of the method.
+- **The torque is counted at the surfaces between the shells**, over the whole run: the angular momentum that crosses, the same at every surface of a steady flow. Every run starts from the gas that the equations give, as dense, as fast and as hot in each shell.
+- **Shells must be thin.** Shells half a mean free path wide pass 2% more torque than the prediction, and shells a quarter wide agree with it to half a percent. The test has shells 0.16 mean free paths wide.
+- **Test 11, the gas.** The article's card has the cylinders of Test 9 with the inner one turning faster. In the gas of the experiment that gives no vortices at any speed: turned faster the gas is heated and becomes more viscous, and its Reynolds number (below) does not get above 90 where vortices need 95. Run at 3, 4 and 5 thermal speeds, with 150 000 particles for 6000 mean collision times, it has none, and its torque is within 1% of that of the flow without vortices. So the test has the same cylinders in a gas twice as dense, 26.6 Pa. In the units of the tests that is cylinders twice as large. See Section 11, item 10.
+- **Test 11, the ends** are mirrors, one gap apart: one vortex has room. In long cylinders the vortices that form first are 1.003 gaps high. Kuhlthau's cylinders are three gaps long.
+- **Test 11, what is measured.** The velocity along the radius of a ring of $n$ vortices goes as $\cos(n\pi z/H)$ along the axis. The strength of the vortices is $a_n=(2/\text{cells})\sum v_r\sin(\pi x)\cos(n\pi z/H)$ over the cells, with $x$ from 0 to 1 across the gap, taken from the mean velocity of the cells in each of 80 stretches of the run. The scatter of $N$ particles gives it $2/\sqrt N$ at the most, and a run has vortices if it ends with five times that. The strength in the end and the torque are of the last quarter of the run. The growth rate is the slope of the logarithm of the strength from a tenth to a half of its value in the end. The critical speed is where the straight line through the squares of the strengths, of the speeds that have vortices, comes down to nothing. Vortices grow out of the scatter of the particles, and when they begin to is left to chance: a run whose vortices are more than 1.1 times as strong in the second half of its last quarter as in the first half was not long enough, the result says so, and its speed is left out of the critical speed.
+- **Test 11, what the viscosity predicts.** In a liquid between cylinders of the radius ratio 0.8, vortices form when the Reynolds number $Ud/\nu$ is above 94.73 (the linear theory, computed again here by finite differences: 94.734, with vortices 1.003 gaps high; and 68.19 and 131.61 for the ratios 0.5 and 0.9, the values of the tables). For the gas the Reynolds number is taken with the speed of the gas at the inner cylinder, the mean number density and the viscosity at the mean temperature, all from the flow without vortices of Test 9. That is an estimate: the critical speed it gives, 1.628, is not exact as the predictions of the other tests are. What a method is to give is set from the run at a very short step: the speed at which the gas of the method has the Reynolds number that the gas of that run has at its own critical speed.
+- **Test 11, the number density of a cell** is its mean over its last 200 steps, for every method, where the other tests have $N-1$ (Section 11, item 3). A cell has 42 particles on average, and with $N-1$ some cell at some step of a long run is above the longest step of the second and third order.
+
+### What the runs of step 6 show
+
+The files are in `results`, made by `results/make.sh`. Every number is a mean of the runs with the error of that mean.
+
+**Test 9, the torque between two cylinders** (8 runs): the torque on the outer cylinder over $G_0$, that of a slow flow of a gas that sticks to the walls. Under each measured number, what the method is to give.
+
+| Method | $\zeta$ | 400 turns a second | 800 turns a second | 1100 turns a second | 1400 turns a second |
+|---|---|---|---|---|---|
+| Bird's scheme | 0.1 | 0.9210 ± 0.0044<br>0.9199 | 0.9322 ± 0.0018<br>0.9349 | 0.9472 ± 0.0007<br>0.9475 | 0.9666 ± 0.0011<br>0.9669 |
+| Bird's scheme | 0.3 | 0.9166 ± 0.0031<br>0.9205 | 0.9310 ± 0.0013<br>0.9356 | 0.9480 ± 0.0012<br>0.9481 | 0.9677 ± 0.0011<br>0.9675 |
+| Bird's scheme | 0.5 | 0.9227 ± 0.0042<br>0.9218 | 0.9352 ± 0.0016<br>0.9368 | 0.9487 ± 0.0016<br>0.9493 | 0.9714 ± 0.0011<br>0.9688 |
+| Nanbu's scheme | 0.1 | 0.9104 ± 0.0019<br>0.9057 | 0.9184 ± 0.0017<br>0.9206 | 0.9340 ± 0.0011<br>0.9330 | 0.9530 ± 0.0006<br>0.9522 |
+| Nanbu's scheme | 0.3 | 0.8774 ± 0.0029<br>0.8774 | 0.8909 ± 0.0015<br>0.8919 | 0.9037 ± 0.0013<br>0.9041 | 0.9245 ± 0.0013<br>0.9230 |
+| Nanbu's scheme | 0.5 | 0.8504 ± 0.0028<br>0.8489 | 0.8624 ± 0.0008<br>0.8631 | 0.8748 ± 0.0012<br>0.8751 | 0.8962 ± 0.0011<br>0.8935 |
+| Second order | 0.1 | 0.9164 ± 0.0037<br>0.9201 | 0.9337 ± 0.0016<br>0.9351 | 0.9480 ± 0.0014<br>0.9476 | 0.9687 ± 0.0013<br>0.9671 |
+| Second order | 0.3 | 0.9198 ± 0.0048<br>0.9220 | 0.9333 ± 0.0017<br>0.9371 | 0.9517 ± 0.0016<br>0.9496 | 0.9723 ± 0.0006<br>0.9691 |
+| Second order | 0.5 | 0.9278 ± 0.0027<br>0.9262 | 0.9369 ± 0.0025<br>0.9413 | 0.9543 ± 0.0019<br>0.9538 | 0.9748 ± 0.0008<br>0.9733 |
+| Third order | 0.1 | 0.9183 ± 0.0032<br>0.9199 | 0.9336 ± 0.0014<br>0.9349 | 0.9474 ± 0.0010<br>0.9475 | 0.9692 ± 0.0011<br>0.9669 |
+| Third order | 0.3 | 0.9248 ± 0.0021<br>0.9205 | 0.9340 ± 0.0021<br>0.9355 | 0.9483 ± 0.0007<br>0.9480 | 0.9690 ± 0.0012<br>0.9675 |
+| Bird's scheme, the very short step | 0.05 | 0.9198 ± 0.0030<br>0.9206 | 0.9349 ± 0.0022<br>0.9337 | 0.9474 ± 0.0016<br>0.9492 | 0.9669 ± 0.0012<br>0.9695 |
+| What the viscosity predicts | | 0.9206 | 0.9337 | 0.9492 | 0.9695 |
+
+
+- **The run at a very short step has the torque that the viscosity predicts**, at all four speeds: it is off by $-0.08$, $+0.13$, $-0.19$ and $-0.27\%$, and by 2.2 of its own errors at the worst. The prediction has nothing fitted to this flow: the viscosity and the heat conduction are those of the theory, which Tests 5 and 6 confirmed, and the slip and the jump were measured between two planes. The heating matters: at 1400 turns a second the torque is 5.5% above that of a slow flow that slips, 0.9162 of $G_0$. The gas is then heated to 1.114 of the temperature of its walls and is 1.098 of its mean number density at the outer cylinder.
+- **Every method at every step gives what its viscosity says.** Of the 44 points of the methods, each set against the run at a very short step, the measured torque is off by 0.86 of its errors on average (the root of the mean square) and by 2.3 at the worst.
+- **In the mean of the four speeds**, against the run at a very short step, each to about 0.1%:
+
+  | Torque at $\zeta$ = | 0.1 | 0.3 | 0.5 |
+  |---|---|---|---|
+  | Bird's scheme | −0.05% (is to give +0.01%) | −0.15% (+0.07%) | +0.24% (+0.21%) |
+  | Nanbu's scheme | −1.41% (−1.52%) | −4.58% (−4.58%) | −7.57% (−7.65%) |
+  | Second order | −0.06% (+0.02%) | +0.21% (+0.24%) | +0.66% (+0.68%) |
+  | Third order | −0.02% (+0.01%) | +0.19% (+0.07%) | not run |
+
+  So what Test 5 measured between two planes predicts a flow between two cylinders, method by method. At $\zeta=0.5$ Nanbu's scheme passes 7.6% too little torque and the second order 0.7% too much, 11 times nearer. As in Test 5, the second order is not nearer than Bird's scheme.
+- **No collision step of any run counted anything**: the cells, of 500 particles, are large enough for both orders.
+- **Kuhlthau's measurements are not in the result** (Section 11, item 4).
+
+**Test 6, made again** with the jump of the temperature at its walls: every number of step 5 is as it was, to the last digit, and the run at a very short step has a jump length of 5.42 ± 0.07 for Maxwell molecules and of 3.37 ± 0.11 for hard spheres (3.39 and 2.11 mean free paths). The same test with the variable hard spheres of Tests 9 and 11, in 20 runs, gives 4.37 ± 0.07, and Test 5 gives them a slip length of 2.22 ± 0.02 in 24 runs: the two lengths that the predictions of Tests 9 and 11 are made with.
+
+**Test 11, vortices between two cylinders** (2 runs): at each speed of the inner cylinder, the strength of the vortices in the end over that speed, and under it the torque on the outer cylinder over that of the flow without vortices. A strength in brackets is no more than the scatter of the particles gives: no vortices.
+
+| Method | $\zeta$ | 1.5 | 1.9 | 2.1 | 2.3 | Critical speed | Is to give |
+|---|---|---|---|---|---|---|---|
+| Bird's scheme | 0.3 | (0.0011 ± 0.0004)<br>1.012 ± 0.001 | 0.0270 ± 0.0002<br>1.272 ± 0.002 | 0.0314 ± 0.0001<br>1.378 ± 0.002 | 0.0342 ± 0.0001<br>1.463 ± 0.003 | 1.609 ± 0.003 | 1.621 |
+| Nanbu's scheme | 0.3 | (0.0033 ± 0.0010)<br>0.977 ± 0.003 | 0.0299 ± 0.0001<br>1.286 ± 0.000 | 0.0336 ± 0.0001<br>1.380 ± 0.002 | 0.0363 ± 0.0001<br>1.466 ± 0.002 | 1.558 ± 0.002 | 1.527 |
+| Second order | 0.3 | (0.0007 ± 0.0002)<br>1.021 ± 0.001 | 0.0264 ± 0.0001<br>1.271 ± 0.003 | 0.0306 ± 0.0000<br>1.371 ± 0.002 | 0.0337 ± 0.0000<br>1.460 ± 0.000 | 1.618 ± 0.005 | 1.624 |
+| Third order | 0.3 | (0.0011 ± 0.0002)<br>1.019 ± 0.000 | 0.0264 ± 0.0003<br>1.268 ± 0.006 | 0.0311 ± 0.0002<br>1.378 ± 0.004 | 0.0340 ± 0.0000<br>1.464 ± 0.002 | 1.624 ± 0.010 | 1.621 |
+| Bird's scheme, the very short step | 0.1 | (0.0014 ± 0.0006)<br>1.014 ± 0.003 | 0.0267 ± 0.0002<br>1.268 ± 0.001 | 0.0315 ± 0.0001<br>1.380 ± 0.002 | 0.0343 ± 0.0000<br>1.464 ± 0.002 | 1.620 ± 0.004 |  |
+
+The growth rate of the vortices, in a thousand mean collision times: how many times they grow by the factor $e$.
+
+| Method | $\zeta$ | 1.5 | 1.9 | 2.1 | 2.3 |
+|---|---|---|---|---|---|
+| Bird's scheme | 0.3 | none | 0.71 ± 0.06 | 1.05 ± 0.06 | 1.40 ± 0.03 |
+| Nanbu's scheme | 0.3 | none | 0.85 ± 0.00 | 1.20 ± 0.03 | 1.61 ± 0.04 |
+| Second order | 0.3 | none | 0.66 ± 0.07 | 1.07 ± 0.05 | 1.46 ± 0.03 |
+| Third order | 0.3 | none | 0.63 ± 0.10 | 1.03 ± 0.06 | 1.39 ± 0.00 |
+| Bird's scheme, the very short step | 0.1 | none | 0.64 ± 0.05 | 1.14 ± 0.04 | 1.22 ± 0.03 |
+
+
+- **The run at a very short step has vortices where the viscosity says.** No vortices at the speed 1.5, vortices at 1.9, 2.1 and 2.3, and a critical speed of 1.620 ± 0.004, against the estimate of 1.628 (Section 7). There is one ring of vortices between the mirrors, one gap high, as the linear theory has it.
+- **Bird's scheme and the second and third order at $\zeta=0.3$ have the vortices of the very short step.** Their critical speeds are 1.609, 1.618 and 1.624, within 0.7% of it and of what they are to give. Where there are vortices, their strengths are within 1.1% for Bird's scheme and the third order and within 2.6% for the second order, and their torques within 0.7%.
+- **Nanbu's scheme has them too soon and too strong.** Its critical speed is 1.558, 3.8% below that of the very short step, where its viscosity, 4.6% too small, says 5.7% below. Its vortices are 12, 7 and 6% too strong at the three speeds: as the square of the strength grows with the speed above the critical one, its own critical speed makes them 11, 6 and 5% stronger, and the one it is to give 15, 9 and 7%. Without vortices, at 1.5, it passes 3.6% less torque. With them its torque is that of the other methods to 0.1% at 2.1 and 2.3: stronger vortices carry what the smaller viscosity does not.
+- **The growth rate is the least sure of the four numbers.** It is read from the few stretches in which the vortices grow from a tenth to a half of their strength, and Bird's scheme at $\zeta=0.3$ is 8% below and 15% above the same scheme at the very short step. Nanbu's scheme is above the very short step at all three speeds, by 5 to 33%. The errors in the table, of two runs, are too small.
+- **When the vortices begin is left to chance.** At the speed 1.9, where they grow slowest, they were at nine tenths of their strength after 5 100 mean collision times in one case and after 11 600 in another. A first run of the test, of 12 000 mean collision times, ended with the vortices of the very short step at 1.9 still growing, which gave that run a critical speed of 1.80. So the test now says when a run was not long enough (Section 7), and runs for 20 000: in this result no run is marked.
+- **Without vortices the second and third order pass more torque than their viscosity says:** at the speed 1.5, 0.7% and 0.5% more than the very short step, where 0.2% and 0.1% are expected, and Bird's scheme is within 0.1%. Test 9 does not show it. A cell has 42 particles here and 500 there, and its number density is a mean over 200 steps here: which of the two it is has not been looked into.
+- **The cells are large enough.** In 96 thousand million collisions of each method the third order paired 11 particles with their kin, and no method counted anything else. Some 1 300 pairs of each method were faster than the bound of the collision rate.
+
 ### Rules of every comparison
 
 - **Equal work.** Every method makes $N\zeta/2$ collisions a step, so two methods at the same $\zeta$ have done the same work.
@@ -413,6 +534,17 @@ $$\frac{1}{\tau_b}=\frac{n\pi d^2}{\beta}\left[\frac{e^{-x^2}}{\sqrt\pi}+\left(x
 - **No cell falls in step** (Section 11, item 1). The cells of a gas are sorted by their number of particles, and the collisions they made set against those they were due: for the second and the third order, in cells of 20 and of 100 particles on average, every size of cell makes what it is due, within the scatter.
 - A cell that cannot take its step is named, and empty cells are stepped over.
 
+**The gas between two cylinders**
+
+- The cells are rings of the volumes that their radii give, in shells of equal width and of equal volume, and their volumes add up to that of the gap.
+- Free flight is a straight line: set against the same flight in Cartesian coordinates, with the angular momentum of each particle kept to rounding. It wraps at periodic ends and folds at mirrors.
+- Between two mirrors every particle keeps its energy and its angular momentum, and a particle that touches a mirror without speed towards it slides along it.
+- A step is handed the particles of each cell and the memory of that cell.
+- A gas at the temperature of its walls stays as it is, with shells of either kind.
+- A gas that turns with both cylinders as one body stays so, with collisions and without: no torque on either cylinder, in thin shells.
+- Without collisions, an inner cylinder that turns gives each molecule that hits it the angular momentum $R_1U$ and the energy $2T_1+U^2/2-2T_2$ of free molecules, and the same crosses every surface between the shells and reaches the outer cylinder.
+- Collisions between mirrors keep the energy, a gas in equilibrium is left so by the collisions of its cells, a cell that is refused is named, and a gas fills a cylinder to its axis evenly.
+
 **The tests of a flow**
 
 - Test 8, with 48 runs: every point of every curve is within 4.5 of its own errors of what the step of its method is to give. At $\zeta=0.5$, two mean free paths of the beam into the gas, Bird's scheme keeps the law, Nanbu's has lost more than half of the beam that should arrive, and the second order lets 13% too much through.
@@ -420,6 +552,11 @@ $$\frac{1}{\tau_b}=\frac{n\pi d^2}{\beta}\left[\frac{e^{-x^2}}{\sqrt\pi}+\left(x
 - Test 6: the gas of Nanbu's scheme at $\zeta=0.5$ conducts $1-\zeta/6$ as well as that of Bird's, and at $\zeta=0.6$ its Prandtl number is $0.85/0.9$ of 2/3.
 - Test 10: with both splittings the wall has given the gas the momentum of the closed form to 2%, the gas at the wall slips, and the gas far from it is at rest.
 - Test 10: the run at a very short step is a little below the closed form, and Nanbu's scheme at $\zeta=0.5$ is below that run by the 4 to 6.5% that its viscosity costs, within the scatter.
+- The variable hard spheres have one collision for each molecule in a unit of time, by an integral over the pairs, and are between the other two gases in every coefficient.
+- The flow between two cylinders that the equations give: for a gas with even coefficients that sticks, the torque of a slow flow at any speed and the temperature of the closed form, to nine digits; for a slow flow with slip, the closed form; and a fast flow is hotter than its walls, passes more torque, and leaves the work of the inner cylinder as heat at the two walls.
+- Test 9, in a narrow gap: the run at a very short step has the torque that the viscosity predicts to 3%, more than a slow flow, and Nanbu's scheme at $\zeta=0.5$ is below that run by the 5 to 8% that its viscosity costs, within the scatter. The velocity, the temperature and the number density across the gap are those of the equations.
+- Test 11: a gas too thin for vortices has none, its torque is that of the flow without them, and nothing is said of a growth rate or a critical speed. The gas of Kuhlthau at 13.3 Pa is too thin at any speed by the Reynolds number, and one twice as dense is not. A longer check, not run with the others: vortices form at 2.4 thermal speeds and not at 1.2.
+- The critical speed and the growth rate are read rightly from strengths that are made up.
 - The same request gives the same flow, whether its runs are made one at a time or ten at once, and another seed gives another.
 - The runner takes a request by its parts, writes the result to a file, warns of cells too few in particles for an order, and refuses what it cannot read.
 - A flow that cannot be run is refused with the reason. A method that has no room at a step is left out with a note, and so is one that a cell refused in the middle of a run.
@@ -466,13 +603,15 @@ $$\frac{1}{\tau_b}=\frac{n\pi d^2}{\beta}\left[\frac{e^{-x^2}}{\sqrt\pi}+\left(x
 
    A cell whose collision fraction is above the longest step of the order is refused with an error. The step is not cut short and not split.
 2. **The baselines**: Bird's scheme and Nanbu's, in a part of their own. They fill the same slot in the solver as the H-DSMC step (in: one cell, its particles, the gas model, the step and the random numbers; out: the cell after its collisions), so that a test names its collision step and nothing else changes. The core does not know the baselines. They depend on it and never the other way round, and the core builds and runs without them. They get what the comparisons need and no more. Built, in `crates/baselines`: the collision step is written there a second time, down to the collision of one pair, and takes from the core only the gas models, the random numbers and the slot.
-3. **Domains and boundaries** of Section 6, with both splittings. These belong to the core. Built: the gas between two planes (Section 6). The two domains between cylinders come with step 6.
+3. **Domains and boundaries** of Section 6, with both splittings. These belong to the core. Built: the gas between two planes and the gas between two cylinders (Section 6).
 4. **A browser build** of the core and the baselines, for the tests that the article runs live in the reader's browser: Tests 1 to 4, 8 and 14. These must run in about a second on a phone, with some $10^4$ to $10^5$ particles. Built for the tests of one cell, in three parts. `crates/tests` holds the tests: a request in, a result out, both as JSON, and the same on every platform. `crates/browser` is the kernel: it compiles the tests to WebAssembly (370 KB) and passes the two texts across the border with the page, and adds nothing. `web/` is the TypeScript: the types of a request and a result, a loader for the kernel, a worker that holds it, and a client that a page calls (`new Hdsmc({ kernel }).run({ test: 1 })`). With the sizes of Section 7 the five tests take 0.25 to 0.4 s each in Chromium on a laptop with an Apple processor; they have not been timed on a phone. Test 8 is the sixth: as it stands (6000 particles in 8 cells, 4 runs, at $\zeta$ = 0.3 and 0.5) it takes 0.8 s in Node on the same laptop. The kernel holds the other tests of a flow too, and says of each test whether it is sized for a page (`browser`); a page lists those.
 5. **A command line runner** for the tests that are run ahead of time: Tests 5 to 7, 9 to 13 and 15. One command for each test, with the method, the step and the seeds as arguments. Before a run it warns if the cells hold fewer particles on average than the order has room in. It does not refuse them: the number holds at the longest step only, and the tally of the run is the judge. Built, as the program of `crates/tests`: `hdsmc-tests 5 --gas hard-spheres --methods bird,hdsmc-2 --steps 0.1,0.3 --seed 7 --runs 16 --out file.json`. Every number of a request can be set by its name. The runs of a test are spread over the processors of the machine, and the result does not depend on how many there are.
 6. **Results as data.** Each run writes one JSON file with the test, the method, $\zeta$, the seeds, every parameter, the version of the code, and the measured quantities with their mean and spread. With them goes the tally of the run: what its collision steps counted, and how much of it in a thousand collisions. A run that counted more than one in a thousand had cells too small for its order, and its test fails. The article draws its figures from these files and never from numbers typed by hand. The files of the tests run ahead of time are in `results/`, with the script that makes them again (`results/make.sh`).
 7. **Tests of the code itself**: the checks of Section 8, run on every change.
 
 The fifteen tests sit on top of all of this, and are the only part that knows both the core and the baselines.
+
+The steps beyond the article (Section 10, steps 9 to 11) add to the same parts and change none of them: the exact weights as a method that the flows can be asked for (they are a table of probabilities of the core already), the time relaxed Monte Carlo method as a third baseline beside Bird's scheme and Nanbu's, a written proof with its check, and the collisions of charged particles as a collision model with its own baselines.
 
 **Language.** The core, the baselines, the tests and the runner are written in Rust, compiled natively for the long runs and to WebAssembly for the browser, so that one kernel serves both and the parallel step of Test 15 has real threads. TypeScript is the layer between the WebAssembly build and the page: it loads the kernel, runs a test off the main thread, and hands the article its results with their types. No physics is written in TypeScript.
 
@@ -483,11 +622,32 @@ The fifteen tests sit on top of all of this, and are the only part that knows bo
 3. The two baselines beside it, and the checks of Section 8 that are theirs. **Done.**
 4. The browser build, and Tests 1 to 4 and 14. This is part 3.1 and 3.2 of the article. **Done.**
 5. One dimension between two planes, walls, both splittings; Tests 5, 6, 8 and 10. With the command line runner come the long runs of the tail of Test 4 (Section 11, item 8). **Done.**
-6. The radial and the axisymmetric domains; Tests 9 and 11.
+6. The radial and the axisymmetric domains; Tests 9 and 11. **Done**, but for Kuhlthau's measurements (Section 11, item 4).
 7. H-DSMC for a mixture, derived and checked first (Section 11); Tests 7, 12 and 13.
 8. The parallel collision step; Test 15.
+9. The time relaxed methods beside H-DSMC; Tests 16 and 17. Beyond the article, as are the two steps after it (below).
+10. A bound on the error of the order $m$; Test 18.
+11. Collisions of charged particles; Test 19.
 
-Each step ends with its results as data files and its checks passing.
+Each step ends with its results as data files and its checks passing. The papers that this section and Section 11 name for steps 9 to 11 are to be read before their step is built: the plan has them from their abstracts.
+
+### Beyond the article: what the method is for
+
+Steps 1 to 8 are the fifteen tests of the article. Steps 5 and 6 have answered part of its question already, and the answer sets what comes after.
+
+- **What the flows show.** Every method at every step has the viscosity and the heat conduction that its collision step gives it, to a few parts in a thousand (Section 7, the runs of steps 5 and 6). A collision step that leaves the share $r$ of the stress of a gas gives the viscosity $(x/2)(1+r)/(1-r)$ times the true one, with $x$ the step over the relaxation time of the stress. Nanbu's scheme has $r=1-x$, the second order $1-x+x^2/2$, the order $m$ the first $m+1$ terms of the series of $e^{-x}$, and Bird's scheme $e^{-x}$ itself, for its collisions follow one another within the step.
+- **So H-DSMC goes from Nanbu's scheme to Bird's and not beyond it.** At $x=0.5$ the stress that is left is off by $-17.6\%$, $+3.0\%$, $-0.4\%$ and $+0.04\%$ for the orders 1 to 4. What Bird's scheme is left with, $1+x^2/12$, is the error of taking flight and collisions in turn, and every scheme has it. The third order has the same leading term and ties with Bird's scheme; the second order is 11 times nearer than Nanbu's scheme at $\zeta=0.5$ and not nearer than Bird's. No flow of steps 5 and 6 has H-DSMC nearer than Bird's scheme.
+- **What it costs.** A tenth more processor time than Bird's scheme at the same step (Test 9 with 100 000 particles at $\zeta=0.3$: 13.2 s for Bird's scheme, 13.6 for Nanbu's, 14.6 and 14.7 for the second and third order), a longest step of $2/(m+1)$, and cells with room for its order.
+- **What is known of the others.** Nanbu derived his scheme from the Boltzmann equation (J. Phys. Soc. Japan 49, 2042, 1980), and Babovsky and Illner proved that it converges (SIAM J. Numer. Anal. 26, 1989); Wagner proved the same of Bird's scheme (J. Stat. Phys. 66, 1011, 1992). That the error of the step is of the second order for Bird's scheme and of the first for Nanbu's is known (Garcia and Wagner, Phys. Fluids 12, 2000). The time relaxed Monte Carlo methods of Pareschi and Russo (SIAM J. Sci. Comput. 23, 1253, 2001) also raise the order of Nanbu's scheme, from the Wild sum, whose weights are the exact weights of Section 4; they put a gas in equilibrium in the place of the high terms, and take steps longer than a mean collision time. They are the nearest relative of H-DSMC, and the article has to say what H-DSMC has that they have not.
+
+So what is sure is the ladder from Nanbu's scheme to Bird's and the formula for the error of a flow. What would make the method more than that is one of four things, and each has a step. Steps 9 and 10 need nothing of steps 7 and 8, and can be taken before them; the first half of step 9 is the cheapest of all and is the one to begin with.
+
+- **Step 8, collisions side by side**; Test 15, of the article. The collisions of an H-DSMC step are made from the velocities at the start of the step, and those of Bird's scheme one after another. If the step of H-DSMC is the faster on many processors at the accuracy of Bird's scheme, that is a use that Bird's scheme does not have.
+- **Step 9, the time relaxed methods beside H-DSMC**; Tests 16 and 17. First the exact weights, which the core has already, as a fifth line of the flows of Tests 5, 9 and 11, and at steps longer than any order can take: a small change, and some hours of runs. Then the method of Pareschi and Russo itself as a third baseline, built from their paper, in one cell and between two planes. What is asked: at the same step and the same cost, which is nearer, and is there a range of steps in which H-DSMC is the one to choose.
+- **Step 10, a bound on the error of the order $m$**; Test 18. A proof, written out, that one step of H-DSMC of the order $m$ is off by no more than a constant times $\zeta^{m+1}$, and a run of many steps to a fixed time by a constant times $\zeta^m$: in which measure of the error, for which gases, and with how many particles. Then the check: the slopes $m+1$ and $m$ for the orders 1 to 5. Test 4 has the error of one step in four quantities already; what is new is the proof, the fixed time and the orders up to 5.
+- **Step 11, collisions of charged particles**; Test 19. In a plasma every particle is paired once in a step (Takizuka and Abe, J. Comput. Phys. 25, 205, 1977; Nanbu, Phys. Rev. E 55, 4642, 1997; Bobylev and Nanbu, Phys. Rev. E 61, 4576, 2000), so the collisions of a step do not follow one another as in Bird's scheme, and the error of the step is expected to be of the first order. The step has two parts. First, on paper: does H-DSMC carry over? It is built on the collision fraction, the share of the particles that collide in a step, and charged particles all deflect one another a little all the time. If it does not carry over, the step ends there, with the reason written down. If it does: the collision model, the two schemes above as baselines, and Test 19.
+
+A step beyond the article ends as the others do, with its results as data files and its checks passing, and with a paragraph here that says what it showed about the use of the method.
 
 ## 11. Open decisions
 
@@ -561,9 +721,10 @@ These are not settled. Settle each before the work that depends on it.
      - The collision fraction that a test names is that of the mean number density.
      - A method is run at a step only if its longest step is 1.2 times that or more. The third order, whose longest step is 0.5, is not run at $\zeta=0.5$ in a flow, and the result says so. This is the rule of Section 9 at work: a cell above the longest step is refused, and the step is neither cut short nor split.
      - The cells of the flows are large, 500 to 2000 particles, so that 1.2 is room enough. A run that is refused all the same, by one cell at one step, is left out of the result with a note that names the cell.
+     - **Test 11 is the exception.** Its gas is followed along two axes, in 14 400 cells of 42 particles, and with $N-1$ the collision fraction of a cell scatters by a sixth: no step is short enough for the fullest cell of a long run. It has the mean of the cell over its last 200 steps, for every method. The flow changes in thousands of steps, so the mean follows it.
 
    **Hard spheres in a flow have one bound for all cells and all steps**: the cross-section times 8 thermal speeds of the hottest wall. A bound found again from the particles of each cell at each step would make the time step differ from cell to cell. With the fixed bound a step of the collision fraction $\zeta$ is some 0.27 $\zeta$ mean collision times long, where for Maxwell molecules it is $\zeta$, and nearly three quarters of the pairs selected are dummy collisions. So at the three steps of every comparison a method is asked much less of with hard spheres than with Maxwell molecules, and the two gases are not to be set side by side at one $\zeta$.
-4. **Kuhlthau's data.** Test 9 needs the measured torques and the gas of the experiment from the original report (A.R. Kuhlthau, "Recent low density experiments using rotating cylinder techniques", Proc. First Int. Symp. on Rarefied Gas Dynamics, 1960).
+4. **Kuhlthau's data.** Open. Test 9 needs the measured torques from the original report (A.R. Kuhlthau, "Recent low density experiments using rotating cylinder techniques", Proc. First Int. Symp. on Rarefied Gas Dynamics, 1960), and the temperature of the experiment, which the test takes as 293 K. They were not found on the web. The result of Test 9 gives what is needed to set them beside it: the turns a second and the torque in newton metres on the whole length of the cylinders, for each speed. Two things stand between the gas of the test and air: its Prandtl number is 0.67 where that of air is 0.71, since its molecules do not rotate, and the test has no ends where the cylinders of the experiment were three gaps long.
 5. **The size of Test 12.** At 2.76 Pa the mean free path is of the order of millimetres and the cylinder is a metre across. Decide whether to run it at full size or scaled down, with cells no larger than a mean free path either way.
 6. **Hardware for Test 15.** It needs a machine with many cores, or a GPU, and a decision on which.
 7. **Licence.** None is chosen yet.
@@ -600,6 +761,7 @@ These are not settled. Settle each before the work that depends on it.
 
    The code gives all five quantities in one result, and a page draws the four of the map by their names.
 9. **The beams of Tests 1 and 2 are thin, not infinitely thin.** Built as Section 7 has it; what is open is whether the article says so. In Test 1 the beam is a tenth of the gas and its particles differ by a millionth of the thermal speed. In Test 2 it is 2% of the gas, and $\tau_b$ is taken for the density of the rest. The beam also heats the gas that it is scattered in, which the closed form does not have: 2% of the particles at four thermal speeds carry a tenth of the energy of the gas. The warmer gas meets the beam a little more often, so the beam dies out faster than the closed form says, for every method alike. Measured with Bird's scheme, which has no error of the time step here, in 3000 runs of 50 000 particles:
+10. **The gas of Test 11.** Built with a gas twice as dense as that of Test 9; what is open is whether that is the test the article means. Its card has the cylinders of Test 9 with the inner one turning faster. At 13.3 Pa that gives no vortices at any speed (Section 7, Tests 9 and 11 as built): the gap is 32 mean free paths wide, and vortices need a Reynolds number of 95, which a gas so thin reaches only at speeds where its own heating takes it away again. Riechelmann and Nanbu, whom the card names, changed the density of the gas at one speed and not the speed. The choices are a denser gas, as built (26.6 Pa, vortices above 1.63 thermal speeds, 1500 turns a second), or one denser still (40 Pa, above 1.05 thermal speeds, at five times the work), and in either case the card of the article is to say so.
 
    | Beam, as a share of the gas | Below $e^{-t/\tau_b}$ at $t=1.2\,\tau_b$ | at $t=1.9\,\tau_b$ |
    |---|---|---|
@@ -607,9 +769,13 @@ These are not settled. Settle each before the work that depends on it.
    | 10% | 2% (0.006) | 4.5% (0.006) |
 
    It goes as the share of the beam. At 2% it is a fifth of the scatter of the eight runs that a page makes, half the error of the second order at $\zeta=0.5$, and far above that of the third. So the test as a page runs it shows Nanbu's scheme against the others, which is what the article asks of it; a run that is to tell the second order from the third needs a beam of a few parts in a thousand, and the particles for it. The other choice is to measure every method against Bird's scheme at a very short step in the same cell, and not against the closed form.
+11. **Which time relaxed method is meant** (step 9). The exact weights alone are H-DSMC with another table of probabilities: they keep every group up to a cut and replace nothing. The method of Pareschi and Russo replaces the high terms of the Wild sum by a gas in equilibrium, and comes in a first and a second order and in later forms (the recursive one of Trazzi, Pareschi and Wennberg, SIAM J. Sci. Comput. 31, 2009, is said to have no error of the time step at all). To decide, with their papers read: which of them Test 17 has, and whether the comparison is at the same step or at the same cost. The cells of Test 16 need many particles: the exact weights at a long step count more than one in a thousand in small cells (item 1).
+12. **The bound of step 10.** To decide: the measure of the error (the moments, or a distance between the distributions), whether the proof is for Maxwell molecules alone or for a bounded collision rate, and where it is written, in the article or in a note of this repository. A proof that is not found is a result too, and is to be said.
+13. **Whether H-DSMC carries over to charged particles** (step 11). Open, and the first thing that step settles. Also open: which rates Test 19 is held against, and which of the two schemes is the baseline that stands for Nanbu's. The papers named in step 11 are to be read first: what this plan says of them is from their abstracts and from papers that cite them, and that the error of their step is of the first order is the expectation of the theory and not a result that was found stated.
+14. **What the article claims.** Steps 5 and 6 do not show H-DSMC nearer than Bird's scheme in any flow (Section 10, beyond the article). To decide, by the author: whether the article says so, and what it puts forward in its place: the ladder and the formula for the error of a flow, which the tests confirm, and whichever of steps 8 to 11 holds.
 
 ## 12. Out of scope
 
-- Chemistry, internal energy of molecules, ionisation, and dense-gas effects.
+- Chemistry, internal energy of molecules, ionisation, and dense-gas effects. The plasma of step 11 is charged particles that deflect one another and nothing more: no fields, no ionisation, one cell.
 - Complex geometry and unstructured grids. The domains of Section 6 are all that the tests need.
-- A general-purpose DSMC code. This solver is for H-DSMC: for the fifteen tests first, run well and made reproducible, and then for what is added to the method.
+- A general-purpose DSMC code. This solver is for H-DSMC: for the fifteen tests first, run well and made reproducible, and then for what is added to the method (Section 10, steps 9 to 11).

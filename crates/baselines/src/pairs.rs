@@ -147,28 +147,67 @@ pub(crate) fn collide_a_pair<G: GasModel + ?Sized>(
     report: &mut Report,
 ) {
     let gases = of_gases.gases;
-    let of = (!gases.is_empty()).then(|| (gases[first] as usize, gases[second] as usize));
-    let bound = match of {
-        Some((a, b)) => {
-            let of_the_pair = of_gases.bounds.between(a, b);
-            // With the largest bound the pair is selected whatever α is,
-            // and none is drawn.
-            if of_the_pair < report.bound && rng.uniform() * report.bound >= of_the_pair {
-                return;
-            }
-            of_the_pair
+    if gases.is_empty() {
+        let met = collide_two(velocities[first], velocities[second], gas, rng, report);
+        if let Some((of_first, of_second)) = met {
+            velocities[first] = of_first;
+            velocities[second] = of_second;
         }
-        None => report.bound,
-    };
+        return;
+    }
+    let (a, b) = (gases[first] as usize, gases[second] as usize);
+    let bound = of_gases.bounds.between(a, b);
+    // With the largest bound the pair is selected whatever α is, and none
+    // is drawn.
+    if bound < report.bound && rng.uniform() * report.bound >= bound {
+        return;
+    }
     let relative = sub(velocities[first], velocities[second]);
     let relative_speed = norm(relative);
-    let rate = match of {
-        Some((a, b)) => gas.rate_between(a, b, relative_speed),
-        None => gas.collision_rate(relative_speed),
-    };
+    let rate = gas.rate_between(a, b, relative_speed);
+    if !passes_the_test(rate, bound, rng, report) {
+        return;
+    }
+    let turned = gas.scatter_between(a, b, relative, relative_speed, rng);
+    let share = gas.share_between(a, b);
+    let centre_of_mass = add(
+        scale(velocities[first], 1.0 - share),
+        scale(velocities[second], share),
+    );
+    velocities[first] = add(centre_of_mass, scale(turned, share));
+    velocities[second] = sub(centre_of_mass, scale(turned, 1.0 - share));
+}
 
-    // The test: α (σ_T c_r)_max < σ_T c_r. At the bound and above it the
-    // test holds whatever α is, and none is drawn.
+/// The pair of one gas: puts two particles of the velocities `first` and
+/// `second` to the acceptance test with the bound of the report and, if
+/// it holds, gives the velocities that the collision leaves them. Nothing,
+/// if the collision is a dummy.
+pub(crate) fn collide_two<G: GasModel + ?Sized>(
+    first: Vector,
+    second: Vector,
+    gas: &G,
+    rng: &mut Rng,
+    report: &mut Report,
+) -> Option<(Vector, Vector)> {
+    let relative = sub(first, second);
+    let relative_speed = norm(relative);
+    let rate = gas.collision_rate(relative_speed);
+    if !passes_the_test(rate, report.bound, rng, report) {
+        return None;
+    }
+    let turned = gas.scatter(relative, relative_speed, rng);
+    let centre_of_mass = scale(add(first, second), 0.5);
+    Some((
+        add(centre_of_mass, scale(turned, 0.5)),
+        sub(centre_of_mass, scale(turned, 0.5)),
+    ))
+}
+
+/// The acceptance test, `α (σ_T c_r)_max < σ_T c_r`, counted in the
+/// report: a pair that is put to it is a collision, and a dummy one if the
+/// test does not hold. At the bound and above it the test holds whatever
+/// `α` is, and none is drawn.
+fn passes_the_test(rate: f64, bound: f64, rng: &mut Rng, report: &mut Report) -> bool {
     let collides = if rate >= bound {
         // A collision earlier in the step can leave a particle faster than
         // any was when the bound was set.
@@ -182,24 +221,8 @@ pub(crate) fn collide_a_pair<G: GasModel + ?Sized>(
     report.collisions += 1;
     if !collides {
         report.dummy_collisions += 1;
-        return;
     }
-
-    if let Some((a, b)) = of {
-        let turned = gas.scatter_between(a, b, relative, relative_speed, rng);
-        let share = gas.share_between(a, b);
-        let centre_of_mass = add(
-            scale(velocities[first], 1.0 - share),
-            scale(velocities[second], share),
-        );
-        velocities[first] = add(centre_of_mass, scale(turned, share));
-        velocities[second] = sub(centre_of_mass, scale(turned, 1.0 - share));
-        return;
-    }
-    let turned = gas.scatter(relative, relative_speed, rng);
-    let centre_of_mass = scale(add(velocities[first], velocities[second]), 0.5);
-    velocities[first] = add(centre_of_mass, scale(turned, 0.5));
-    velocities[second] = sub(centre_of_mass, scale(turned, 0.5));
+    collides
 }
 
 #[cfg(test)]

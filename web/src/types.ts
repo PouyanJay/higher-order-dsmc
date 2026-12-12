@@ -5,7 +5,7 @@
 // used there. Nothing is computed on this side.
 
 /** The numbers of the tests that the kernel runs. */
-export type TestNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
+export type TestNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
 
 /** The gas of a test of a flow. */
 export type Gas = "maxwell-molecules" | "hard-spheres" | "variable-hard-spheres";
@@ -24,7 +24,7 @@ export type Order = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
  * A method for the collision step: Bird's DSMC, Nanbu's scheme, H-DSMC of
  * an order, or the groups of H-DSMC with the exact weights of Eq. (24).
  */
-export type Method = "bird" | "nanbu" | "exact-weights" | `hdsmc-${Order}`;
+export type Method = "bird" | "nanbu" | "exact-weights" | "bird-in-batches" | `hdsmc-${Order}`;
 
 /**
  * A request for a test. Only the number of the test is needed: whatever
@@ -88,6 +88,12 @@ export interface Request {
   height?: number | null;
   /** The layers that the height is cut into. */
   layers?: number | null;
+  /**
+   * The numbers of processors that the collisions of a step are made on,
+   * one after another. This is of Test 15 alone, which times a step and is
+   * not run in a browser.
+   */
+  processors?: number[] | null;
 }
 
 /** A number measured in several runs that differ only in their seed. */

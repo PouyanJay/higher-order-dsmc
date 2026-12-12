@@ -95,6 +95,18 @@ use crate::vector::{Vector, add, norm, scale, sub};
 /// above it, to within this share.
 const ROUNDING: f64 = 1e-12;
 
+/// How a step begins, whoever makes its collisions: with its bound, its
+/// collision fraction and the draws of its rounds.
+pub(crate) struct Begun {
+    /// The report of the step, with what the plan of the step counted.
+    pub(crate) report: Report,
+    /// In a mixture, the largest bound of the cell.
+    pub(crate) largest_bound: f64,
+    /// Whether there are collisions to make: not in a cell of one particle,
+    /// nor in a step of no length.
+    pub(crate) rounds: bool,
+}
+
 /// A group is owed this many particles at most, or owes as many. In a cell
 /// large enough for its order what is owed stays below this. In a cell too
 /// small a group may come to hold more than its share at step after step,
@@ -103,7 +115,7 @@ const MOST_OWED: f64 = 4.0;
 
 /// A partner that has met the first particle is drawn again this often
 /// before the group is gone through for the ones that have not.
-const DRAWS_OF_A_PARTNER: usize = 8;
+pub(crate) const DRAWS_OF_A_PARTNER: usize = 8;
 
 /// In a mixture a pair is drawn again while its gases turn it down, this
 /// many times at the most. The bounds are levelled so that half of the
@@ -162,7 +174,7 @@ pub struct HDsmc<P> {
     /// The shares of the groups in the cell at hand.
     shares: Vec<f64>,
     /// The draws of the cell at hand.
-    plan: Plan,
+    pub(crate) plan: Plan,
     /// The particles of each group, by their place in the cell.
     members: Vec<Vec<u32>>,
     /// Which particles of the cell at hand have met.
@@ -310,54 +322,23 @@ impl<P: Probabilities> CollisionStep for HDsmc<P> {
         self.groups.resize(particles, 0);
         self.made.fill(0);
 
-        // The bound, and the collision fraction that it sets.
-        // In a mixture it is the rate at which a particle of any gas
-        // meets others, over the number density: the bounds are levelled.
-        let mut largest_bound = 0.0;
-        let bound = if mixture {
-            self.bounds.fill(gas, velocities, gases, self.bound_margin);
-            let levelled = self.bounds.level(self.one_bound);
-            largest_bound = levelled.largest;
-            levelled.mean
-        } else {
-            self.bound_margin * gas.bound(velocities)
-        };
-        let collision_fraction = number_density * bound * time_step;
-        if !(collision_fraction.is_finite() && collision_fraction >= 0.0) {
-            return Err(StepError::NotANumber { collision_fraction });
-        }
-        let longest_step = self.probabilities.longest_step();
-        let too_long = StepError::StepTooLong {
-            collision_fraction,
-            longest_step,
-        };
-        if collision_fraction > longest_step * (1.0 + ROUNDING) {
-            return Err(too_long);
-        }
-
-        let mut report = Report {
-            bound,
-            collision_fraction,
-            ..Report::default()
-        };
-        if particles < 2 || collision_fraction == 0.0 {
+        let Begun {
+            mut report,
+            largest_bound,
+            rounds,
+        } = self.begin(
+            velocities,
+            number_density,
+            gases,
+            memory,
+            time_step,
+            gas,
+            rng,
+        )?;
+        if !rounds {
             return Ok(report);
         }
-
-        // The shares of the groups, Eq. (22). A table that gives a share
-        // below zero cannot take this step.
-        self.probabilities
-            .fill(collision_fraction, &mut self.shares);
-        if self.shares.iter().any(|&share| share < -ROUNDING) {
-            return Err(too_long);
-        }
-
-        // The draws of every round, and with them its collisions.
-        let planned = self.plan.make(particles, &self.shares, memory, rng);
-        report.evened = planned.evened;
-        report.collisions_not_made = planned.not_made;
-        report.owed_let_go = planned.let_go;
-        report.left_odd = planned.left_odd;
+        let bound = report.bound;
 
         for members in &mut self.members {
             members.clear();
@@ -454,16 +435,94 @@ impl<P: Probabilities> CollisionStep for HDsmc<P> {
     }
 }
 
+impl<P: Probabilities> HDsmc<P> {
+    /// Begins a step in a cell: the bound, the collision fraction that it
+    /// sets, the shares of the groups, and the draws of every round, which
+    /// are left in the plan of the step.
+    ///
+    /// A cell that is refused is left as it was, and so is its memory.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn begin<G: GasModel + ?Sized>(
+        &mut self,
+        velocities: &[Vector],
+        number_density: f64,
+        gases: &[u8],
+        memory: &mut Carry,
+        time_step: f64,
+        gas: &G,
+        rng: &mut Rng,
+    ) -> Result<Begun, StepError> {
+        let mixture = gas.gases() > 1;
+        // The bound, and the collision fraction that it sets.
+        // In a mixture it is the rate at which a particle of any gas
+        // meets others, over the number density: the bounds are levelled.
+        let mut largest_bound = 0.0;
+        let bound = if mixture {
+            self.bounds.fill(gas, velocities, gases, self.bound_margin);
+            let levelled = self.bounds.level(self.one_bound);
+            largest_bound = levelled.largest;
+            levelled.mean
+        } else {
+            self.bound_margin * gas.bound(velocities)
+        };
+        let collision_fraction = number_density * bound * time_step;
+        if !(collision_fraction.is_finite() && collision_fraction >= 0.0) {
+            return Err(StepError::NotANumber { collision_fraction });
+        }
+        let longest_step = self.probabilities.longest_step();
+        let too_long = StepError::StepTooLong {
+            collision_fraction,
+            longest_step,
+        };
+        if collision_fraction > longest_step * (1.0 + ROUNDING) {
+            return Err(too_long);
+        }
+
+        let mut report = Report {
+            bound,
+            collision_fraction,
+            ..Report::default()
+        };
+        if velocities.len() < 2 || collision_fraction == 0.0 {
+            return Ok(Begun {
+                report,
+                largest_bound,
+                rounds: false,
+            });
+        }
+
+        // The shares of the groups, Eq. (22). A table that gives a share
+        // below zero cannot take this step.
+        self.probabilities
+            .fill(collision_fraction, &mut self.shares);
+        if self.shares.iter().any(|&share| share < -ROUNDING) {
+            return Err(too_long);
+        }
+
+        // The draws of every round, and with them its collisions.
+        let planned = self.plan.make(velocities.len(), &self.shares, memory, rng);
+        report.evened = planned.evened;
+        report.collisions_not_made = planned.not_made;
+        report.owed_let_go = planned.let_go;
+        report.left_odd = planned.left_odd;
+        Ok(Begun {
+            report,
+            largest_bound,
+            rounds: true,
+        })
+    }
+}
+
 /// The draws of one step in one cell, made before its collisions.
 #[derive(Debug, Clone)]
-struct Plan {
+pub(crate) struct Plan {
     /// The collisions of each round. Round `k` is at index `k`.
-    counts: Vec<usize>,
+    pub(crate) counts: Vec<usize>,
     /// The `l` of each collision of each round above the first. In the
     /// first round every `l` is 0.
-    draws: Vec<Vec<u16>>,
+    pub(crate) draws: Vec<Vec<u16>>,
     /// The particles that the rounds planned so far take out of each group.
-    demand: Vec<usize>,
+    pub(crate) demand: Vec<usize>,
     /// The particles that each group is left with at the end of the step.
     left: Vec<usize>,
     /// What the cell keeps, as this step leaves it: it is kept only once
@@ -498,7 +557,7 @@ struct Planned {
 }
 
 impl Plan {
-    fn new(highest_group: usize) -> Self {
+    pub(crate) fn new(highest_group: usize) -> Self {
         Self {
             counts: vec![0; highest_group + 1],
             draws: vec![Vec::new(); highest_group + 1],
@@ -877,7 +936,32 @@ fn collide_a_pair<G: GasModel + ?Sized>(
     rng: &mut Rng,
     report: &mut Report,
 ) {
-    let relative = sub(velocities[first], velocities[second]);
+    let met = meet(
+        velocities[first],
+        velocities[second],
+        bound,
+        gas,
+        rng,
+        report,
+    );
+    if let Some((of_first, of_second)) = met {
+        velocities[first] = of_first;
+        velocities[second] = of_second;
+    }
+}
+
+/// What two particles of the given velocities leave their meeting with:
+/// nothing if the acceptance test turns them down, which is counted in the
+/// report, as a pair above the bound is.
+pub(crate) fn meet<G: GasModel + ?Sized>(
+    first: Vector,
+    second: Vector,
+    bound: f64,
+    gas: &G,
+    rng: &mut Rng,
+    report: &mut Report,
+) -> Option<(Vector, Vector)> {
+    let relative = sub(first, second);
     let relative_speed = norm(relative);
     let rate = gas.collision_rate(relative_speed);
 
@@ -893,14 +977,13 @@ fn collide_a_pair<G: GasModel + ?Sized>(
 
     if !accepted {
         report.dummy_collisions += 1;
-        return;
+        return None;
     }
 
     let relative = gas.scatter(relative, relative_speed, rng);
-    let centre = scale(add(velocities[first], velocities[second]), 0.5);
+    let centre = scale(add(first, second), 0.5);
     let half = scale(relative, 0.5);
-    velocities[first] = add(centre, half);
-    velocities[second] = sub(centre, half);
+    Some((add(centre, half), sub(centre, half)))
 }
 
 /// Lets a particle of one gas meet one of another, as [`collide_a_pair`]

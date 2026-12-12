@@ -84,6 +84,10 @@ pub struct Request {
     pub height: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layers: Option<usize>,
+    /// The numbers of processors that the collisions of a step are made
+    /// on, one after another. This is of Test 15 alone.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub processors: Option<Vec<usize>>,
 }
 
 /// What a test runs with: a request, with everything left out filled in.
@@ -408,6 +412,7 @@ impl Flow {
             wall_speeds: Some(self.wall_speeds.clone()),
             height: Some(self.height),
             layers: Some(self.layers),
+            processors: None,
         }
     }
 
@@ -460,6 +465,7 @@ pub fn stream_of(seed: u64, method: Method, zeta: f64, part: u64) -> Rng {
         Method::Bird => 1,
         Method::Nanbu => 2,
         Method::ExactWeights => 3,
+        Method::BirdInBatches => 4,
         Method::HDsmc(order) => 100 + order as u64,
     };
     stream(seed, &[method, zeta.to_bits(), part])

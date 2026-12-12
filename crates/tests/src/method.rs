@@ -3,7 +3,7 @@
 use std::fmt;
 use std::str::FromStr;
 
-use baselines::{Bird, Nanbu, Remainder};
+use baselines::{Bird, BirdInBatches, Nanbu, Remainder};
 use hdsmc::gas::GasModel;
 use hdsmc::probabilities::{Exact, Probabilities, Series};
 use hdsmc::random::Rng;
@@ -24,8 +24,8 @@ pub const HIGHEST_ORDER: usize = 8;
 /// A method for the collision step.
 ///
 /// In a request and in a result it is written as a word: `bird`, `nanbu`,
-/// `hdsmc-2` (H-DSMC of the second order, and so on for the other orders)
-/// and `exact-weights`.
+/// `hdsmc-2` (H-DSMC of the second order, and so on for the other orders),
+/// `exact-weights` and `bird-in-batches`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Method {
     /// Bird's DSMC, the no time counter scheme.
@@ -36,6 +36,11 @@ pub enum Method {
     HDsmc(usize),
     /// The groups of H-DSMC with the exact weights of Eq. (24).
     ExactWeights,
+    /// Bird's DSMC with the pairs of a step sorted into batches that are
+    /// made at once on several processors. It is Bird's scheme, made
+    /// another way: Test 15 times it, and in a cell too small to be
+    /// worth sorting it is Bird's scheme as it stands.
+    BirdInBatches,
 }
 
 impl Method {
@@ -59,6 +64,7 @@ impl Method {
                 format!("H-DSMC of the {which} order")
             }
             Self::ExactWeights => "The exact weights".to_string(),
+            Self::BirdInBatches => "Bird's DSMC, its pairs in batches".to_string(),
         }
     }
 
@@ -66,7 +72,7 @@ impl Method {
     /// Nothing, if it takes a step of any length.
     pub fn longest_step(&self) -> Option<f64> {
         match self {
-            Self::Bird | Self::ExactWeights => None,
+            Self::Bird | Self::ExactWeights | Self::BirdInBatches => None,
             Self::Nanbu => Some(Nanbu::LONGEST_STEP),
             Self::HDsmc(order) => Some(Series::new(*order).longest_step()),
         }
@@ -82,7 +88,7 @@ impl Method {
     /// have no error of the time step in one cell of Maxwell molecules.
     pub fn order(&self) -> Option<usize> {
         match self {
-            Self::Bird | Self::ExactWeights => None,
+            Self::Bird | Self::ExactWeights | Self::BirdInBatches => None,
             Self::Nanbu => Some(1),
             Self::HDsmc(order) => Some(*order),
         }
@@ -107,6 +113,7 @@ impl fmt::Display for Method {
             Self::Nanbu => write!(f, "nanbu"),
             Self::HDsmc(order) => write!(f, "hdsmc-{order}"),
             Self::ExactWeights => write!(f, "exact-weights"),
+            Self::BirdInBatches => write!(f, "bird-in-batches"),
         }
     }
 }
@@ -119,6 +126,7 @@ impl FromStr for Method {
             "bird" => Ok(Self::Bird),
             "nanbu" => Ok(Self::Nanbu),
             "exact-weights" => Ok(Self::ExactWeights),
+            "bird-in-batches" => Ok(Self::BirdInBatches),
             _ => word
                 .strip_prefix("hdsmc-")
                 .and_then(|order| order.parse().ok())
@@ -126,8 +134,8 @@ impl FromStr for Method {
                 .map(Self::HDsmc)
                 .ok_or_else(|| {
                     format!(
-                        "\"{word}\" is not a method: bird, nanbu, exact-weights, or hdsmc-1 to \
-                         hdsmc-{HIGHEST_ORDER}"
+                        "\"{word}\" is not a method: bird, nanbu, exact-weights, \
+                         bird-in-batches, or hdsmc-1 to hdsmc-{HIGHEST_ORDER}"
                     )
                 }),
         }
@@ -161,6 +169,7 @@ enum Step {
     Nanbu(Nanbu, Remainder),
     Series(HDsmc<Series>, Carry),
     Exact(HDsmc<Exact>, Carry),
+    InBatches(BirdInBatches, Remainder),
 }
 
 impl Scheme {
@@ -176,6 +185,7 @@ impl Scheme {
                 HDsmc::new(Exact::up_to(zeta, LUMPED_SHARE)),
                 Carry::default(),
             ),
+            Method::BirdInBatches => Step::InBatches(BirdInBatches::new(), Remainder::default()),
         };
         Self { step }
     }
@@ -184,7 +194,9 @@ impl Scheme {
     /// new cell.
     pub fn begin_a_new_cell(&mut self) {
         match &mut self.step {
-            Step::Bird(_, memory) | Step::Nanbu(_, memory) => *memory = Remainder::default(),
+            Step::Bird(_, memory) | Step::Nanbu(_, memory) | Step::InBatches(_, memory) => {
+                *memory = Remainder::default()
+            }
             Step::Series(_, memory) | Step::Exact(_, memory) => *memory = Carry::default(),
         }
     }
@@ -193,7 +205,7 @@ impl Scheme {
     /// method that has groups.
     pub fn shares(&self, zeta: f64) -> Option<Vec<f64>> {
         match &self.step {
-            Step::Bird(..) | Step::Nanbu(..) => None,
+            Step::Bird(..) | Step::Nanbu(..) | Step::InBatches(..) => None,
             Step::Series(step, _) => Some(step.probabilities().shares(zeta)),
             Step::Exact(step, _) => Some(step.probabilities().shares(zeta)),
         }
@@ -239,6 +251,7 @@ impl Scheme {
             Step::Nanbu(step, memory) => step.collide(cell, memory, time_step, gas, rng),
             Step::Series(step, memory) => step.collide(cell, memory, time_step, gas, rng),
             Step::Exact(step, memory) => step.collide(cell, memory, time_step, gas, rng),
+            Step::InBatches(step, memory) => step.collide(cell, memory, time_step, gas, rng),
         }
     }
 }
@@ -264,6 +277,7 @@ enum OfCells {
     Nanbu(Nanbu),
     Series(HDsmc<Series>),
     Exact(HDsmc<Exact>),
+    InBatches(BirdInBatches),
 }
 
 impl InCells {
@@ -276,6 +290,7 @@ impl InCells {
             Method::Nanbu => OfCells::Nanbu(Nanbu::new()),
             Method::HDsmc(order) => OfCells::Series(HDsmc::of_order(order)),
             Method::ExactWeights => OfCells::Exact(HDsmc::new(Exact::up_to(zeta, LUMPED_SHARE))),
+            Method::BirdInBatches => OfCells::InBatches(BirdInBatches::new()),
         };
         Self { step }
     }
@@ -297,6 +312,9 @@ impl CollisionStep for InCells {
             OfCells::Nanbu(step) => step.collide(cell, &mut memory.remainder, time_step, gas, rng),
             OfCells::Series(step) => step.collide(cell, &mut memory.carry, time_step, gas, rng),
             OfCells::Exact(step) => step.collide(cell, &mut memory.carry, time_step, gas, rng),
+            OfCells::InBatches(step) => {
+                step.collide(cell, &mut memory.remainder, time_step, gas, rng)
+            }
         }
     }
 }

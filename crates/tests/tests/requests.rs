@@ -146,7 +146,7 @@ fn what_is_left_out_is_what_the_test_gives() {
             .collect::<Vec<_>>(),
         TESTS
     );
-    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
     for test in &described.tests {
         if !OF_ONE_CELL.contains(&test.test) {
             continue;
@@ -301,7 +301,12 @@ fn a_method_takes_the_steps_that_it_can_and_no_others() {
 
 #[test]
 fn the_methods_are_written_as_they_are_read() {
-    let mut methods = vec![Method::Bird, Method::Nanbu, Method::ExactWeights];
+    let mut methods = vec![
+        Method::Bird,
+        Method::Nanbu,
+        Method::ExactWeights,
+        Method::BirdInBatches,
+    ];
     methods.extend((1..=HIGHEST_ORDER).map(Method::HDsmc));
     for method in methods {
         let word = method.to_string();
@@ -333,6 +338,8 @@ fn the_methods_are_written_as_they_are_read() {
     assert_eq!(Method::Nanbu.longest_step(), Some(1.0));
     assert_eq!(Method::Nanbu.order(), Some(1));
     assert_eq!(Method::Bird.order(), None);
+    assert_eq!(Method::BirdInBatches.to_string(), "bird-in-batches");
+    assert_eq!(Method::BirdInBatches.order(), None);
     assert_eq!(Method::HDsmc(2).leaves(0.5), 0.625);
     assert_eq!(Method::Bird.leaves(0.5), hdsmc::math::exp(-0.5));
     for word in [

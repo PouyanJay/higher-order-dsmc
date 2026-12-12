@@ -14,7 +14,7 @@ or only those of some tests:
 sh results/make.sh 5 10
 ```
 
-The same commands give the same files on every machine, whatever the number of its processors: a run is known by its seed alone.
+The same commands give the same files on every machine, whatever the number of its processors: a run is known by its seed alone. The files of Test 15 are the one exception. Their numbers are times, and belong to the machine that they were made on: a laptop of ten processors, four fast and six slow, that did nothing else. Made again, they differ in every digit, here as on any other machine.
 
 | File | Test | What was run |
 |---|---|---|
@@ -33,6 +33,8 @@ The same commands give the same files on every machine, whatever the number of i
 | `test-12.json` | 12 | Argon and helium spun up in a cylinder: how nearly the gas turns with the cylinder and how far the gases have come apart along the run, the time that each takes, and the gas at the end, for each method at each step and at a very short step |
 | `test-12-fast.json` | 12 | The same at the speed of the article's wall, 3.635 thermal speeds, in a cylinder of the radius 20: the separation of a fast rotation, where the argon ends 160 000 times denser at the wall than at the axis, against the exact final state |
 | `test-13.json` | 13 | Argon and helium left to mix along a tube: the first mode of the share of argon along the run, the share along the tube at three times, and the diffusion coefficient, for each method at each step and at a very short step |
+| `test-15.json` | 15 | The time of a collision step in one cell of 4 million particles on 1, 2, 3, 4, 6, 8 and 10 processors, at the three steps: H-DSMC of the first three orders with the collisions of a round made at once, and Bird's scheme with its pairs sorted into batches, against Bird's scheme on one processor |
+| `test-15-small-cell.json`, `test-15-large-cell.json` | 15 | The same at the step 0.3 in cells of 400 000 and of 10 million particles, on 1, 2, 4 and 8 processors |
 
 With hard spheres a step of the same collision fraction is 3.7 times shorter than with Maxwell molecules (build-plan.md, Section 11, item 3), so the methods are run at 0.3 and 0.5 there, and 0.1 is the very short step.
 

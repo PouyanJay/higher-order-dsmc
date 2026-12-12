@@ -142,7 +142,7 @@ fn what_is_left_out_is_what_the_test_gives() {
             .collect::<Vec<_>>(),
         TESTS
     );
-    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 8, 10, 14]);
+    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14]);
     for test in &described.tests {
         if !OF_ONE_CELL.contains(&test.test) {
             continue;

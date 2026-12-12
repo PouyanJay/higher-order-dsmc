@@ -83,6 +83,10 @@ pub const SLIP_OF_MAXWELL_MOLECULES: f64 = 2.81;
 /// paths, which is 1.773 (Ohwada, Sone and Aoki 1989).
 pub const SLIP_OF_HARD_SPHERES: f64 = 1.76;
 
+/// The same for the variable hard spheres of Tests 9 and 11: 2.22 ± 0.02
+/// in 24 runs (1.39 mean free paths, and 0.983 ± 0.009 of `μ √(2kT/m) / p`).
+pub const SLIP_OF_VARIABLE_HARD_SPHERES: f64 = 2.22;
+
 /// The parts of the run at which the gas is looked at.
 const LOOKED_AT: [f64; 3] = [0.25, 0.5, 1.0];
 
@@ -111,6 +115,10 @@ pub fn settings() -> Flow {
         beam_speed: 4.0,
         wave_runs: 0,
         wave_length: 100.0,
+        radii: [1.0, 2.0],
+        wall_speeds: vec![1.0],
+        height: 1.0,
+        layers: 1,
     }
 }
 
@@ -119,6 +127,7 @@ pub fn slip_of(gas: Gas) -> f64 {
     match gas {
         Gas::MaxwellMolecules => SLIP_OF_MAXWELL_MOLECULES,
         Gas::HardSpheres => SLIP_OF_HARD_SPHERES,
+        Gas::VariableHardSpheres => SLIP_OF_VARIABLE_HARD_SPHERES,
     }
 }
 

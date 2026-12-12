@@ -7,8 +7,8 @@
 //! beside them, and what its collision steps counted. This crate is the
 //! only part that knows both the solver and the baselines.
 //!
-//! The tests that are here, [`TESTS`], are those of one cell and those of a
-//! gas between two planes:
+//! The tests that are here, [`TESTS`], are those of one cell, those of a
+//! gas between two planes and the first two of a gas between two cylinders:
 //!
 //! | Test | What | Module | Run |
 //! |---|---|---|---|
@@ -19,10 +19,12 @@
 //! | 5 | Viscosity: a gas sheared between two walls | [`test_5`] | ahead of time |
 //! | 6 | Heat conduction between a hot and a cold wall | [`test_6`] | ahead of time |
 //! | 8 | A beam through a slab of gas | [`test_8`] | in the browser |
+//! | 9 | The torque between two cylinders | [`test_9`] | ahead of time |
 //! | 10 | A wall set suddenly in motion | [`test_10`] | ahead of time |
+//! | 11 | Vortices between two cylinders | [`test_11`] | ahead of time |
 //! | 14 | Longer and longer steps | [`test_14`] | in the browser |
 //!
-//! What the tests of a flow share is in [`flow`]: the two gases, the
+//! What the tests of a flow share is in [`flow`]: the gases, the
 //! number density that a cell is given, and what a time step does to a
 //! coefficient of transport.
 //!
@@ -54,6 +56,7 @@ pub mod request;
 pub mod result;
 pub mod test_1;
 pub mod test_10;
+pub mod test_11;
 pub mod test_14;
 pub mod test_2;
 pub mod test_3;
@@ -61,25 +64,27 @@ pub mod test_4;
 pub mod test_5;
 pub mod test_6;
 pub mod test_8;
+pub mod test_9;
 
 pub use method::Method;
 pub use request::Request;
 pub use result::TestResult;
 
 /// The tests that can be run.
-pub const TESTS: [u32; 9] = [1, 2, 3, 4, 5, 6, 8, 10, 14];
+pub const TESTS: [u32; 11] = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14];
 
 /// The tests that are sized for a browser as they stand.
 pub const BROWSER_TESTS: [u32; 6] = [1, 2, 3, 4, 8, 14];
 
-/// What a test of a gas between two planes runs with, when nothing else is
-/// asked for. Nothing, for a test of one cell.
+/// What a test of a flow runs with, when nothing else is asked for. Nothing, for a test of one cell.
 fn flow_of(test: u32) -> Option<request::Flow> {
     match test {
         5 => Some(test_5::settings()),
         6 => Some(test_6::settings()),
         8 => Some(test_8::settings()),
+        9 => Some(test_9::settings()),
         10 => Some(test_10::settings()),
+        11 => Some(test_11::settings()),
         _ => None,
     }
 }
@@ -115,7 +120,9 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         5 => test_5::run(request),
         6 => test_6::run(request),
         8 => test_8::run(request),
+        9 => test_9::run(request),
         10 => test_10::run(request),
+        11 => test_11::run(request),
         14 => test_14::run(request),
         other => Err(format!(
             "there is no test {other} to run: the tests are {TESTS:?}"
@@ -177,7 +184,9 @@ pub fn describe() -> Description {
             flow(5, test_5::TITLE, test_5::GAS, test_5::settings()),
             flow(6, test_6::TITLE, test_6::GAS, test_6::settings()),
             flow(8, test_8::TITLE, test_8::GAS, test_8::settings()),
+            flow(9, test_9::TITLE, test_9::GAS, test_9::settings()),
             flow(10, test_10::TITLE, test_10::GAS, test_10::settings()),
+            flow(11, test_11::TITLE, test_11::GAS, test_11::settings()),
             test(14, test_14::TITLE, test_14::GAS, test_14::settings()),
         ],
     }

@@ -21,9 +21,12 @@
 //! [`random`] and [`math`] make a seed give the same result on every
 //! platform.
 //!
-//! [`planes`] is a domain: a gas between two planes, in which the
-//! particles move, meet the walls, and collide cell by cell with whatever
-//! scheme fills that slot.
+//! [`planes`] and [`cylinders`] are the domains: a gas between two planes,
+//! and a gas between two cylinders, followed along the radius alone or
+//! along the radius and the axis. In both the particles move, meet the
+//! walls, and collide cell by cell with whatever scheme fills that slot.
+//! What the two share, the collisions of the cells and what is measured
+//! of them, is in [`domain`].
 //!
 //! # Inputs, and what is computed from them
 //!
@@ -38,6 +41,8 @@
 //! | The memory of the cell, empty at its first step | What the cell carries to its next step |
 
 pub mod counts;
+pub mod cylinders;
+pub mod domain;
 pub mod gas;
 pub mod math;
 pub mod planes;

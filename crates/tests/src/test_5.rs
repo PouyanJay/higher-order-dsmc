@@ -97,6 +97,10 @@ pub fn settings() -> Flow {
         beam_speed: 4.0,
         wave_runs: 64,
         wave_length: 100.0,
+        radii: [1.0, 2.0],
+        wall_speeds: vec![1.0],
+        height: 1.0,
+        layers: 1,
     }
 }
 

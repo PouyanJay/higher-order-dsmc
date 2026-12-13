@@ -1,0 +1,177 @@
+
+==== NVIDIA B200 ====
+
+E, the second card: one cell
+  gas                                  bird-batches        nanbu     nanbu-16    nanbu-160      hdsmc-2      hdsmc-3
+  N 4e+05, zeta 0.5, cost 10000             3.11 ms     0.901 ms      4.81 ms      47.8 ms      1.21 ms      1.22 ms
+     times faster than the best Bird           1.00         3.45         0.65         0.07         2.57         2.56
+     the same, with the host's part            1.00         3.36         0.61         0.06         2.49         2.42
+     error of the stress, Eq. (34)          0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 1e+08, zeta 0.5, cost 1                 10.7 ms       4.7 ms      4.88 ms       6.5 ms      4.71 ms      4.72 ms
+     times faster than the best Bird           1.00         2.28         2.19         1.65         2.27         2.27
+     the same, with the host's part            1.00         2.27         2.08         1.08         2.25         2.23
+     error of the stress, Eq. (34)          0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 1e+09, zeta 0.5, cost 1                  118 ms      50.1 ms      50.3 ms        52 ms      50.1 ms      50.1 ms
+     times faster than the best Bird           1.00         2.36         2.35         2.28         2.36         2.36
+     the same, with the host's part            1.00         2.36         2.34         2.15         2.36         2.36
+     error of the stress, Eq. (34)          0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  (* a part of a step was timed, and scaled to the whole)
+
+How Bird's batches were made, and the parts of a step
+  E-177 N 1e+08 cells 1       zeta 0.5 cost 1     sift True, blind 0, gather False     11 batches  draw 2%, claim 27%, collide 59%, sift 13%
+  E-183 N 1e+09 cells 1       zeta 0.5 cost 1     sift True, blind 0, gather False     11 batches  draw 1%, claim 31%, collide 62%, sift 6%
+  E-189 N 4e+05 cells 1       zeta 0.5 cost 10000 sift True, blind 0, gather False      8 batches  draw 1%, claim 4%, collide 74%, sift 21%
+
+==== NVIDIA H100 80GB HBM3 ====
+
+A, size: one cell, a cheap collision
+  gas                                    bird-cells bird-batches        nanbu     nanbu-16    nanbu-160      hdsmc-2      hdsmc-3
+  N 1e+06, zeta 0.1, cost 1                 43.7 ms     0.202 ms    0.0307 ms     0.263 ms      2.51 ms    0.0411 ms    0.0558 ms
+     times faster than the best Bird           0.00         1.00         6.60         0.77         0.08         4.93         3.63
+     the same, with the host's part            0.00         1.00         3.59         0.37         0.04         2.50         1.49
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      2.6e-02      1.6e-03      1.6e-04      4.3e-04      5.4e-06
+  N 1e+06, zeta 0.3, cost 1                  131 ms     0.189 ms    0.0429 ms     0.261 ms       2.5 ms    0.0479 ms    0.0547 ms
+     times faster than the best Bird           0.00         1.00         4.40         0.72         0.08         3.93         3.44
+     the same, with the host's part            0.00         1.00         2.77         0.35         0.03         2.19         1.48
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      8.0e-02      4.7e-03      4.7e-04      4.2e-03      1.6e-04
+  N 1e+06, zeta 0.5, cost 1                  218 ms     0.187 ms    0.0544 ms     0.273 ms      2.61 ms    0.0589 ms    0.0636 ms
+     times faster than the best Bird           0.00         1.00         3.44         0.68         0.07         3.18         2.94
+     the same, with the host's part            0.00         1.00         2.36         0.34         0.03         1.87         1.33
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 1e+07, zeta 0.1, cost 1                  546 ms     0.386 ms     0.158 ms     0.297 ms      2.62 ms     0.154 ms     0.164 ms
+     times faster than the best Bird           0.00         1.00         2.44         1.30         0.15         2.51         2.36
+     the same, with the host's part            0.00         1.00         2.04         0.64         0.07         2.00         1.57
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      2.6e-02      1.6e-03      1.6e-04      4.3e-04      5.4e-06
+  N 1e+07, zeta 0.3, cost 1             1.64e+03 ms     0.946 ms     0.383 ms      0.45 ms      2.63 ms       0.4 ms     0.404 ms
+     times faster than the best Bird           0.00         1.00         2.47         2.10         0.36         2.37         2.34
+     the same, with the host's part            0.00         1.00         2.32         1.29         0.15         2.15         1.98
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      8.0e-02      4.7e-03      4.7e-04      4.2e-03      1.6e-04
+  N 1e+07, zeta 0.5, cost 1             2.73e+03 ms      1.56 ms     0.618 ms     0.759 ms       2.5 ms     0.636 ms     0.641 ms
+     times faster than the best Bird           0.00         1.00         2.52         2.05         0.62         2.45         2.43
+     the same, with the host's part            0.00         1.00         2.42         1.50         0.27         2.30         2.16
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 1e+08, zeta 0.1, cost 1             5.53e+03 ms         4 ms      1.41 ms       1.7 ms      3.16 ms      1.43 ms      1.44 ms
+     times faster than the best Bird           0.00         1.00         2.85         2.35         1.27         2.80         2.78
+     the same, with the host's part            0.00         1.00         2.79         1.93         0.56         2.70         2.60
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      2.6e-02      1.6e-03      1.6e-04      4.3e-04      5.4e-06
+  N 1e+08, zeta 0.3, cost 1            1.66e+04 ms*      11.7 ms       4.1 ms      4.51 ms      5.29 ms      4.12 ms      4.15 ms
+     times faster than the best Bird           0.00         1.00         2.86         2.60         2.21         2.84         2.82
+     the same, with the host's part               -         1.00         2.84         2.41         1.21         2.81         2.76
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      8.0e-02      4.7e-03      4.7e-04      4.2e-03      1.6e-04
+  N 1e+08, zeta 0.5, cost 1            2.75e+04 ms*      20.1 ms      6.78 ms      7.23 ms      9.33 ms      6.77 ms      6.85 ms
+     times faster than the best Bird           0.00         1.00         2.97         2.79         2.16         2.97         2.94
+     the same, with the host's part               -         1.00         2.96         2.66         1.52         2.95         2.90
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 1e+09, zeta 0.1, cost 1            5.52e+04 ms*      39.8 ms        14 ms      14.5 ms      17.5 ms        14 ms      14.1 ms
+     times faster than the best Bird           0.00         1.00         2.84         2.74         2.27         2.84         2.83
+     the same, with the host's part               -         1.00         2.83         2.65         1.75         2.82         2.81
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      2.6e-02      1.6e-03      1.6e-04      4.3e-04      5.4e-06
+  N 1e+09, zeta 0.3, cost 1            1.67e+05 ms*       122 ms      41.9 ms      42.4 ms      46.7 ms      41.7 ms      41.8 ms
+     times faster than the best Bird           0.00         1.00         2.92         2.88         2.62         2.93         2.93
+     the same, with the host's part               -         1.00         2.92         2.85         2.34         2.93         2.92
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      8.0e-02      4.7e-03      4.7e-04      4.2e-03      1.6e-04
+  N 1e+09, zeta 0.5, cost 1            2.78e+05 ms*       206 ms      69.8 ms      70.3 ms      75.2 ms      69.1 ms      69.2 ms
+     times faster than the best Bird           0.00         1.00         2.95         2.93         2.74         2.98         2.98
+     the same, with the host's part               -         1.00         2.95         2.91         2.58         2.98         2.97
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  (* a part of a step was timed, and scaled to the whole)
+
+B, layout: a hundred million particles, zeta 0.3
+  cells                                  bird-cells bird-batches        nanbu     nanbu-16    nanbu-160      hdsmc-2      hdsmc-3
+       100 cells of 1000000                  206 ms       5.7 ms       2.4 ms      4.31 ms      5.15 ms      2.78 ms      2.82 ms
+     times faster than the best Bird           0.03         1.00         2.38         1.32         1.11         2.05         2.02
+     the same, with the host's part            0.03         1.00         2.34         1.21         0.43         2.01         1.95
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      8.0e-02      4.7e-03      4.7e-04      4.2e-03      1.6e-04
+     10000 cells of 10000                   3.59 ms      5.07 ms      2.33 ms      3.63 ms      4.77 ms      2.42 ms      2.53 ms
+     times faster than the best Bird           1.00         0.71         1.54         0.99         0.75         1.49         1.42
+     the same, with the host's part            1.00         0.71         1.52         0.89         0.38         1.45         1.36
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      8.0e-02      4.7e-03      4.7e-04      4.2e-03      1.6e-04
+   1000000 cells of 100                     5.21 ms      4.37 ms      2.07 ms      3.64 ms      3.65 ms      2.18 ms      2.37 ms
+     times faster than the best Bird           0.84         1.00         2.12         1.20         1.20         2.00         1.84
+     the same, with the host's part            0.84         1.00         2.08         1.08         0.61         1.95         1.77
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      8.0e-02      4.7e-03      4.7e-04      4.2e-03      1.6e-04
+  (* a part of a step was timed, and scaled to the whole)
+
+C, cost: one cell, zeta 0.5
+  gas                                    bird-cells bird-batches        nanbu     nanbu-16    nanbu-160      hdsmc-2      hdsmc-3
+  N 4e+05, cost     1                       86.8 ms     0.311 ms    0.0452 ms     0.356 ms      3.53 ms    0.0576 ms     0.112 ms
+     times faster than the best Bird           0.00         1.00         6.88         0.87         0.09         5.40         2.79
+     the same, with the host's part            0.00         1.00         3.63         0.40         0.04         2.53         1.35
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 4e+05, cost   100                        360 ms     0.331 ms    0.0702 ms     0.385 ms      3.89 ms    0.0659 ms    0.0835 ms
+     times faster than the best Bird           0.00         1.00         4.72         0.86         0.09         5.03         3.97
+     the same, with the host's part            0.00         1.00         3.12         0.40         0.04         2.56         1.71
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 4e+05, cost 10000                  1.81e+04 ms*       3.7 ms     0.896 ms      4.75 ms      47.1 ms       1.2 ms      1.21 ms
+     times faster than the best Bird           0.00         1.00         4.13         0.78         0.08         3.08         3.05
+     the same, with the host's part               -         1.00         3.98         0.72         0.07         2.92         2.80
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 4e+07, cost     1                   1.11e+04 ms      7.71 ms      2.55 ms      2.88 ms         4 ms      2.56 ms       2.6 ms
+     times faster than the best Bird           0.00         1.00         3.03         2.68         1.93         3.01         2.97
+     the same, with the host's part            0.00         1.00         2.98         2.32         0.90         2.95         2.85
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 4e+07, cost   100                  3.85e+04 ms*      8.91 ms      2.99 ms      3.31 ms      3.65 ms      3.01 ms      3.02 ms
+     times faster than the best Bird           0.00         1.00         2.98         2.69         2.44         2.96         2.95
+     the same, with the host's part               -         1.00         2.94         2.40         1.06         2.91         2.84
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  N 4e+07, cost 10000                  1.83e+06 ms*      94.3 ms      84.6 ms        87 ms      93.9 ms      84.6 ms      84.8 ms
+     times faster than the best Bird           0.00         1.00         1.12         1.08         1.00         1.11         1.11
+     the same, with the host's part               -         1.00         1.11         1.08         0.96         1.11         1.11
+     error of the stress, Eq. (34)          0.0e+00      0.0e+00      1.4e-01      7.9e-03      7.8e-04      1.3e-02      8.0e-04
+  (* a part of a step was timed, and scaled to the whole)
+
+D, accuracy: one cell of a billion particles, taken to two mean collision times
+  contestant        zeta  steps  error found     + or -     Eq. (34)   seeds    seconds times faster
+  bird-batches    0.5000      4    +3.45e-05    4.3e-05    +0.00e+00      16      0.824         1.00
+  nanbu           1.0000      2    -3.20e-01    4.6e-05    -3.20e-01      16      0.279         2.95
+  nanbu           0.5000      4    -1.40e-01    5.5e-05    -1.40e-01      16      0.280         2.95
+  nanbu           0.2500      8    -6.59e-02    4.3e-05    -6.60e-02      16      0.280         2.94
+  nanbu           0.1250     16    -3.21e-02    5.5e-05    -3.21e-02      16      0.280         2.94
+  nanbu           0.0625     32    -1.58e-02    5.0e-05    -1.58e-02      16      0.281         2.93
+  nanbu           0.0312     64    -7.83e-03    6.1e-05    -7.86e-03      16      0.284         2.91
+  nanbu           0.0078    256    -1.90e-03    5.4e-05    -1.96e-03      16      0.296         2.78
+  nanbu           0.0020   1024    -4.27e-04    4.4e-05    -4.88e-04      16      0.340         2.43
+  nanbu           0.0005   4096    -1.28e-04    5.2e-05    -1.22e-04      16      0.469         1.76
+  hdsmc-2         0.6667      3    +2.40e-02    5.8e-05    +2.40e-02      16      0.276         2.99
+  hdsmc-2         0.3333      6    +5.32e-03    5.8e-05    +5.26e-03      16      0.278         2.97
+  hdsmc-2         0.1667     12    +1.23e-03    5.9e-05    +1.23e-03      16      0.279         2.95
+  hdsmc-2         0.0833     24    +3.27e-04    4.2e-05    +2.99e-04      16      0.281         2.93
+  hdsmc-2         0.0417     48    +6.62e-05    4.2e-05    +7.35e-05      16      0.284         2.90
+  hdsmc-3         0.5000      4    -7.52e-04    4.4e-05    -7.96e-04      16      0.277         2.97
+  hdsmc-3         0.2500      8    -1.09e-04    5.2e-05    -9.00e-05      16      0.279         2.95
+  hdsmc-3         0.1250     16    -5.10e-05    5.0e-05    -1.07e-05      16      0.281         2.93
+  hdsmc-3         0.0625     32    +2.94e-05    5.2e-05    -1.30e-06      16      0.283         2.92
+  hdsmc-3         0.0312     64    -1.57e-05    5.8e-05    -1.61e-07      16      0.286         2.89
+  hdsmc-4         0.4000      5    +3.70e-05    4.1e-05    +1.58e-05      16      0.278         2.97
+  hdsmc-4         0.2000     10    +9.72e-05    4.7e-05    +9.06e-07      16      0.280         2.94
+  hdsmc-4         0.1000     20    +8.90e-06    5.1e-05    +5.43e-08      16      0.281         2.93
+  hdsmc-4         0.0500     40    -1.09e-05    5.1e-05    +3.32e-09      16      0.283         2.91
+  hdsmc-4         0.0250     80    -1.53e-06    5.3e-05    +2.06e-10      16      0.287         2.87
+  hdsmc-5         0.3333      6    +2.69e-05    5.0e-05    -2.06e-07      16      0.278         2.96
+  hdsmc-5         0.1667     12    +7.05e-05    5.2e-05    -6.00e-09      16      0.280         2.94
+  hdsmc-5         0.0833     24    +1.47e-05    6.2e-05    -1.81e-10      16      0.282         2.92
+  hdsmc-5         0.0417     48    +4.30e-05    5.7e-05    -5.55e-12      16      0.284         2.90
+  hdsmc-5         0.0208     96    +3.69e-05    4.7e-05    -1.66e-13      16      0.289         2.85
+
+How Bird's batches were made, and the parts of a step
+  A-001 N 1e+06 cells 1       zeta 0.1 cost 1     sift True, blind 4, gather False      2 batches  draw 11%, claim 21%, collide 33%, sift 35%
+  A-008 N 1e+06 cells 1       zeta 0.3 cost 1     sift False, blind 8, gather False     1 batches  draw 7%, claim 31%, collide 49%, sift 13%
+  A-015 N 1e+06 cells 1       zeta 0.5 cost 1     sift False, blind 8, gather False     1 batches  draw 7%, claim 29%, collide 52%, sift 12%
+  A-022 N 1e+07 cells 1       zeta 0.1 cost 1     sift False, blind 8, gather False     1 batches  draw 5%, claim 24%, collide 63%, sift 8%
+  A-029 N 1e+07 cells 1       zeta 0.3 cost 1     sift False, blind 8, gather False     1 batches  draw 3%, claim 21%, collide 72%, sift 4%
+  A-036 N 1e+07 cells 1       zeta 0.5 cost 1     sift False, blind 8, gather False     4 batches  draw 2%, claim 21%, collide 70%, sift 7%
+  A-043 N 1e+08 cells 1       zeta 0.1 cost 1     sift False, blind 8, gather False     1 batches  draw 2%, claim 24%, collide 73%, sift 2%
+  A-050 N 1e+08 cells 1       zeta 0.3 cost 1     sift False, blind 8, gather False     1 batches  draw 1%, claim 28%, collide 70%, sift 1%
+  A-057 N 1e+08 cells 1       zeta 0.5 cost 1     sift True, blind 4, gather False      8 batches  draw 1%, claim 29%, collide 64%, sift 6%
+  A-064 N 1e+09 cells 1       zeta 0.1 cost 1     sift True, blind 0, gather True       6 batches  draw 1%, claim 25%, sift 37%, collide 38%
+  A-071 N 1e+09 cells 1       zeta 0.3 cost 1     sift True, blind 4, gather False      6 batches  draw 1%, claim 29%, collide 67%, sift 3%
+  A-078 N 1e+09 cells 1       zeta 0.5 cost 1     sift True, blind 4, gather False      8 batches  draw 1%, claim 33%, collide 64%, sift 2%
+  B-085 N 1e+08 cells 100     zeta 0.3 cost 1     sift False, blind 8, gather False     1 batches  draw 3%, claim 21%, collide 73%, sift 3%
+  B-092 N 1e+08 cells 10000   zeta 0.3 cost 1     sift False, blind 8, gather False     2 batches  draw 3%, claim 24%, collide 70%, sift 4%
+  B-099 N 1e+08 cells 1000000 zeta 0.3 cost 1     sift False, blind 8, gather False     1 batches  draw 3%, claim 25%, collide 70%, sift 2%
+  C-106 N 4e+05 cells 1       zeta 0.5 cost 1     sift False, blind 8, gather False     1 batches  draw 13%, claim 26%, collide 40%, sift 20%
+  C-113 N 4e+05 cells 1       zeta 0.5 cost 100   sift False, blind 8, gather False     1 batches  draw 9%, claim 25%, collide 47%, sift 19%
+  C-120 N 4e+05 cells 1       zeta 0.5 cost 10000 sift True, blind 0, gather False      8 batches  draw 1%, claim 4%, collide 59%, sift 35%
+  C-127 N 4e+07 cells 1       zeta 0.5 cost 1     sift False, blind 8, gather False     2 batches  draw 1%, claim 28%, collide 67%, sift 4%
+  C-134 N 4e+07 cells 1       zeta 0.5 cost 100   sift False, blind 8, gather False     2 batches  draw 1%, claim 25%, collide 71%, sift 3%
+  C-141 N 4e+07 cells 1       zeta 0.5 cost 10000 sift True, blind 0, gather True       9 batches  draw 0%, claim 2%, sift 7%, collide 90%

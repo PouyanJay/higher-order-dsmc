@@ -1,0 +1,4554 @@
+{
+ "label": "final-H100-A-1e+08",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+ "cupy": "13.6.0",
+ "cuda": 12090,
+ "checks": [
+  "ok    layout: no pair of particles that had met, in 125 cases (faults 0)",
+  "ok    layout: every group within 0.231 of a particle of its share, on average",
+  "ok    layout: what it says a step leaves is what its places leave (2.2e-16 apart)",
+  "ok    layout: over many steps, cells of 20 000 and more leave what Eq. (34) says, to 3.5e-06 of it",
+  "ok    layout: over many steps, cells of 100 and of 1000 leave what Eq. (34) says, to 6.1e-05 of it",
+  "ok    random numbers: known answer 6627e8d5 e169c58d bc57ac4c 9b00dbd8",
+  "ok    random numbers: known answer 408f276d 41c83b0e a20bc7c6 6d5451fd",
+  "ok    random numbers: known answer d16cfe09 94fdcceb 5001e420 24126ea1",
+  "ok    order: one to one for 2 particles",
+  "ok    order: one to one for 3 particles",
+  "ok    order: one to one for 5 particles",
+  "ok    order: one to one for 16 particles",
+  "ok    order: one to one for 100 particles",
+  "ok    order: one to one for 1000 particles",
+  "ok    order: one to one for 65536 particles",
+  "ok    order: one to one for 1000003 particles",
+  "ok    order: places (0, 1, 2) of 5 particles hold each three as often (+0.4 deviations of chi-square, 60 kinds)",
+  "ok    order: places (0, 1, 2) of 16 particles hold each three as often (-0.2 deviations of chi-square, 3360 kinds)",
+  "ok    order: places (3, 17, 4) of 30 particles hold each three as often (-0.9 deviations of chi-square, 24360 kinds)",
+  "ok    order: places (0, 1, 2) of 100 particles hold each three as often (-0.6 deviations of chi-square, 970200 kinds)",
+  "ok    order: places (3, 50) of 100 particles hold each pair as often (+1.1 deviations of chi-square, 9900 kinds)",
+  "ok    order: places (0, 1) of 1000 particles hold each pair as often (-0.0 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (7, 600) of 1000 particles hold each pair as often (+0.1 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of lowest bits as often (+2.1 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 524288) of 1000000 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of sixty-fourths of the cell as often (-1.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of lowest bits as often (+1.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 1000000000 particles hold each pair of sixty-fourths of the cell as often (-0.5 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (5, 32768) of 1000000000 particles hold each pair of lowest bits as often (+0.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: the neighbouring places of one order of 2000000 hold each pair of sixty-fourths as often (+0.8 deviations)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 8, gather False; 1 batches)",
+  "ok    bird-cells keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    bird-batches keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    nanbu keeps momentum (2.4e-17) and energy (8.4e-15), 1 cells, cost 1",
+  "ok    nanbu keeps momentum (9.1e-18) and energy (3.3e-15), 2000 cells, cost 1",
+  "ok    nanbu keeps momentum (3.1e-17) and energy (8.4e-15), 1 cells, cost 5",
+  "ok    nanbu-16 keeps momentum (1.0e-17) and energy (3.8e-15), 1 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (2.0e-17) and energy (2.2e-15), 2000 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (8.0e-18) and energy (3.6e-15), 1 cells, cost 5",
+  "ok    hdsmc-2 keeps momentum (8.9e-18) and energy (7.5e-15), 1 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (2.3e-17) and energy (1.1e-15), 2000 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (1.1e-17) and energy (7.5e-15), 1 cells, cost 5",
+  "ok    hdsmc-3 keeps momentum (2.2e-17) and energy (2.2e-15), 1 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.5e-17) and energy (1.0e-14), 2000 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.6e-17) and energy (2.2e-15), 1 cells, cost 5",
+  "ok    hdsmc-4 keeps momentum (6.7e-18) and energy (9.3e-15), 1 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (3.5e-17) and energy (5.3e-15), 2000 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (7.5e-18) and energy (9.3e-15), 1 cells, cost 5",
+  "ok    hdsmc-5 keeps momentum (1.3e-17) and energy (1.8e-15), 1 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (2.7e-17) and energy (3.6e-15), 2000 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (1.6e-17) and energy (1.8e-15), 1 cells, cost 5",
+  "ok    cost: a collision in small turns is the same collision (moments differ by 2.2e-16)",
+  "ok    bird-batches, zeta 0.500, 1 cells: stress left 0.778840 against 0.778801 (+0.0 scatters of 8.6e-04), heat flux 0.846431 against 0.846482 (-0.0)",
+  "ok    nanbu, zeta 0.500, 1 cells: stress left 0.750127 against 0.750000 (+0.1 scatters of 8.6e-04), heat flux 0.833666 against 0.833333 (+0.2)",
+  "ok    nanbu-16, zeta 0.500, 1 cells: stress left 0.776683 against 0.777265 (-0.7 scatters of 8.6e-04), heat flux 0.846094 against 0.845742 (+0.2)",
+  "ok    hdsmc-2, zeta 0.500, 1 cells: stress left 0.781590 against 0.781250 (+0.4 scatters of 8.6e-04), heat flux 0.847534 against 0.847222 (+0.2)",
+  "ok    hdsmc-3, zeta 0.500, 1 cells: stress left 0.779069 against 0.778646 (+0.5 scatters of 8.6e-04), heat flux 0.846924 against 0.846451 (+0.3)",
+  "ok    hdsmc-4, zeta 0.400, 1 cells: stress left 0.819124 against 0.818734 (+0.5 scatters of 8.6e-04), heat flux 0.875495 against 0.875174 (+0.2)",
+  "ok    hdsmc-5, zeta 0.333, 1 cells: stress left 0.846849 against 0.846482 (+0.4 scatters of 8.7e-04), heat flux 0.895709 against 0.894840 (+0.5)",
+  "ok    bird-cells, zeta 0.500, 100000 cells: stress left 0.778272 against 0.778081 (+0.2 scatters of 8.6e-04), heat flux 0.846050 against 0.846482 (-0.3)",
+  "ok    nanbu, zeta 0.500, 100000 cells: stress left 0.749914 against 0.750000 (-0.1 scatters of 8.6e-04), heat flux 0.833381 against 0.833333 (+0.0)",
+  "ok    hdsmc-2, zeta 0.500, 100000 cells: stress left 0.786288 against 0.786250 (+0.0 scatters of 8.6e-04), heat flux 0.850515 against 0.850556 (-0.0)",
+  "ok    hdsmc-3, zeta 0.500, 100000 cells: stress left 0.782402 against 0.782500 (-0.1 scatters of 8.6e-04), heat flux 0.849155 against 0.849259 (-0.1)",
+  "ok    hdsmc-3, zeta 0.500, 10000 cells: stress left 0.779780 against 0.780500 (-0.8 scatters of 8.6e-04), heat flux 0.848120 against 0.847815 (+0.2)"
+ ],
+ "runs": [
+  {
+   "block": "A",
+   "contestant": "bird-cells",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.1,
+   "cost": 1,
+   "id": "A-042",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.9511143674975701,
+     "heat_flux_left": 0.967184429393795,
+     "scheme_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "scatter_of_the_stress": 0.00027715027851505134,
+     "scatter_of_the_heat_flux": 0.0005176258397284866,
+     "energy_kept": -5.10702591327572e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.9048461646971454,
+     "heat_flux_left": 0.9354283633100243,
+     "scheme_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "scatter_of_the_stress": 0.0002759073696647449,
+     "scatter_of_the_heat_flux": 0.0005118785747273209,
+     "energy_kept": 1.9984014443252818e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.8606841388714493,
+     "heat_flux_left": 0.9046939939794996,
+     "scheme_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "scatter_of_the_stress": 0.00027464759273554174,
+     "scatter_of_the_heat_flux": 0.0005063609092738398,
+     "energy_kept": 2.6645352591003757e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.8186185392928722,
+     "heat_flux_left": 0.874999026778421,
+     "scheme_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "scatter_of_the_stress": 0.0002733615557013021,
+     "scatter_of_the_heat_flux": 0.000501060908110179,
+     "energy_kept": -6.439293542825908e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.7785602957512097,
+     "heat_flux_left": 0.8461863168016411,
+     "scheme_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002720558969177373,
+     "scatter_of_the_heat_flux": 0.0004958876613963359,
+     "energy_kept": 7.327471962526033e-15
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.7406421341135965,
+     "heat_flux_left": 0.818583626237936,
+     "scheme_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002707892659519793,
+     "scatter_of_the_heat_flux": 0.0004910184855761076,
+     "energy_kept": 2.4424906541753444e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.7044186431593056,
+     "heat_flux_left": 0.7916145934382608,
+     "scheme_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "scatter_of_the_stress": 0.00026948832162057324,
+     "scatter_of_the_heat_flux": 0.00048621891013206017,
+     "energy_kept": 1.1546319456101628e-14
+    },
+    {
+     "steps": 8,
+     "stress_left": 0.6700767623597188,
+     "heat_flux_left": 0.7657191331682448,
+     "scheme_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "scatter_of_the_stress": 0.00026822080294748726,
+     "scatter_of_the_heat_flux": 0.0004816612825801732,
+     "energy_kept": -3.9968028886505635e-15
+    }
+   ],
+   "steps_of_a_set": 2,
+   "sets": [
+    5.5261021185000025,
+    5.5258648750000035,
+    5.525919508000005
+   ],
+   "seconds_per_step": 5.525939776000001,
+   "fastest_step": 5.525671227000004,
+   "first_steps": [
+    5.525921538999999,
+    5.525710549999999
+   ],
+   "collisions_per_step": 5000000,
+   "host_seconds_per_step": 8.412000003232833e-07,
+   "batches": 0,
+   "parts": {
+    "collide": 1.0
+   },
+   "seconds_of_the_run": 49.79040431,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "bird-batches",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.1,
+   "cost": 1,
+   "id": "A-043",
+   "seed": 1,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.005048231000003511,
+    "sift True, blind 0, gather False": 0.004553498000007039,
+    "sift False, blind 0, gather False": 0.004105937999995035,
+    "sift True, blind 4, gather False": 0.004209226000000399,
+    "sift True, blind 8, gather False": 0.004017566999991118,
+    "sift False, blind 8, gather False": 0.00398503099999914
+   },
+   "way_of_the_batches": "sift False, blind 8, gather False",
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.9511143674975701,
+     "heat_flux_left": 0.967184429393795,
+     "scheme_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "scatter_of_the_stress": 0.00027715027851505134,
+     "scatter_of_the_heat_flux": 0.0005176258397284866,
+     "energy_kept": -5.10702591327572e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.9048461646971454,
+     "heat_flux_left": 0.9354283633100243,
+     "scheme_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "scatter_of_the_stress": 0.0002759073696647449,
+     "scatter_of_the_heat_flux": 0.0005118785747273209,
+     "energy_kept": 1.9984014443252818e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.8606841388714493,
+     "heat_flux_left": 0.9046939939794996,
+     "scheme_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "scatter_of_the_stress": 0.00027464759273554174,
+     "scatter_of_the_heat_flux": 0.0005063609092738398,
+     "energy_kept": 2.6645352591003757e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.8186185392928722,
+     "heat_flux_left": 0.874999026778421,
+     "scheme_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "scatter_of_the_stress": 0.0002733615557013021,
+     "scatter_of_the_heat_flux": 0.000501060908110179,
+     "energy_kept": -6.439293542825908e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.7785602957512097,
+     "heat_flux_left": 0.8461863168016411,
+     "scheme_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002720558969177373,
+     "scatter_of_the_heat_flux": 0.0004958876613963359,
+     "energy_kept": 7.327471962526033e-15
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.7406421341135965,
+     "heat_flux_left": 0.818583626237936,
+     "scheme_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002707892659519793,
+     "scatter_of_the_heat_flux": 0.0004910184855761076,
+     "energy_kept": 2.4424906541753444e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.7044186431593056,
+     "heat_flux_left": 0.7916145934382608,
+     "scheme_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "scatter_of_the_stress": 0.00026948832162057324,
+     "scatter_of_the_heat_flux": 0.00048621891013206017,
+     "energy_kept": 1.1546319456101628e-14
+    },
+    {
+     "steps": 8,
+     "stress_left": 0.6700767623597188,
+     "heat_flux_left": 0.7657191331682448,
+     "scheme_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "scatter_of_the_stress": 0.00026822080294748726,
+     "scatter_of_the_heat_flux": 0.0004816612825801732,
+     "energy_kept": -3.9968028886505635e-15
+    },
+    {
+     "steps": 9,
+     "stress_left": 0.6374469167716273,
+     "heat_flux_left": 0.740653674950031,
+     "scheme_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.00026696800832071415,
+     "scatter_of_the_heat_flux": 0.00047726617850487663,
+     "energy_kept": -4.440892098500626e-16
+    },
+    {
+     "steps": 10,
+     "stress_left": 0.6063418536682186,
+     "heat_flux_left": 0.7162476365764372,
+     "scheme_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.0002657070024108816,
+     "scatter_of_the_heat_flux": 0.0004730036225660281,
+     "energy_kept": -3.774758283725532e-15
+    },
+    {
+     "steps": 11,
+     "stress_left": 0.5768515490329789,
+     "heat_flux_left": 0.6927310124715285,
+     "scheme_leaves": [
+      0.5769498103804866,
+      0.6930406200864415
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.5769498103804866,
+      0.6930406200864415
+     ],
+     "scatter_of_the_stress": 0.0002644726453815652,
+     "scatter_of_the_heat_flux": 0.0004689167431098217,
+     "energy_kept": 1.3322676295501878e-15
+    },
+    {
+     "steps": 12,
+     "stress_left": 0.5486998957026219,
+     "heat_flux_left": 0.6701118994186682,
+     "scheme_leaves": [
+      0.5488116360940264,
+      0.6703200460356392
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356392
+     ],
+     "scatter_of_the_stress": 0.00026326855959134693,
+     "scatter_of_the_heat_flux": 0.0004649625754081242,
+     "energy_kept": 3.774758283725532e-15
+    },
+    {
+     "steps": 13,
+     "stress_left": 0.5221091355958275,
+     "heat_flux_left": 0.6482646695009184,
+     "scheme_leaves": [
+      0.522045776761016,
+      0.6483443410015097
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.522045776761016,
+      0.6483443410015097
+     ],
+     "scatter_of_the_stress": 0.00026208969533412173,
+     "scatter_of_the_heat_flux": 0.0004611960690723206,
+     "energy_kept": -2.6645352591003757e-15
+    },
+    {
+     "steps": 14,
+     "stress_left": 0.4966621216154286,
+     "heat_flux_left": 0.6270393519296472,
+     "scheme_leaves": [
+      0.49658530379140947,
+      0.6270890852730561
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.49658530379140947,
+      0.6270890852730561
+     ],
+     "scatter_of_the_stress": 0.0002609525307829494,
+     "scatter_of_the_heat_flux": 0.00045753105956127145,
+     "energy_kept": -1.7763568394002505e-15
+    },
+    {
+     "steps": 15,
+     "stress_left": 0.47248708152641994,
+     "heat_flux_left": 0.6064633527788635,
+     "scheme_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025982404947861887,
+     "scatter_of_the_heat_flux": 0.0004539775391455661,
+     "energy_kept": -1.0880185641326534e-14
+    },
+    {
+     "steps": 16,
+     "stress_left": 0.4494841929775828,
+     "heat_flux_left": 0.5866482184663443,
+     "scheme_leaves": [
+      0.44932896411722156,
+      0.5866462195100318
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.44932896411722156,
+      0.5866462195100318
+     ],
+     "scatter_of_the_stress": 0.00025873623580426687,
+     "scatter_of_the_heat_flux": 0.00045060957070470434,
+     "energy_kept": 6.661338147750939e-16
+    },
+    {
+     "steps": 17,
+     "stress_left": 0.42743934884850243,
+     "heat_flux_left": 0.5673830362014506,
+     "scheme_leaves": [
+      0.42741493194872665,
+      0.5674136687970037
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.42741493194872665,
+      0.5674136687970037
+     ],
+     "scatter_of_the_stress": 0.00025766826856152725,
+     "scatter_of_the_heat_flux": 0.00044729261357911445,
+     "energy_kept": 1.2434497875801753e-14
+    },
+    {
+     "steps": 18,
+     "stress_left": 0.4066185140442002,
+     "heat_flux_left": 0.5487298752140941,
+     "scheme_leaves": [
+      0.4065696597405991,
+      0.5488116360940264
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.4065696597405991,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002566105208471363,
+     "scatter_of_the_heat_flux": 0.00044405115053071695,
+     "energy_kept": -2.6645352591003757e-15
+    },
+    {
+     "steps": 19,
+     "stress_left": 0.3867610875596956,
+     "heat_flux_left": 0.5306958032911018,
+     "scheme_leaves": [
+      0.3867410234545012,
+      0.5308194505620139
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.3867410234545012,
+      0.5308194505620139
+     ],
+     "scatter_of_the_stress": 0.00025561242025750995,
+     "scatter_of_the_heat_flux": 0.0004409867288026027,
+     "energy_kept": 2.4424906541753444e-15
+    },
+    {
+     "steps": 20,
+     "stress_left": 0.3678456424158897,
+     "heat_flux_left": 0.513318792131562,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.000254635686091466,
+     "scatter_of_the_heat_flux": 0.00043800415339528186,
+     "energy_kept": -8.881784197001252e-16
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.004032829950001826,
+    0.003994637850001226,
+    0.003992910549998641
+   ],
+   "seconds_per_step": 0.00400425999998788,
+   "fastest_step": 0.003960418999994886,
+   "first_steps": [
+    0.004032026000004407,
+    0.00405582800000559
+   ],
+   "collisions_per_step": 5000000,
+   "host_seconds_per_step": 3.0207812518057153e-07,
+   "batches": 1,
+   "parts": {
+    "draw": 0.016163866192429887,
+    "claim": 0.24229590985001426,
+    "collide": 0.7252486559694777,
+    "sift": 0.016291567988078105
+   },
+   "seconds_of_the_run": 0.4554619590000044,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.1,
+   "cost": 1,
+   "id": "A-044",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.9500252099495621,
+     "heat_flux_left": 0.9666226214010661,
+     "scheme_leaves": [
+      0.9500000000000001,
+      0.9666666666666667
+     ],
+     "its_layout_leaves": [
+      0.95,
+      0.9666666666666667
+     ],
+     "boltzmann_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "scatter_of_the_stress": 0.00027713711130526226,
+     "scatter_of_the_heat_flux": 0.0005174770397471456,
+     "energy_kept": -3.3306690738754696e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.9025279437156128,
+     "heat_flux_left": 0.9342979928990099,
+     "scheme_leaves": [
+      0.9025000000000001,
+      0.9344444444444444
+     ],
+     "its_layout_leaves": [
+      0.9025,
+      0.9344444444444444
+     ],
+     "boltzmann_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "scatter_of_the_stress": 0.0002759056184371637,
+     "scatter_of_the_heat_flux": 0.0005116349388787139,
+     "energy_kept": -6.661338147750939e-16
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.8573759691945954,
+     "heat_flux_left": 0.90310932076206,
+     "scheme_leaves": [
+      0.8573750000000002,
+      0.9032962962962963
+     ],
+     "its_layout_leaves": [
+      0.8573749999999999,
+      0.9032962962962963
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "scatter_of_the_stress": 0.00027461551963395297,
+     "scatter_of_the_heat_flux": 0.0005059928517801777,
+     "energy_kept": 1.5543122344752192e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.8146212856883229,
+     "heat_flux_left": 0.8730358178529102,
+     "scheme_leaves": [
+      0.8145062500000002,
+      0.8731864197530864
+     ],
+     "its_layout_leaves": [
+      0.8145062499999999,
+      0.8731864197530864
+     ],
+     "boltzmann_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "scatter_of_the_stress": 0.00027331325448525434,
+     "scatter_of_the_heat_flux": 0.0005005987283823791,
+     "energy_kept": -1.9984014443252818e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.7739317291044104,
+     "heat_flux_left": 0.8439340675485837,
+     "scheme_leaves": [
+      0.7737809375000003,
+      0.8440802057613169
+     ],
+     "its_layout_leaves": [
+      0.7737809374999999,
+      0.8440802057613169
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.000271995546177116,
+     "scatter_of_the_heat_flux": 0.0004953677737738694,
+     "energy_kept": 4.440892098500626e-16
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.7352307270046246,
+     "heat_flux_left": 0.8158555452265547,
+     "scheme_leaves": [
+      0.7350918906250004,
+      0.8159441989026064
+     ],
+     "its_layout_leaves": [
+      0.7350918906249998,
+      0.8159441989026064
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002706792186304209,
+     "scatter_of_the_heat_flux": 0.0004903482741855878,
+     "energy_kept": -3.3306690738754696e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.6985448625578874,
+     "heat_flux_left": 0.7886473343058049,
+     "scheme_leaves": [
+      0.6983372960937504,
+      0.7887460589391861
+     ],
+     "its_layout_leaves": [
+      0.6983372960937497,
+      0.7887460589391861
+     ],
+     "boltzmann_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "scatter_of_the_stress": 0.00026937005907167177,
+     "scatter_of_the_heat_flux": 0.000485523843458297,
+     "energy_kept": 4.6629367034256575e-15
+    },
+    {
+     "steps": 8,
+     "stress_left": 0.6636564433821297,
+     "heat_flux_left": 0.7623898878308211,
+     "scheme_leaves": [
+      0.6634204312890629,
+      0.7624545236412132
+     ],
+     "its_layout_leaves": [
+      0.6634204312890623,
+      0.7624545236412132
+     ],
+     "boltzmann_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "scatter_of_the_stress": 0.00026806116935616494,
+     "scatter_of_the_heat_flux": 0.0004808444199447996,
+     "energy_kept": 6.661338147750939e-15
+    },
+    {
+     "steps": 9,
+     "stress_left": 0.6304449189588549,
+     "heat_flux_left": 0.7369439404557143,
+     "scheme_leaves": [
+      0.6302494097246097,
+      0.7370393728531729
+     ],
+     "its_layout_leaves": [
+      0.6302494097246091,
+      0.7370393728531728
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002667747226823609,
+     "scatter_of_the_heat_flux": 0.0004763431780218421,
+     "energy_kept": -4.440892098500626e-15
+    },
+    {
+     "steps": 10,
+     "stress_left": 0.5990219074879826,
+     "heat_flux_left": 0.712391238962176,
+     "scheme_leaves": [
+      0.5987369392383793,
+      0.7124713937580671
+     ],
+     "its_layout_leaves": [
+      0.5987369392383786,
+      0.712471393758067
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.0002655079294823657,
+     "scatter_of_the_heat_flux": 0.0004720309729038827,
+     "energy_kept": -2.4424906541753444e-15
+    },
+    {
+     "steps": 11,
+     "stress_left": 0.5691323046718265,
+     "heat_flux_left": 0.6886524190262364,
+     "scheme_leaves": [
+      0.5688000922764604,
+      0.6887223472994648
+     ],
+     "its_layout_leaves": [
+      0.5688000922764596,
+      0.6887223472994648
+     ],
+     "boltzmann_leaves": [
+      0.5769498103804866,
+      0.6930406200864415
+     ],
+     "scatter_of_the_stress": 0.00026423698794454393,
+     "scatter_of_the_heat_flux": 0.000467839958150741,
+     "energy_kept": 2.6645352591003757e-15
+    },
+    {
+     "steps": 12,
+     "stress_left": 0.5405924243645306,
+     "heat_flux_left": 0.6656920161341437,
+     "scheme_leaves": [
+      0.5403600876626374,
+      0.665764935722816
+     ],
+     "its_layout_leaves": [
+      0.5403600876626365,
+      0.665764935722816
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356392
+     ],
+     "scatter_of_the_stress": 0.0002630011516047277,
+     "scatter_of_the_heat_flux": 0.00046379832008960545,
+     "energy_kept": 9.325873406851315e-15
+    },
+    {
+     "steps": 13,
+     "stress_left": 0.5135220176854436,
+     "heat_flux_left": 0.643515031727787,
+     "scheme_leaves": [
+      0.5133420832795056,
+      0.6435727711987221
+     ],
+     "its_layout_leaves": [
+      0.5133420832795047,
+      0.6435727711987221
+     ],
+     "boltzmann_leaves": [
+      0.522045776761016,
+      0.6483443410015097
+     ],
+     "scatter_of_the_stress": 0.000261790767855986,
+     "scatter_of_the_heat_flux": 0.00045993949421854155,
+     "energy_kept": 7.771561172376096e-15
+    },
+    {
+     "steps": 14,
+     "stress_left": 0.487777582783238,
+     "heat_flux_left": 0.6220523950349246,
+     "scheme_leaves": [
+      0.4876749791155303,
+      0.622120345492098
+     ],
+     "its_layout_leaves": [
+      0.48767497911552943,
+      0.622120345492098
+     ],
+     "boltzmann_leaves": [
+      0.49658530379140947,
+      0.6270890852730561
+     ],
+     "scatter_of_the_stress": 0.0002606106517996338,
+     "scatter_of_the_heat_flux": 0.0004562164675500013,
+     "energy_kept": -1.3322676295501878e-15
+    },
+    {
+     "steps": 15,
+     "stress_left": 0.4634115870545865,
+     "heat_flux_left": 0.6012745387988778,
+     "scheme_leaves": [
+      0.4632912301597539,
+      0.6013830006423615
+     ],
+     "its_layout_leaves": [
+      0.46329123015975293,
+      0.6013830006423615
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025944326279390853,
+     "scatter_of_the_heat_flux": 0.0004525993030836895,
+     "energy_kept": 5.995204332975845e-15
+    },
+    {
+     "steps": 16,
+     "stress_left": 0.44021972737378245,
+     "heat_flux_left": 0.5812614055662992,
+     "scheme_leaves": [
+      0.4401266686517662,
+      0.5813369006209494
+     ],
+     "its_layout_leaves": [
+      0.44012666865176525,
+      0.5813369006209494
+     ],
+     "boltzmann_leaves": [
+      0.44932896411722156,
+      0.5866462195100318
+     ],
+     "scatter_of_the_stress": 0.00025832173837450536,
+     "scatter_of_the_heat_flux": 0.0004491635597865596,
+     "energy_kept": -8.881784197001252e-16
+    },
+    {
+     "steps": 17,
+     "stress_left": 0.4182191598574484,
+     "heat_flux_left": 0.5619175765021441,
+     "scheme_leaves": [
+      0.4181203352191779,
+      0.5619590039335844
+     ],
+     "its_layout_leaves": [
+      0.41812033521917696,
+      0.5619590039335844
+     ],
+     "boltzmann_leaves": [
+      0.42741493194872665,
+      0.5674136687970037
+     ],
+     "scatter_of_the_stress": 0.0002572481441748426,
+     "scatter_of_the_heat_flux": 0.00044584008884424134,
+     "energy_kept": -1.1102230246251565e-15
+    },
+    {
+     "steps": 18,
+     "stress_left": 0.39712548394796415,
+     "heat_flux_left": 0.543140136294887,
+     "scheme_leaves": [
+      0.39721431845821903,
+      0.5432270371357983
+     ],
+     "its_layout_leaves": [
+      0.3972143184582181,
+      0.5432270371357983
+     ],
+     "boltzmann_leaves": [
+      0.4065696597405991,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002561795611823079,
+     "scatter_of_the_heat_flux": 0.00044262762219011536,
+     "energy_kept": 6.661338147750939e-15
+    },
+    {
+     "steps": 19,
+     "stress_left": 0.37730669302991826,
+     "heat_flux_left": 0.5250227238447804,
+     "scheme_leaves": [
+      0.37735360253530814,
+      0.5251194692312717
+     ],
+     "its_layout_leaves": [
+      0.37735360253530714,
+      0.5251194692312717
+     ],
+     "boltzmann_leaves": [
+      0.3867410234545012,
+      0.5308194505620139
+     ],
+     "scatter_of_the_stress": 0.0002551586424537504,
+     "scatter_of_the_heat_flux": 0.0004395516792850019,
+     "energy_kept": -3.3306690738754696e-15
+    },
+    {
+     "steps": 20,
+     "stress_left": 0.3583832781030924,
+     "heat_flux_left": 0.5074636513570541,
+     "scheme_leaves": [
+      0.3584859224085427,
+      0.5076154869235626
+     ],
+     "its_layout_leaves": [
+      0.35848592240854177,
+      0.5076154869235627
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.0002541499003760107,
+     "scatter_of_the_heat_flux": 0.0004365689687994903,
+     "energy_kept": 3.9968028886505635e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0014122911999990607,
+    0.0014068327500012857,
+    0.0013989702000010596
+   ],
+   "seconds_per_step": 0.0014051550000004909,
+   "fastest_step": 0.0013783880000062254,
+   "first_steps": [
+    0.0014252630000015643,
+    0.0014343370000062805
+   ],
+   "collisions_per_step": 5000000,
+   "host_seconds_per_step": 3.2341500000088175e-05,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.16194231500000456,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu-16",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.1,
+   "cost": 1,
+   "id": "A-045",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.9509926066894762,
+     "heat_flux_left": 0.9670890111749961,
+     "scheme_leaves": [
+      0.951154957430636,
+      0.967182470457
+     ],
+     "its_layout_leaves": [
+      0.9511549574306342,
+      0.967182470457
+     ],
+     "boltzmann_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "scatter_of_the_stress": 0.00027712798523493574,
+     "scatter_of_the_heat_flux": 0.0005176061108695785,
+     "energy_kept": 3.552713678800501e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.904607148984489,
+     "heat_flux_left": 0.9354229004879124,
+     "scheme_leaves": [
+      0.904695753044875,
+      0.9354419311593056
+     ],
+     "its_layout_leaves": [
+      0.9046957530448715,
+      0.9354419311593057
+     ],
+     "boltzmann_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "scatter_of_the_stress": 0.000275898088944595,
+     "scatter_of_the_heat_flux": 0.0005118905084200204,
+     "energy_kept": -9.769962616701378e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.8603834168564757,
+     "heat_flux_left": 0.9046725930310328,
+     "scheme_leaves": [
+      0.8605058504750753,
+      0.9047430379477241
+     ],
+     "its_layout_leaves": [
+      0.8605058504750702,
+      0.9047430379477243
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "scatter_of_the_stress": 0.00027462411721239263,
+     "scatter_of_the_heat_flux": 0.0005063352007316768,
+     "energy_kept": 5.10702591327572e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.8182798231968634,
+     "heat_flux_left": 0.8748939565312129,
+     "scheme_leaves": [
+      0.8184744055774335,
+      0.8750516065710511
+     ],
+     "its_layout_leaves": [
+      0.818474405577427,
+      0.8750516065710513
+     ],
+     "boltzmann_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "scatter_of_the_stress": 0.00027335278691696066,
+     "scatter_of_the_heat_flux": 0.0005010113625723629,
+     "energy_kept": 1.9984014443252818e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.7782463140928634,
+     "heat_flux_left": 0.8462318578176943,
+     "scheme_leaves": [
+      0.7784959883950688,
+      0.846334574620756
+     ],
+     "its_layout_leaves": [
+      0.7784959883950612,
+      0.8463345746207562
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.00027206556039317023,
+     "scatter_of_the_heat_flux": 0.0004958485544317033,
+     "energy_kept": -4.884981308350689e-15
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.7401932427959053,
+     "heat_flux_left": 0.8185104835219256,
+     "scheme_leaves": [
+      0.7404703187018327,
+      0.818559964714877
+     ],
+     "its_layout_leaves": [
+      0.7404703187018239,
+      0.8185599647148772
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.000270783746745445,
+     "scatter_of_the_heat_flux": 0.0004909118833468366,
+     "energy_kept": -1.5543122344752192e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.7040290294899212,
+     "heat_flux_left": 0.791697234452973,
+     "scheme_leaves": [
+      0.704302014463491,
+      0.7916968488901295
+     ],
+     "its_layout_leaves": [
+      0.7043020144634814,
+      0.7916968488901297
+     ],
+     "boltzmann_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "scatter_of_the_stress": 0.00026950077407059434,
+     "scatter_of_the_heat_flux": 0.0004861590794762424,
+     "energy_kept": -1.5543122344752192e-15
+    },
+    {
+     "steps": 8,
+     "stress_left": 0.6696414937579409,
+     "heat_flux_left": 0.7656571433757651,
+     "scheme_leaves": [
+      0.6699003525853331,
+      0.7657153141625775
+     ],
+     "its_layout_leaves": [
+      0.6699003525853225,
+      0.7657153141625779
+     ],
+     "boltzmann_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "scatter_of_the_stress": 0.00026821476225081847,
+     "scatter_of_the_heat_flux": 0.0004815751105979531,
+     "energy_kept": 5.10702591327572e-15
+    },
+    {
+     "steps": 9,
+     "stress_left": 0.6368842833430132,
+     "heat_flux_left": 0.7404665925713808,
+     "scheme_leaves": [
+      0.6371790413460705,
+      0.7405864292185197
+     ],
+     "its_layout_leaves": [
+      0.6371790413460593,
+      0.7405864292185199
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002669376797664997,
+     "scatter_of_the_heat_flux": 0.00047710454814516154,
+     "energy_kept": -3.3306690738754696e-15
+    },
+    {
+     "steps": 10,
+     "stress_left": 0.6056773741822201,
+     "heat_flux_left": 0.7161701089221051,
+     "scheme_leaves": [
+      0.6060560039472151,
+      0.716282212198496
+     ],
+     "its_layout_leaves": [
+      0.6060560039472033,
+      0.7162822121984963
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.00026570275423529546,
+     "scatter_of_the_heat_flux": 0.00047285538513713594,
+     "energy_kept": -2.6645352591003757e-15
+    },
+    {
+     "steps": 11,
+     "stress_left": 0.5759891123550126,
+     "heat_flux_left": 0.6926555690709874,
+     "scheme_leaves": [
+      0.5764531726349948,
+      0.6927755995385464
+     ],
+     "its_layout_leaves": [
+      0.5764531726349824,
+      0.6927755995385467
+     ],
+     "boltzmann_leaves": [
+      0.5769498103804866,
+      0.6930406200864415
+     ],
+     "scatter_of_the_stress": 0.0002644626841539362,
+     "scatter_of_the_heat_flux": 0.0004686847983156161,
+     "energy_kept": 6.439293542825908e-15
+    },
+    {
+     "steps": 12,
+     "stress_left": 0.547862148354981,
+     "heat_flux_left": 0.6700190467027274,
+     "scheme_leaves": [
+      0.5482962928783935,
+      0.6700404158340206
+     ],
+     "its_layout_leaves": [
+      0.5482962928783807,
+      0.670040415834021
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356392
+     ],
+     "scatter_of_the_stress": 0.0002632625406231304,
+     "scatter_of_the_heat_flux": 0.0004647200207066648,
+     "energy_kept": -9.325873406851315e-15
+    },
+    {
+     "steps": 13,
+     "stress_left": 0.5212510272998654,
+     "heat_flux_left": 0.6480910677994698,
+     "scheme_leaves": [
+      0.5215147371121239,
+      0.6480513446923837
+     ],
+     "its_layout_leaves": [
+      0.5215147371121107,
+      0.648051344692384
+     ],
+     "boltzmann_leaves": [
+      0.522045776761016,
+      0.6483443410015097
+     ],
+     "scatter_of_the_stress": 0.0002620861345864114,
+     "scatter_of_the_heat_flux": 0.0004609522890393047,
+     "energy_kept": 6.661338147750939e-15
+    },
+    {
+     "steps": 14,
+     "stress_left": 0.49571866264317,
+     "heat_flux_left": 0.6268097627239364,
+     "scheme_leaves": [
+      0.4960413275773316,
+      0.6267839005425605
+     ],
+     "its_layout_leaves": [
+      0.49604132757731806,
+      0.6267839005425608
+     ],
+     "boltzmann_leaves": [
+      0.49658530379140947,
+      0.6270890852730561
+     ],
+     "scatter_of_the_stress": 0.00026093005745977406,
+     "scatter_of_the_heat_flux": 0.0004572269703327323,
+     "energy_kept": -1.2878587085651816e-14
+    },
+    {
+     "steps": 15,
+     "stress_left": 0.47149805779551524,
+     "heat_flux_left": 0.606243862024587,
+     "scheme_leaves": [
+      0.471812167815653,
+      0.6062144013694282
+     ],
+     "its_layout_leaves": [
+      0.4718121678156392,
+      0.6062144013694286
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025983103087712364,
+     "scatter_of_the_heat_flux": 0.0004536671084682327,
+     "energy_kept": 2.4424906541753444e-15
+    },
+    {
+     "steps": 16,
+     "stress_left": 0.44849069743598763,
+     "heat_flux_left": 0.5862749764464346,
+     "scheme_leaves": [
+      0.44876648239395356,
+      0.5863199423430949
+     ],
+     "its_layout_leaves": [
+      0.44876648239393957,
+      0.5863199423430954
+     ],
+     "boltzmann_leaves": [
+      0.44932896411722156,
+      0.5866462195100318
+     ],
+     "scatter_of_the_stress": 0.00025870474111840293,
+     "scatter_of_the_heat_flux": 0.00045021594353401477,
+     "energy_kept": 5.329070518200751e-15
+    },
+    {
+     "steps": 17,
+     "stress_left": 0.426588872727405,
+     "heat_flux_left": 0.5669820419416702,
+     "scheme_leaves": [
+      0.4268464644577171,
+      0.5670783703136003
+     ],
+     "its_layout_leaves": [
+      0.426846464457703,
+      0.5670783703136008
+     ],
+     "boltzmann_leaves": [
+      0.42741493194872665,
+      0.5674136687970037
+     ],
+     "scatter_of_the_stress": 0.0002576540136849227,
+     "scatter_of_the_heat_flux": 0.0004469500821786815,
+     "energy_kept": 1.3322676295501878e-15
+    },
+    {
+     "steps": 18,
+     "stress_left": 0.4059266235238536,
+     "heat_flux_left": 0.548389989319342,
+     "scheme_leaves": [
+      0.40599713073069743,
+      0.5484682591426374
+     ],
+     "its_layout_leaves": [
+      0.4059971307306832,
+      0.5484682591426379
+     ],
+     "boltzmann_leaves": [
+      0.4065696597405991,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002566116273363941,
+     "scatter_of_the_heat_flux": 0.00044381765945301617,
+     "energy_kept": -8.881784197001252e-16
+    },
+    {
+     "steps": 19,
+     "stress_left": 0.3860484032949304,
+     "heat_flux_left": 0.5303585750061,
+     "scheme_leaves": [
+      0.3861661835971169,
+      0.5304688858448261
+     ],
+     "its_layout_leaves": [
+      0.3861661835971026,
+      0.5304688858448265
+     ],
+     "boltzmann_leaves": [
+      0.3867410234545012,
+      0.5308194505620139
+     ],
+     "scatter_of_the_stress": 0.0002556078920210021,
+     "scatter_of_the_heat_flux": 0.0004407924419890515,
+     "energy_kept": 3.9968028886505635e-15
+    },
+    {
+     "steps": 20,
+     "stress_left": 0.3672525101619884,
+     "heat_flux_left": 0.5129775874646992,
+     "scheme_leaves": [
+      0.36730387992046687,
+      0.5130602075119712
+     ],
+     "its_layout_leaves": [
+      0.36730387992045255,
+      0.5130602075119717
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.00025464339433921827,
+     "scatter_of_the_heat_flux": 0.0004378949721860527,
+     "energy_kept": -1.3322676295501878e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0017142396999993536,
+    0.0016974031500026853,
+    0.0017006791000007127
+   ],
+   "seconds_per_step": 0.0017022689999919294,
+   "fastest_step": 0.0016814380000056417,
+   "first_steps": [
+    0.0017290590000129669,
+    0.0017198119999903838
+   ],
+   "collisions_per_step": 5000000,
+   "host_seconds_per_step": 0.0003718149218749911,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.2105549879999984,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu-160",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.1,
+   "cost": 1,
+   "id": "A-046",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.9511454972394066,
+     "heat_flux_left": 0.9671329999472438,
+     "scheme_leaves": [
+      0.9512219915012978,
+      0.9672127416320794
+     ],
+     "its_layout_leaves": [
+      0.9512219915012808,
+      0.9672127416320792
+     ],
+     "boltzmann_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "scatter_of_the_stress": 0.00027713006023869386,
+     "scatter_of_the_heat_flux": 0.0005176186812948195,
+     "energy_kept": -1.021405182655144e-14
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.9047578993133331,
+     "heat_flux_left": 0.9354862266792392,
+     "scheme_leaves": [
+      0.9048232771156952,
+      0.9355004875754436
+     ],
+     "its_layout_leaves": [
+      0.9048232771156628,
+      0.9355004875754431
+     ],
+     "boltzmann_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "scatter_of_the_stress": 0.00027591462846708435,
+     "scatter_of_the_heat_flux": 0.000511945501201716,
+     "energy_kept": -3.774758283725532e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.8606433617721987,
+     "heat_flux_left": 0.9048594958826677,
+     "scheme_leaves": [
+      0.8606877996147223,
+      0.9048279913859918
+     ],
+     "its_layout_leaves": [
+      0.8606877996146761,
+      0.9048279913859911
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "scatter_of_the_stress": 0.00027466303997978963,
+     "scatter_of_the_heat_flux": 0.0005064054496100308,
+     "energy_kept": 1.7763568394002505e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.8185790848168444,
+     "heat_flux_left": 0.8751546641457286,
+     "scheme_leaves": [
+      0.8187051628103862,
+      0.8751611622538926
+     ],
+     "its_layout_leaves": [
+      0.8187051628103276,
+      0.8751611622538917
+     ],
+     "boltzmann_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "scatter_of_the_stress": 0.0002733965472568171,
+     "scatter_of_the_heat_flux": 0.0005010882782881244,
+     "energy_kept": 4.884981308350689e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.7787101791248815,
+     "heat_flux_left": 0.846511698660342,
+     "scheme_leaves": [
+      0.7787703554208898,
+      0.8464670271135045
+     ],
+     "its_layout_leaves": [
+      0.7787703554208202,
+      0.8464670271135035
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002720939085072559,
+     "scatter_of_the_heat_flux": 0.0004959280299922812,
+     "energy_kept": 6.661338147750939e-16
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.7407328123827839,
+     "heat_flux_left": 0.8188141158050408,
+     "scheme_leaves": [
+      0.7407834884056324,
+      0.8187136939956083
+     ],
+     "its_layout_leaves": [
+      0.7407834884055529,
+      0.8187136939956072
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002708145267389697,
+     "scatter_of_the_heat_flux": 0.0004910038657646146,
+     "energy_kept": -6.8833827526759706e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.7044112169708797,
+     "heat_flux_left": 0.7918489696764303,
+     "scheme_leaves": [
+      0.7046495451124842,
+      0.7918703165812196
+     ],
+     "its_layout_leaves": [
+      0.704649545112396,
+      0.7918703165812183
+     ],
+     "boltzmann_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "scatter_of_the_stress": 0.0002694943814217945,
+     "scatter_of_the_heat_flux": 0.00048618526710999903,
+     "energy_kept": -1.3322676295501878e-15
+    },
+    {
+     "steps": 8,
+     "stress_left": 0.670102098819494,
+     "heat_flux_left": 0.7658663473982171,
+     "scheme_leaves": [
+      0.6702781436123809,
+      0.7659070599175841
+     ],
+     "its_layout_leaves": [
+      0.6702781436122849,
+      0.7659070599175827
+     ],
+     "boltzmann_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "scatter_of_the_stress": 0.0002682171643262234,
+     "scatter_of_the_heat_flux": 0.00048160558526752517,
+     "energy_kept": 5.773159728050814e-15
+    },
+    {
+     "steps": 9,
+     "stress_left": 0.6374330265227062,
+     "heat_flux_left": 0.7408706482259729,
+     "scheme_leaves": [
+      0.6375833106267619,
+      0.7407950672582518
+     ],
+     "its_layout_leaves": [
+      0.6375833106266592,
+      0.7407950672582503
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.00026696057176800025,
+     "scatter_of_the_heat_flux": 0.0004771929904582359,
+     "energy_kept": 6.661338147750939e-16
+    },
+    {
+     "steps": 10,
+     "stress_left": 0.6063748327206433,
+     "heat_flux_left": 0.7165973598603788,
+     "scheme_leaves": [
+      0.606483266482379,
+      0.7165064279903745
+     ],
+     "its_layout_leaves": [
+      0.6064832664822705,
+      0.7165064279903728
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.00026570322210131846,
+     "scatter_of_the_heat_flux": 0.00047290279129824447,
+     "energy_kept": -9.992007221626409e-15
+    },
+    {
+     "steps": 11,
+     "stress_left": 0.5767831466164176,
+     "heat_flux_left": 0.6930882973301946,
+     "scheme_leaves": [
+      0.576900220555581,
+      0.6930141466135781
+     ],
+     "its_layout_leaves": [
+      0.5769002205554673,
+      0.6930141466135764
+     ],
+     "boltzmann_leaves": [
+      0.5769498103804866,
+      0.6930406200864415
+     ],
+     "scatter_of_the_stress": 0.0002644663777108408,
+     "scatter_of_the_heat_flux": 0.00046880278111997197,
+     "energy_kept": 1.3100631690576847e-14
+    },
+    {
+     "steps": 12,
+     "stress_left": 0.5485473008891872,
+     "heat_flux_left": 0.6703340458292747,
+     "scheme_leaves": [
+      0.5487601766944177,
+      0.6702921127359347
+     ],
+     "its_layout_leaves": [
+      0.5487601766942998,
+      0.6702921127359329
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356392
+     ],
+     "scatter_of_the_stress": 0.0002632703864241573,
+     "scatter_of_the_heat_flux": 0.00046485129103484896,
+     "energy_kept": 3.9968028886505635e-15
+    },
+    {
+     "steps": 13,
+     "stress_left": 0.5218938094041571,
+     "heat_flux_left": 0.6482906008562894,
+     "scheme_leaves": [
+      0.5219927481318681,
+      0.6483150720536822
+     ],
+     "its_layout_leaves": [
+      0.5219927481317466,
+      0.6483150720536803
+     ],
+     "boltzmann_leaves": [
+      0.522045776761016,
+      0.6483443410015097
+     ],
+     "scatter_of_the_stress": 0.00026212303748192903,
+     "scatter_of_the_heat_flux": 0.0004610463479050614,
+     "energy_kept": 1.3322676295501878e-15
+    },
+    {
+     "steps": 14,
+     "stress_left": 0.4964102726918649,
+     "heat_flux_left": 0.6270377682448621,
+     "scheme_leaves": [
+      0.49653098142723096,
+      0.627058598282441
+     ],
+     "its_layout_leaves": [
+      0.49653098142710644,
+      0.627058598282439
+     ],
+     "boltzmann_leaves": [
+      0.49658530379140947,
+      0.6270890852730561
+     ],
+     "scatter_of_the_stress": 0.0002609756195995052,
+     "scatter_of_the_heat_flux": 0.0004573665596865533,
+     "energy_kept": 4.440892098500626e-15
+    },
+    {
+     "steps": 15,
+     "stress_left": 0.4721582749765115,
+     "heat_flux_left": 0.6064737472611121,
+     "scheme_leaves": [
+      0.4723111889953046,
+      0.6064990660087285
+     ],
+     "its_layout_leaves": [
+      0.47231118899517766,
+      0.6064990660087264
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.0002598365887598555,
+     "scatter_of_the_heat_flux": 0.00045379680248270883,
+     "energy_kept": -1.021405182655144e-14
+    },
+    {
+     "steps": 16,
+     "stress_left": 0.4491600822724962,
+     "heat_flux_left": 0.5864824831920951,
+     "scheme_leaves": [
+      0.4492727898044595,
+      0.5866136244315978
+     ],
+     "its_layout_leaves": [
+      0.4492727898043307,
+      0.5866136244315956
+     ],
+     "boltzmann_leaves": [
+      0.44932896411722156,
+      0.5866462195100318
+     ],
+     "scatter_of_the_stress": 0.0002587387977210938,
+     "scatter_of_the_heat_flux": 0.00045037814008196694,
+     "energy_kept": 1.199040866595169e-14
+    },
+    {
+     "steps": 17,
+     "stress_left": 0.4272183402359512,
+     "heat_flux_left": 0.5673883066797482,
+     "scheme_leaves": [
+      0.427358157845142,
+      0.5673801719652166
+     ],
+     "its_layout_leaves": [
+      0.4273581578450118,
+      0.5673801719652144
+     ],
+     "boltzmann_leaves": [
+      0.42741493194872665,
+      0.5674136687970037
+     ],
+     "scatter_of_the_stress": 0.0002576840436140593,
+     "scatter_of_the_heat_flux": 0.00044709197029089255,
+     "energy_kept": 1.176836406102666e-14
+    },
+    {
+     "steps": 18,
+     "stress_left": 0.4064799316174228,
+     "heat_flux_left": 0.5488187182206482,
+     "scheme_leaves": [
+      0.40651247798978196,
+      0.5487773316741579
+     ],
+     "its_layout_leaves": [
+      0.40651247798965084,
+      0.5487773316741555
+     ],
+     "boltzmann_leaves": [
+      0.4065696597405991,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002566421717584095,
+     "scatter_of_the_heat_flux": 0.0004439377357460723,
+     "energy_kept": -2.6645352591003757e-15
+    },
+    {
+     "steps": 19,
+     "stress_left": 0.3867198619063281,
+     "heat_flux_left": 0.5307750454187533,
+     "scheme_leaves": [
+      0.3866836088835679,
+      0.5307844275140992
+     ],
+     "its_layout_leaves": [
+      0.3866836088834363,
+      0.5307844275140968
+     ],
+     "boltzmann_leaves": [
+      0.3867410234545012,
+      0.5308194505620139
+     ],
+     "scatter_of_the_stress": 0.0002556279818228882,
+     "scatter_of_the_heat_flux": 0.0004408670211469948,
+     "energy_kept": 5.10702591327572e-15
+    },
+    {
+     "steps": 20,
+     "stress_left": 0.36781385359362073,
+     "heat_flux_left": 0.513321547562247,
+     "scheme_leaves": [
+      0.36782195252313643,
+      0.5133814613515256
+     ],
+     "its_layout_leaves": [
+      0.36782195252300465,
+      0.5133814613515232
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.0002546400662780871,
+     "scatter_of_the_heat_flux": 0.0004378772205227037,
+     "energy_kept": 3.1086244689504383e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0032284617500010883,
+    0.0031449602500011054,
+    0.003137683500000321
+   ],
+   "seconds_per_step": 0.0031600169999990158,
+   "fastest_step": 0.0031031639999952176,
+   "first_steps": [
+    0.003534262000002286,
+    0.0034661749999997937
+   ],
+   "collisions_per_step": 5000000,
+   "host_seconds_per_step": 0.004017404953125192,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.5373207690000044,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "hdsmc-2",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.1,
+   "cost": 1,
+   "id": "A-047",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.9512777596551985,
+     "heat_flux_left": 0.9671997481887382,
+     "scheme_leaves": [
+      0.95125,
+      0.9672222222222223
+     ],
+     "its_layout_leaves": [
+      0.95125,
+      0.9672222222222222
+     ],
+     "boltzmann_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "scatter_of_the_stress": 0.000277152153477449,
+     "scatter_of_the_heat_flux": 0.0005176070069827547,
+     "energy_kept": 3.552713678800501e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.9049301347053272,
+     "heat_flux_left": 0.9354509345734835,
+     "scheme_leaves": [
+      0.9048765625,
+      0.9355188271604941
+     ],
+     "its_layout_leaves": [
+      0.9048765625,
+      0.9355188271604938
+     ],
+     "boltzmann_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "scatter_of_the_stress": 0.0002759379658427687,
+     "scatter_of_the_heat_flux": 0.0005119263044490127,
+     "energy_kept": 4.218847493575595e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.8608133607691137,
+     "heat_flux_left": 0.9048260927593221,
+     "scheme_leaves": [
+      0.8607638300781251,
+      0.9048545989369001
+     ],
+     "its_layout_leaves": [
+      0.8607638300781251,
+      0.9048545989368999
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "scatter_of_the_stress": 0.00027467880367001144,
+     "scatter_of_the_heat_flux": 0.0005064400157485196,
+     "energy_kept": -1.3322676295501878e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.8189117208384192,
+     "heat_flux_left": 0.8752366021981229,
+     "scheme_leaves": [
+      0.8188015933618166,
+      0.8751954759717463
+     ],
+     "its_layout_leaves": [
+      0.8188015933618165,
+      0.875195475971746
+     ],
+     "boltzmann_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "scatter_of_the_stress": 0.0002734074784816723,
+     "scatter_of_the_heat_flux": 0.0005011678305911482,
+     "energy_kept": 1.3766765505351941e-14
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.778955627169515,
+     "heat_flux_left": 0.8465338940977665,
+     "scheme_leaves": [
+      0.778885015685428,
+      0.846508513148228
+     ],
+     "its_layout_leaves": [
+      0.7788850156854279,
+      0.8465085131482276
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.00027211953200356075,
+     "scatter_of_the_heat_flux": 0.0004960189568831197,
+     "energy_kept": -2.220446049250313e-16
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.7409178082199604,
+     "heat_flux_left": 0.8188627538937032,
+     "scheme_leaves": [
+      0.7409143711707634,
+      0.8187618452172584
+     ],
+     "its_layout_leaves": [
+      0.7409143711707633,
+      0.8187618452172579
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002708218372485203,
+     "scatter_of_the_heat_flux": 0.0004910800887172363,
+     "energy_kept": 6.661338147750939e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.7048369295579399,
+     "heat_flux_left": 0.7920431080643449,
+     "scheme_leaves": [
+      0.7047947955761887,
+      0.7919246514018039
+     ],
+     "its_layout_leaves": [
+      0.7047947955761886,
+      0.7919246514018033
+     ],
+     "boltzmann_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "scatter_of_the_stress": 0.00026955156344054366,
+     "scatter_of_the_heat_flux": 0.00048633674048518784,
+     "energy_kept": -9.325873406851315e-15
+    },
+    {
+     "steps": 8,
+     "stress_left": 0.6704061619382802,
+     "heat_flux_left": 0.7660996030184454,
+     "scheme_leaves": [
+      0.6704360492918495,
+      0.7659671211614115
+     ],
+     "its_layout_leaves": [
+      0.6704360492918494,
+      0.7659671211614109
+     ],
+     "boltzmann_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "scatter_of_the_stress": 0.0002682779182049583,
+     "scatter_of_the_heat_flux": 0.0004817412172120825,
+     "energy_kept": -1.3322676295501878e-15
+    },
+    {
+     "steps": 9,
+     "stress_left": 0.6378870230723475,
+     "heat_flux_left": 0.7410255270128884,
+     "scheme_leaves": [
+      0.637752291888872,
+      0.7408604210788986
+     ],
+     "its_layout_leaves": [
+      0.6377522918888717,
+      0.7408604210788979
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002670296914324791,
+     "scatter_of_the_heat_flux": 0.0004773883303006245,
+     "energy_kept": 2.6645352591003757e-15
+    },
+    {
+     "steps": 10,
+     "stress_left": 0.6067774658954941,
+     "heat_flux_left": 0.7167496991330771,
+     "scheme_leaves": [
+      0.6066618676592894,
+      0.7165766628324237
+     ],
+     "its_layout_leaves": [
+      0.6066618676592892,
+      0.7165766628324229
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.0002657751876820343,
+     "scatter_of_the_heat_flux": 0.0004731048520209167,
+     "energy_kept": -4.218847493575595e-15
+    },
+    {
+     "steps": 11,
+     "stress_left": 0.5773675304657548,
+     "heat_flux_left": 0.6933484639755132,
+     "scheme_leaves": [
+      0.5770871016108992,
+      0.6930888722173609
+     ],
+     "its_layout_leaves": [
+      0.5770871016108988,
+      0.6930888722173602
+     ],
+     "boltzmann_leaves": [
+      0.5769498103804866,
+      0.6930406200864415
+     ],
+     "scatter_of_the_stress": 0.00026455174638332935,
+     "scatter_of_the_heat_flux": 0.0004689991316011748,
+     "energy_kept": -2.6645352591003757e-15
+    },
+    {
+     "steps": 12,
+     "stress_left": 0.5490583780666397,
+     "heat_flux_left": 0.6706723560386344,
+     "scheme_leaves": [
+      0.5489541054073678,
+      0.6703709591835698
+     ],
+     "its_layout_leaves": [
+      0.5489541054073676,
+      0.6703709591835689
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356392
+     ],
+     "scatter_of_the_stress": 0.0002633404470028458,
+     "scatter_of_the_heat_flux": 0.00046500811385419863,
+     "energy_kept": -2.4424906541753444e-15
+    },
+    {
+     "steps": 13,
+     "stress_left": 0.5223145089752109,
+     "heat_flux_left": 0.6486638095479863,
+     "scheme_leaves": [
+      0.5221925927687586,
+      0.648397688854775
+     ],
+     "its_layout_leaves": [
+      0.5221925927687584,
+      0.6483976888547741
+     ],
+     "boltzmann_leaves": [
+      0.522045776761016,
+      0.6483443410015097
+     ],
+     "scatter_of_the_stress": 0.0002621458706092454,
+     "scatter_of_the_heat_flux": 0.00046115540631056835,
+     "energy_kept": 5.10702591327572e-15
+    },
+    {
+     "steps": 14,
+     "stress_left": 0.49690778440051864,
+     "heat_flux_left": 0.6274998628401051,
+     "scheme_leaves": [
+      0.4967357038712817,
+      0.6271446534978686
+     ],
+     "its_layout_leaves": [
+      0.49673570387128146,
+      0.6271446534978676
+     ],
+     "boltzmann_leaves": [
+      0.49658530379140947,
+      0.6270890852730561
+     ],
+     "scatter_of_the_stress": 0.00026100677093211864,
+     "scatter_of_the_heat_flux": 0.0004575309226932611,
+     "energy_kept": 4.6629367034256575e-15
+    },
+    {
+     "steps": 15,
+     "stress_left": 0.4727362319314569,
+     "heat_flux_left": 0.6069483487738677,
+     "scheme_leaves": [
+      0.4725198383075567,
+      0.6065882454109941
+     ],
+     "its_layout_leaves": [
+      0.4725198383075565,
+      0.6065882454109931
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025987499771450975,
+     "scatter_of_the_heat_flux": 0.00045401896816272945,
+     "energy_kept": -6.661338147750939e-16
+    },
+    {
+     "steps": 16,
+     "stress_left": 0.4496582002433853,
+     "heat_flux_left": 0.5870824088819773,
+     "scheme_leaves": [
+      0.44948449619006337,
+      0.5867056307003005
+     ],
+     "its_layout_leaves": [
+      0.44948449619006314,
+      0.5867056307002995
+     ],
+     "boltzmann_leaves": [
+      0.44932896411722156,
+      0.5866462195100318
+     ],
+     "scatter_of_the_stress": 0.0002587831259888684,
+     "scatter_of_the_heat_flux": 0.00045059232038026836,
+     "energy_kept": 7.327471962526033e-15
+    },
+    {
+     "steps": 17,
+     "stress_left": 0.4276964182489441,
+     "heat_flux_left": 0.5678295003834103,
+     "scheme_leaves": [
+      0.4275721270007978,
+      0.5674747239162351
+     ],
+     "its_layout_leaves": [
+      0.4275721270007976,
+      0.5674747239162341
+     ],
+     "boltzmann_leaves": [
+      0.42741493194872665,
+      0.5674136687970037
+     ],
+     "scatter_of_the_stress": 0.00025772753764159354,
+     "scatter_of_the_heat_flux": 0.00044726208369458254,
+     "energy_kept": 6.661338147750939e-16
+    },
+    {
+     "steps": 18,
+     "stress_left": 0.4066414430594372,
+     "heat_flux_left": 0.5491286490113456,
+     "scheme_leaves": [
+      0.4067279858095089,
+      0.548874163521203
+     ],
+     "its_layout_leaves": [
+      0.40672798580950875,
+      0.548874163521202
+     ],
+     "boltzmann_leaves": [
+      0.4065696597405991,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.00025667575910632147,
+     "scatter_of_the_heat_flux": 0.0004440722454829929,
+     "energy_kept": -5.329070518200751e-15
+    },
+    {
+     "steps": 19,
+     "stress_left": 0.3868741545432375,
+     "heat_flux_left": 0.5311020126515094,
+     "scheme_leaves": [
+      0.38689999650129536,
+      0.5308832881613413
+     ],
+     "its_layout_leaves": [
+      0.3868999965012952,
+      0.5308832881613403
+     ],
+     "boltzmann_leaves": [
+      0.3867410234545012,
+      0.5308194505620139
+     ],
+     "scatter_of_the_stress": 0.00025566327996139217,
+     "scatter_of_the_heat_flux": 0.0004410334326356732,
+     "energy_kept": -8.43769498715119e-15
+    },
+    {
+     "steps": 20,
+     "stress_left": 0.36799085215228766,
+     "heat_flux_left": 0.5136480059047687,
+     "scheme_leaves": [
+      0.36803862167185725,
+      0.513482113716053
+     ],
+     "its_layout_leaves": [
+      0.3680386216718571,
+      0.5134821137160519
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.00025468801993445116,
+     "scatter_of_the_heat_flux": 0.00043808164843613963,
+     "energy_kept": -9.325873406851315e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0014345296500003712,
+    0.0014288737499995817,
+    0.0014263761500039607
+   ],
+   "seconds_per_step": 0.0014320079999947666,
+   "fastest_step": 0.0013994950000011386,
+   "first_steps": [
+    0.0014487790000003997,
+    0.0014562560000115354
+   ],
+   "collisions_per_step": 5000000,
+   "host_seconds_per_step": 5.006579687494295e-05,
+   "parts": {
+    "round 1": 0.8744838925076306,
+    "round 2": 0.12551610749236947
+   },
+   "seconds_of_the_run": 0.1643947499999996,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "hdsmc-3",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.1,
+   "cost": 1,
+   "id": "A-048",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.9512545239235718,
+     "heat_flux_left": 0.9671930836656147,
+     "scheme_leaves": [
+      0.9512291666666667,
+      0.9672160493827161
+     ],
+     "its_layout_leaves": [
+      0.95122915875,
+      0.9672160437037037
+     ],
+     "boltzmann_leaves": [
+      0.951229424500714,
+      0.9672161004820059
+     ],
+     "scatter_of_the_stress": 0.0002771474465824226,
+     "scatter_of_the_heat_flux": 0.0005176333175723442,
+     "energy_kept": 5.10702591327572e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.9048310334072306,
+     "heat_flux_left": 0.9354704201756437,
+     "scheme_leaves": [
+      0.9048369275173611,
+      0.9355068861835087
+     ],
+     "its_layout_leaves": [
+      0.9048369285082247,
+      0.9355068866611461
+     ],
+     "boltzmann_leaves": [
+      0.9048374180359595,
+      0.9355069850316178
+     ],
+     "scatter_of_the_stress": 0.0002759350254219694,
+     "scatter_of_the_heat_flux": 0.0005119441507922133,
+     "energy_kept": 6.661338147750939e-16
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.8607283494900871,
+     "heat_flux_left": 0.9048357691931912,
+     "scheme_leaves": [
+      0.8607072765315665,
+      0.9048372746247395
+     ],
+     "its_layout_leaves": [
+      0.8607072765315664,
+      0.9048372746247394
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359595
+     ],
+     "scatter_of_the_stress": 0.0002746795833210536,
+     "scatter_of_the_heat_flux": 0.0005064704734184265,
+     "energy_kept": -7.771561172376096e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.8188009468578272,
+     "heat_flux_left": 0.8752193732273782,
+     "scheme_leaves": [
+      0.8187298653990582,
+      0.8751731340967643
+     ],
+     "its_layout_leaves": [
+      0.8187298585851256,
+      0.8751731289581821
+     ],
+     "boltzmann_leaves": [
+      0.8187307530779818,
+      0.8751733190429475
+     ],
+     "scatter_of_the_stress": 0.0002733869889737802,
+     "scatter_of_the_heat_flux": 0.0005011652188531921,
+     "energy_kept": 4.6629367034256575e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.7787726656204309,
+     "heat_flux_left": 0.8464122668913758,
+     "scheme_leaves": [
+      0.7787997275886583,
+      0.8464815012869624
+     ],
+     "its_layout_leaves": [
+      0.7787997284415018,
+      0.8464815017191465
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002720879314199843,
+     "scatter_of_the_heat_flux": 0.0004959764844348196,
+     "energy_kept": 0.0
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.740755494153199,
+     "heat_flux_left": 0.8187052653911426,
+     "scheme_leaves": [
+      0.7408170158743865,
+      0.8187304935503263
+     ],
+     "its_layout_leaves": [
+      0.7408170158743864,
+      0.8187304935503261
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002708076030378117,
+     "scatter_of_the_heat_flux": 0.0004910755529882769,
+     "energy_kept": 5.329070518200751e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.7046968387567826,
+     "heat_flux_left": 0.791907835035333,
+     "scheme_leaves": [
+      0.7046867526626794,
+      0.791889273480908
+     ],
+     "its_layout_leaves": [
+      0.704686746797878,
+      0.7918892688313272
+     ],
+     "boltzmann_leaves": [
+      0.7046880897187134,
+      0.7918895663367816
+     ],
+     "scatter_of_the_stress": 0.0002695343786780741,
+     "scatter_of_the_heat_flux": 0.0004863431163223155,
+     "energy_kept": 4.440892098500626e-16
+    },
+    {
+     "steps": 8,
+     "stress_left": 0.6703743681020867,
+     "heat_flux_left": 0.7658697996457388,
+     "scheme_leaves": [
+      0.67031859249636,
+      0.765928014644753
+     ],
+     "its_layout_leaves": [
+      0.6703185932304085,
+      0.7659280150358092
+     ],
+     "boltzmann_leaves": [
+      0.6703200460356393,
+      0.7659283383646487
+     ],
+     "scatter_of_the_stress": 0.0002682789514785085,
+     "scatter_of_the_heat_flux": 0.0004817319499554094,
+     "energy_kept": 2.6645352591003757e-15
+    },
+    {
+     "steps": 9,
+     "stress_left": 0.6377454396729327,
+     "heat_flux_left": 0.7407664271908821,
+     "scheme_leaves": [
+      0.6376265961414855,
+      0.7408178684362452
+     ],
+     "its_layout_leaves": [
+      0.6376265961414853,
+      0.7408178684362449
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002670257408206764,
+     "scatter_of_the_heat_flux": 0.0004773341549890344,
+     "energy_kept": -1.0658141036401503e-14
+    },
+    {
+     "steps": 10,
+     "stress_left": 0.6065990600550006,
+     "heat_flux_left": 0.7163708594212289,
+     "scheme_leaves": [
+      0.6065290156921684,
+      0.7165309320210298
+     ],
+     "its_layout_leaves": [
+      0.6065290106442911,
+      0.7165309278139157
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.00026575519452192055,
+     "scatter_of_the_heat_flux": 0.00047299353059290967,
+     "energy_kept": -7.105427357601002e-15
+    },
+    {
+     "steps": 11,
+     "stress_left": 0.5771837734960578,
+     "heat_flux_left": 0.6929614893457254,
+     "scheme_leaves": [
+      0.576948090156015,
+      0.693040217329896
+     ],
+     "its_layout_leaves": [
+      0.5769480907878158,
+      0.693040217683738
+     ],
+     "boltzmann_leaves": [
+      0.5769498103804866,
+      0.6930406200864415
+     ],
+     "scatter_of_the_stress": 0.000264551465301901,
+     "scatter_of_the_heat_flux": 0.00046891270619039136,
+     "energy_kept": 5.329070518200751e-15
+    },
+    {
+     "steps": 12,
+     "stress_left": 0.5489160058668221,
+     "heat_flux_left": 0.6701813722647194,
+     "scheme_leaves": [
+      0.548809851009031,
+      0.6703196210691609
+     ],
+     "its_layout_leaves": [
+      0.5488098510090308,
+      0.6703196210691605
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356392
+     ],
+     "scatter_of_the_stress": 0.0002633418669954049,
+     "scatter_of_the_heat_flux": 0.0004649543459178525,
+     "energy_kept": 3.1086244689504383e-15
+    },
+    {
+     "steps": 13,
+     "stress_left": 0.5221078624267009,
+     "heat_flux_left": 0.6481788970432442,
+     "scheme_leaves": [
+      0.5220439372337781,
+      0.6483438957142331
+     ],
+     "its_layout_leaves": [
+      0.5220439328890332,
+      0.6483438919074793
+     ],
+     "boltzmann_leaves": [
+      0.522045776761016,
+      0.6483443410015097
+     ],
+     "scatter_of_the_stress": 0.0002621582979154335,
+     "scatter_of_the_heat_flux": 0.00046115336617666723,
+     "energy_kept": 1.1102230246251565e-15
+    },
+    {
+     "steps": 14,
+     "stress_left": 0.49667308139927907,
+     "heat_flux_left": 0.6269740409219149,
+     "scheme_leaves": [
+      0.4965834193782724,
+      0.6270886214541203
+     ],
+     "its_layout_leaves": [
+      0.49658341992206784,
+      0.6270886217742896
+     ],
+     "boltzmann_leaves": [
+      0.49658530379140947,
+      0.6270890852730561
+     ],
+     "scatter_of_the_stress": 0.0002609995890611819,
+     "scatter_of_the_heat_flux": 0.0004574876868448444,
+     "energy_kept": 8.881784197001252e-16
+    },
+    {
+     "steps": 15,
+     "stress_left": 0.47241495435927094,
+     "heat_flux_left": 0.6064021017247643,
+     "scheme_leaves": [
+      0.4723646321956779,
+      0.6065301790557077
+     ],
+     "its_layout_leaves": [
+      0.4723646321956776,
+      0.6065301790557073
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.0002598639423580158,
+     "scatter_of_the_heat_flux": 0.000453937027710753,
+     "energy_kept": 7.993605777301127e-15
+    },
+    {
+     "steps": 16,
+     "stress_left": 0.4493646382949817,
+     "heat_flux_left": 0.5865208941752742,
+     "scheme_leaves": [
+      0.4493270154463012,
+      0.586645723617653
+     ],
+     "its_layout_leaves": [
+      0.44932701170674755,
+      0.5866457201731602
+     ],
+     "boltzmann_leaves": [
+      0.44932896411722156,
+      0.5866462195100318
+     ],
+     "scatter_of_the_stress": 0.00025875190452546347,
+     "scatter_of_the_heat_flux": 0.0004505066507426871,
+     "energy_kept": -3.774758283725532e-15
+    },
+    {
+     "steps": 17,
+     "stress_left": 0.42738303413671025,
+     "heat_flux_left": 0.5673041328383496,
+     "scheme_leaves": [
+      0.42741296246380556,
+      0.5674131591847311
+     ],
+     "its_layout_leaves": [
+      0.42741296293185416,
+      0.5674131594744322
+     ],
+     "boltzmann_leaves": [
+      0.42741493194872665,
+      0.5674136687970037
+     ],
+     "scatter_of_the_stress": 0.0002576688185001897,
+     "scatter_of_the_heat_flux": 0.0004471728051776975,
+     "energy_kept": 4.884981308350689e-15
+    },
+    {
+     "steps": 18,
+     "stress_left": 0.4064364162083064,
+     "heat_flux_left": 0.548621363362754,
+     "scheme_leaves": [
+      0.406567676106977,
+      0.5488111141944219
+     ],
+     "its_layout_leaves": [
+      0.4065676761069767,
+      0.5488111141944213
+     ],
+     "boltzmann_leaves": [
+      0.4065696597405991,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.00025663110857625774,
+     "scatter_of_the_heat_flux": 0.0004440111039821584,
+     "energy_kept": -6.661338147750939e-16
+    },
+    {
+     "steps": 19,
+     "stress_left": 0.3867426046668453,
+     "heat_flux_left": 0.5305995869398128,
+     "scheme_leaves": [
+      0.38673903173684304,
+      0.5308189177284554
+     ],
+     "its_layout_leaves": [
+      0.3867390285181819,
+      0.5308189146117497
+     ],
+     "boltzmann_leaves": [
+      0.3867410234545012,
+      0.5308194505620139
+     ],
+     "scatter_of_the_stress": 0.00025563149151461507,
+     "scatter_of_the_heat_flux": 0.0004409740110541761,
+     "energy_kept": -2.220446049250313e-16
+    },
+    {
+     "steps": 20,
+     "stress_left": 0.367921746330182,
+     "heat_flux_left": 0.5131538556792844,
+     "scheme_leaves": [
+      0.36787744687651075,
+      0.5134165765429256
+     ],
+     "its_layout_leaves": [
+      0.36787744727936356,
+      0.5134165768050578
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.00025465446439197793,
+     "scatter_of_the_heat_flux": 0.00043804761006419713,
+     "energy_kept": 2.886579864025407e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0014452860000005786,
+    0.0014397399000017686,
+    0.0014449185499991301
+   ],
+   "seconds_per_step": 0.0014423970000052577,
+   "fastest_step": 0.0014083930000055034,
+   "first_steps": [
+    0.00146337200000346,
+    0.0014614150000085147
+   ],
+   "collisions_per_step": 4999999,
+   "host_seconds_per_step": 9.852934374987576e-05,
+   "parts": {
+    "round 1": 0.847503395059291,
+    "round 2": 0.1150345800846896,
+    "round 3": 0.03746202485601948
+   },
+   "seconds_of_the_run": 0.17107459300000016,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "bird-cells",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.3,
+   "cost": 1,
+   "id": "A-049",
+   "seed": 1,
+   "seconds_per_step": 16.57799837985684,
+   "sets": [
+    16.57799837985684,
+    16.578044389001626,
+    16.577953349700664
+   ],
+   "timed_on_a_part": {
+    "pairs_timed": 4519971,
+    "pairs_of_a_step": 15000000
+   },
+   "collisions_per_step": 15000000,
+   "note": "a part of a step was timed and the time of a step is that of the part times the parts; the gas of this contestant is that of bird-batches, bit for bit",
+   "seconds_of_the_run": 15.027047167999996,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "bird-batches",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.3,
+   "cost": 1,
+   "id": "A-050",
+   "seed": 1,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.013295899999988592,
+    "sift True, blind 0, gather False": 0.012692188000002602,
+    "sift False, blind 0, gather False": 0.012037187000004224,
+    "sift True, blind 4, gather False": 0.012046869999991827,
+    "sift True, blind 8, gather False": 0.01173920899999814,
+    "sift False, blind 8, gather False": 0.01166233600000055
+   },
+   "way_of_the_batches": "sift False, blind 8, gather False",
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.8606886789891904,
+     "heat_flux_left": 0.9048318062933235,
+     "scheme_leaves": [
+      0.8607079764250578,
+      0.9048374180359596
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359596
+     ],
+     "scatter_of_the_stress": 0.0002746705059820869,
+     "scatter_of_the_heat_flux": 0.000506442684915165,
+     "energy_kept": 4.6629367034256575e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.740753889851401,
+     "heat_flux_left": 0.8186502556536581,
+     "scheme_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002707968883885628,
+     "scatter_of_the_heat_flux": 0.0004910375151947235,
+     "energy_kept": -5.329070518200751e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.6375668768824296,
+     "heat_flux_left": 0.7408345868871427,
+     "scheme_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.00026696860936388853,
+     "scatter_of_the_heat_flux": 0.00047726151390100463,
+     "energy_kept": -1.3322676295501878e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.5486651609145359,
+     "heat_flux_left": 0.6702313465444448,
+     "scheme_leaves": [
+      0.5488116360940264,
+      0.6703200460356393
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356393
+     ],
+     "scatter_of_the_stress": 0.00026327424687615984,
+     "scatter_of_the_heat_flux": 0.0004648757904660451,
+     "energy_kept": 2.886579864025407e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.47218076730574393,
+     "heat_flux_left": 0.6064289148945916,
+     "scheme_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025980225103567706,
+     "scatter_of_the_heat_flux": 0.0004538054937659031,
+     "energy_kept": 3.9968028886505635e-15
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.4063894340122429,
+     "heat_flux_left": 0.5488682640638172,
+     "scheme_leaves": [
+      0.40656965974059917,
+      0.5488116360940264
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.40656965974059917,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.000256624995772965,
+     "scatter_of_the_heat_flux": 0.000444016892105821,
+     "energy_kept": 8.881784197001252e-16
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.349738362881884,
+     "heat_flux_left": 0.496515391811232,
+     "scheme_leaves": [
+      0.3499377491111553,
+      0.49658530379140947
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.3499377491111553,
+      0.49658530379140947
+     ],
+     "scatter_of_the_stress": 0.00025368432143834833,
+     "scatter_of_the_heat_flux": 0.0004351718363887058,
+     "energy_kept": -9.325873406851315e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.011734547300000741,
+    0.011722127100000534,
+    0.01176694449999971
+   ],
+   "seconds_per_step": 0.011700212999997461,
+   "fastest_step": 0.011622637999991525,
+   "first_steps": [
+    0.011854453999987413,
+    0.011871322000004625
+   ],
+   "collisions_per_step": 15000000,
+   "host_seconds_per_step": 4.4471875004781225e-07,
+   "batches": 1,
+   "parts": {
+    "draw": 0.011008259265914843,
+    "claim": 0.2764236153351377,
+    "collide": 0.7037455769449932,
+    "sift": 0.008822548453954316
+   },
+   "seconds_of_the_run": 1.043308010000004,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.3,
+   "cost": 1,
+   "id": "A-051",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.8499931453173708,
+     "heat_flux_left": 0.8999072113516284,
+     "scheme_leaves": [
+      0.85,
+      0.8999999999999999
+     ],
+     "its_layout_leaves": [
+      0.85,
+      0.9
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359596
+     ],
+     "scatter_of_the_stress": 0.0002744064253444064,
+     "scatter_of_the_heat_flux": 0.0005050269108313911,
+     "energy_kept": 5.329070518200751e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.7222684633507226,
+     "heat_flux_left": 0.8098889826726279,
+     "scheme_leaves": [
+      0.7224999999999999,
+      0.8099999999999998
+     ],
+     "its_layout_leaves": [
+      0.7224999999999999,
+      0.81
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002702590069222178,
+     "scatter_of_the_heat_flux": 0.0004885838629619217,
+     "energy_kept": 2.6645352591003757e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.613919618804213,
+     "heat_flux_left": 0.7290223346066804,
+     "scheme_leaves": [
+      0.6141249999999999,
+      0.7289999999999998
+     ],
+     "its_layout_leaves": [
+      0.6141249999999999,
+      0.7290000000000001
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002660989875168496,
+     "scatter_of_the_heat_flux": 0.0004740354125873378,
+     "energy_kept": -3.1086244689504383e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.5219666127897196,
+     "heat_flux_left": 0.6559907141730302,
+     "scheme_leaves": [
+      0.5220062499999999,
+      0.6560999999999998
+     ],
+     "its_layout_leaves": [
+      0.5220062499999999,
+      0.6561000000000001
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356393
+     ],
+     "scatter_of_the_stress": 0.0002621739252941736,
+     "scatter_of_the_heat_flux": 0.00046114369066904936,
+     "energy_kept": 8.881784197001252e-16
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.44374945821110673,
+     "heat_flux_left": 0.5904524973987378,
+     "scheme_leaves": [
+      0.44370531249999995,
+      0.5904899999999997
+     ],
+     "its_layout_leaves": [
+      0.4437053124999999,
+      0.5904900000000002
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025851842738107677,
+     "scatter_of_the_heat_flux": 0.00044967415423227073,
+     "energy_kept": 0.0
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.37726035855974793,
+     "heat_flux_left": 0.5314565117493026,
+     "scheme_leaves": [
+      0.37714951562499993,
+      0.5314409999999997
+     ],
+     "its_layout_leaves": [
+      0.3771495156249999,
+      0.5314410000000002
+     ],
+     "boltzmann_leaves": [
+      0.40656965974059917,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002551908907485999,
+     "scatter_of_the_heat_flux": 0.0004396457561396446,
+     "energy_kept": -5.551115123125783e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.32053154452271565,
+     "heat_flux_left": 0.47829798899593895,
+     "scheme_leaves": [
+      0.3205770882812499,
+      0.4782968999999997
+     ],
+     "its_layout_leaves": [
+      0.32057708828124987,
+      0.47829690000000014
+     ],
+     "boltzmann_leaves": [
+      0.3499377491111553,
+      0.49658530379140947
+     ],
+     "scatter_of_the_stress": 0.0002521661029953403,
+     "scatter_of_the_heat_flux": 0.00043065614467382215,
+     "energy_kept": 1.3322676295501878e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.004090357999999838,
+    0.004096388099999615,
+    0.004090887599998894
+   ],
+   "seconds_per_step": 0.004095027999994727,
+   "fastest_step": 0.004032891999997901,
+   "first_steps": [
+    0.004101790999996524,
+    0.004109335999999075
+   ],
+   "collisions_per_step": 15000000,
+   "host_seconds_per_step": 3.159293750010228e-05,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.2943147820000007,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu-16",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.3,
+   "cost": 1,
+   "id": "A-052",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.8600042755826485,
+     "heat_flux_left": 0.9044828492367979,
+     "scheme_leaves": [
+      0.8600991973213704,
+      0.904553517166196
+     ],
+     "its_layout_leaves": [
+      0.8600991973213705,
+      0.9045535171661975
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359596
+     ],
+     "scatter_of_the_stress": 0.00027464456692589327,
+     "scatter_of_the_heat_flux": 0.0005063550759976581,
+     "energy_kept": 2.4424906541753444e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.7395807320792321,
+     "heat_flux_left": 0.8181515062154567,
+     "scheme_leaves": [
+      0.7397706292328657,
+      0.8182170654177356
+     ],
+     "its_layout_leaves": [
+      0.7397706292328659,
+      0.8182170654177383
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.00027077853563095864,
+     "scatter_of_the_heat_flux": 0.0004909372204605258,
+     "energy_kept": -3.552713678800501e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.6362425492333589,
+     "heat_flux_left": 0.74011173576121,
+     "scheme_leaves": [
+      0.6362761244051129,
+      0.7401211243290162
+     ],
+     "its_layout_leaves": [
+      0.6362761244051132,
+      0.7401211243290199
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002669409176123868,
+     "scatter_of_the_heat_flux": 0.000477176583419945,
+     "energy_kept": 1.7763568394002505e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.5473348057785592,
+     "heat_flux_left": 0.6695658285873067,
+     "scheme_leaves": [
+      0.5472605838755901,
+      0.669479166140811
+     ],
+     "its_layout_leaves": [
+      0.5472605838755903,
+      0.6694791661408155
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356393
+     ],
+     "scatter_of_the_stress": 0.00026328264742078445,
+     "scatter_of_the_heat_flux": 0.0004648507619487379,
+     "energy_kept": 1.3322676295501878e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.47062377802542915,
+     "heat_flux_left": 0.6056459908394201,
+     "scheme_leaves": [
+      0.47069838891701954,
+      0.6055797344021627
+     ],
+     "its_layout_leaves": [
+      0.47069838891701976,
+      0.6055797344021677
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025978626426592487,
+     "scatter_of_the_heat_flux": 0.0004536741443663624,
+     "energy_kept": -8.881784197001252e-16
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.40489515735385617,
+     "heat_flux_left": 0.5479919772016796,
+     "scheme_leaves": [
+      0.4048473064879907,
+      0.5477792786780471
+     ],
+     "its_layout_leaves": [
+      0.404847306487991,
+      0.5477792786780525
+     ],
+     "boltzmann_leaves": [
+      0.40656965974059917,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002565921402776679,
+     "scatter_of_the_heat_flux": 0.00044381883798143924,
+     "energy_kept": 1.1102230246251565e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.3482121336886035,
+     "heat_flux_left": 0.49564122979160347,
+     "scheme_leaves": [
+      0.3482088433480397,
+      0.4954956731589894
+     ],
+     "its_layout_leaves": [
+      0.3482088433480399,
+      0.49549567315899506
+     ],
+     "boltzmann_leaves": [
+      0.3499377491111553,
+      0.49658530379140947
+     ],
+     "scatter_of_the_stress": 0.00025363697046777874,
+     "scatter_of_the_heat_flux": 0.0004349074115538391,
+     "energy_kept": 2.6645352591003757e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.004506361650002333,
+    0.0045085811500015895,
+    0.0045077748499991795
+   ],
+   "seconds_per_step": 0.004507040000007123,
+   "fastest_step": 0.004475077999998689,
+   "first_steps": [
+    0.004512005000009367,
+    0.00450175999999658
+   ],
+   "collisions_per_step": 15000000,
+   "host_seconds_per_step": 0.00034936018749998077,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.3388050679999992,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu-160",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.3,
+   "cost": 1,
+   "id": "A-053",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.8605353086209498,
+     "heat_flux_left": 0.904834209070009,
+     "scheme_leaves": [
+      0.8606474221749966,
+      0.9048091305215642
+     ],
+     "its_layout_leaves": [
+      0.8606474221749809,
+      0.9048091305215644
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359596
+     ],
+     "scatter_of_the_stress": 0.00027467551586442425,
+     "scatter_of_the_heat_flux": 0.0005064231737980572,
+     "energy_kept": -8.881784197001252e-16
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.7406816912138917,
+     "heat_flux_left": 0.818708771594421,
+     "scheme_leaves": [
+      0.7407139852964668,
+      0.8186795626751889
+     ],
+     "its_layout_leaves": [
+      0.7407139852964398,
+      0.8186795626751894
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.0002708294620378431,
+     "scatter_of_the_heat_flux": 0.0004910318491680959,
+     "energy_kept": -2.886579864025407e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.6374965846019583,
+     "heat_flux_left": 0.7407655153116097,
+     "scheme_leaves": [
+      0.6374935820143726,
+      0.7407487432799121
+     ],
+     "its_layout_leaves": [
+      0.6374935820143377,
+      0.7407487432799127
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002669988451517262,
+     "scatter_of_the_heat_flux": 0.00047726151345830217,
+     "energy_kept": 6.661338147750939e-16
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.548728200779108,
+     "heat_flux_left": 0.6701468210895553,
+     "scheme_leaves": [
+      0.5486572080137745,
+      0.6702362263420386
+     ],
+     "its_layout_leaves": [
+      0.5486572080137345,
+      0.6702362263420394
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356393
+     ],
+     "scatter_of_the_stress": 0.0002632880951609276,
+     "scatter_of_the_heat_flux": 0.0004649054816568418,
+     "energy_kept": -6.217248937900877e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.4723464426063858,
+     "heat_flux_left": 0.606329835863769,
+     "scheme_leaves": [
+      0.47220041173478594,
+      0.6064358572005942
+     ],
+     "its_layout_leaves": [
+      0.4722004117347429,
+      0.6064358572005951
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.0002598505679596278,
+     "scatter_of_the_heat_flux": 0.00045388174063112885,
+     "energy_kept": 5.10702591327572e-15
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.40645351912121114,
+     "heat_flux_left": 0.5486129073910347,
+     "scheme_leaves": [
+      0.40639806710951554,
+      0.5487087006707692
+     ],
+     "its_layout_leaves": [
+      0.40639806710947113,
+      0.54870870067077
+     ],
+     "boltzmann_leaves": [
+      0.40656965974059917,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002566326281068369,
+     "scatter_of_the_heat_flux": 0.0004439743574703695,
+     "energy_kept": 3.9968028886505635e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.34992153265071363,
+     "heat_flux_left": 0.4964448227832814,
+     "scheme_leaves": [
+      0.34976544883470584,
+      0.4964766423635359
+     ],
+     "its_layout_leaves": [
+      0.3497654488346612,
+      0.4964766423635368
+     ],
+     "boltzmann_leaves": [
+      0.3499377491111553,
+      0.49658530379140947
+     ],
+     "scatter_of_the_stress": 0.00025370817672922354,
+     "scatter_of_the_heat_flux": 0.0004351881592789639,
+     "energy_kept": 2.220446049250313e-16
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.005299378449999637,
+    0.00529535464999995,
+    0.005292391850000655
+   ],
+   "seconds_per_step": 0.005294320000004404,
+   "fastest_step": 0.005266864999995846,
+   "first_steps": [
+    0.0053261449999979504,
+    0.005323407000005886
+   ],
+   "collisions_per_step": 15000000,
+   "host_seconds_per_step": 0.004338903375000092,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.6542320909999972,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "hdsmc-2",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.3,
+   "cost": 1,
+   "id": "A-054",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.8612546697406758,
+     "heat_flux_left": 0.9049180596901784,
+     "scheme_leaves": [
+      0.86125,
+      0.905
+     ],
+     "its_layout_leaves": [
+      0.86125,
+      0.905
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359596
+     ],
+     "scatter_of_the_stress": 0.00027464911678355594,
+     "scatter_of_the_heat_flux": 0.0005063933218933076,
+     "energy_kept": 2.4424906541753444e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.7415213300275761,
+     "heat_flux_left": 0.8189050568345196,
+     "scheme_leaves": [
+      0.7417515625,
+      0.819025
+     ],
+     "its_layout_leaves": [
+      0.7417515625,
+      0.819025
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.00027080012511232146,
+     "scatter_of_the_heat_flux": 0.0004910957866878778,
+     "energy_kept": -4.218847493575595e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.6387282778296874,
+     "heat_flux_left": 0.7411474275294059,
+     "scheme_leaves": [
+      0.6388335332031249,
+      0.7412176250000001
+     ],
+     "its_layout_leaves": [
+      0.638833533203125,
+      0.741217625
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.00026694887826927006,
+     "scatter_of_the_heat_flux": 0.0004773316541436515,
+     "energy_kept": -6.661338147750939e-16
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.549995190489548,
+     "heat_flux_left": 0.6707924819301823,
+     "scheme_leaves": [
+      0.5501953804711913,
+      0.670801950625
+     ],
+     "its_layout_leaves": [
+      0.5501953804711913,
+      0.670801950625
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356393
+     ],
+     "scatter_of_the_stress": 0.000263296275812292,
+     "scatter_of_the_heat_flux": 0.00046503447761508113,
+     "energy_kept": -8.881784197001252e-16
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.4738147287941959,
+     "heat_flux_left": 0.6070769691645335,
+     "scheme_leaves": [
+      0.4738557714308135,
+      0.6070757653156251
+     ],
+     "its_layout_leaves": [
+      0.4738557714308135,
+      0.607075765315625
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025986244594160686,
+     "scatter_of_the_heat_flux": 0.0004540339821188042,
+     "energy_kept": 8.881784197001252e-16
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.4080716952311317,
+     "heat_flux_left": 0.5495529113851535,
+     "scheme_leaves": [
+      0.4081082831447881,
+      0.5494035676106407
+     ],
+     "its_layout_leaves": [
+      0.4081082831447881,
+      0.5494035676106407
+     ],
+     "boltzmann_leaves": [
+      0.40656965974059917,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.00025666896977347836,
+     "scatter_of_the_heat_flux": 0.00044413225890041865,
+     "energy_kept": 5.551115123125783e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.35154141085991836,
+     "heat_flux_left": 0.4972933982134667,
+     "scheme_leaves": [
+      0.3514832588584487,
+      0.4972102286876299
+     ],
+     "its_layout_leaves": [
+      0.3514832588584487,
+      0.4972102286876298
+     ],
+     "boltzmann_leaves": [
+      0.3499377491111553,
+      0.49658530379140947
+     ],
+     "scatter_of_the_stress": 0.00025377271764798323,
+     "scatter_of_the_heat_flux": 0.00043528335326149375,
+     "energy_kept": 4.440892098500626e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.004115190950000169,
+    0.004111840050002513,
+    0.004127232499999423
+   ],
+   "seconds_per_step": 0.0041198529999917355,
+   "fastest_step": 0.0040729389999967225,
+   "first_steps": [
+    0.004138527999998587,
+    0.004147922000001358
+   ],
+   "collisions_per_step": 15000000,
+   "host_seconds_per_step": 5.123564062503583e-05,
+   "parts": {
+    "round 1": 0.6963112733972816,
+    "round 2": 0.3036887266027184
+   },
+   "seconds_of_the_run": 0.2949809950000031,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "hdsmc-3",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.3,
+   "cost": 1,
+   "id": "A-055",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.8605866105892301,
+     "heat_flux_left": 0.9046750736051816,
+     "scheme_leaves": [
+      0.8606874999999999,
+      0.9048333333333333
+     ],
+     "its_layout_leaves": [
+      0.8606875,
+      0.9048333333333334
+     ],
+     "boltzmann_leaves": [
+      0.8607079764250578,
+      0.9048374180359596
+     ],
+     "scatter_of_the_stress": 0.0002746567951826956,
+     "scatter_of_the_heat_flux": 0.0005063664227663846,
+     "energy_kept": 1.4876988529977098e-14
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.7405221114224783,
+     "heat_flux_left": 0.8184529777834485,
+     "scheme_leaves": [
+      0.7407829726562499,
+      0.818723361111111
+     ],
+     "its_layout_leaves": [
+      0.74078297265625,
+      0.8187233611111112
+     ],
+     "boltzmann_leaves": [
+      0.7408182206817179,
+      0.8187307530779818
+     ],
+     "scatter_of_the_stress": 0.00027082663931649736,
+     "scatter_of_the_heat_flux": 0.0004909475961755943,
+     "energy_kept": -4.440892098500626e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.6374682810941961,
+     "heat_flux_left": 0.7407247073885216,
+     "scheme_leaves": [
+      0.637582644778076,
+      0.7408081879120368
+     ],
+     "its_layout_leaves": [
+      0.6375826447780762,
+      0.7408081879120372
+     ],
+     "boltzmann_leaves": [
+      0.6376281516217733,
+      0.7408182206817179
+     ],
+     "scatter_of_the_stress": 0.0002669913267725788,
+     "scatter_of_the_heat_flux": 0.00047724262551022154,
+     "energy_kept": -2.6645352591003757e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.5488102839104693,
+     "heat_flux_left": 0.6702933645113806,
+     "scheme_leaves": [
+      0.5487594125774303,
+      0.6703079420290746
+     ],
+     "its_layout_leaves": [
+      0.5487594125774305,
+      0.670307942029075
+     ],
+     "boltzmann_leaves": [
+      0.5488116360940264,
+      0.6703200460356393
+     ],
+     "scatter_of_the_stress": 0.00026329772391699396,
+     "scatter_of_the_heat_flux": 0.00046494955614718916,
+     "energy_kept": 7.327471962526033e-15
+    },
+    {
+     "steps": 5,
+     "stress_left": 0.47246417477347386,
+     "heat_flux_left": 0.6064667347193106,
+     "scheme_leaves": [
+      0.472310366912737,
+      0.6065169695459743
+     ],
+     "its_layout_leaves": [
+      0.47231036691273726,
+      0.6065169695459747
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025982372805294623,
+     "scatter_of_the_heat_flux": 0.0004538886997051571,
+     "energy_kept": 1.3322676295501878e-15
+    },
+    {
+     "steps": 6,
+     "stress_left": 0.4066521259154686,
+     "heat_flux_left": 0.5488960195983826,
+     "scheme_leaves": [
+      0.40651162892220627,
+      0.5487967712775157
+     ],
+     "its_layout_leaves": [
+      0.40651162892220655,
+      0.5487967712775161
+     ],
+     "boltzmann_leaves": [
+      0.40656965974059917,
+      0.5488116360940264
+     ],
+     "scatter_of_the_stress": 0.0002566069464503765,
+     "scatter_of_the_heat_flux": 0.0004440244691242685,
+     "energy_kept": 4.884981308350689e-15
+    },
+    {
+     "steps": 7,
+     "stress_left": 0.3501146536264032,
+     "heat_flux_left": 0.49671146415748485,
+     "scheme_leaves": [
+      0.3498794776179814,
+      0.49656961187760545
+     ],
+     "its_layout_leaves": [
+      0.34987947761798166,
+      0.4965696118776059
+     ],
+     "boltzmann_leaves": [
+      0.3499377491111553,
+      0.49658530379140947
+     ],
+     "scatter_of_the_stress": 0.0002537039402134688,
+     "scatter_of_the_heat_flux": 0.00043517930112784407,
+     "energy_kept": 7.993605777301127e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.004140551299997952,
+    0.0041478341499995965,
+    0.004146715700000669
+   ],
+   "seconds_per_step": 0.004148395999990839,
+   "fastest_step": 0.004092434000000367,
+   "first_steps": [
+    0.004175182000011546,
+    0.004164576999997394
+   ],
+   "collisions_per_step": 15000000,
+   "host_seconds_per_step": 9.260045312520226e-05,
+   "parts": {
+    "round 1": 0.7418986298377669,
+    "round 2": 0.15767698160666704,
+    "round 3": 0.1004243885555661
+   },
+   "seconds_of_the_run": 0.2992989220000055,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "bird-cells",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "id": "A-056",
+   "seed": 1,
+   "seconds_per_step": 27.480055328964202,
+   "sets": [
+    27.480055328964202,
+    27.479980426561816,
+    27.481082912458938
+   ],
+   "timed_on_a_part": {
+    "pairs_timed": 4543913,
+    "pairs_of_a_step": 25000000
+   },
+   "collisions_per_step": 25000000,
+   "note": "a part of a step was timed and the time of a step is that of the part times the parts; the gas of this contestant is that of bird-batches, bit for bit",
+   "seconds_of_the_run": 15.046693449000003,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "bird-batches",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "id": "A-057",
+   "seed": 1,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.02257830800000704,
+    "sift True, blind 0, gather False": 0.021104176999998003,
+    "sift False, blind 0, gather False": 0.020433216000000698,
+    "sift True, blind 4, gather False": 0.019934307999989187,
+    "sift True, blind 8, gather False": 0.020041574000003948,
+    "sift False, blind 8, gather False": 0.019985660000003236
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.7787506692593341,
+     "heat_flux_left": 0.8465038090593401,
+     "scheme_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.000272092174019577,
+     "scatter_of_the_heat_flux": 0.0004959691285939978,
+     "energy_kept": 1.9984014443252818e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.6064141189542382,
+     "heat_flux_left": 0.7164696070557444,
+     "scheme_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.00026571920781112484,
+     "scatter_of_the_heat_flux": 0.00047292809568804506,
+     "energy_kept": -3.9968028886505635e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.4723138937543673,
+     "heat_flux_left": 0.6064997473752863,
+     "scheme_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025980843471217125,
+     "scatter_of_the_heat_flux": 0.00045374354789407695,
+     "energy_kept": 3.1086244689504383e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.3675942267242189,
+     "heat_flux_left": 0.5130693368056343,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.0002545811826589596,
+     "scatter_of_the_heat_flux": 0.00043778357154340653,
+     "energy_kept": 4.6629367034256575e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.020178839300000105,
+    0.020356099699999675,
+    0.020101816650001325
+   ],
+   "seconds_per_step": 0.020136691000004703,
+   "fastest_step": 0.019808316999998965,
+   "first_steps": [
+    0.020592533000012736,
+    0.02046668699999543
+   ],
+   "collisions_per_step": 25000000,
+   "host_seconds_per_step": 3.7031249999763816e-07,
+   "batches": 8,
+   "parts": {
+    "draw": 0.009743240008683486,
+    "claim": 0.2929139111865352,
+    "collide": 0.6407976884783352,
+    "sift": 0.056545160326446145
+   },
+   "seconds_of_the_run": 1.71981910800001,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "id": "A-058",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.7500544888376401,
+     "heat_flux_left": 0.8332129310361366,
+     "scheme_leaves": [
+      0.75,
+      0.8333333333333334
+     ],
+     "its_layout_leaves": [
+      0.75,
+      0.8333333333333334
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002712829737212335,
+     "scatter_of_the_heat_flux": 0.0004922064788244288,
+     "energy_kept": -1.3322676295501878e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.5624483008466341,
+     "heat_flux_left": 0.6943233695459986,
+     "scheme_leaves": [
+      0.5625,
+      0.6944444444444445
+     ],
+     "its_layout_leaves": [
+      0.5625,
+      0.6944444444444445
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.0002640175170423346,
+     "scatter_of_the_heat_flux": 0.00046689111088976345,
+     "energy_kept": -9.769962616701378e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.42177860960824576,
+     "heat_flux_left": 0.5786870907155461,
+     "scheme_leaves": [
+      0.421875,
+      0.5787037037037038
+     ],
+     "its_layout_leaves": [
+      0.421875,
+      0.5787037037037038
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025747164451103504,
+     "scatter_of_the_heat_flux": 0.00044651633619344856,
+     "energy_kept": 3.3306690738754696e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.31632491299783144,
+     "heat_flux_left": 0.48224753276094495,
+     "scheme_leaves": [
+      0.31640625,
+      0.4822530864197532
+     ],
+     "its_layout_leaves": [
+      0.31640625,
+      0.48225308641975323
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.00025196850007982286,
+     "scatter_of_the_heat_flux": 0.0004301416910776258,
+     "energy_kept": 8.881784197001252e-16
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.00678193920000183,
+    0.006776990650001124,
+    0.006776362949997861
+   ],
+   "seconds_per_step": 0.006780999000000065,
+   "fastest_step": 0.006719313000004945,
+   "first_steps": [
+    0.006798615999997537,
+    0.006806350000005068
+   ],
+   "collisions_per_step": 25000000,
+   "host_seconds_per_step": 2.9780656249922544e-05,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.45321477000000243,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu-16",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "id": "A-059",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.7774602172738682,
+     "heat_flux_left": 0.8458628215329801,
+     "scheme_leaves": [
+      0.7772651709434129,
+      0.8457421121025483
+     ],
+     "its_layout_leaves": [
+      0.777265170943413,
+      0.8457421121025481
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002720584502150589,
+     "scatter_of_the_heat_flux": 0.0004958230734115328,
+     "energy_kept": -2.6645352591003757e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.6044046970152257,
+     "heat_flux_left": 0.715420598371925,
+     "scheme_leaves": [
+      0.6041411459616928,
+      0.7152797201836795
+     ],
+     "its_layout_leaves": [
+      0.604141145961693,
+      0.7152797201836791
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.0002656277757777404,
+     "scatter_of_the_heat_flux": 0.00047267794085327123,
+     "energy_kept": -2.220446049250313e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.46959262561786747,
+     "heat_flux_left": 0.6051090743928721,
+     "scheme_leaves": [
+      0.4695778710898645,
+      0.6049421812922648
+     ],
+     "its_layout_leaves": [
+      0.4695778710898647,
+      0.6049421812922644
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025969300686894917,
+     "scatter_of_the_heat_flux": 0.0004534349277411055,
+     "energy_kept": 4.440892098500626e-16
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.3648259316170601,
+     "heat_flux_left": 0.511680876698454,
+     "scheme_leaves": [
+      0.36498652424390743,
+      0.5116250781060427
+     ],
+     "its_layout_leaves": [
+      0.36498652424390765,
+      0.5116250781060423
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.0002544641338975525,
+     "scatter_of_the_heat_flux": 0.0004374454888995692,
+     "energy_kept": 1.7763568394002505e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0072344208999993494,
+    0.007226196250000783,
+    0.007229195049998793
+   ],
+   "seconds_per_step": 0.007227882999998769,
+   "fastest_step": 0.007184134999988601,
+   "first_steps": [
+    0.007230726000003074,
+    0.007241398999994431
+   ],
+   "collisions_per_step": 25000000,
+   "host_seconds_per_step": 0.0003497430781249644,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.5019773409999999,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "nanbu-160",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "id": "A-060",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.7786518783155629,
+     "heat_flux_left": 0.8463619929178713,
+     "scheme_leaves": [
+      0.7786485297945958,
+      0.8464081977005573
+     ],
+     "its_layout_leaves": [
+      0.7786485297945952,
+      0.8464081977005573
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002720996148496183,
+     "scatter_of_the_heat_flux": 0.0004960141600869374,
+     "energy_kept": -3.1086244689504383e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.606379539025059,
+     "heat_flux_left": 0.7163620551547895,
+     "scheme_leaves": [
+      0.6062935329512855,
+      0.7164068371347058
+     ],
+     "its_layout_leaves": [
+      0.6062935329512846,
+      0.7164068371347057
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.00026571100879046073,
+     "scatter_of_the_heat_flux": 0.0004728618375689292,
+     "energy_kept": 4.884981308350689e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.4718971789170824,
+     "heat_flux_left": 0.6062448383717041,
+     "scheme_leaves": [
+      0.4720895680564898,
+      0.606372619839543
+     ],
+     "its_layout_leaves": [
+      0.4720895680564887,
+      0.6063726198395429
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.0002597732848529349,
+     "scatter_of_the_heat_flux": 0.0004536051224759355,
+     "energy_kept": -8.881784197001252e-16
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.36753463518908525,
+     "heat_flux_left": 0.5129650141077365,
+     "scheme_leaves": [
+      0.36759184809855155,
+      0.5132387562933528
+     ],
+     "its_layout_leaves": [
+      0.36759184809855044,
+      0.5132387562933527
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.00025456728495029245,
+     "scatter_of_the_heat_flux": 0.0004377115683367805,
+     "energy_kept": 3.1086244689504383e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.009349895850004942,
+    0.009330754850000744,
+    0.009334271299997
+   ],
+   "seconds_per_step": 0.00933454200000483,
+   "fastest_step": 0.009298525000019708,
+   "first_steps": [
+    0.009365732999981446,
+    0.009354678999983435
+   ],
+   "collisions_per_step": 25000000,
+   "host_seconds_per_step": 0.003924775453124862,
+   "parts": {
+    "round 1": 1.0
+   },
+   "seconds_of_the_run": 0.8712286470000095,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "hdsmc-2",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "id": "A-061",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.7813215169232951,
+     "heat_flux_left": 0.8471717906983446,
+     "scheme_leaves": [
+      0.78125,
+      0.8472222222222223
+     ],
+     "its_layout_leaves": [
+      0.78125,
+      0.8472222222222222
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002721572031230267,
+     "scatter_of_the_heat_flux": 0.0004963594862453263,
+     "energy_kept": 4.440892098500626e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.610545651076425,
+     "heat_flux_left": 0.717823685558264,
+     "scheme_leaves": [
+      0.6103515625,
+      0.7177854938271606
+     ],
+     "its_layout_leaves": [
+      0.6103515625,
+      0.7177854938271605
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.0002658442681754094,
+     "scatter_of_the_heat_flux": 0.00047356291540337286,
+     "energy_kept": -1.3322676295501878e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.47707758701694825,
+     "heat_flux_left": 0.6083172834696455,
+     "scheme_leaves": [
+      0.476837158203125,
+      0.6081238211591223
+     ],
+     "its_layout_leaves": [
+      0.476837158203125,
+      0.6081238211591221
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.0002599834323006091,
+     "scatter_of_the_heat_flux": 0.0004545467376039716,
+     "energy_kept": 7.993605777301127e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.3725591228309005,
+     "heat_flux_left": 0.5153358516374339,
+     "scheme_leaves": [
+      0.3725290298461914,
+      0.5152160151487009
+     ],
+     "its_layout_leaves": [
+      0.3725290298461914,
+      0.5152160151487006
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.00025484885072805393,
+     "scatter_of_the_heat_flux": 0.000438659478012719,
+     "energy_kept": 2.4424906541753444e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.006762652199996921,
+    0.0067699716000007015,
+    0.006771505250000587
+   ],
+   "seconds_per_step": 0.0067696499999954085,
+   "fastest_step": 0.006728567999999768,
+   "first_steps": [
+    0.006788146999980427,
+    0.006798689000021341
+   ],
+   "collisions_per_step": 25000000,
+   "host_seconds_per_step": 5.128867187531583e-05,
+   "parts": {
+    "round 1": 0.5027831217799577,
+    "round 2": 0.4972168782200424
+   },
+   "seconds_of_the_run": 0.4526459799999998,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "A",
+   "contestant": "hdsmc-3",
+   "particles": 100000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "id": "A-062",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 1,
+     "stress_left": 0.7784172667845268,
+     "heat_flux_left": 0.8463228784603619,
+     "scheme_leaves": [
+      0.7786458333333335,
+      0.8464506172839508
+     ],
+     "its_layout_leaves": [
+      0.778645834375,
+      0.8464506177777777
+     ],
+     "boltzmann_leaves": [
+      0.7788007830714049,
+      0.8464817248906141
+     ],
+     "scatter_of_the_stress": 0.0002720806172171523,
+     "scatter_of_the_heat_flux": 0.0004957945878625466,
+     "energy_kept": -7.771561172376096e-15
+    },
+    {
+     "steps": 2,
+     "stress_left": 0.6061623448140893,
+     "heat_flux_left": 0.7163703640024318,
+     "scheme_leaves": [
+      0.6062893337673614,
+      0.7164786475003813
+     ],
+     "its_layout_leaves": [
+      0.6062893276030815,
+      0.7164786426933775
+     ],
+     "boltzmann_leaves": [
+      0.6065306597126334,
+      0.7165313105737893
+     ],
+     "scatter_of_the_stress": 0.00026571369588036694,
+     "scatter_of_the_heat_flux": 0.00047279869025173914,
+     "energy_kept": -1.1102230246251565e-15
+    },
+    {
+     "steps": 3,
+     "stress_left": 0.47222163463840583,
+     "heat_flux_left": 0.6062511857939311,
+     "scheme_leaves": [
+      0.47208466353239864,
+      0.6064637934474679
+     ],
+     "its_layout_leaves": [
+      0.4720846718688765,
+      0.6064638008776163
+     ],
+     "boltzmann_leaves": [
+      0.4723665527410147,
+      0.6065306597126334
+     ],
+     "scatter_of_the_stress": 0.00025980079215849264,
+     "scatter_of_the_heat_flux": 0.0004536308034263075,
+     "energy_kept": 2.220446049250313e-15
+    },
+    {
+     "steps": 4,
+     "stress_left": 0.3677726500533569,
+     "heat_flux_left": 0.5131151663421435,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867599774073,
+      0.5133416557680904
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 0.00025461754421121055,
+     "scatter_of_the_heat_flux": 0.000437741982270682,
+     "energy_kept": -5.551115123125783e-15
+    }
+   ],
+   "steps_of_a_set": 20,
+   "sets": [
+    0.006848874499995361,
+    0.006842272500001911,
+    0.00684481800000043
+   ],
+   "seconds_per_step": 0.006846955000014532,
+   "fastest_step": 0.00676963300000466,
+   "first_steps": [
+    0.0068152609999856395,
+    0.006817185999977937
+   ],
+   "collisions_per_step": 25000002,
+   "host_seconds_per_step": 9.802762499999673e-05,
+   "parts": {
+    "round 1": 0.6633555815531093,
+    "round 2": 0.0889051577250243,
+    "round 3": 0.24773926072186647
+   },
+   "seconds_of_the_run": 0.46065248099998257,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  }
+ ],
+ "checks_failed": 0,
+ "seconds_of_the_checks": 20.7264187335968,
+ "seconds": 133.03521490097046
+}

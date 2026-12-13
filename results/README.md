@@ -55,3 +55,19 @@ Tests 16 and 17 are beyond the article (build-plan.md, Section 10, step 9). Each
 The gas of Tests 7, 12 and 13 is argon and helium as Maxwell molecules (build-plan.md, Section 7); Tests 12 and 13 refuse a request for another gas.
 
 In a mixture every method selects a pair in proportion to the bound of its two gases, and `collisions` counts the pairs selected, so the counts of two methods can be set side by side (build-plan.md, Section 3).
+
+## gpu
+
+The folder `gpu` holds the experiment of step 12 (build-plan.md, Section 7), which is not a test of the runner: the collision step alone on a graphics processor, made by the programs of the folder `gpu` at the root, on rented cards. Its numbers are times, as those of Test 15 are, and belong to the cards that they were made on, an H100 of 80 GB and a B200. Made again, the times differ in their last digits and the gases do not: a run is known by its seed.
+
+| File | What was run |
+|---|---|
+| `final-H100-A-small.json`, `-A-1e+08`, `-A-1e+09` | Block A, size: one cell of a million, ten million, a hundred million and a billion particles at the steps 0.1, 0.3 and 0.5, for the seven contestants |
+| `final-H100-B.json` | Block B, layout: a hundred million particles in 100, 10 000 and a million cells at the step 0.3 |
+| `final-H100-C.json` | Block C, cost: one cell of 400 000 and of 40 million particles at the step 0.5, with a collision of 1, 100 and 10 000 turns |
+| `final-H100-D.json` | Block D, accuracy: a billion particles taken to two mean collision times by the orders 1 to 5 at five steps each, by Nanbu's scheme at four shorter ones and by Bird's scheme, 16 times each |
+| `final-B200-E.json` | Block E, the second card: three gases of A and C on a B200, without Bird's scheme of one thread to a cell |
+| `final-H100-checks.json` | The 92 checks alone, with a billion particles and four seeds |
+| `tables.txt` | The tables of all of it, as `python3 gpu/analysis.py results/gpu/final-*.json` prints them |
+
+Every file has the card, the versions, the 92 checks as they came out on that card before its runs, and then its runs. A run has its contestant and its gas; the seconds of each of its three sets of timed steps (`sets`) and the least of them for one step (`seconds_per_step`); the time the host took to lay a step out, which is not in those (`host_seconds_per_step`); the parts of a step; for Bird's scheme in batches the way that was the fastest and the number of batches; and after each of its first steps the stress and the heat flux that were left, beside what the scheme is to leave by Eq. (34), what its own layout leaves, and what the Boltzmann equation leaves. `timed_on_a_part` marks the runs of Bird's scheme with one thread to a cell that would have taken more than 15 seconds a step: a part of a step was timed and scaled to the whole.

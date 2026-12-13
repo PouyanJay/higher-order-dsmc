@@ -18,6 +18,8 @@
 //! - [`at_once`]: the threads that share out the work of such a step, and
 //!   the velocities of a cell as several threads hold them.
 //! - [`gas`]: the collision of one pair, which belongs to the gas model;
+//! - [`charged`]: charged particles as one more gas model, the gas that the
+//!   schemes of plasma physics make of a plasma. It is beyond the article;
 //! - [`tally`]: the reports of the steps of a run, added up, and whether
 //!   its cells were large enough for its order, [`Tally`].
 //!
@@ -45,6 +47,7 @@
 //! | The memory of the cell, empty at its first step | What the cell carries to its next step |
 
 pub mod at_once;
+pub mod charged;
 pub mod counts;
 pub mod cylinders;
 pub mod domain;

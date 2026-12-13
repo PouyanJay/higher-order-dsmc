@@ -8,6 +8,7 @@
 
 use std::f64::consts::PI;
 
+use hdsmc::charged::Turn;
 use hdsmc::math::exp;
 use hdsmc::probabilities::{Probabilities, Series};
 
@@ -393,6 +394,119 @@ pub fn anisotropy_of_group(j: usize) -> f64 {
     })
 }
 
+/// Charged particles of one kind at rest, hotter along one axis than
+/// across it: each component of a velocity is normal, with the
+/// temperature of its axis. What the pairs of such a gas carry of its
+/// stress, for the formulas of Test 19 (`charged-particles.md`).
+///
+/// The stress here is the difference of the temperatures, `T_x - (T_y +
+/// T_z) / 2`. A pair of the relative velocity `g` carries of it
+/// `S(g) = g² (3 μ² - 1) / 2`, where `μ` is the cosine of the angle of `g` with the
+/// hot axis, and a collision that leaves `λ` of that takes `(1 - λ) S(g) /
+/// 4` from the stress of the gas for each particle of the pair.
+#[derive(Debug, Clone)]
+pub struct HotterAlongOneAxis {
+    /// The relative speeds at which the sums are taken.
+    speeds: Vec<f64>,
+    /// At each, the mean of `S(g)` over the pairs of that relative speed,
+    /// times their share of the pairs.
+    carried: Vec<f64>,
+    /// The difference of the temperatures.
+    difference: f64,
+}
+
+impl HotterAlongOneAxis {
+    /// The gas of the temperatures `along` its hot axis and `across` it.
+    ///
+    /// # Panics
+    ///
+    /// If the temperatures are not positive, or are the same.
+    pub fn new(along: f64, across: f64) -> Self {
+        assert!(
+            along > 0.0 && across > 0.0 && along != across,
+            "the temperatures must be positive, and not the same"
+        );
+        // The relative velocity of a pair is normal, with twice the
+        // temperature of each axis: its density at the speed g and the
+        // cosine μ is e^(-g² q(μ)), over (4π)^(3/2) sqrt(T_x T_y²).
+        let q = |cosine: f64| {
+            cosine * cosine / (4.0 * along) + (1.0 - cosine * cosine) / (4.0 * across)
+        };
+        let norm = 2.0 * PI / ((4.0 * PI).powf(1.5) * (along * across * across).sqrt());
+        // The speeds are closer together near zero, where the slow pairs
+        // are, the ones that a collision turns the most.
+        const SPEEDS: usize = 4000;
+        const COSINES: usize = 2000;
+        let reach = 14.0 * along.max(across).sqrt();
+        let mut speeds = Vec::with_capacity(SPEEDS);
+        let mut carried = Vec::with_capacity(SPEEDS);
+        for point in 0..SPEEDS {
+            let u = (point as f64 + 0.5) / SPEEDS as f64;
+            let g = reach * u * u;
+            let width = 2.0 * reach * u / SPEEDS as f64;
+            // Simpson's rule over the cosine.
+            let mut sum = 0.0;
+            for at in 0..=COSINES {
+                let cosine = 2.0 * at as f64 / COSINES as f64 - 1.0;
+                let weight = if at == 0 || at == COSINES {
+                    1.0
+                } else if at % 2 == 1 {
+                    4.0
+                } else {
+                    2.0
+                };
+                sum += weight * 0.5 * (3.0 * cosine * cosine - 1.0) * exp(-g * g * q(cosine));
+            }
+            let over_the_cosine = sum * 2.0 / (3.0 * COSINES as f64);
+            speeds.push(g);
+            carried.push(norm * width * g * g * g * g * over_the_cosine);
+        }
+        Self {
+            speeds,
+            carried,
+            difference: along - across,
+        }
+    }
+
+    /// The mean over the pairs of `S(g)` times `of(g)`.
+    fn mean_of_the_stress_times(&self, of: impl Fn(f64) -> f64) -> f64 {
+        self.speeds
+            .iter()
+            .zip(&self.carried)
+            .map(|(&g, carried)| carried * of(g))
+            .sum()
+    }
+
+    /// The mean over the pairs of what a pair carries of the stress:
+    /// twice the difference of the temperatures, if the sums are right.
+    pub fn carried_by_a_pair(&self) -> f64 {
+        self.mean_of_the_stress_times(|_| 1.0)
+    }
+
+    /// The rate at which the difference of the temperatures of the plasma
+    /// falls at the start, as a share of it, where the particles deflect
+    /// with the strength `Γ`: `(3 Γ / 4) ⟨S(g) / g³⟩` over the difference.
+    pub fn rate_of_the_plasma(&self, strength: f64) -> f64 {
+        0.75 * strength * self.mean_of_the_stress_times(|g| 1.0 / (g * g * g)) / self.difference
+    }
+
+    /// The same rate of the gas of the time `ε`, whose pairs are kept
+    /// together for that time and turned once by the law `turn`.
+    pub fn rate_of_the_gas(&self, turn: Turn, strength: f64, time: f64) -> f64 {
+        let taken = self.mean_of_the_stress_times(|g| {
+            1.0 - turn.leaves_of_the_stress(strength * time / (g * g * g))
+        });
+        taken / (4.0 * time * self.difference)
+    }
+
+    /// What is left of the difference of the temperatures when every
+    /// particle has been in one pair for the time `ε`: one step of the
+    /// schemes of Takizuka and Abe and of Nanbu.
+    pub fn left_by_one_pairing(&self, turn: Turn, strength: f64, time: f64) -> f64 {
+        1.0 - time * self.rate_of_the_gas(turn, strength, time)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -714,5 +828,83 @@ mod tests {
         for (j, &share) in expected.iter().enumerate() {
             assert_eq!(anisotropy_of_group(j), share);
         }
+    }
+
+    /// The rate of Kogan's formula for a gas of two temperatures, as the
+    /// plasma formulary of the Naval Research Laboratory writes it, in
+    /// the units of this crate.
+    fn rate_by_the_closed_form(strength: f64, along: f64, across: f64) -> f64 {
+        let a = across / along - 1.0;
+        let root = a.abs().sqrt();
+        let of_the_angle = if a > 0.0 {
+            root.atan() / root
+        } else {
+            root.atanh() / root
+        };
+        3.0 * strength / (8.0 * PI.sqrt() * along.powf(1.5)) * (-3.0 + (a + 3.0) * of_the_angle)
+            / (a * a)
+    }
+
+    #[test]
+    fn the_pairs_of_a_gas_hotter_along_one_axis_carry_twice_its_stress() {
+        for (along, across) in [(1.4, 0.8), (2.2, 0.4), (0.7, 1.15)] {
+            let gas = HotterAlongOneAxis::new(along, across);
+            let carried = gas.carried_by_a_pair();
+            assert!(
+                (carried - 2.0 * (along - across)).abs() < 1e-7,
+                "{along}, {across}: the pairs carry {carried}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_rate_of_the_plasma_is_that_of_the_closed_form() {
+        let strength = 10.0 * PI.sqrt();
+        for (along, across) in [(1.4, 0.8), (2.2, 0.4), (0.7, 1.15), (1.002, 0.999)] {
+            let rate = HotterAlongOneAxis::new(along, across).rate_of_the_plasma(strength);
+            let wanted = rate_by_the_closed_form(strength, along, across);
+            assert!(
+                (rate - wanted).abs() < 1e-6 * wanted,
+                "{along}, {across}: {rate}, and the closed form has {wanted}"
+            );
+        }
+        // A small difference at the temperature one falls at the rate one:
+        // it is what the unit of time of Test 19 is.
+        let rate = HotterAlongOneAxis::new(1.002, 0.999).rate_of_the_plasma(strength);
+        assert!((rate - 1.0).abs() < 2e-3, "{rate}");
+    }
+
+    #[test]
+    fn the_gas_of_a_time_tends_to_the_plasma_as_the_time_goes_to_nothing() {
+        let strength = 10.0 * PI.sqrt();
+        let gas = HotterAlongOneAxis::new(1.4, 0.8);
+        let plasma = gas.rate_of_the_plasma(strength);
+        let under =
+            |turn: Turn, time: f64| 1.0 - gas.rate_of_the_gas(turn, strength, time) / plasma;
+        let laws = [
+            Turn::TakizukaAbe,
+            Turn::Nanbu,
+            Turn::OneAngle,
+            Turn::ForTheStress,
+        ];
+        // Every law is under the plasma, each less than the one before it.
+        for time in [0.1, 0.0125] {
+            let mut last = 1.0;
+            for law in laws {
+                let now = under(law, time);
+                assert!(now > 0.0 && now < last, "{law:?} at {time}: {now}");
+                last = now;
+            }
+        }
+        // And nearer as the time is halved: by a half in the end for the
+        // first three, which is the first order, and by more for the one
+        // made for the stress, whose error is of the slow pairs alone.
+        let slope = |turn: Turn| (under(turn, 1.0 / 2560.0) / under(turn, 1.0 / 5120.0)).log2();
+        for law in [Turn::TakizukaAbe, Turn::Nanbu, Turn::OneAngle] {
+            let slope = slope(law);
+            assert!((0.8..1.0).contains(&slope), "{law:?}: {slope}");
+        }
+        let slope = slope(Turn::ForTheStress);
+        assert!((slope - 4.0 / 3.0).abs() < 0.05, "{slope}");
     }
 }

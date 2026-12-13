@@ -15,12 +15,12 @@
 # six hours more: four and a half for Test 16, as it was run on seven
 # of the processors (the sheared gas and the vortices are most of it),
 # and an hour and a half for Test 17 on three. Test 18 takes three
-# quarters of an hour on eight.
+# quarters of an hour on eight, and Test 19 a quarter of an hour on ten.
 set -eu
 cd "$(dirname "$0")/.."
 cargo build --release -p hdsmc-tests
 run=target/release/hdsmc-tests
-asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15 16 17 18} "
+asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15 16 17 18 19} "
 
 wanted() {
     case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
@@ -150,4 +150,13 @@ if wanted 18; then
         --steps 0.5,0.4,0.3333333333333333,0.25,0.2,0.16666666666666666 \
         --particles 4000000 --runs 1250 \
         --out results/test-18-high-orders.json
+fi
+
+# Test 19: charged particles of one kind coming to rest, as the gas of
+# the time for which a pair is kept, with every method at the longest
+# step that it takes and each of the four ways of drawing the angle.
+# The steps of this test are those times.
+if wanted 19; then
+    $run 19 --steps 0.1,0.05,0.025,0.0125,0.00625 \
+        --particles 250000 --runs 100 --out results/test-19.json
 fi

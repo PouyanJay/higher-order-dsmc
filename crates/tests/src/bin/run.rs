@@ -6,6 +6,7 @@
 //!     --seed 7 --runs 16 --out results/test-5-hard-spheres.json
 //! hdsmc-tests 17 --like-test 5 --methods bird,trmc-2 --steps 1,2.5
 //! hdsmc-tests 18 --methods hdsmc-3,hdsmc-4 --particles 1000000 --runs 1000
+//! hdsmc-tests 19 --steps 0.1,0.05 --particles 100000 --runs 100
 //! hdsmc-tests '{"test": 4, "runs": 64}'
 //! ```
 //!

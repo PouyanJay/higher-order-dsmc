@@ -7,7 +7,7 @@
 /** The numbers of the tests that the kernel runs. */
 export type TestNumber =
   | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
-  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18;
+  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
 
 /** The gas of a test of a flow. */
 export type Gas = "maxwell-molecules" | "hard-spheres" | "variable-hard-spheres";

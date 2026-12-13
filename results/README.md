@@ -2,7 +2,7 @@
 
 The results of the tests that are run ahead of time, each as the command line runner wrote it: one JSON file for each run of a test, with the test, the gas, the seeds, every parameter, the version of the code, and for each method and step the measured numbers with their mean, their spread and the error of the mean, the exact answer, what the method is to give, and what its collision steps counted. [../web/src/types.ts](../web/src/types.ts) has the shape of a file, under `TestResult`.
 
-To make them again, which takes about fifteen hours on a laptop of ten processors (nine for the tests of the article, of which three without Tests 9 and 11, and six for Tests 16 and 17):
+To make them again, which takes about sixteen hours on a laptop of ten processors (nine for the tests of the article, of which three without Tests 9 and 11, six for Tests 16 and 17, and three quarters of an hour for Test 18):
 
 ```bash
 sh results/make.sh
@@ -42,12 +42,14 @@ The same commands give the same files on every machine, whatever the number of i
 | `test-17.json` | 17 | The relaxation of Test 3 followed to the time 5 at steps of 0.1 to 5 mean collision times, in 32 runs of a million particles: the four methods of every comparison, the exact weights, and the time relaxed Monte Carlo method of the first three orders, with what the steps cost |
 | `test-17-planes.json` | 17 | The sheared gas of Test 5 at the same six steps, for the same methods without the exact weights: the viscosity over that of the theory |
 | `test-17-planes-125-in-a-cell.json`, `-250-`, `-1000-` | 17 | The same sheared gas at the step 0.1 with 125, 250 and 1000 particles in a cell, where the file above has 500, for Bird's scheme and the time relaxed method of the first order |
+| `test-18.json` | 18 | The bound on the error of the time step: H-DSMC of the orders 1 to 5 in one cell of Maxwell molecules, in 4000 runs of 100 000 particles. The stress and the share of the particles that have not collided, after one step and at the time 2, at steps from the longest of each order down to a twelfth of a mean collision time; and, as lines without particles, the errors that the probabilities of the step give, with their bounds |
+| `test-18-high-orders.json` | 18 | The same for the third, fourth and fifth order alone at steps of a half to a sixth, in 1250 runs of 4 million particles, where their errors are small enough to need them |
 
 With hard spheres a step of the same collision fraction is 3.7 times shorter than with Maxwell molecules (build-plan.md, Section 11, item 3), so the methods are run at 0.3 and 0.5 there, and 0.1 is the very short step.
 
 The tests of one cell and the beam through a slab are run in the reader's browser, and need no file here; `test-7.json` and `test-8.json` are longer runs of two of them.
 
-Tests 16 and 17 are beyond the article (build-plan.md, Section 10, step 9). Each makes the runs of an earlier test again, by the code of that test, and its files are laid out as those of that test are; `like_test` among the parameters says which.
+Tests 16 and 17 are beyond the article (build-plan.md, Section 10, step 9). Each makes the runs of an earlier test again, by the code of that test, and its files are laid out as those of that test are; `like_test` among the parameters says which. Test 18 is beyond the article too (step 10): it checks the bounds that [../error-bound.md](../error-bound.md) proves. In its files `off` is what was measured less the exact answer, `predicted` is what the scheme gives, and the notes say at which steps the error of the particles stands clear of their scatter and with which slope.
 
 The gas of Tests 7, 12 and 13 is argon and helium as Maxwell molecules (build-plan.md, Section 7); Tests 12 and 13 refuse a request for another gas.
 

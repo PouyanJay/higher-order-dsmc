@@ -30,9 +30,11 @@
 //! | 15 | The same collisions, side by side | [`test_15`] | ahead of time |
 //! | 16 | The exact weights in a flow | [`test_16`] | ahead of time |
 //! | 17 | The time relaxed Monte Carlo method beside H-DSMC | [`test_17`] | ahead of time |
+//! | 18 | A bound on the error of the time step | [`test_18`] | ahead of time |
 //!
 //! Tests 16 and 17 make the runs of earlier tests with other methods and
-//! at longer steps: a request says which with `like_test`.
+//! at longer steps: a request says which with `like_test`. Test 18
+//! checks the bound of the error of a step that `error-bound.md` proves.
 //!
 //! What the tests of a flow share is in [`flow`]: the gases, the
 //! number density that a cell is given, and what a time step does to a
@@ -77,6 +79,7 @@ pub mod test_14;
 pub mod test_15;
 pub mod test_16;
 pub mod test_17;
+pub mod test_18;
 pub mod test_2;
 pub mod test_3;
 pub mod test_4;
@@ -91,7 +94,9 @@ pub use request::Request;
 pub use result::TestResult;
 
 /// The tests that can be run.
-pub const TESTS: [u32; 17] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+pub const TESTS: [u32; 18] = [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+];
 
 /// The tests that are sized for a browser as they stand.
 pub const BROWSER_TESTS: [u32; 7] = [1, 2, 3, 4, 7, 8, 14];
@@ -165,6 +170,7 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         15 => test_15::run(request),
         16 => test_16::run(request),
         17 => test_17::run(request),
+        18 => test_18::run(request),
         other => Err(format!(
             "there is no test {other} to run: the tests are {TESTS:?}"
         )),
@@ -235,6 +241,7 @@ pub fn describe() -> Description {
             described(15, test_15::TITLE, test_15::GAS, test_15::request()),
             described(16, test_16::TITLE, test_16::GAS, test_16::request()),
             described(17, test_17::TITLE, test_17::GAS, test_17::request()),
+            test(18, test_18::TITLE, test_18::GAS, test_18::settings()),
         ],
     }
 }

@@ -9,6 +9,7 @@
 use std::f64::consts::PI;
 
 use hdsmc::math::exp;
+use hdsmc::probabilities::{Probabilities, Series};
 
 /// `Σ_{k ≤ order} x^k / k!`, the Taylor polynomial of `e^x`.
 pub fn series_of_the_exponential(x: f64, order: usize) -> f64 {
@@ -262,6 +263,128 @@ pub fn share_of_a_maxwellian_beyond(speed: f64) -> f64 {
     libm::erfc(speed / 2.0_f64.sqrt()) + (2.0 / PI).sqrt() * speed * exp(-0.5 * speed * speed)
 }
 
+/// What the particles of the group `j` hold of a quantity that is linear
+/// in the distribution and relaxes `rate` times as fast as the particles
+/// collide, as a share of what the gas held before the step:
+/// `c_j = c_{j-1} (j - rate) / j`, with `c_0 = 1`.
+///
+/// A collision of a particle of `g` with one of `h` leaves `1 - rate` of
+/// the mean of the quantity in the two, and the group `j + 1` is made of
+/// the groups `l` and `j - l` for every `l` alike, so
+/// `c_{j+1} = (1 - rate) (c_0 + ... + c_j) / (j + 1)`, which is the same.
+/// At the rate 1/2 it is [`anisotropy_of_group`].
+pub fn held_by_group(j: usize, rate: f64) -> f64 {
+    (1..=j).fold(1.0, |product, i| product * (i as f64 - rate) / i as f64)
+}
+
+/// What one step of H-DSMC of the order `order` leaves of such a
+/// quantity, added up over the groups with the probabilities of the
+/// solver: `Σ_j a_j(ζ) c_j`.
+///
+/// It is `Σ_{k ≤ m} (-rate ζ)^k / k!`, Eq. (34), since the step is the
+/// series of the solution in the step. Here it is not taken from that
+/// formula but from the table that the collision step itself reads, so
+/// that the table is what is checked.
+pub fn left_by_the_groups(order: usize, zeta: f64, rate: f64) -> f64 {
+    Series::new(order)
+        .shares(zeta)
+        .iter()
+        .enumerate()
+        .map(|(j, share)| share * held_by_group(j, rate))
+        .sum()
+}
+
+/// `B_m`, the constant of the bound of one step: a step of H-DSMC of the
+/// order `m` is off by `B_m ζ^{m+1}` at the most in total variation, for
+/// any gas whose collision rate has a bound (error-bound.md, Theorem 1).
+///
+/// `B_m = b_{m+1} / (m+1)!`, with `b_0 = 1` and
+/// `b_{n+1} = b_n + Σ_k C(n, k) b_k b_{n-k}`: the derivatives at nothing
+/// of `1 / (2 e^{-s} - 1)`, which bound those of any solution of the
+/// collision equation. `B_1 = 3`, `B_2 = 13/3`, `B_3 = 25/4`.
+pub fn bound_of_one_step(order: usize) -> f64 {
+    // `scaled[n]` is `b_n / n!`, for which the recursion has no
+    // binomials: `(n + 1) s_{n+1} = s_n + Σ_k s_k s_{n-k}`.
+    let mut scaled = vec![1.0];
+    for n in 0..=order {
+        let products: f64 = (0..=n).map(|k| scaled[k] * scaled[n - k]).sum();
+        scaled.push((scaled[n] + products) / (n + 1) as f64);
+    }
+    scaled[order + 1]
+}
+
+/// `E_m(ζ)`, the most that one step of H-DSMC of the order `order` is
+/// off in total variation: `Σ_{j ≤ m} |w_j - a_j| + (1 - e^{-ζ})^{m+1}`,
+/// with `a_j` the probabilities of the step and `w_j = e^{-ζ} (1 -
+/// e^{-ζ})^j` the exact weights (error-bound.md, Section 3).
+///
+/// The error of a step is `Σ_j (w_j - a_j) f_j`, and every group `f_j`
+/// is a distribution. It is `B_m ζ^{m+1}` to the first term in the step
+/// and never more ([`bound_of_one_step`]).
+pub fn off_at_the_most_in_one_step(order: usize, zeta: f64) -> f64 {
+    let collided = -hdsmc::math::exp_m1(-zeta);
+    let mut weight = 1.0 - collided;
+    let mut off = 0.0;
+    for share in Series::new(order).shares(zeta) {
+        off += (weight - share).abs();
+        weight *= collided;
+    }
+    off + power(collided, order + 1)
+}
+
+/// The moments of the speed of a gas with no direction, each over what
+/// it is in equilibrium: `z_n = ⟨v^{2n}⟩ / ⟨v^{2n}⟩_eq`, for `n` from
+/// nothing up. `z_0` and `z_1` are one: the particles and their energy.
+///
+/// For Maxwell molecules that scatter evenly they obey the equations of
+/// Krook and Wu, `dz_n/dt = -z_n + Σ_k z_k z_{n-k} / (n + 1)`, time in
+/// mean collision times: a collision of a particle of `g` with one of
+/// `h` gives the moments [`Moments::of_a_collision`].
+pub struct Moments;
+
+impl Moments {
+    /// The moments of the exact solution of Bobylev and of Krook and Wu
+    /// with the parameter `k`: `z_n = k^{n-1} (n - (n - 1) k)`, up to
+    /// `z_highest`.
+    pub fn of_bkw(k: f64, highest: usize) -> Vec<f64> {
+        (0..=highest)
+            .map(|n| match n {
+                0 => 1.0,
+                n => power(k, n - 1) * (n as f64 - (n - 1) as f64 * k),
+            })
+            .collect()
+    }
+
+    /// The moments of the particles that the collisions of a particle of
+    /// `g` with one of `h` leave: `Σ_k g_k h_{n-k} / (n + 1)`.
+    pub fn of_a_collision(g: &[f64], h: &[f64]) -> Vec<f64> {
+        (0..g.len())
+            .map(|n| (0..=n).map(|k| g[k] * h[n - k]).sum::<f64>() / (n + 1) as f64)
+            .collect()
+    }
+
+    /// The moments of the gas after one step of H-DSMC of the order
+    /// `order`: those of the groups, each made of the groups below it,
+    /// added up with the probabilities of the solver.
+    pub fn after_a_step(moments: &[f64], order: usize, zeta: f64) -> Vec<f64> {
+        let mut groups = vec![moments.to_vec()];
+        for j in 0..order {
+            let mut next = vec![0.0; moments.len()];
+            for l in 0..=j {
+                let made = Self::of_a_collision(&groups[l], &groups[j - l]);
+                for (sum, moment) in next.iter_mut().zip(made) {
+                    *sum += moment / (j + 1) as f64;
+                }
+            }
+            groups.push(next);
+        }
+        let shares = Series::new(order).shares(zeta);
+        (0..moments.len())
+            .map(|n| shares.iter().zip(&groups).map(|(a, f)| a * f[n]).sum())
+            .collect()
+    }
+}
+
 /// `C(2j, j) / 4^j`: the anisotropy of the particles of the group `j`, as a
 /// share of that of the gas before the step, Eq. (31).
 pub fn anisotropy_of_group(j: usize) -> f64 {
@@ -452,6 +575,137 @@ mod tests {
             .collect();
         assert!(bkw.share_beyond_by_order(3.5, 0.5, 1) < exact);
         assert!(off.windows(2).all(|pair| pair[1] < pair[0]), "{off:?}");
+    }
+
+    #[test]
+    fn a_group_holds_of_a_quantity_what_its_collisions_leave() {
+        // At the rate 1/2 it is the anisotropy of Eq. (31), and at the
+        // rate 1 nothing: a particle that has collided is not of the
+        // beam.
+        for j in 0..6 {
+            assert_eq!(held_by_group(j, 0.5), anisotropy_of_group(j));
+            assert_eq!(held_by_group(j, 1.0), if j == 0 { 1.0 } else { 0.0 });
+        }
+        // And it is what the groups below it leave after one collision
+        // more: c_{j+1} = (1 - rate) (c_0 + ... + c_j) / (j + 1).
+        for rate in [1.0 / 3.0, 0.5, 0.8] {
+            let mut below = 0.0;
+            for j in 0..8 {
+                below += held_by_group(j, rate);
+                let made = (1.0 - rate) * below / (j + 1) as f64;
+                assert!(close(held_by_group(j + 1, rate), made, 1e-15));
+            }
+        }
+    }
+
+    #[test]
+    fn the_groups_leave_the_series_of_the_exponential() {
+        // Eq. (34), from the table that the collision step reads.
+        for order in 1..=5 {
+            for zeta in [0.05, 0.2, 2.0 / (order + 1) as f64] {
+                for rate in [1.0, 0.5, 1.0 / 3.0] {
+                    let series = series_of_the_exponential(-rate * zeta, order);
+                    let left = left_by_the_groups(order, zeta, rate);
+                    assert!(close(left, series, 1e-14), "{order} {zeta} {rate}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_constant_of_the_bound_is_that_of_the_note() {
+        let expected = [3.0, 13.0 / 3.0, 25.0 / 4.0, 541.0 / 60.0, 4683.0 / 360.0];
+        for (order, &constant) in (1..).zip(&expected) {
+            assert!(close(bound_of_one_step(order), constant, 1e-13));
+        }
+    }
+
+    #[test]
+    fn one_step_is_never_off_by_more_than_its_bound() {
+        for order in 1..=5 {
+            let bound = bound_of_one_step(order);
+            let longest = 2.0 / (order + 1) as f64;
+            let mut last = 0.0;
+            for halving in 0..6 {
+                let zeta = longest / (1 << halving) as f64;
+                let off = off_at_the_most_in_one_step(order, zeta);
+                let over = off / (bound * power(zeta, order + 1));
+                // Under the bound, and nearer to it the shorter the step:
+                // the bound is the first term of the error in the step.
+                assert!(over < 1.0 && over > last, "{order} {zeta} {over}");
+                last = over;
+            }
+            assert!(last > 0.94, "{order} {last}");
+        }
+        // The first order at its longest step: e^{-1} against nothing,
+        // 1 - e^{-1} of the first group short, and what collides twice.
+        let (none, once) = ((-1.0_f64).exp(), 1.0 - (-1.0_f64).exp());
+        let off = none + (1.0 - none * once) + once * once;
+        assert!(close(off_at_the_most_in_one_step(1, 1.0), off, 1e-15));
+    }
+
+    #[test]
+    fn the_moments_of_the_exact_solution_obey_krook_and_wu() {
+        // dz_n/dt = -z_n + Σ_k z_k z_{n-k} / (n + 1), with K(t) of the
+        // solution of Bobylev and of Krook and Wu.
+        let bkw = Bkw::from_the_farthest();
+        let at = |time: f64| Moments::of_bkw(bkw.k(time), 6);
+        for time in [0.0, 0.7, 3.0] {
+            let h = 1e-4;
+            let (before, now, after) = (at(time - h), at(time), at(time + h));
+            let gained = Moments::of_a_collision(&now, &now);
+            for n in 0..=6 {
+                let rate = (after[n] - before[n]) / (2.0 * h);
+                assert!(close(rate, gained[n] - now[n], 1e-8), "{n} at {time}");
+            }
+            assert_eq!((now[0], now[1]), (1.0, 1.0));
+        }
+        // In equilibrium every moment is one, and a collision keeps it.
+        let rest = Moments::of_bkw(1.0, 6);
+        assert_eq!(rest, vec![1.0; 7]);
+        for moment in Moments::after_a_step(&rest, 4, 0.4) {
+            assert!(close(moment, 1.0, 1e-14));
+        }
+    }
+
+    #[test]
+    fn a_step_on_the_moments_is_of_its_order() {
+        // One step of the order m is off by the term ζ^{m+1} of the
+        // series of every moment, and the time 2 by ζ^m: at half the
+        // step, 2^{m+1} and 2^m times less.
+        let bkw = Bkw::from_the_farthest();
+        let start = Moments::of_bkw(bkw.k_at_the_start, 6);
+        let off = |order: usize, steps: usize, n: usize| {
+            let zeta = 2.0 / steps as f64;
+            let mut moments = start.clone();
+            let mut of_one_step = 0.0;
+            for step in 0..steps {
+                moments = Moments::after_a_step(&moments, order, zeta);
+                if step == 0 {
+                    of_one_step = moments[n] - Moments::of_bkw(bkw.k(zeta), 6)[n];
+                }
+            }
+            (of_one_step, moments[n] - Moments::of_bkw(bkw.k(2.0), 6)[n])
+        };
+        for order in 1..=4 {
+            // The sixth moment is linear, and the eighth is not.
+            for n in [3, 4] {
+                let (one, at_the_time) = off(order, 16 * (order + 1), n);
+                let (half, half_at_the_time) = off(order, 32 * (order + 1), n);
+                let slope = (one / half).ln() / 2.0_f64.ln();
+                assert!(close(slope, (order + 1) as f64, 0.1), "{order} {n} {slope}");
+                let slope = (at_the_time / half_at_the_time).ln() / 2.0_f64.ln();
+                assert!(close(slope, order as f64, 0.1), "{order} {n} {slope}");
+            }
+            // The first two moments are the particles and their energy:
+            // a step keeps them.
+            let kept = Moments::after_a_step(&start, order, 0.3);
+            assert!(close(kept[0], 1.0, 1e-15) && close(kept[1], 1.0, 1e-15));
+            // And the fourth moment is linear, at the rate 1/3: the step
+            // leaves the series of the exponential of what it is off.
+            let left = (kept[2] - 1.0) / (start[2] - 1.0);
+            assert!(close(left, series_of_the_exponential(-0.1, order), 1e-14));
+        }
     }
 
     #[test]

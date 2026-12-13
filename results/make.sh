@@ -14,12 +14,13 @@
 # an hour for Test 9 and five for Test 11. Tests 16 and 17 take about
 # six hours more: four and a half for Test 16, as it was run on seven
 # of the processors (the sheared gas and the vortices are most of it),
-# and an hour and a half for Test 17 on three.
+# and an hour and a half for Test 17 on three. Test 18 takes three
+# quarters of an hour on eight.
 set -eu
 cd "$(dirname "$0")/.."
 cargo build --release -p hdsmc-tests
 run=target/release/hdsmc-tests
-asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15 16 17} "
+asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15 16 17 18} "
 
 wanted() {
     case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
@@ -136,4 +137,17 @@ if wanted 17; then
             --particles $particles \
             --out results/test-17-planes-$((particles / 200))-in-a-cell.json
     done
+fi
+
+# The bound on the error of the time step: the orders 1 to 5 in one cell,
+# after one step and at the time 2. Then the third, fourth and fifth
+# order alone at their longest steps, in twelve times as many particles
+# and in cells forty times as large, where their errors are small enough
+# to need them.
+if wanted 18; then
+    $run 18 --particles 100000 --runs 4000 --out results/test-18.json
+    $run 18 --methods hdsmc-3,hdsmc-4,hdsmc-5 \
+        --steps 0.5,0.4,0.3333333333333333,0.25,0.2,0.16666666666666666 \
+        --particles 4000000 --runs 1250 \
+        --out results/test-18-high-orders.json
 fi

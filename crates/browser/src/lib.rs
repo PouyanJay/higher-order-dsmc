@@ -125,7 +125,7 @@ mod tests {
     fn what_cannot_be_run_is_answered_with_the_reason() {
         assert_eq!(
             ask(br#"{"test":20}"#),
-            r#"{"error":"there is no test 20 to run: the tests are [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]"}"#
+            r#"{"error":"there is no test 20 to run: the tests are [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]"}"#
         );
         assert!(ask(b"").starts_with(r#"{"error":"the request cannot be read"#));
         assert!(ask(b"{").starts_with(r#"{"error":"the request cannot be read"#));

@@ -148,7 +148,9 @@ fn what_is_left_out_is_what_the_test_gives() {
     );
     assert_eq!(
         TESTS,
-        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+        ]
     );
     for test in &described.tests {
         if !OF_ONE_CELL.contains(&test.test) {

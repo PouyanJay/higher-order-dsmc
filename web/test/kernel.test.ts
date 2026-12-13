@@ -19,7 +19,9 @@ const nativeRunner = fileURLToPath(
 );
 
 /** Every test, and those that are sized for a page as they stand. */
-const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+const ALL_TESTS: TestNumber[] = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+];
 const TESTS: TestNumber[] = [1, 2, 3, 4, 7, 8, 14];
 
 const kernel = await Kernel.load(readFileSync(kernelFile));

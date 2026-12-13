@@ -88,6 +88,11 @@ pub struct Request {
     /// on, one after another. This is of Test 15 alone.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub processors: Option<Vec<usize>>,
+    /// The test whose runs a test beyond the article makes with other
+    /// methods and at other steps: 5, 9 or 11 for Test 16, and 3 or 5 for
+    /// Test 17.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub like_test: Option<u32>,
 }
 
 /// What a test runs with: a request, with everything left out filled in.
@@ -413,6 +418,7 @@ impl Flow {
             height: Some(self.height),
             layers: Some(self.layers),
             processors: None,
+            like_test: None,
         }
     }
 
@@ -467,6 +473,7 @@ pub fn stream_of(seed: u64, method: Method, zeta: f64, part: u64) -> Rng {
         Method::ExactWeights => 3,
         Method::BirdInBatches => 4,
         Method::HDsmc(order) => 100 + order as u64,
+        Method::TimeRelaxed(order) => 200 + order as u64,
     };
     stream(seed, &[method, zeta.to_bits(), part])
 }

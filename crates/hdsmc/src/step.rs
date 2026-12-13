@@ -112,6 +112,11 @@ pub struct Report {
     /// Above nothing, the groups are not filled as the step asks; the cell
     /// has too few particles for its number of groups.
     pub owed_let_go: f64,
+    /// The particles that the step gave new velocities drawn from a gas
+    /// in equilibrium, in the place of collisions. H-DSMC does not do
+    /// this, nor do Bird's scheme and Nanbu's: it is counted by a scheme
+    /// that does, the time relaxed method of the baselines.
+    pub replaced: usize,
 }
 
 /// Why a collision step refused a cell.

@@ -498,7 +498,14 @@ pub fn critical_speed(speeds: &[f64], strengths: &[f64], least: f64) -> Option<f
 }
 
 pub fn run(request: &Request) -> Result<TestResult, String> {
-    let flow = request.flow(settings())?;
+    run_with(request, settings())
+}
+
+/// The test with other settings where the request leaves them out: a
+/// test beyond the article makes the same runs with other methods and at
+/// other steps (Tests 16 and 17).
+pub(crate) fn run_with(request: &Request, given: Flow) -> Result<TestResult, String> {
+    let flow = request.flow(given)?;
     if flow.radii[0] <= 0.0 {
         return Err("the test needs an inner cylinder".to_string());
     }

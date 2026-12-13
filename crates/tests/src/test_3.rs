@@ -115,7 +115,10 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
                         bkw.share_beyond(FAST, time)
                     };
                     let predicted = if which == 0 {
-                        Some(15.0 - distance_at_the_start * power(method.leaves(zeta / 3.0), steps))
+                        Some(
+                            15.0 - distance_at_the_start
+                                * power(method.leaves_at(zeta / 3.0, zeta), steps),
+                        )
                     } else if method.order().is_none() {
                         Some(exact)
                     } else {

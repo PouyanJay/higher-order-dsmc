@@ -146,7 +146,10 @@ fn what_is_left_out_is_what_the_test_gives() {
             .collect::<Vec<_>>(),
         TESTS
     );
-    assert_eq!(TESTS, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+    assert_eq!(
+        TESTS,
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    );
     for test in &described.tests {
         if !OF_ONE_CELL.contains(&test.test) {
             continue;
@@ -308,6 +311,7 @@ fn the_methods_are_written_as_they_are_read() {
         Method::BirdInBatches,
     ];
     methods.extend((1..=HIGHEST_ORDER).map(Method::HDsmc));
+    methods.extend((1..=HIGHEST_ORDER).map(Method::TimeRelaxed));
     for method in methods {
         let word = method.to_string();
         assert_eq!(word.parse::<Method>(), Ok(method));
@@ -342,6 +346,26 @@ fn the_methods_are_written_as_they_are_read() {
     assert_eq!(Method::BirdInBatches.order(), None);
     assert_eq!(Method::HDsmc(2).leaves(0.5), 0.625);
     assert_eq!(Method::Bird.leaves(0.5), hdsmc::math::exp(-0.5));
+    // The time relaxed method: its word, and what it leaves of a stress,
+    // which relaxes at half the collision rate, at ζ = 0.5.
+    assert_eq!(Method::TimeRelaxed(2).to_string(), "trmc-2");
+    assert_eq!(
+        Method::TimeRelaxed(2).label(),
+        "The time relaxed method of the second order"
+    );
+    assert_eq!(Method::TimeRelaxed(2).order(), Some(2));
+    assert_eq!(Method::TimeRelaxed(2).longest_step(), None);
+    let collided = 1.0 - (-0.5_f64).exp();
+    assert!(
+        (Method::TimeRelaxed(1).leaves_at(0.25, 0.5) - (1.0 - collided) * (1.0 + collided / 2.0))
+            .abs()
+            < 1e-15
+    );
+    // Of the particles that have not collided it leaves e^{-ζ}.
+    assert!((Method::TimeRelaxed(3).leaves(0.5) - (-0.5_f64).exp()).abs() < 1e-15);
+    // For the others the collision fraction changes nothing.
+    assert_eq!(Method::HDsmc(2).leaves_at(0.5, 0.2), 0.625);
+    assert_eq!(Method::Bird.leaves_at(0.5, 3.0), Method::Bird.leaves(0.5));
     for word in [
         "Bird",
         "hdsmc",

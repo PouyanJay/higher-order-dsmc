@@ -146,7 +146,9 @@ mod on_a_machine {
                     Box::new(BirdInBatches::new().on(processors)),
                     Remainder::default(),
                 )),
-                Method::Bird | Method::Nanbu | Method::ExactWeights => None,
+                Method::Bird | Method::Nanbu | Method::ExactWeights | Method::TimeRelaxed(_) => {
+                    None
+                }
             }
         }
 

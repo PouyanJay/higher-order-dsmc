@@ -84,7 +84,7 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
             .enumerate()
             .map(|(j, share)| share * anisotropy_of_group(j))
             .sum(),
-        _ => method.leaves(zeta / 2.0),
+        _ => method.leaves_at(zeta / 2.0, zeta),
     };
 
     let mut curves: Vec<Curve> = Vec::new();
@@ -145,7 +145,7 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
                 collision_fraction: None,
                 y: steps
                     .iter()
-                    .map(|&zeta| method.leaves(zeta / 2.0) - exp(-zeta / 2.0))
+                    .map(|&zeta| method.leaves_at(zeta / 2.0, zeta) - exp(-zeta / 2.0))
                     .collect(),
                 x: steps,
             }

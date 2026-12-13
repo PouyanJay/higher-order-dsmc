@@ -34,13 +34,19 @@
 //!
 //! # What a method is to give
 //!
-//! [`coefficient_by_the_step`]: the viscosity of the gas, times
+//! [`crate::flow::coefficient_by_the_step`]: the viscosity of the gas, times
 //! `(x/2)(1 + r)/(1 - r)`, with `x` the time step in relaxation times of
 //! the shear stress and `r` what one collision step of the method leaves
 //! of a stress, Eq. (34). For Maxwell molecules the stress relaxes at half
 //! the collision rate, `x = ζ/2`, and this is exact as far as the stress
 //! is made and relaxed evenly; for hard spheres the stress is not one
 //! mode of the gas, and it is a guide.
+//!
+//! The time relaxed method, which Test 17 puts through this test, leaves
+//! of a stress what its own scheme says
+//! ([`crate::method::Method::leaves_at`]) and, in cells of few
+//! particles, what the particles that it replaces keep
+//! ([`crate::flow::viscosity_in_cells`]).
 
 use std::collections::BTreeMap;
 use std::f64::consts::PI;
@@ -50,8 +56,8 @@ use hdsmc::math::{ln, pow};
 use hdsmc::planes::{DiffuseWall, Ends, Planes, Refused, Wall};
 
 use crate::flow::{
-    DENSITY, Gas, MEAN_FREE_PATH, ROOM_FOR_THE_DENSEST_CELL, Turns, coefficient_by_the_step,
-    notes_on_what_is_left_out, runs_of_every_case, slope,
+    DENSITY, Gas, MEAN_FREE_PATH, ROOM_FOR_THE_DENSEST_CELL, Turns, coefficient_at,
+    notes_on_what_is_left_out, runs_of_every_case, slope, viscosity_in_cells,
 };
 use crate::method::{InCells, Kept, Method};
 use crate::request::{
@@ -503,17 +509,27 @@ pub(crate) fn lines_of_the_methods(
 }
 
 pub fn run(request: &Request) -> Result<TestResult, String> {
-    let flow = request.flow(settings())?;
+    run_with(request, settings())
+}
+
+/// The test with other settings where the request leaves them out: a
+/// test beyond the article makes the same runs with other methods and at
+/// other steps (Tests 16 and 17).
+pub(crate) fn run_with(request: &Request, given: Flow) -> Result<TestResult, String> {
+    let flow = request.flow(given)?;
     let cases = cases_of(&flow);
     let seeds = flow.seeds();
     let gas = flow.gas;
     let theory = gas.viscosity();
     let hottest = HEATED * flow.wall_temperatures[0].max(flow.wall_temperatures[1]);
     let step_of_unit_fraction = gas.model(hottest).time_step(1.0);
+    let particles_of_a_cell = flow.particles_of_a_cell();
     let predicted = |method: Method, zeta: f64| {
-        coefficient_by_the_step(
+        viscosity_in_cells(
             method,
             zeta * step_of_unit_fraction / gas.time_of_the_stress(),
+            zeta,
+            particles_of_a_cell,
         )
     };
     let mut left_out = Vec::new();
@@ -588,8 +604,11 @@ pub fn run(request: &Request) -> Result<TestResult, String> {
         let predicted_of_the_wave = |method: Method, zeta: f64| {
             let step = zeta * step_of_unit_fraction;
             let (stress, heat) = (gas.time_of_the_stress(), gas.time_of_the_heat_flux());
-            let of_the_stress = coefficient_by_the_step(method, step / stress);
-            let of_the_heat = coefficient_by_the_step(method, step / heat);
+            // What the particles replaced keep is counted for the stress
+            // and not for the heat flux, which is in the correction alone.
+            let of_the_stress =
+                viscosity_in_cells(method, step / stress, zeta, particles_of_a_cell);
+            let of_the_heat = coefficient_at(method, step / heat, zeta);
             of_the_stress
                 * rate_of_a_wave_over_that_of_a_long_one(
                     k,

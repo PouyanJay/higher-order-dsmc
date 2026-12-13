@@ -100,6 +100,15 @@ pub struct Counted {
     /// Whether that is no more than a cell large enough for its order
     /// counts.
     pub cells_large_enough: bool,
+    /// The particles that the steps gave velocities drawn from a gas in
+    /// equilibrium, in the place of collisions: the time relaxed method
+    /// alone does. Not written where there were none.
+    #[serde(default, skip_serializing_if = "is_nothing")]
+    pub replaced: u64,
+}
+
+fn is_nothing(count: &u64) -> bool {
+    *count == 0
 }
 
 impl From<&Tally> for Counted {
@@ -115,6 +124,7 @@ impl From<&Tally> for Counted {
             owed_let_go: tally.owed_let_go,
             in_a_thousand: tally.counted_in_a_thousand(),
             cells_large_enough: tally.check().is_ok(),
+            replaced: tally.replaced,
         }
     }
 }

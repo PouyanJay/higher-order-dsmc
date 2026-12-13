@@ -3,7 +3,7 @@
 use std::fmt;
 use std::str::FromStr;
 
-use baselines::{Bird, BirdInBatches, Nanbu, Remainder};
+use baselines::{Bird, BirdInBatches, Nanbu, Remainder, TimeRelaxed};
 use hdsmc::gas::GasModel;
 use hdsmc::probabilities::{Exact, Probabilities, Series};
 use hdsmc::random::Rng;
@@ -12,7 +12,8 @@ use hdsmc::vector::Vector;
 use hdsmc::{Carry, HDsmc};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use crate::exact::series_of_the_exponential;
+use crate::exact::{left_by_the_time_relaxed_scheme, series_of_the_exponential};
+use crate::flow::ROOM_FOR_THE_DENSEST_CELL;
 
 /// The share of the particles that the exact weights give up above their
 /// highest group, at the step they are made for.
@@ -25,7 +26,8 @@ pub const HIGHEST_ORDER: usize = 8;
 ///
 /// In a request and in a result it is written as a word: `bird`, `nanbu`,
 /// `hdsmc-2` (H-DSMC of the second order, and so on for the other orders),
-/// `exact-weights` and `bird-in-batches`.
+/// `exact-weights`, `bird-in-batches`, and `trmc-2` (the time relaxed
+/// method of the second order, and so on).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Method {
     /// Bird's DSMC, the no time counter scheme.
@@ -41,6 +43,31 @@ pub enum Method {
     /// another way: Test 15 times it, and in a cell too small to be
     /// worth sorting it is Bird's scheme as it stands.
     BirdInBatches,
+    /// The time relaxed Monte Carlo method of Pareschi and Russo of the
+    /// given order: the exact weights of the groups up to the order, and
+    /// a gas in equilibrium in the place of the groups above. It is not
+    /// in the article: Test 17 holds it against H-DSMC, and the tests of
+    /// [`TAKE_THE_TIME_RELAXED_METHOD`] can be asked for it.
+    TimeRelaxed(usize),
+}
+
+/// The tests that take the time relaxed method: those of one gas whose
+/// prediction is made for it. The others refuse it.
+pub const TAKE_THE_TIME_RELAXED_METHOD: [u32; 5] = [1, 3, 5, 14, 17];
+
+/// The name of an order, as it is written out.
+fn ordinal(order: usize) -> String {
+    match order {
+        1 => "first".to_string(),
+        2 => "second".to_string(),
+        3 => "third".to_string(),
+        4 => "fourth".to_string(),
+        5 => "fifth".to_string(),
+        6 => "sixth".to_string(),
+        7 => "seventh".to_string(),
+        8 => "eighth".to_string(),
+        other => format!("{other}th"),
+    }
 }
 
 impl Method {
@@ -49,19 +76,9 @@ impl Method {
         match self {
             Self::Bird => "Bird's DSMC".to_string(),
             Self::Nanbu => "Nanbu's scheme".to_string(),
-            Self::HDsmc(order) => {
-                let which = match order {
-                    1 => "first".to_string(),
-                    2 => "second".to_string(),
-                    3 => "third".to_string(),
-                    4 => "fourth".to_string(),
-                    5 => "fifth".to_string(),
-                    6 => "sixth".to_string(),
-                    7 => "seventh".to_string(),
-                    8 => "eighth".to_string(),
-                    other => format!("{other}th"),
-                };
-                format!("H-DSMC of the {which} order")
+            Self::HDsmc(order) => format!("H-DSMC of the {} order", ordinal(*order)),
+            Self::TimeRelaxed(order) => {
+                format!("The time relaxed method of the {} order", ordinal(*order))
             }
             Self::ExactWeights => "The exact weights".to_string(),
             Self::BirdInBatches => "Bird's DSMC, its pairs in batches".to_string(),
@@ -72,7 +89,7 @@ impl Method {
     /// Nothing, if it takes a step of any length.
     pub fn longest_step(&self) -> Option<f64> {
         match self {
-            Self::Bird | Self::ExactWeights | Self::BirdInBatches => None,
+            Self::Bird | Self::ExactWeights | Self::BirdInBatches | Self::TimeRelaxed(_) => None,
             Self::Nanbu => Some(Nanbu::LONGEST_STEP),
             Self::HDsmc(order) => Some(Series::new(*order).longest_step()),
         }
@@ -90,7 +107,7 @@ impl Method {
         match self {
             Self::Bird | Self::ExactWeights | Self::BirdInBatches => None,
             Self::Nanbu => Some(1),
-            Self::HDsmc(order) => Some(*order),
+            Self::HDsmc(order) | Self::TimeRelaxed(order) => Some(*order),
         }
     }
 
@@ -98,10 +115,37 @@ impl Method {
     /// the distribution and relaxes at one rate, when the step is `x`
     /// relaxation times long: `Σ_{k ≤ m} (-x)^k / k!` for the order `m`,
     /// Eq. (34), and `e^{-x}` for a method with no error of the time step.
+    ///
+    /// For the time relaxed method that is not all: what it leaves
+    /// depends on the collision fraction of the step as well
+    /// ([`leaves_at`](Self::leaves_at)). Here it is given for a quantity
+    /// that relaxes at the collision rate, whose `x` is the collision
+    /// fraction: the share of the particles that have not collided.
     pub fn leaves(&self, x: f64) -> f64 {
-        match self.order() {
-            Some(order) => series_of_the_exponential(-x, order),
-            None => hdsmc::math::exp(-x),
+        self.leaves_at(x, x)
+    }
+
+    /// What one step of the collision fraction `zeta` leaves of a
+    /// quantity that is linear in the distribution and relaxes at one
+    /// rate, when the step is `x` relaxation times of it long.
+    ///
+    /// H-DSMC, Nanbu's scheme and Bird's ask for `x` alone
+    /// ([`leaves`](Self::leaves)). The time relaxed method puts a gas in
+    /// equilibrium, which has nothing of the quantity, in the place of
+    /// the share `(1 - e^{-ζ})^{m+1}` of the particles, and so leaves
+    /// less of a quantity that relaxes slowly than its step in
+    /// relaxation times says
+    /// ([`left_by_the_time_relaxed_scheme`]).
+    pub fn leaves_at(&self, x: f64, zeta: f64) -> f64 {
+        match self {
+            Self::TimeRelaxed(order) if zeta > 0.0 => {
+                left_by_the_time_relaxed_scheme(*order, zeta, x / zeta)
+            }
+            Self::TimeRelaxed(_) => 1.0,
+            _ => match self.order() {
+                Some(order) => series_of_the_exponential(-x, order),
+                None => hdsmc::math::exp(-x),
+            },
         }
     }
 }
@@ -114,6 +158,7 @@ impl fmt::Display for Method {
             Self::HDsmc(order) => write!(f, "hdsmc-{order}"),
             Self::ExactWeights => write!(f, "exact-weights"),
             Self::BirdInBatches => write!(f, "bird-in-batches"),
+            Self::TimeRelaxed(order) => write!(f, "trmc-{order}"),
         }
     }
 }
@@ -127,17 +172,23 @@ impl FromStr for Method {
             "nanbu" => Ok(Self::Nanbu),
             "exact-weights" => Ok(Self::ExactWeights),
             "bird-in-batches" => Ok(Self::BirdInBatches),
-            _ => word
-                .strip_prefix("hdsmc-")
-                .and_then(|order| order.parse().ok())
-                .filter(|order| (1..=HIGHEST_ORDER).contains(order))
-                .map(Self::HDsmc)
-                .ok_or_else(|| {
-                    format!(
-                        "\"{word}\" is not a method: bird, nanbu, exact-weights, \
-                         bird-in-batches, or hdsmc-1 to hdsmc-{HIGHEST_ORDER}"
-                    )
-                }),
+            _ => {
+                let order_of = |prefix: &str| {
+                    word.strip_prefix(prefix)
+                        .and_then(|order| order.parse().ok())
+                        .filter(|order| (1..=HIGHEST_ORDER).contains(order))
+                };
+                order_of("hdsmc-")
+                    .map(Self::HDsmc)
+                    .or_else(|| order_of("trmc-").map(Self::TimeRelaxed))
+                    .ok_or_else(|| {
+                        format!(
+                            "\"{word}\" is not a method: bird, nanbu, exact-weights, \
+                             bird-in-batches, hdsmc-1 to hdsmc-{HIGHEST_ORDER}, or trmc-1 to \
+                             trmc-{HIGHEST_ORDER}"
+                        )
+                    })
+            }
         }
     }
 }
@@ -170,6 +221,7 @@ enum Step {
     Series(HDsmc<Series>, Carry),
     Exact(HDsmc<Exact>, Carry),
     InBatches(BirdInBatches, Remainder),
+    Relaxed(TimeRelaxed),
 }
 
 impl Scheme {
@@ -186,6 +238,7 @@ impl Scheme {
                 Carry::default(),
             ),
             Method::BirdInBatches => Step::InBatches(BirdInBatches::new(), Remainder::default()),
+            Method::TimeRelaxed(order) => Step::Relaxed(TimeRelaxed::of_order(order)),
         };
         Self { step }
     }
@@ -198,6 +251,8 @@ impl Scheme {
                 *memory = Remainder::default()
             }
             Step::Series(_, memory) | Step::Exact(_, memory) => *memory = Carry::default(),
+            // It keeps nothing.
+            Step::Relaxed(_) => {}
         }
     }
 
@@ -205,7 +260,7 @@ impl Scheme {
     /// method that has groups.
     pub fn shares(&self, zeta: f64) -> Option<Vec<f64>> {
         match &self.step {
-            Step::Bird(..) | Step::Nanbu(..) | Step::InBatches(..) => None,
+            Step::Bird(..) | Step::Nanbu(..) | Step::InBatches(..) | Step::Relaxed(_) => None,
             Step::Series(step, _) => Some(step.probabilities().shares(zeta)),
             Step::Exact(step, _) => Some(step.probabilities().shares(zeta)),
         }
@@ -252,6 +307,7 @@ impl Scheme {
             Step::Series(step, memory) => step.collide(cell, memory, time_step, gas, rng),
             Step::Exact(step, memory) => step.collide(cell, memory, time_step, gas, rng),
             Step::InBatches(step, memory) => step.collide(cell, memory, time_step, gas, rng),
+            Step::Relaxed(step) => step.collide(cell, &mut (), time_step, gas, rng),
         }
     }
 }
@@ -278,19 +334,26 @@ enum OfCells {
     Series(HDsmc<Series>),
     Exact(HDsmc<Exact>),
     InBatches(BirdInBatches),
+    Relaxed(TimeRelaxed),
 }
 
 impl InCells {
     /// The collision step of `method`, for steps of the collision fraction
-    /// `zeta` at the most. Only the exact weights need the step: their
-    /// highest group is set from it.
+    /// `zeta` where the number density is the mean one. Only the exact
+    /// weights need the step: their highest group is set from it, with
+    /// room for the densest cell, [`ROOM_FOR_THE_DENSEST_CELL`], as the
+    /// longest step of an order has.
     pub fn new(method: Method, zeta: f64) -> Self {
         let step = match method {
             Method::Bird => OfCells::Bird(Bird::new()),
             Method::Nanbu => OfCells::Nanbu(Nanbu::new()),
             Method::HDsmc(order) => OfCells::Series(HDsmc::of_order(order)),
-            Method::ExactWeights => OfCells::Exact(HDsmc::new(Exact::up_to(zeta, LUMPED_SHARE))),
+            Method::ExactWeights => OfCells::Exact(HDsmc::new(Exact::up_to(
+                ROOM_FOR_THE_DENSEST_CELL * zeta,
+                LUMPED_SHARE,
+            ))),
             Method::BirdInBatches => OfCells::InBatches(BirdInBatches::new()),
+            Method::TimeRelaxed(order) => OfCells::Relaxed(TimeRelaxed::of_order(order)),
         };
         Self { step }
     }
@@ -315,6 +378,7 @@ impl CollisionStep for InCells {
             OfCells::InBatches(step) => {
                 step.collide(cell, &mut memory.remainder, time_step, gas, rng)
             }
+            OfCells::Relaxed(step) => step.collide(cell, &mut (), time_step, gas, rng),
         }
     }
 }

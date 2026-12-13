@@ -22,6 +22,14 @@
 //!   processors is timed against the best that Bird's scheme does on
 //!   them, and not against Bird's scheme on one.
 //!
+//! And one that is not in the article, for the steps beyond it:
+//!
+//! - [`TimeRelaxed`]: the time relaxed Monte Carlo method of Pareschi and
+//!   Russo, the nearest relative of H-DSMC. It has the exact weights of
+//!   the groups up to its order, and puts a gas in equilibrium in the
+//!   place of all the groups above. It takes a step of any length
+//!   ([`time_relaxed`]).
+//!
 //! Each fills the slot that the H-DSMC step fills in the solver,
 //! [`hdsmc::step::CollisionStep`], so that a test names its collision step
 //! and nothing else changes. They depend on the solver, and the solver does
@@ -55,8 +63,10 @@ mod bird;
 mod bird_in_batches;
 mod nanbu;
 mod pairs;
+pub mod time_relaxed;
 
 pub use bird::Bird;
 pub use bird_in_batches::BirdInBatches;
 pub use nanbu::Nanbu;
 pub use pairs::Remainder;
+pub use time_relaxed::TimeRelaxed;

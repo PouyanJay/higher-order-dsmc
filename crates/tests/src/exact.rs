@@ -21,6 +21,84 @@ pub fn series_of_the_exponential(x: f64, order: usize) -> f64 {
     sum
 }
 
+/// What one step of the time relaxed scheme of the order `order` leaves
+/// of a quantity that is linear in the distribution and relaxes `rate`
+/// times as fast as the particles collide, at the collision fraction
+/// `zeta`.
+///
+/// A collision of a particle of `g` with one of `h` leaves `1 - rate` of
+/// the mean of the quantity in the two, so the terms of the Wild sum
+/// have the coefficients of `(1 - τ)^{-(1 - rate)}` of it,
+/// `c_k = c_{k-1} (k - rate) / k`, and the gas in equilibrium that
+/// stands for the terms above the order has none:
+///
+/// ```text
+/// (1 - τ) Σ_{k ≤ m} c_k τ^k,      τ = 1 - e^{-ζ}.
+/// ```
+///
+/// With every term it is `(1 - τ)^{rate} = e^{-rate ζ}`, the exact
+/// relaxation. A stress of Maxwell molecules that scatter evenly has the
+/// rate 1/2, a heat flux and the fourth moment of the speed 1/3, and the
+/// share of the particles that have not collided 1.
+pub fn left_by_the_time_relaxed_scheme(order: usize, zeta: f64, rate: f64) -> f64 {
+    let collided = -hdsmc::math::exp_m1(-zeta);
+    let (mut coefficient, mut power, mut sum) = (1.0, 1.0, 1.0);
+    for k in 1..=order {
+        coefficient *= (k as f64 - rate) / k as f64;
+        power *= collided;
+        sum += coefficient * power;
+    }
+    (1.0 - collided) * sum
+}
+
+/// What the particles that one step of the time relaxed scheme replaces
+/// keep of a flux of momentum, as a share of that of their cell, in a
+/// cell of `particles` particles.
+///
+/// The particles replaced are given new velocities that have, together,
+/// the momentum that the same particles had: without that the step would
+/// not keep the momentum of the cell. So what their mean velocity
+/// carries of the stress is not replaced. Of `n` particles taken at
+/// random from a cell, each with the velocity `c` about that of the gas
+/// there, the mean velocity `c̄` has
+///
+/// ```text
+/// ⟨n c̄_x c̄_y⟩ = (1/n) ⟨Σ c_x c_y⟩,
+/// ```
+///
+/// one part in `n` of their stress. The `n` particles have `n/N` of the
+/// stress of a cell of `N`, and so keep `1/N` of it, whatever `n` is;
+/// one particle alone is not replaced at all, and keeps the `1/N` that
+/// is in it. The number replaced is `N τ^{m+1}` rounded up or down at
+/// random, with `τ = 1 - e^{-ζ}`: at least one where that is one or
+/// more, and one with the chance `N τ^{m+1}` where it is less. So the
+/// share kept is the smaller of
+///
+/// ```text
+/// 1/N      and      τ^{m+1}.
+/// ```
+///
+/// It is added to what the scheme leaves of a stress
+/// ([`left_by_the_time_relaxed_scheme`]). The stress here is that about
+/// the velocity of the gas, which is what carries momentum from cell to
+/// cell: about the mean velocity of the particles of the one cell, a
+/// cell that is replaced whole has no stress left. In a cell of a million
+/// particles it is nothing. In a cell of 500 it is 0.002 in a step, which
+/// at a short step is not small beside the share of the stress that the
+/// step is to take away: the viscosity is higher by 2/(N ζ) of itself or
+/// so for Maxwell molecules, 4% at a tenth of a collision time.
+///
+/// `particles` is taken to be the number of every cell at every step.
+/// Where `N τ^{m+1}` is near one, the scatter of the particles of a cell
+/// lowers what is kept a little: a cell that holds fewer than the mean
+/// has a shorter step of its own and replaces less than one particle.
+/// In cells of 125 at a tenth of a collision time the first order keeps
+/// 0.0076 so, and not 0.0080.
+pub fn kept_by_the_particles_replaced(order: usize, zeta: f64, particles: f64) -> f64 {
+    let collided = -hdsmc::math::exp_m1(-zeta);
+    power(collided, order + 1).min(1.0 / particles)
+}
+
 /// `base` to a whole power, by multiplying.
 pub fn power(base: f64, exponent: usize) -> f64 {
     (0..exponent).fold(1.0, |product, _| product * base)
@@ -211,6 +289,59 @@ mod tests {
         ));
         assert_eq!(power(1.5, 0), 1.0);
         assert_eq!(power(1.5, 3), 3.375);
+    }
+
+    #[test]
+    fn the_time_relaxed_scheme_leaves_the_terms_of_its_order() {
+        // The first order leaves (1 - τ)(1 + τ/2) of a stress, and the
+        // second 3τ²/8 more of it.
+        let collided = 1.0 - (-0.5_f64).exp();
+        let first = (1.0 - collided) * (1.0 + 0.5 * collided);
+        assert!(close(
+            left_by_the_time_relaxed_scheme(1, 0.5, 0.5),
+            first,
+            1e-15
+        ));
+        assert!(close(
+            left_by_the_time_relaxed_scheme(2, 0.5, 0.5),
+            first + (1.0 - collided) * 0.375 * collided * collided,
+            1e-15
+        ));
+        // Of the particles that have not collided it leaves e^{-ζ}, at
+        // any order.
+        for order in [1, 4] {
+            assert!(close(
+                left_by_the_time_relaxed_scheme(order, 1.3, 1.0),
+                (-1.3_f64).exp(),
+                1e-15
+            ));
+        }
+        // With every term it is the exact relaxation, and a step of
+        // nothing leaves all.
+        for (zeta, rate) in [(0.3, 0.5), (2.0, 1.0 / 3.0), (4.0, 0.5)] {
+            assert!(close(
+                left_by_the_time_relaxed_scheme(3000, zeta, rate),
+                (-rate * zeta).exp(),
+                1e-9
+            ));
+        }
+        assert_eq!(left_by_the_time_relaxed_scheme(2, 0.0, 0.5), 1.0);
+    }
+
+    #[test]
+    fn the_particles_replaced_keep_a_part_in_as_many_as_the_cell_has() {
+        // One part in N where a step replaces a particle or more of the
+        // cell, and all of the share that is to be replaced where it
+        // replaces less than one.
+        let collided = 1.0 - (-0.1_f64).exp();
+        assert_eq!(kept_by_the_particles_replaced(1, 0.1, 500.0), 1.0 / 500.0);
+        assert!(close(
+            kept_by_the_particles_replaced(2, 0.1, 500.0),
+            collided.powi(3),
+            1e-15
+        ));
+        assert_eq!(kept_by_the_particles_replaced(1, 5.0, 1e6), 1e-6);
+        assert_eq!(kept_by_the_particles_replaced(3, 0.0, 500.0), 0.0);
     }
 
     #[test]

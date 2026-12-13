@@ -4,6 +4,7 @@
 //! hdsmc-tests 1
 //! hdsmc-tests 5 --gas hard-spheres --methods bird,hdsmc-2 --steps 0.1,0.3 \
 //!     --seed 7 --runs 16 --out results/test-5-hard-spheres.json
+//! hdsmc-tests 17 --like-test 5 --methods bird,trmc-2 --steps 1,2.5
 //! hdsmc-tests '{"test": 4, "runs": 64}'
 //! ```
 //!
@@ -36,8 +37,9 @@ const LISTS: [&str; 7] = [
 fn usage() -> ExitCode {
     eprintln!(
         "give the number of a test, or a request as JSON: the tests are {:?}\n\
-         after the number of a test: --methods bird,nanbu,hdsmc-2 --steps 0.1,0.3 --seed 1 \
-         --runs 8 and any other number of the request by its name, and --out file",
+         after the number of a test: --methods bird,nanbu,hdsmc-2,exact-weights,trmc-2 \
+         --steps 0.1,0.3 --seed 1 --runs 8 and any other number of the request by its name, \
+         and --out file",
         hdsmc_tests::TESTS
     );
     ExitCode::FAILURE

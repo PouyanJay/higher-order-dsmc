@@ -8,15 +8,18 @@
 # The same commands give the same files on every machine: a run is known
 # by its seed alone. Test 15 is the one exception: its numbers are times,
 # and belong to the machine and the moment. Run it on a machine that does
-# nothing else. They take about nine hours together on a laptop of
-# ten processors: three hours without Tests 9 and 11 (of which Test 13
-# is an hour and Test 12 forty minutes for its two files), an hour for
-# Test 9 and five for Test 11.
+# nothing else. The tests of the article take about nine hours together
+# on a laptop of ten processors: three hours without Tests 9 and 11 (of
+# which Test 13 is an hour and Test 12 forty minutes for its two files),
+# an hour for Test 9 and five for Test 11. Tests 16 and 17 take about
+# six hours more: four and a half for Test 16, as it was run on seven
+# of the processors (the sheared gas and the vortices are most of it),
+# and an hour and a half for Test 17 on three.
 set -eu
 cd "$(dirname "$0")/.."
 cargo build --release -p hdsmc-tests
 run=target/release/hdsmc-tests
-asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15} "
+asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15 16 17} "
 
 wanted() {
     case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
@@ -100,4 +103,37 @@ if wanted 15; then
     $run 15 --processors 1,2,3,4,6,8,10 --steps 0.1,0.3,0.5 --runs 5 --out results/test-15.json
     $run 15 --particles 400000 --runs 5 --out results/test-15-small-cell.json
     $run 15 --particles 10000000 --out results/test-15-large-cell.json
+fi
+
+# The exact weights in a flow: the sheared gas of Test 5 with 2000
+# particles in a cell, at steps of up to two mean collision times; the
+# cylinders of Test 9, where the other four methods are those of
+# test-9.json, run with the same seeds, and Bird's scheme and the exact
+# weights at the collision fractions 1 and 2 with 2000 particles in a
+# cell; and the vortices of Test 11, where the other methods are those of
+# test-11.json.
+if wanted 16; then
+    $run 16 --out results/test-16-planes.json
+    $run 16 --like-test 9 --methods exact-weights --out results/test-16-radial.json
+    $run 16 --like-test 9 --methods bird,exact-weights --steps 1,2 --particles 400000 --runs 4 \
+        --wall-speeds 0.8805,1.5409 --out results/test-16-radial-long-steps.json
+    $run 16 --like-test 11 --methods exact-weights --short-step 0 \
+        --out results/test-16-axisymmetric.json
+fi
+
+# The time relaxed Monte Carlo method beside H-DSMC: the relaxation of
+# Test 3 in one cell, and the sheared gas of Test 5, at steps from a
+# tenth of a mean collision time to five.
+if wanted 17; then
+    $run 17 --out results/test-17.json
+    $run 17 --like-test 5 --out results/test-17-planes.json
+    # The sheared gas at the shortest of those steps with 125, 250 and
+    # 1000 particles in a cell, where it has 500 above: what the
+    # particles that the time relaxed method replaces keep of a stress
+    # goes as one over the particles of a cell.
+    for particles in 25000 50000 200000; do
+        $run 17 --like-test 5 --methods bird,trmc-1 --steps 0.1 --short-step 0 \
+            --particles $particles \
+            --out results/test-17-planes-$((particles / 200))-in-a-cell.json
+    done
 fi

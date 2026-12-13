@@ -2,7 +2,7 @@
 
 The results of the tests that are run ahead of time, each as the command line runner wrote it: one JSON file for each run of a test, with the test, the gas, the seeds, every parameter, the version of the code, and for each method and step the measured numbers with their mean, their spread and the error of the mean, the exact answer, what the method is to give, and what its collision steps counted. [../web/src/types.ts](../web/src/types.ts) has the shape of a file, under `TestResult`.
 
-To make them again, which takes about nine hours on a laptop of ten processors (three hours without Tests 9 and 11):
+To make them again, which takes about fifteen hours on a laptop of ten processors (nine for the tests of the article, of which three without Tests 9 and 11, and six for Tests 16 and 17):
 
 ```bash
 sh results/make.sh
@@ -35,10 +35,19 @@ The same commands give the same files on every machine, whatever the number of i
 | `test-13.json` | 13 | Argon and helium left to mix along a tube: the first mode of the share of argon along the run, the share along the tube at three times, and the diffusion coefficient, for each method at each step and at a very short step |
 | `test-15.json` | 15 | The time of a collision step in one cell of 4 million particles on 1, 2, 3, 4, 6, 8 and 10 processors, at the three steps: H-DSMC of the first three orders with the collisions of a round made at once, and Bird's scheme with its pairs sorted into batches, against Bird's scheme on one processor |
 | `test-15-small-cell.json`, `test-15-large-cell.json` | 15 | The same at the step 0.3 in cells of 400 000 and of 10 million particles, on 1, 2, 4 and 8 processors |
+| `test-16-planes.json` | 16 | The sheared gas and the shear wave of Test 5 with the exact weights as a fifth method, at the steps 0.1, 0.3, 0.5, 1 and 2, each method at the steps that it takes, with 2000 particles in a cell |
+| `test-16-radial.json` | 16 | The cylinders of Test 9 as that test has them, for the exact weights alone: the other methods are in `test-9.json`, run for run |
+| `test-16-radial-long-steps.json` | 16 | The same cylinders for Bird's scheme and the exact weights at the steps 1 and 2, with 2000 particles in a cell, at two of the four speeds |
+| `test-16-axisymmetric.json` | 16 | The vortices of Test 11 as that test has them, for the exact weights alone at the step 0.3: the other methods are in `test-11.json`. The cells of that test are too small for the exact weights, which counted 1.7 in a thousand collisions, and the file says so |
+| `test-17.json` | 17 | The relaxation of Test 3 followed to the time 5 at steps of 0.1 to 5 mean collision times, in 32 runs of a million particles: the four methods of every comparison, the exact weights, and the time relaxed Monte Carlo method of the first three orders, with what the steps cost |
+| `test-17-planes.json` | 17 | The sheared gas of Test 5 at the same six steps, for the same methods without the exact weights: the viscosity over that of the theory |
+| `test-17-planes-125-in-a-cell.json`, `-250-`, `-1000-` | 17 | The same sheared gas at the step 0.1 with 125, 250 and 1000 particles in a cell, where the file above has 500, for Bird's scheme and the time relaxed method of the first order |
 
 With hard spheres a step of the same collision fraction is 3.7 times shorter than with Maxwell molecules (build-plan.md, Section 11, item 3), so the methods are run at 0.3 and 0.5 there, and 0.1 is the very short step.
 
 The tests of one cell and the beam through a slab are run in the reader's browser, and need no file here; `test-7.json` and `test-8.json` are longer runs of two of them.
+
+Tests 16 and 17 are beyond the article (build-plan.md, Section 10, step 9). Each makes the runs of an earlier test again, by the code of that test, and its files are laid out as those of that test are; `like_test` among the parameters says which.
 
 The gas of Tests 7, 12 and 13 is argon and helium as Maxwell molecules (build-plan.md, Section 7); Tests 12 and 13 refuse a request for another gas.
 

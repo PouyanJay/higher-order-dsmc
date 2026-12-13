@@ -5,7 +5,9 @@
 // used there. Nothing is computed on this side.
 
 /** The numbers of the tests that the kernel runs. */
-export type TestNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
+export type TestNumber =
+  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17;
 
 /** The gas of a test of a flow. */
 export type Gas = "maxwell-molecules" | "hard-spheres" | "variable-hard-spheres";
@@ -22,9 +24,17 @@ export type Order = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 /**
  * A method for the collision step: Bird's DSMC, Nanbu's scheme, H-DSMC of
- * an order, or the groups of H-DSMC with the exact weights of Eq. (24).
+ * an order, the groups of H-DSMC with the exact weights of Eq. (24),
+ * Bird's DSMC with its pairs in batches (Test 15 alone), or the time
+ * relaxed Monte Carlo method of an order (Tests 1, 3, 5, 14 and 17).
  */
-export type Method = "bird" | "nanbu" | "exact-weights" | "bird-in-batches" | `hdsmc-${Order}`;
+export type Method =
+  | "bird"
+  | "nanbu"
+  | "exact-weights"
+  | "bird-in-batches"
+  | `hdsmc-${Order}`
+  | `trmc-${Order}`;
 
 /**
  * A request for a test. Only the number of the test is needed: whatever
@@ -54,8 +64,9 @@ export interface Request {
   beam_speed?: number | null;
   /**
    * The cells between the two planes. This and what follows are of the
-   * tests of a flow alone (5, 6, 8, 9, 10 and 11): a test of one cell does not
-   * give them, and `particles` is then all the particles of the flow.
+   * tests of a flow alone (5, 6, 8 to 13, and 16 and 17 where they make the
+   * run of one of these): a test of one cell does not give them, and
+   * `particles` is then all the particles of the flow.
    */
   cells?: number | null;
   /** The distance between the two planes. */
@@ -94,6 +105,12 @@ export interface Request {
    * not run in a browser.
    */
   processors?: number[] | null;
+  /**
+   * The earlier test whose run this one makes, with other methods and at
+   * other steps: 5, 9 or 11 for Test 16, and 3 or 5 for Test 17. Not
+   * written for any other test.
+   */
+  like_test?: number | null;
 }
 
 /** A number measured in several runs that differ only in their seed. */
@@ -147,6 +164,12 @@ export interface Counted {
   in_a_thousand: number;
   /** Whether that is no more than a cell large enough counts. */
   cells_large_enough: boolean;
+  /**
+   * The particles that the steps gave velocities drawn from a gas in
+   * equilibrium, in the place of collisions: the time relaxed method alone
+   * does. Left out where there were none.
+   */
+  replaced?: number;
 }
 
 /** The measurements of one method at one step, or along the steps. */

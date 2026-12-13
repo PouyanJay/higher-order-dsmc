@@ -55,11 +55,13 @@ fn a_tally_adds_up_the_reports() {
         collisions_not_made: 4,
         left_odd: 5,
         owed_let_go: 0.25,
+        replaced: 6,
     };
     let second = Report {
         collisions: 7,
         dummy_collisions: 1,
         owed_let_go: 1.5,
+        replaced: 2,
         ..Report::default()
     };
 
@@ -77,8 +79,11 @@ fn a_tally_adds_up_the_reports() {
         collisions_not_made: 4,
         left_odd: 5,
         owed_let_go: 1.75,
+        replaced: 8,
     };
     assert_eq!(tally, expected);
+    // The particles that a step replaced are part of what it did, and
+    // not a sign of a cell too small.
 
     // What a cell too small is known by, all together, and as a share of
     // the collisions asked for: the 17 made and the 4 not made.

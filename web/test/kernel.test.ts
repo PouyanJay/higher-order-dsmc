@@ -19,7 +19,7 @@ const nativeRunner = fileURLToPath(
 );
 
 /** Every test, and those that are sized for a page as they stand. */
-const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+const ALL_TESTS: TestNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
 const TESTS: TestNumber[] = [1, 2, 3, 4, 7, 8, 14];
 
 const kernel = await Kernel.load(readFileSync(kernelFile));
@@ -53,7 +53,7 @@ function checkMeasured(measured: TestResult["curves"][number]["points"][number][
 
 function checkCurve(curve: Curve, result: TestResult) {
   assert.equal(typeof curve.quantity, "string");
-  assert.match(curve.method, /^(bird|nanbu|exact-weights|bird-in-batches|hdsmc-[1-8])$/);
+  assert.match(curve.method, /^(bird|nanbu|exact-weights|bird-in-batches|hdsmc-[1-8]|trmc-[1-8])$/);
   assert.ok(curve.label.length > 0);
   assert.ok(curve.collision_fraction === null || isNumber(curve.collision_fraction));
   assert.ok(curve.longest_step === null || isNumber(curve.longest_step));
@@ -107,8 +107,10 @@ test("the kernel says what it runs", () => {
     assert.ok(Array.isArray(request.methods) && request.methods.length > 0);
     assert.ok(Array.isArray(request.collision_fractions));
     // A test of a flow gives its cells and its length, and a test of one
-    // cell does not.
-    const ofAFlow = [5, 6, 8, 9, 10, 11, 12, 13].includes(described.test);
+    // cell does not. Test 16 is the flow of Test 5 as it stands, and Test
+    // 17 the one cell of Test 3.
+    const ofAFlow = [5, 6, 8, 9, 10, 11, 12, 13, 16].includes(described.test);
+    assert.equal(request.like_test ?? null, { 16: 5, 17: 3 }[described.test as number] ?? null);
     assert.equal(isNumber(request.cells) && isNumber(request.length), ofAFlow);
     assert.equal("gas" in request, ofAFlow);
   }

@@ -29,6 +29,7 @@ use hdsmc::planes::{Density, Splitting};
 use hdsmc::vector::Vector;
 use serde::{Deserialize, Serialize};
 
+use crate::exact::kept_by_the_particles_replaced;
 use crate::method::Method;
 
 /// The mean free path of both gases at rest, `√(8/π)`.
@@ -320,6 +321,31 @@ pub fn coefficient_by_the_step(method: Method, x: f64) -> f64 {
     0.5 * x * (1.0 + left) / (1.0 - left)
 }
 
+/// [`coefficient_by_the_step`] for a method whose collision step leaves
+/// of a flux what the collision fraction `zeta` of the step says as well
+/// as its length `x` in relaxation times: the time relaxed method
+/// ([`Method::leaves_at`]). For the other methods it is the same number.
+pub fn coefficient_at(method: Method, x: f64, zeta: f64) -> f64 {
+    let left = method.leaves_at(x, zeta);
+    0.5 * x * (1.0 + left) / (1.0 - left)
+}
+
+/// [`coefficient_at`] for the viscosity in cells of `particles`
+/// particles each. The particles that the time relaxed method replaces
+/// keep their momentum together, and with it a share of the stress of
+/// the cell that the scheme itself would take away
+/// ([`kept_by_the_particles_replaced`]). The other methods change the
+/// velocities two particles at a time and keep nothing so: for them it
+/// is the same number.
+pub fn viscosity_in_cells(method: Method, x: f64, zeta: f64, particles: f64) -> f64 {
+    let kept = match method {
+        Method::TimeRelaxed(order) => kept_by_the_particles_replaced(order, zeta, particles),
+        _ => return coefficient_at(method, x, zeta),
+    };
+    let left = method.leaves_at(x, zeta) + kept;
+    0.5 * x * (1.0 + left) / (1.0 - left)
+}
+
 /// Makes every run of every case, side by side: `run` is given the place
 /// of the case among `cases` and the seed. For each case, its runs in the
 /// order of the seeds, or why one of them could not be made: a collision
@@ -510,6 +536,47 @@ mod tests {
         );
         // Maxwell molecules: the step is the collision fraction.
         assert_close(Gas::MaxwellMolecules.model(9.0).time_step(0.3), 0.3, 0.0);
+    }
+
+    #[test]
+    fn the_time_relaxed_method_is_more_viscous_in_cells_of_few_particles() {
+        // The first order at ζ = 0.1, a stress of Maxwell molecules: the
+        // scheme leaves 0.94789 of it, and in a cell of 500 the particles
+        // replaced keep 0.002 more.
+        let first = Method::TimeRelaxed(1);
+        assert_close(coefficient_at(first, 0.05, 0.1), 0.93452, 1e-5);
+        assert_close(viscosity_in_cells(first, 0.05, 0.1, 500.0), 0.97282, 1e-5);
+        // By 2/(N ζ) of itself or so, and by nothing in a cell of a
+        // million.
+        let raised = |particles: f64| {
+            viscosity_in_cells(first, 0.05, 0.1, particles) / coefficient_at(first, 0.05, 0.1) - 1.0
+        };
+        assert_close(raised(500.0), 2.0 / (500.0 * 0.1), 2e-3);
+        assert_close(raised(1e6), 0.0, 3e-5);
+        // Where a step replaces less than one particle of a cell, the
+        // one is left as it is: the scheme with nothing put in
+        // equilibrium.
+        let third = Method::TimeRelaxed(3);
+        let replaced = (1.0 - (-0.1_f64).exp()).powi(4);
+        let left = third.leaves_at(0.05, 0.1) + replaced;
+        assert_close(
+            viscosity_in_cells(third, 0.05, 0.1, 500.0),
+            0.025 * (1.0 + left) / (1.0 - left),
+            1e-14,
+        );
+        // The other methods are as they are, to the last digit.
+        for method in [
+            Method::Bird,
+            Method::Nanbu,
+            Method::HDsmc(2),
+            Method::HDsmc(3),
+            Method::ExactWeights,
+        ] {
+            assert_eq!(
+                viscosity_in_cells(method, 0.15, 0.3, 40.0),
+                coefficient_by_the_step(method, 0.15)
+            );
+        }
     }
 
     #[test]

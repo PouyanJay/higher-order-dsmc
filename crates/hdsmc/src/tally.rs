@@ -143,6 +143,9 @@ pub struct Tally {
     /// The particles that groups were owed, or had beyond their shares,
     /// and that were not carried to the next step.
     pub owed_let_go: f64,
+    /// The particles that were given velocities drawn from a gas in
+    /// equilibrium, by a scheme that does so.
+    pub replaced: u64,
 }
 
 impl Tally {
@@ -162,6 +165,7 @@ impl Tally {
         self.collisions_not_made += report.collisions_not_made as u64;
         self.left_odd += report.left_odd as u64;
         self.owed_let_go += report.owed_let_go;
+        self.replaced += report.replaced as u64;
     }
 
     /// Adds another tally: that of another cell, or of another part of the
@@ -176,6 +180,7 @@ impl Tally {
         self.collisions_not_made += other.collisions_not_made;
         self.left_odd += other.left_odd;
         self.owed_let_go += other.owed_let_go;
+        self.replaced += other.replaced;
     }
 
     /// All that the steps counted of what a cell too small is known by:

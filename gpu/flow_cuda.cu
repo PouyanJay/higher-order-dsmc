@@ -193,6 +193,87 @@ __global__ void k_flow_make(double *velocities, const unsigned char *kinds, u64 
     }
 }
 
+__global__ void k_flow_turned_down(const double *velocities, const unsigned char *kinds,
+                                   u64 threads, int some, const long long *left,
+                                   unsigned char *made, const u32 *first, const u32 *second,
+                                   u32 k0, u32 k1, u32 step, const double *gas) {
+    u64 t = THREAD;
+    if (t < threads)
+        turn_down_if_marked(velocities, kinds, some ? (u64)left[t] : t, first, second, made, k0,
+                            k1, step, gas);
+}
+
+__global__ void k_flow_round_tested(const double *velocities, const unsigned char *kinds,
+                                    const u32 *starts, const u32 *made, const u32 *before,
+                                    u64 threads, u64 cells, int order, int round, u64 key, u32 part,
+                                    u32 step, u32 k0, u32 k1, const double *gas,
+                                    unsigned char *passed) {
+    u64 t = THREAD;
+    if (t < threads)
+        test_of_a_packed_thread(velocities, kinds, starts, made, before, t, cells, order, round,
+                                key, part, step, k0, k1, gas, passed);
+}
+
+__global__ void k_flow_round_of_the_passed(double *velocities, const unsigned char *kinds,
+                                           const u32 *starts, const u32 *made, const u32 *before,
+                                           u64 threads, const long long *passed, u64 cells,
+                                           int order, int round, u64 key, u32 part, u32 step,
+                                           u32 k0, u32 k1, const double *gas) {
+    u64 t = THREAD;
+    if (t < threads)
+        pair_of_a_packed_thread(velocities, kinds, starts, made, before, (u64)passed[t], cells,
+                                order, round, key, part, step, k0, k1, gas);
+}
+
+__global__ void k_flow_round_asked(const double *velocities, const unsigned char *kinds,
+                                   const u32 *starts, const u32 *made, const u32 *before,
+                                   u64 threads, u64 cells, int order, int round, u64 key, u32 part,
+                                   u32 step, u32 k0, u32 k1, const double *gas, int held,
+                                   u32 *turns, const u32 *served, u32 *passed, CARRIED *next,
+                                   u32 *counts, u32 passed_before, u32 written_before) {
+    u64 t = THREAD;
+    if (t < threads)
+        ask_a_packed_thread(velocities, kinds, starts, made, before, t, cells, order, round, key,
+                            part, step, k0, k1, gas, held, turns, served, passed, next, counts,
+                            passed_before, written_before);
+}
+
+/* The carried pairs and the pairs of a round that passed, side by side:
+ * the first `carried_before` threads go on with a carried pair each, and
+ * of the others as many as pairs passed make one each. */
+__global__ void k_flow_round_unwaited(double *velocities, const unsigned char *kinds,
+                                      const u32 *starts, const u32 *made, const u32 *before,
+                                      u64 threads, u64 carried_before, const u32 *passed,
+                                      u64 cells, int order, int round, u64 key, u32 part, u32 step,
+                                      u32 k0, u32 k1, const double *gas, int budget, u32 *turns,
+                                      const u32 *served, CARRIED *carried, CARRIED *next,
+                                      u32 *counts, u32 passed_before, u32 written_before) {
+    u64 t = THREAD;
+    if (t >= threads) return;
+    if (t < carried_before) {
+        go_on_with(velocities, kinds, carried + t, served, step, k0, k1, gas, budget);
+        return;
+    }
+    u64 number = t - carried_before;
+    if (number >= (u32)(counts[PASSED] - passed_before)) return;
+    pair_for_a_while(velocities, kinds, starts, made, before, (u64)passed[number], cells, order,
+                     round, key, part, step, k0, k1, gas, budget, turns, next, counts,
+                     written_before);
+}
+
+__global__ void k_flow_carried(double *velocities, const unsigned char *kinds, u64 threads,
+                               u32 step, u32 k0, u32 k1, const double *gas, int budget,
+                               const u32 *served, CARRIED *carried) {
+    u64 t = THREAD;
+    if (t < threads) go_on_with(velocities, kinds, carried + t, served, step, k0, k1, gas, budget);
+}
+
+__global__ void k_flow_let_go(u64 threads, const CARRIED *carried, u32 *served, CARRIED *next,
+                              u32 *counts, u32 written_before) {
+    u64 t = THREAD;
+    if (t < threads) let_go_of(carried + t, served, next, counts, written_before);
+}
+
 __global__ void k_flow_marked(double *velocities, const unsigned char *kinds, u64 threads,
                               const long long *marked, unsigned char *made, const u32 *first,
                               const u32 *second, u32 k0, u32 k1, u32 step, const double *gas) {

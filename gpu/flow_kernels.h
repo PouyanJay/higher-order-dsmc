@@ -25,9 +25,11 @@
 
 #ifdef HDSMC_CUDA
 #define ADD_AT_ONCE(p, v) atomicAdd((p), (v))
+#define NEXT_OF(p) atomicAdd((unsigned int *)(p), 1u)
 #define BITS_OF(x) (64 - __clzll((unsigned long long)(x)))
 #else
 #define ADD_AT_ONCE(p, v) (*(p) += (v))
+#define NEXT_OF(p) ((*(p))++)
 #define BITS_OF(x) (64 - __builtin_clzll((unsigned long long)(x)))
 #endif
 
@@ -744,6 +746,17 @@ DEV void pair_in_a_cell(double *velocities, const unsigned char *kinds, u64 star
                      FOR_THE_ROUNDS + round + 4 * part, step, k0, k1, gas);
 }
 
+/* Whether that pair passes the test, with nothing made. */
+DEV int test_in_a_cell(const double *velocities, const unsigned char *kinds, u64 start, u64 n,
+                       u32 bits, const u32 *keys, int order, int round, u64 s, const u32 *made,
+                       u32 cell, u32 part, u32 step, u32 k0, u32 k1, const double *gas) {
+    u64 a, b;
+    places_of_a_pair(order, round, s, made, &a, &b);
+    return passes_the_test(velocities, kinds, start + order_of(a, n, bits, keys),
+                           start + order_of(b, n, bits, keys), (u32)s, cell,
+                           FOR_THE_ROUNDS + round + 4 * part, step, k0, k1, gas);
+}
+
 /* One thread for one pair: the cells are given `slots` threads each, as
  * many as the cell with the most pairs needs, and a thread whose cell has
  * fewer does nothing. For large cells. */
@@ -788,6 +801,202 @@ DEV void pair_of_a_packed_thread(double *velocities, const unsigned char *kinds,
     keys_of_the_order(key_of_a_cell(key, part, cell), bits, keys);
     pair_in_a_cell(velocities, kinds, start, n, bits, keys, order, round, s, of_the_cell,
                    (u32)cell, part, step, k0, k1, gas);
+}
+
+/* The same in two halves, for a collision that costs much in a gas
+ * whose pairs are put to the test: a pair that is turned down would stand
+ * idle beside those that are made, as a thread with no pair would. So the
+ * pairs of the round are first only asked, each writing whether it
+ * passes; those that pass are gathered, and `pair_of_a_packed_thread`
+ * makes them with no thread waiting. No particle is in two pairs of a
+ * round, so the answers are those the pairs would give when made. */
+DEV void test_of_a_packed_thread(const double *velocities, const unsigned char *kinds,
+                                 const u32 *starts, const u32 *made, const u32 *before, u64 thread,
+                                 u64 cells, int order, int round, u64 key, u32 part, u32 step,
+                                 u32 k0, u32 k1, const double *gas, unsigned char *passed) {
+    u64 low = 0, high = cells;
+    while (high - low > 1) {
+        u64 middle = (low + high) / 2;
+        if (before[middle] <= thread)
+            low = middle;
+        else
+            high = middle;
+    }
+    u64 cell = low;
+    u64 s = thread - before[cell];
+    const u32 *of_the_cell = made + 4 * cell;
+    u64 start = starts[cell], n = starts[cell + 1] - start;
+    u32 bits = bits_of_a_cell(n);
+    u32 keys[MOST_ROUNDS];
+    keys_of_the_order(key_of_a_cell(key, part, cell), bits, keys);
+    passed[thread] = (unsigned char)test_in_a_cell(velocities, kinds, start, n, bits, keys, order,
+                                                   round, s, of_the_cell, (u32)cell, part, step,
+                                                   k0, k1, gas);
+}
+
+/* ---- Rounds that do not wait for their slowest pair. ----
+ *
+ * Where a collision is followed along its path, a few pairs take many
+ * times the steps of the others, and the threads of a round are done when
+ * the slowest is. So a round gives each path a budget of steps. A pair
+ * whose path is not at its end by then is carried: it is written down
+ * with how far it came, and gone on with beside the pairs of the rounds
+ * that follow, each time for the budget again.
+ *
+ * The gas is to be the one that the rounds leave when each waits. A pair
+ * is made from the velocities that its two particles have after every
+ * earlier pair of theirs, and from nothing else. So a particle of a
+ * carried pair is not to be in a later pair until the carried one is
+ * made: a later pair that holds such a particle is kept back, carried
+ * too, and made when its particles are let go. Two numbers for each
+ * particle keep the order: `turns`, the carried pairs that have asked for
+ * it, and `served`, those of them that are done with. A carried pair
+ * takes the next turn of each of its particles, and is made when both
+ * have served all the turns before its own. A particle is free when the
+ * two numbers are equal. No particle is in two pairs of a round, so no
+ * two threads of a round ask for the turns of one particle.
+ *
+ * A step may be made in several parts, each with its rounds, and no
+ * flight between them. The carried pairs go from part to part, and are
+ * all made before the particles fly.
+ *
+ * The carried pairs are kept in two lists. A round goes on with those of
+ * one list, and writes into the other those that it carries on and the
+ * new ones, so that the pairs still carried lie side by side and fill
+ * their threads. Three numbers are counted up by the threads as they
+ * write: the pairs that passed the test, the pairs written into the
+ * other list, and the new ones among them. They are never set back: each
+ * kernel is told where they stood, and the processor asks for them once
+ * a round.
+ */
+#define WAITING 0
+#define ON_ITS_PATH 1
+#define AT_ITS_END 2
+
+#define PASSED 0
+#define WRITTEN 1
+#define NEW 2
+
+typedef struct {
+    u32 first, second, c0, c1, c2, turn_of_first, turn_of_second, state;
+    PATH path;
+} CARRIED;
+
+/* The two particles of a pair of a round, by its thread among the pairs
+ * of the round counted up, with its number in its cell and its cell. */
+DEV void particles_of_a_packed_thread(const u32 *starts, const u32 *made, const u32 *before,
+                                      u64 thread, u64 cells, int order, int round, u64 key,
+                                      u32 part, u64 *first, u64 *second, u32 *number, u32 *of) {
+    u64 low = 0, high = cells;
+    while (high - low > 1) {
+        u64 middle = (low + high) / 2;
+        if (before[middle] <= thread)
+            low = middle;
+        else
+            high = middle;
+    }
+    u64 cell = low;
+    u64 s = thread - before[cell];
+    u64 start = starts[cell], n = starts[cell + 1] - start;
+    u32 bits = bits_of_a_cell(n);
+    u32 keys[MOST_ROUNDS];
+    keys_of_the_order(key_of_a_cell(key, part, cell), bits, keys);
+    u64 a, b;
+    places_of_a_pair(order, round, s, made + 4 * cell, &a, &b);
+    *first = start + order_of(a, n, bits, keys);
+    *second = start + order_of(b, n, bits, keys);
+    *number = (u32)s;
+    *of = (u32)cell;
+}
+
+/* A pair is written down as carried, and takes the next turn of each of
+ * its particles. */
+DEV CARRIED *write_down(CARRIED *next, u32 *counts, u32 written_before, u64 first, u64 second,
+                        u32 s, u32 cell, u32 c2, u32 *turns, u32 state) {
+    CARRIED *c = next + (u32)(NEXT_OF(counts + WRITTEN) - written_before);
+    NEXT_OF(counts + NEW);
+    c->first = (u32)first;
+    c->second = (u32)second;
+    c->c0 = s;
+    c->c1 = cell;
+    c->c2 = c2;
+    c->turn_of_first = turns[first]++;
+    c->turn_of_second = turns[second]++;
+    c->state = state;
+    c->path.begun = 0;
+    return c;
+}
+
+/* A pair of a round is asked. If one of its particles is not free, it is
+ * kept back: written down as waiting. Else, if it passes the test, its
+ * thread is written among those that passed. `held` says whether any
+ * particle is held at all. */
+DEV void ask_a_packed_thread(const double *velocities, const unsigned char *kinds,
+                             const u32 *starts, const u32 *made, const u32 *before, u64 thread,
+                             u64 cells, int order, int round, u64 key, u32 part, u32 step, u32 k0,
+                             u32 k1, const double *gas, int held, u32 *turns, const u32 *served,
+                             u32 *passed, CARRIED *next, u32 *counts, u32 passed_before,
+                             u32 written_before) {
+    u64 first, second;
+    u32 s, cell;
+    particles_of_a_packed_thread(starts, made, before, thread, cells, order, round, key, part,
+                                 &first, &second, &s, &cell);
+    u32 c2 = FOR_THE_ROUNDS + round + 4 * part;
+    if (held && (turns[first] != served[first] || turns[second] != served[second])) {
+        write_down(next, counts, written_before, first, second, s, cell, c2, turns, WAITING);
+        return;
+    }
+    if (passes_the_test(velocities, kinds, first, second, s, cell, c2, step, k0, k1, gas))
+        passed[(u32)(NEXT_OF(counts + PASSED) - passed_before)] = (u32)thread;
+}
+
+/* A pair that passed is made with a budget of steps for its path, and
+ * carried if that is not enough. */
+DEV void pair_for_a_while(double *velocities, const unsigned char *kinds, const u32 *starts,
+                          const u32 *made, const u32 *before, u64 thread, u64 cells, int order,
+                          int round, u64 key, u32 part, u32 step, u32 k0, u32 k1,
+                          const double *gas, int budget, u32 *turns, CARRIED *next, u32 *counts,
+                          u32 written_before) {
+    u64 first, second;
+    u32 s, cell;
+    particles_of_a_packed_thread(starts, made, before, thread, cells, order, round, key, part,
+                                 &first, &second, &s, &cell);
+    u32 c2 = FOR_THE_ROUNDS + round + 4 * part;
+    PATH path;
+    path.begun = 0;
+    if (collide_for_a_while(velocities, kinds, first, second, s, cell, c2, step, k0, k1, gas,
+                            &path, budget))
+        return;
+    CARRIED *c = write_down(next, counts, written_before, first, second, s, cell, c2, turns,
+                            ON_ITS_PATH);
+    c->path = path;
+}
+
+/* A carried pair is gone on with: begun if it waited and its turn has
+ * come, and followed for the budget. */
+DEV void go_on_with(double *velocities, const unsigned char *kinds, CARRIED *c,
+                    const u32 *served, u32 step, u32 k0, u32 k1, const double *gas, int budget) {
+    if (c->state == AT_ITS_END) return;
+    if (c->state == WAITING &&
+        (served[c->first] != c->turn_of_first || served[c->second] != c->turn_of_second))
+        return;
+    int done = collide_for_a_while(velocities, kinds, c->first, c->second, c->c0, c->c1, c->c2,
+                                   step, k0, k1, gas, &c->path, budget);
+    c->state = done ? AT_ITS_END : ON_ITS_PATH;
+}
+
+/* The particles of a carried pair that is made are let go, and a pair
+ * that is not made is written into the other list. This comes after all
+ * the threads that go on with pairs are done, so that none of them sees
+ * a particle let go before its velocity is written. */
+DEV void let_go_of(const CARRIED *c, u32 *served, CARRIED *next, u32 *counts,
+                   u32 written_before) {
+    if (c->state == AT_ITS_END) {
+        served[c->first]++;
+        served[c->second]++;
+    } else {
+        next[(u32)(NEXT_OF(counts + WRITTEN) - written_before)] = *c;
+    }
 }
 
 /* One thread for one cell: all the parts of its step and all their rounds,
@@ -870,6 +1079,19 @@ DEV int make_in_a_gas_if_held(double *velocities, const unsigned char *kinds, u6
     held_by[a] = UNCLAIMED;
     held_by[b] = UNCLAIMED;
     return 1;
+}
+
+/* For a collision that costs much: a pair marked to be made in this
+ * batch that the test turns down is done, and is not handed to the
+ * threads that make the others. Two pairs of a batch hold no particle in
+ * common, so the answer is the one the pair would give when made. */
+DEV void turn_down_if_marked(const double *velocities, const unsigned char *kinds, u64 pair,
+                             const u32 *first, const u32 *second, unsigned char *made, u32 k0,
+                             u32 k1, u32 step, const double *gas) {
+    if (made[pair] == 2 &&
+        !passes_the_test(velocities, kinds, first[pair], second[pair], (u32)pair,
+                         (u32)(pair >> 32), FOR_THE_COLLISIONS_OF_BIRD, step, k0, k1, gas))
+        made[pair] = 1;
 }
 
 DEV void collision_of_bird_in_a_gas(double *velocities, const unsigned char *kinds, u64 pair,

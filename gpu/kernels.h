@@ -20,11 +20,13 @@ typedef unsigned long long u64;
 
 #ifdef HDSMC_CUDA
 #define DEV __device__ __forceinline__
+#define ONE_COPY __device__ __noinline__
 #define MULHI64(a, b) __umul64hi((a), (b))
 #define ATOMIC_MIN_U32(p, v) atomicMin((unsigned int *)(p), (unsigned int)(v))
 #else
 #include <math.h>
 #define DEV static inline
+#define ONE_COPY static
 #define MULHI64(a, b) ((u64)(((unsigned __int128)(a) * (unsigned __int128)(b)) >> 64))
 #define ATOMIC_MIN_U32(p, v)                                                   \
     do {                                                                       \
@@ -175,8 +177,15 @@ DEV u64 places_of_an_order(u64 sample, u64 particles, u32 bits, u64 p0, u64 p1, 
  * their masses, and RATES the rates of the pairs of two of the first
  * kind, of one of each, and of two of the second, each over the largest
  * of the three, which the pairs of a step are counted for.
+ *
+ * WELL above nothing is a gas whose collisions are followed along their
+ * path (below): the temperature of the gas at rest over the depth of the
+ * well of the force between two atoms. REACH is how far the force
+ * reaches and STRIDE the most an atom moves in one step of its path,
+ * both in diameters of the atom, and PACE whether the steps of a path
+ * are of one length of time (0) or of one length of way (1).
  */
-#define GAS 10
+#define GAS 14
 #define COST 0
 #define POWER 1
 #define FASTEST 2
@@ -184,41 +193,295 @@ DEV u64 places_of_an_order(u64 sample, u64 particles, u32 bits, u64 p0, u64 p1, 
 #define KINDS 4
 #define MASSES 5
 #define RATES 7
+#define WELL 10
+#define REACH 11
+#define STRIDE 12
+#define PACE 13
 #define FOR_THE_TEST 0x54455354u
 
-DEV void collide_in_a_gas(double *velocities, const unsigned char *kinds, u64 first, u64 second,
-                          u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1, const double *gas) {
-    double *v = velocities + 3 * first;
-    double *w = velocities + 3 * second;
+/* ---- A collision followed along its path. ----
+ *
+ * Two atoms pull at each other from afar and push each other away from
+ * near, by the force of Lennard-Jones: the energy of the two at the
+ * distance r is 4 (r^-12 - r^-6), in units of the depth of its well and
+ * of the diameter of the atom. It is cut off at the distance `reach` and
+ * raised by what it is there, so that it ends at nothing with no jump.
+ * Two atoms that would pass farther apart than `reach` do not feel each
+ * other, so the atoms have a size, the circle of the radius `reach`, and
+ * no pair that meets is left out: the cut is the gas, and not a guess
+ * about it.
+ *
+ * The path of one atom as the other sees it lies in a plane. It comes in
+ * from the distance `reach`, moving along x, and would pass the other at
+ * the distance `impact` if there were no force; `energy` is that of the
+ * motion of the two towards each other. The path is taken in steps of
+ * time (velocity Verlet, which every code that follows molecules uses),
+ * each short enough that the atom moves by no more than `stride` at the
+ * greatest speed that its energy lets it have, until it is `reach` away
+ * again. What comes back is the direction it then moves in, as the
+ * cosine and the sine of the angle it was turned by, and the steps taken.
+ *
+ * A slow pair takes more steps than a fast one, and a pair that grazes
+ * fewer than one that meets head on: the cost of a collision is not the
+ * same for all, as it is not in any code that follows the path. A slow
+ * pair takes ten times the steps of the mean, and the threads of a
+ * graphics processor that make the pairs of a round are done when the
+ * slowest is.
+ *
+ * So the path can be taken another way, `by_way`: in steps of one length
+ * of way. Each step is as long in time as moves the atom by `stride` at
+ * the speed it has, or as the force would move it by that from rest,
+ * whichever is the shorter. A slow pair then takes no more steps than a
+ * fast one, and only a pair that circles takes many. Steps of unequal
+ * length do not keep the energy as steps of one length do, and a slow
+ * pair could be caught for good; so after each step the speed along the
+ * line between the two is set to what the energy leaves it. The speed
+ * across that line is left as it is: the turning of the two about each
+ * other, which velocity Verlet keeps to the last digit, is kept so still.
+ *
+ * A pair that circles is let go, in the direction it then has, after
+ * `MOST_STEPS_OF_A_PATH` times the steps of a straight path through the
+ * middle, and after an eighth of that by way.
+ */
+#define MOST_STEPS_OF_A_PATH 64
+
+/* A path that can be left part-way and gone on with: where the atom is,
+ * how it moves, the force on it, the steps taken so far, and whether it
+ * has been begun. A graphics processor is done with the pairs of a round
+ * when the slowest is, so a round may give each path so many steps and no
+ * more, and the few that are not at their end by then are gone on with
+ * while the next round is made (flow_kernels.h). */
+typedef struct {
+    double x, y, vx, vy, ax, ay;
+    int n, begun;
+} PATH;
+
+DEV void start_of_a_path(double impact, double energy, double reach, PATH *path) {
+    double edge = reach * reach;
+    path->x = -sqrt(edge - impact * impact);
+    path->y = impact;
+    path->vx = sqrt(2.0 * energy);
+    path->vy = 0.0;
+    double i2 = 1.0 / edge, i6 = i2 * i2 * i2;
+    double pull = 24.0 * (2.0 * i6 * i6 - i6) * i2;
+    path->ax = pull * path->x;
+    path->ay = pull * path->y;
+    path->n = 0;
+    path->begun = 1;
+}
+
+/* Goes on with a path for `budget` steps at the most, or to its end with
+ * a budget under nothing. Returns whether it is at its end. */
+DEV int follow_a_path(PATH *path, double energy, double reach, double stride, int by_way,
+                      int budget) {
+    double edge = reach * reach;
+    double x = path->x, y = path->y, vx = path->vx, vy = path->vy;
+    double ax = path->ax, ay = path->ay;
+    double dt = stride / sqrt(2.0 * (energy + 1.0));
+    int most = (int)((by_way ? MOST_STEPS_OF_A_PATH / 8 : MOST_STEPS_OF_A_PATH) * 2.0 * reach / stride);
+    double i2 = 1.0 / edge, i6 = i2 * i2 * i2;
+    /* What the energy of the force is raised by, to end at nothing. */
+    double raised = -4.0 * (i6 * i6 - i6);
+    double pull;
+    int n = path->n;
+    int until = budget < 0 || most - n < budget ? most : n + budget;
+    int ended = 0;
+    while (n < until) {
+        n++;
+        if (by_way) dt = stride / (sqrt(vx * vx + vy * vy) + sqrt(stride * sqrt(ax * ax + ay * ay)));
+        vx += 0.5 * dt * ax;
+        vy += 0.5 * dt * ay;
+        x += dt * vx;
+        y += dt * vy;
+        double r2 = x * x + y * y;
+        /* Past the reach there is no force, so no second half of the
+         * push. */
+        if (r2 >= edge) {
+            ended = 1;
+            break;
+        }
+        i2 = 1.0 / r2;
+        i6 = i2 * i2 * i2;
+        pull = 24.0 * (2.0 * i6 * i6 - i6) * i2;
+        ax = pull * x;
+        ay = pull * y;
+        vx += 0.5 * dt * ax;
+        vy += 0.5 * dt * ay;
+        if (by_way) {
+            double along = (x * vx + y * vy) * i2;
+            double tx = vx - along * x, ty = vy - along * y;
+            double left = 2.0 * (energy - 4.0 * (i6 * i6 - i6) - raised) - (tx * tx + ty * ty);
+            if (left > 0.0) {
+                double k = sqrt(left * i2);
+                if (along < 0.0) k = -k;
+                vx = tx + k * x;
+                vy = ty + k * y;
+            }
+        }
+    }
+    path->x = x;
+    path->y = y;
+    path->vx = vx;
+    path->vy = vy;
+    path->ax = ax;
+    path->ay = ay;
+    path->n = n;
+    return ended || n >= most;
+}
+
+DEV void turned_along_a_path(double impact, double energy, double reach, double stride,
+                             int by_way, double *cosine, double *sine, int *steps) {
+    PATH path;
+    start_of_a_path(impact, energy, reach, &path);
+    follow_a_path(&path, energy, reach, stride, by_way, -1);
+    double speed = sqrt(path.vx * path.vx + path.vy * path.vy);
+    *cosine = path.vx / speed;
+    *sine = path.vy / speed;
+    *steps = path.n;
+}
+
+/* The chance that a pair passes the test, and what the first particle
+ * takes of the new relative velocity: the share of the second in the mass
+ * of the two. */
+DEV double chance_of_a_pair(const double *velocities, const unsigned char *kinds, u64 first,
+                            u64 second, const double *gas, double *share) {
+    const double *v = velocities + 3 * first;
+    const double *w = velocities + 3 * second;
     double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
     double speed = sqrt(gx * gx + gy * gy + gz * gz);
-    int cost = (int)gas[COST];
-
-    /* The test, and what the first particle takes of the new relative
-     * velocity: the share of the second in the mass of the two. */
-    double chance = 1.0, share = 0.5;
+    double chance = 1.0;
+    *share = 0.5;
     if (gas[KINDS] > 1.0) {
         int s = kinds[first], t = kinds[second];
         chance = gas[RATES + s + t];
-        if (s != t) share = gas[MASSES + t] / (gas[MASSES + s] + gas[MASSES + t]);
+        if (s != t) *share = gas[MASSES + t] / (gas[MASSES + s] + gas[MASSES + t]);
     }
     double power = gas[POWER];
     if (power != 0.0) {
         double ratio = speed / gas[FASTEST];
         chance *= power == 1.0 ? ratio : pow(ratio, power);
     }
+    return chance;
+}
+
+/* Whether a pair passes the test: by its own counter, so that asking
+ * twice gives one answer. Where a collision costs much, the pairs are
+ * asked first and only those that pass are handed to the threads that
+ * make them, so that none of those stands idle beside one that works. */
+DEV int passes_the_test(const double *velocities, const unsigned char *kinds, u64 first,
+                        u64 second, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1,
+                        const double *gas) {
+    double share;
+    double chance = chance_of_a_pair(velocities, kinds, first, second, gas, &share);
     if (chance < 1.0) {
         u32 q[4];
         philox(c0, c1, c2 ^ FOR_THE_TEST, c3, k0, k1, q);
-        if (uniform(q[0], q[1]) >= chance) return;
+        if (uniform(q[0], q[1]) >= chance) return 0;
+    }
+    return 1;
+}
+
+/* The collision of two atoms that are followed along their path, with
+ * `budget` steps for the path at the most; `collide_for_a_while` says
+ * what comes back.
+ *
+ * It is written out here by itself, and compiled once: a graphics
+ * processor's compiler joins a product and a sum into one rounding where
+ * it sees fit, and does not see fit alike in every place that a function
+ * is written into. A pair that is left part-way is gone on with by
+ * another kernel than the one that began it, and is to end with the same
+ * bits as if it had not been left. */
+ONE_COPY int followed_for_a_while(double *velocities, const unsigned char *kinds, u64 first,
+                                  u64 second, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1,
+                                  const double *gas, PATH *path, int budget) {
+    double *v = velocities + 3 * first;
+    double *w = velocities + 3 * second;
+    double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
+    double speed = sqrt(gx * gx + gy * gy + gz * gz);
+
+    double share;
+    double chance = chance_of_a_pair(velocities, kinds, first, second, gas, &share);
+    if (chance < 1.0) {
+        u32 q[4];
+        philox(c0, c1, c2 ^ FOR_THE_TEST, c3, k0, k1, q);
+        if (uniform(q[0], q[1]) >= chance) return 1;
+    }
+    if (speed == 0.0) return 1;
+
+    u32 r[4];
+    philox(c0, c1, c2, c3, k0, k1, r);
+    /* Every place in the circle of the reach is as likely, and the
+     * energy is that of the two towards each other, in units of the
+     * depth of the well. */
+    double energy = 0.25 * gas[WELL] * speed * speed;
+    if (!path->begun)
+        start_of_a_path(gas[REACH] * sqrt(uniform(r[0], r[1])), energy, gas[REACH], path);
+    if (!follow_a_path(path, energy, gas[REACH], gas[STRIDE], gas[PACE] != 0.0, budget)) return 0;
+    double left = sqrt(path->vx * path->vx + path->vy * path->vy);
+    double cosine = path->vx / left, sine = path->vy / left;
+
+    /* Turned by that angle from where it points now. */
+    double angle = 6.283185307179586 * uniform(r[2], r[3]);
+    double c = cos(angle), s = sin(angle);
+    double beside = sqrt(gy * gy + gz * gz);
+    double nx, ny, nz;
+    if (beside > 1e-12 * speed) {
+        nx = (cosine * gx + sine * s * beside) / speed;
+        ny = (cosine * gy + sine * (speed * gz * c - gx * gy * s) / beside) / speed;
+        nz = (cosine * gz - sine * (speed * gy * c + gx * gz * s) / beside) / speed;
+    } else {
+        double along = gx < 0.0 ? -1.0 : 1.0;
+        nx = cosine * along;
+        ny = sine * c;
+        nz = sine * s;
+    }
+    double hx = speed * nx, hy = speed * ny, hz = speed * nz;
+    double other = 1.0 - share;
+    double mx = other * v[0] + share * w[0], my = other * v[1] + share * w[1];
+    double mz = other * v[2] + share * w[2];
+    v[0] = mx + share * hx;
+    v[1] = my + share * hy;
+    v[2] = mz + share * hz;
+    w[0] = mx - other * hx;
+    w[1] = my - other * hy;
+    w[2] = mz - other * hz;
+    return 1;
+}
+
+/* A collision, with `budget` steps for its path at the most, or all it
+ * needs with a budget under nothing. Returns whether the pair is done
+ * with: turned down, or made. Where it is not, nothing of the gas has
+ * been changed, and the call is made again with the same `path`, which
+ * holds how far it came. The two particles are not to be changed by
+ * another pair in between: the pair is put to the test again, and is to
+ * pass again. */
+DEV int collide_for_a_while(double *velocities, const unsigned char *kinds, u64 first, u64 second,
+                            u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1, const double *gas,
+                            PATH *path, int budget) {
+    if (gas[WELL] > 0.0 && gas[COST] <= 1.0)
+        return followed_for_a_while(velocities, kinds, first, second, c0, c1, c2, c3, k0, k1, gas,
+                                    path, budget);
+    double *v = velocities + 3 * first;
+    double *w = velocities + 3 * second;
+    double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
+    double speed = sqrt(gx * gx + gy * gy + gz * gz);
+    int cost = (int)gas[COST];
+
+    double share;
+    double chance = chance_of_a_pair(velocities, kinds, first, second, gas, &share);
+    if (chance < 1.0) {
+        u32 q[4];
+        philox(c0, c1, c2 ^ FOR_THE_TEST, c3, k0, k1, q);
+        if (uniform(q[0], q[1]) >= chance) return 1;
     }
 
     u32 r[4];
     philox(c0, c1, c2, c3, k0, k1, r);
     double softness = gas[SOFTNESS];
+    double well = gas[WELL];
     double angle = 6.283185307179586 * uniform(r[2], r[3]);
     double nx, ny, nz;
-    if (softness == 1.0) {
+    if (softness == 1.0 && well == 0.0) {
         double cosine = 2.0 * uniform(r[0], r[1]) - 1.0;
         double sine = sqrt(1.0 - cosine * cosine);
         nx = cosine;
@@ -226,8 +489,24 @@ DEV void collide_in_a_gas(double *velocities, const unsigned char *kinds, u64 fi
         nz = sine * sin(angle);
     } else {
         /* Turned by an angle from where it points now. */
-        double cosine = 2.0 * pow(uniform(r[0], r[1]), 1.0 / softness) - 1.0;
-        double sine = sqrt(1.0 - cosine * cosine);
+        double cosine, sine;
+        if (well > 0.0) {
+            /* Every place in the circle of the reach is as likely, and
+             * the energy is that of the two towards each other, in units
+             * of the depth of the well. */
+            if (speed == 0.0) return 1;
+            double energy = 0.25 * well * speed * speed;
+            if (!path->begun)
+                start_of_a_path(gas[REACH] * sqrt(uniform(r[0], r[1])), energy, gas[REACH], path);
+            if (!follow_a_path(path, energy, gas[REACH], gas[STRIDE], gas[PACE] != 0.0, budget))
+                return 0;
+            double left = sqrt(path->vx * path->vx + path->vy * path->vy);
+            cosine = path->vx / left;
+            sine = path->vy / left;
+        } else {
+            cosine = 2.0 * pow(uniform(r[0], r[1]), 1.0 / softness) - 1.0;
+            sine = sqrt(1.0 - cosine * cosine);
+        }
         double c = cos(angle), s = sin(angle);
         double beside = sqrt(gy * gy + gz * gz);
         if (beside > 1e-12 * speed) {
@@ -288,6 +567,14 @@ DEV void collide_in_a_gas(double *velocities, const unsigned char *kinds, u64 fi
         w[1] = my - other * hy;
         w[2] = mz - other * hz;
     }
+    return 1;
+}
+
+DEV void collide_in_a_gas(double *velocities, const unsigned char *kinds, u64 first, u64 second,
+                          u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1, const double *gas) {
+    PATH path;
+    path.begun = 0;
+    collide_for_a_while(velocities, kinds, first, second, c0, c1, c2, c3, k0, k1, gas, &path, -1);
 }
 
 /* The collision of the first experiment: Maxwell molecules of one kind,

@@ -36,6 +36,7 @@ import flow
 from checks import Report
 from flow import (
     DIFFUSE, PERIODIC, SPECULAR, WAYS_OF_THE_BATCHES, BirdInAFlow, Flow, RoundsInAFlow,
+    rounds_in_a_way,
     numbers_of_a_scheme, totals, what_it_is,
 )
 
@@ -282,7 +283,10 @@ def check_what_is_kept(make, report):
     report.check(worst[0] < 1e-12, "the collisions of every contestant keep the momentum and the energy of a flow (the worst is off by %.1e)" % worst[0])
 
 
-def check_the_same_gas(make, report, gaps=None):
+def check_the_same_gas(
+    make, report, gaps=None, ways=WAYS_OF_THE_BATCHES, by=("packed", "cells"),
+    names=("nanbu", "nanbu-16", "hdsmc-2", "hdsmc-3"),
+):
     gaps = gaps or [flow.sheared_gas(copies, per_cell, 0.3) for copies, per_cell in ((60, 40), (2, 3000))]
     for gap in gaps:
         per_cell = gap.per_cell
@@ -298,7 +302,7 @@ def check_the_same_gas(make, report, gaps=None):
         pairs = f.scheme.pairs
         same = True
         batches = []
-        for way in WAYS_OF_THE_BATCHES:
+        for way in ways:
             backend.put_back(start)
             scheme = BirdInAFlow(backend, 1, batches=way)
             scheme.collide(4)
@@ -307,9 +311,9 @@ def check_the_same_gas(make, report, gaps=None):
         report.check(
             same,
             "Bird's scheme in batches, in cells of about %d particles of a flow%s: the gas of one thread to a cell, bit for bit, in all %d ways (%d pairs in %s batches)"
-            % (per_cell, said, len(WAYS_OF_THE_BATCHES), pairs, "/".join(str(b) for b in batches)),
+            % (per_cell, said, len(ways), pairs, "/".join(str(b) for b in batches)),
         )
-        for name in ("nanbu", "nanbu-16", "hdsmc-2", "hdsmc-3"):
+        for name in names:
             order, parts = what_it_is(name)
             f = Flow(backend, gap, name, seed=22, how="slots")
             for _ in range(3):
@@ -319,13 +323,23 @@ def check_the_same_gas(make, report, gaps=None):
             f.scheme.collide(4)
             reference = backend.copy()
             same = not backend.same_as(start)
-            for by in ("packed", "cells"):
+            unlike = []
+            for other in by:
                 backend.put_back(start)
-                RoundsInAFlow(backend, 1, 22, order, parts, by=by).collide(4)
-                same = same and backend.same_as(reference)
+                rounds_in_a_way(backend, 1, 22, order, parts, other, gap.gas).collide(4)
+                if not backend.same_as(reference):
+                    same = False
+                    unlike.append("%s in %d particles" % (other, backend.changed_since(reference)))
+            if by == ("packed", "cells"):
+                others = "packed and cell by cell"
+            elif by == ("packed", "tested", "cells"):
+                others = "packed, tested first and cell by cell"
+            else:
+                others = ", ".join(by)
             report.check(
                 same,
-                "%s in cells of about %d particles%s: by slots, packed and cell by cell, the same gas bit for bit" % (name, per_cell, said),
+                "%s in cells of about %d particles%s: by slots, %s, the same gas bit for bit%s"
+                % (name, per_cell, said, others, " (unlike by " + ", by ".join(unlike) + ")" if unlike else ""),
             )
         del backend
 

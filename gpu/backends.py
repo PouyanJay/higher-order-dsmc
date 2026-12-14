@@ -18,6 +18,12 @@ UNCLAIMED = 0xFFFFFFFF
 MASK = (1 << 64) - 1
 
 
+# A way to gather the pairs of a batch of Bird's scheme: those that the
+# test of a gas turns down are taken out before the others are made
+# (flow_kernels.h).
+TESTED = 2
+
+
 def splitmix(x):
     x = (x + 0x9E3779B97F4A7C15) & MASK
     x = ((x ^ (x >> 30)) * 0xBF58476D1CE4E5B9) & MASK
@@ -205,6 +211,8 @@ class Cpu(Backend):
             self.lib.k_claim(self._u64(threads), ctypes.c_int(some), pointer, made, first, second, held_by)
             if gather:
                 self.lib.k_mark(self._u64(threads), ctypes.c_int(some), pointer, made, first, second, held_by)
+                if gather == TESTED:
+                    self._turn_down(threads, some, pointer, step, cost)
                 source = left if some else range(total)
                 marked = [p for p in source if made[p] == 2]
                 kept = [p for p in source if made[p] == 0]
@@ -440,6 +448,8 @@ class Gpu(Backend):
                 clock("claim")
             if gather:
                 self._launch("mark", threads, u64(threads), i32(some), pointer, made, first, second, held_by)
+                if gather == TESTED:
+                    self._turn_down(threads, some, pointer, step, cost)
                 state = made[left] if some else made[:total]
                 marked = cp.flatnonzero(state == 2)
                 kept = cp.flatnonzero(state == 0)

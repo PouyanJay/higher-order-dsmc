@@ -10,7 +10,10 @@ that does not move, and needs Python, a C compiler and, for the graphics
 processor, CuPy.
 
 A second experiment, of a whole flow with its flight and its walls, is in
-the same folder and is described in the second half of this file.
+the same folder and is described in the second half of this file. A third
+part has the other gases and flows, a fourth a gas whose collisions
+are followed along their path, and a fifth the rest of how
+H-DSMC is computed for such a gas.
 
 ## What is in it
 
@@ -447,3 +450,249 @@ particles leaves out what a collision carries across a cell. The tables
 are in
 `results/gpu/second-tables.txt`, and what they show and do not show is in
 the build plan (Section 7, what step 14 shows).
+
+# A collision that is costly in earnest
+
+The first part of this folder made a collision costly by turning its
+relative velocity in ten thousand small turns, the same for every pair.
+The fourth part, step 15 of the build plan, has a gas whose collisions
+cost what a collision costs: each is followed along its path.
+
+**The gas.** Atoms of argon at about 300 kelvin, which pull and push each
+other by the force of Lennard-Jones, 4(r^-12 - r^-6) in the depth of its
+well and the width of the atom, with the temperature 2.5 times the well.
+The force is cut at 2.5 widths and the energy shifted to end there at
+nought, so that two atoms that pass farther apart than that do not turn
+at all, and the cut is the gas and not an error of it. The pairs are
+counted as those of hard spheres 2.5 widths across: one bound on the rate
+for all the cells and all the steps, the relative speed of 8 thermal
+speeds, and a pair collides if a uniform number times the bound is under
+its own relative speed. About 28 pairs in a hundred do. A pair that
+collides is given how far apart the two atoms would pass, 2.5 widths
+times the root of a uniform number, and its path is followed from where
+the force begins to where it ends. The relative velocity is turned by the
+angle the path turned.
+
+**The path.** Two atoms in the plane of their meeting are one particle of
+half the mass, and it is moved by the velocity Verlet scheme. Two paces
+are built: steps of one length of time, 0.01 widths at the fastest the
+pair can be, and steps of one length of way, 0.01 widths each, with the
+speed along the line between the atoms set after each step to what the
+energy leaves. By time a path has 378 steps in the mean and 4644 at the
+most, and its angle is off by a ten-thousandth at the worst; by way it
+has 341 and 1484, and is off by eight ten-thousandths.
+
+**What the theory says.** The angle of a pair by quadrature, with the
+turning point taken out; the integrals over it that the viscosity and the
+heat conduction of a gas need; and from them the two in the second
+approximation of Chapman and Enskog. The collision integral agrees with
+the table of Hirschfelder, Curtiss and Bird at five temperatures to four
+parts in ten thousand when the force is cut at six widths. Cut at 2.5 it
+is 1.0902 at this temperature, where the table has 1.093.
+
+**Only the pairs that collide are given to the costly threads.** Whether
+a pair collides is settled by its own random numbers, so it can be asked
+ahead: the pairs of a round, or of a batch, are asked, those that collide
+are put side by side, and a thread is started for each of them alone. It
+is built for the rounds of H-DSMC and for Bird's batches alike, and it
+leaves the gas of every other way bit for bit. A contestant is timed in
+each of its ways and the fastest is kept.
+
+## What is in it
+
+| File | What it holds |
+| --- | --- |
+| `path_theory.py` | The angle of a pair, the integrals of the gas, its collision integral. |
+| `path_checks.py` | The checks of the theory, of the paths, of the collisions and of what a flow keeps. |
+| `path_matrix.py` | The runs. |
+| `path_analysis.py` | The tables. |
+
+`kernels.h` holds the path of a pair and the test of a pair apart from
+its collision; `flow_kernels.h`, `flow_cuda.cu`, `flow_cpu.c`,
+`flow_backends.py` and `flow.py` hold the asking ahead for the rounds and
+for the batches; `gases.py` holds the gas.
+
+## To run it
+
+On a laptop, the checks (two minutes):
+
+```bash
+python3 gpu/path_checks.py 400000
+```
+
+On Modal, the timings and then the shear waves:
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix path --blocks P1,P2,P3,P4 --split "1e+06:2,1e+07:3" --tag path
+```
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix path --blocks P5 --wave 50000000 --split "5e+07:4" --tag path-wave
+```
+
+```bash
+python3 gpu/path_analysis.py results/gpu/path-H100-*.json results/gpu/path-wave-H100-*.json
+```
+
+The 62 checks (39 of the flow and 23 of this gas) are made on the card
+before its runs.
+The timings took 16 minutes of H100 cards, shared out among seven, and
+the shear waves 44 minutes of four; with a rehearsal on L4 cards that was
+six dollars when they were made.
+
+## What it found
+
+The gas has the viscosity of its theory. The shear wave with 50 million
+particles at the step 0.3 gives 1.0027 of it for Bird's scheme and 1.0026
+for the third order (errors of 0.0007 and 0.0002), the third of a
+hundredth over that the other gases of this folder give in that wave. The
+second order has 1.0035, and Nanbu's scheme 0.9969, which is under Bird's
+by what its step says. The two paces give one viscosity.
+
+At an equal step the third order is ahead, by less than where every
+collision cost the same. A whole step at 0.3 in cells of 500, against the
+faster of Bird's two ways: 1.19 with a hundred thousand particles, 1.33
+with a million, 1.87 with ten million, 1.21 with a hundred million. In
+cells of 50 it is 1.06 to 1.24, in cells of 5000 and of 50 000, 1.4 to
+1.6. The second order has 1.25 to 2.06 and Nanbu's scheme 1.2 to 2.8.
+With the paths in strides a quarter as long, so that a collision costs
+four times as much, the third order has 1.3 to 1.7: a costlier collision
+does not widen the lead, since the collisions are three quarters to nine
+tenths of the step already. The first part of this folder had 3 for a costly collision that
+cost every pair the same, and the second part 1.75.
+
+Two things take the lead away. A round is over when its slowest path is,
+and a path can be twelve times as long as the mean; Bird's late batches
+are small and seldom hold such a path. And the pairs that collide can be
+sorted out ahead for Bird's batches as well as for the rounds, which
+helps the batches as much.
+
+At equal accuracy the third order is level with Bird's scheme. The pairs
+of this gas are counted for a sphere 2.5 widths across at 8 thermal
+speeds, twenty pairs for each collision that a hard sphere of the same
+viscosity would make, and the longest step of an order is counted in
+those pairs: the third order's is a sixty-seventh of the time in which
+the gas loses its stress. Bird's scheme has no longest step. At a step
+eight times as long (2.4) its viscosity is 1.0027, as at 0.3; at sixteen
+times, 1.0045, and at thirty-two, 1.0141, which is what its step says.
+The shear wave of 50 million particles to its end took Bird's scheme 161
+seconds at the step 0.3 and 111 and 117 at 1.2 and 2.4; the third order
+115 at 0.3 and 99 at its longest step; the second order 86 at its
+longest, with a viscosity of 1.0016. So with each at its best step the
+third order is 1.12 times as fast as Bird's scheme and the second order
+1.29 times. The timings of ten million particles say the same: for a unit
+of the time of the gas the third order at its longest step has 0.94 to
+1.19 of the speed of Bird's scheme at the best of its steps, and the
+second order 1.4 to 1.5.
+
+Paths in steps of one length of way did not pay. The longest path is a
+third as long, but a step of it costs more, and a whole step of the gas
+took 1.8 to 2.7 times as long as with steps of one length of time, for
+every contestant.
+
+The tables are in `results/gpu/path-tables.txt`, and what they show and
+do not show is in the build plan (Section 7, what step 15 shows).
+
+# A step in parts, and rounds that do not wait
+
+The fourth part left the third order level with Bird's scheme at equal
+accuracy, for two reasons: its longest step is short in the time of this
+gas, and a round waits for its slowest path. The fifth part, step 16 of
+the build plan, completes the way H-DSMC is computed with an answer to
+each. Bird's scheme is run as in the fourth part, with one thread to a
+cell and in batches made one after another.
+
+**A step in parts.** A scheme named `hdsmc-3-6` makes a step of the flow
+as six collision steps of the third order, each a sixth as long, and the
+particles fly and are put side by side once for all six. `hdsmc-2-5` and
+`nanbu-3` are the second order in five parts and Nanbu's scheme in three.
+With a step of the flow of 2.4 each part is within the longest step of
+its order. The parts are steps of H-DSMC as the article has them.
+
+**Rounds that do not wait.** A round gives each path a budget of steps.
+A pair whose path is not at its end by then is carried: it is written
+down with how far it came, and gone on with beside the pairs of the
+rounds that follow, each time for the budget again. The gas is to be the
+one that the rounds leave when each waits. So a particle of a carried
+pair is in no later pair until the carried one is made: a later pair
+that holds such a particle is kept back, and carried too. Two numbers for
+each particle keep the order: the turns that carried pairs have asked of
+it, and the turns served. A carried pair takes the next turn of each of
+its particles and is made when both have served all the turns before its
+own. The carried pairs go from part to part, and all are made before the
+particles fly.
+
+The carried pairs are kept in two lists. A round goes on with those of
+one and writes into the other those that it carries on and the new ones,
+so that the pairs still carried lie side by side. The pairs that pass the
+test are counted up on the card, and the processor asks the card for its
+counts once a round.
+
+**One compiled copy of the collision.** A pair that was gone on with by
+another kernel than the one that began it came out with other last
+digits on the card, and not on a laptop: the card's compiler joins a
+product and a sum into one rounding where it sees fit, and not alike in
+every place that a function is written into. The collision of this gas
+is compiled once (`followed_for_a_while` in `kernels.h`) and called from
+every kernel, of Bird's scheme too. On L4 cards that cost every
+contestant 7 to 12 hundredths of its speed.
+
+`kernels.h` holds the path that can be left and gone on with;
+`flow_kernels.h`, `flow_cuda.cu`, `flow_cpu.c` and `flow_backends.py`
+the carried pairs; `flow.py` the schemes in parts and the ways of a
+round, `unwaited 0.6` to `unwaited 1.2` for budgets of 300 to 600 steps;
+`path_matrix.py` the blocks P6 and P7.
+
+## To run it
+
+The checks on a laptop are those of the fourth part, 32 now. On Modal,
+the timings and the shear waves, each size on one card:
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix path --blocks P6 --tag path-lean
+```
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix path --blocks P7 --wave 50000000 --tag path-lean
+```
+
+The 71 checks (39 of the flow and 32 of this gas) are made on the card
+before its runs. The timings took 9 minutes of H100 cards and the shear
+waves 18; with the first build, its runs and the rehearsals on L4 cards,
+step 16 was five and a half dollars when it was made.
+
+## What it found
+
+With its step in parts and no round waiting, the third order is 1.7
+times as fast as Bird's scheme in batches with a million and with ten
+million particles in cells of 500, and 1.4 times with a hundred million;
+1.65 in cells of 50 and 1.93 in cells of 50 000. The second order has
+2.3, 1.9 and 1.4, and Nanbu's scheme 3.9, 2.2 and 1.4. That is for a unit
+of the time of the gas, against Bird's scheme at the best of the steps
+1.2, 2.4 and 4.8 on the same card. Against Bird's scheme with one thread
+to a cell the third order is 12, 4.8 and 2.2 times as fast, and 1.8 in
+cells of 50.
+
+The viscosity is that of Bird's scheme. The shear wave of 50 million
+particles at the step 2.4, in two runs of each: Bird's scheme 1.0031 and
+1.0023 of the theory's, the third order in six parts 1.0016 and 1.0020,
+the second order in five parts 1.0033 and 1.0019. Nanbu's scheme in three
+parts has 0.9895 and 0.9886, a hundredth under, as its step says. On one
+card the wave took Bird's scheme 133 seconds to its end, the third order
+77 and the second order 74.
+
+Of the two, the parts give the third order 1.2 with ten million
+particles and not waiting the rest. Not waiting makes a step of the third
+order 1.5 to 1.6 times as fast up to ten million particles and 1.07 with
+a hundred million, where the card is full and a step is bound by the
+work in all; it gives the second order 1.2 to 1.5 and Nanbu's scheme
+next to nothing, since a lower order has fewer rounds and more pairs in
+each.
+
+As first built, the rounds that do not wait were no faster on the H100:
+the processor asked the card three times a round, and the carried pairs
+lay scattered among those made already. The two lists and the counting
+on the card are what made them pay.
+
+The tables are in `results/gpu/path-parts-tables.txt`, and what they show
+and do not show is in the build plan (Section 7, what step 16 shows).

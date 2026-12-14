@@ -97,4 +97,26 @@ The same folder holds the experiment of step 14 (build-plan.md, Section 7): the 
 | `second-L4-checks.json` | The 206 checks alone, the long ones with them, on an L4 |
 | `second-tables.txt` | The tables of all of it, as `python3 gpu/second_analysis.py results/gpu/second-H100-*.json results/gpu/second-B200-*.json results/gpu/second-after-*.json` prints them |
 
+The same folder holds the experiment of step 15 (build-plan.md, Section 7): a gas whose collisions are followed along their path, made by `path_matrix.py` of the folder `gpu`.
+
+| File | What was run |
+|---|---|
+| `path-H100-1e+05.json`, `-1e+06-0`, `-1`, `-1e+07-0` to `-2`, `-1e+08` | The timings of a whole step: block P1 (a hundred thousand particles to a hundred million in cells of 500), P2 (cells of 50 to 50 000), P3 (Bird's scheme at steps of 0.6 to 9.6 and the orders at their longest) and P4 (paths in strides a quarter as long), each with the paths in steps of time and in steps of way |
+| `path-wave-H100-5e+07-0.json` to `-3` | Block P5: the shear wave of 50 million particles to its end, for the viscosity of every contestant at every step it was timed at, and the seconds to the end |
+| `path-tables.txt` | The tables of all of it, as `python3 gpu/path_analysis.py results/gpu/path-H100-*.json results/gpu/path-wave-H100-*.json` prints them |
+
+These files have the 62 checks of that experiment as they came out on the card.
+
+The same folder holds the experiment of step 16 (build-plan.md, Section 7): the gas of step 15 with a step made in parts and with rounds that do not wait for their slowest pair, blocks P6 and P7 of `path_matrix.py`.
+
+| File | What was run |
+|---|---|
+| `path-lean-one-H100-1e+06.json`, `-1e+07.json` | Block P6 with a million and with ten million particles, each on one card: a whole step of 2.4 for each order in parts, with its rounds waiting and with every way open to it, against Bird's scheme with one thread to a cell and in batches at the steps 1.2, 2.4 and 4.8; cells of 500, and of 50 and 50 000 at ten million |
+| `path-lean-H100-1e+08.json` | Block P6 with a hundred million particles |
+| `path-lean-H100-5e+07.json` | Block P7: the shear wave of 50 million particles to its end, on one card, for Bird's scheme at 1.2 and 2.4, the orders in parts at 2.4, and the second and third order at their longest step |
+| `path-parts-H100-5e+07-0.json` to `-2` | Block P7 as it was first run, on three cards, before the rounds that do not wait were built again: every round waited. A second sample of each viscosity |
+| `path-parts-tables.txt` | The tables of both, as `python3 gpu/path_analysis.py` prints them for the first four files and for the last three |
+
+These files have the 71 checks of that experiment as they came out on the card.
+
 Every file has the card, the versions, the 92 checks as they came out on that card before its runs, and then its runs. A run has its contestant and its gas; the seconds of each of its three sets of timed steps (`sets`) and the least of them for one step (`seconds_per_step`); the time the host took to lay a step out, which is not in those (`host_seconds_per_step`); the parts of a step; for Bird's scheme in batches the way that was the fastest and the number of batches; and after each of its first steps the stress and the heat flux that were left, beside what the scheme is to leave by Eq. (34), what its own layout leaves, and what the Boltzmann equation leaves. `timed_on_a_part` marks the runs of Bird's scheme with one thread to a cell that would have taken more than 15 seconds a step: a part of a step was timed and scaled to the whole.

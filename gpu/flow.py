@@ -38,7 +38,7 @@ and the number that it holds at a step sets the collisions that it makes.
 
 import math
 
-from backends import splitmix
+from backends import TESTED, splitmix
 from gases import ArgonAndHelium, maxwell_molecules
 from layout import left_by_a_step, series_of_the_shares
 
@@ -61,6 +61,10 @@ WIDTH_OF_A_CELL = 0.2
 HEATED = 1.1
 
 # How Bird's batches can be made, as (sift, blind, gather); see `Gpu`.
+# With `TESTED` for the last, the pairs of a batch that the test of the
+# gas turns down are taken out before the others are made, for a
+# collision that costs much.
+TESTED_BATCHES = (True, 0, TESTED)
 WAYS_OF_THE_BATCHES = (
     (True, 0, True),
     (True, 0, False),
@@ -73,6 +77,10 @@ WAYS_OF_THE_BATCHES = (
 # cell may make, one for each pair that the cells do make, or one for each
 # cell.
 WAYS_OF_THE_ROUNDS = ("slots", "packed", "cells")
+# For a gas whose collisions are followed along their path: the pairs put
+# to the test first, and the same with no round waiting for its slowest
+# pair, at four budgets of steps for a path.
+WAYS_OF_THE_FOLLOWED = ("tested", "unwaited 0.6", "unwaited 0.8", "unwaited 1", "unwaited 1.2")
 
 
 class Gap:
@@ -269,10 +277,12 @@ def what_it_is(name):
     if name.startswith("nanbu-"):
         return 1, int(name[6:])
     if name.startswith("hdsmc-"):
-        order = int(name[6:])
+        # "hdsmc-3-6" is the third order with a step made in six parts.
+        numbers = [int(x) for x in name[6:].split("-")]
+        order = numbers[0]
         if order > 3:
             raise ValueError("the cells of a flow are laid out for the orders 1 to 3")
-        return order, 1
+        return order, numbers[1] if len(numbers) > 1 else 1
     raise ValueError("no contestant is called " + name)
 
 
@@ -344,17 +354,25 @@ class RoundsInAFlow:
     the most pairs, which suits large cells. By "packed" it is the same
     with no thread left without a pair: each finds its cell among the
     pairs counted up, which suits a costly collision, where an idle thread
-    waits for those beside it. By "cells" one thread makes all the rounds
-    of one cell, which suits small ones. The three leave the same gas, to
-    the last bit."""
+    waits for those beside it. By "tested" the pairs of a round are first
+    asked whether they pass the test of the gas, and only those that do
+    are handed to the threads that make them: for a costly collision in a
+    gas that turns pairs down. By "unwaited" it is the same, and the path
+    of a pair is given `budget` steps in its round: a pair that needs more
+    is carried, and gone on with beside the rounds that follow, so that no
+    round waits for its slowest pair (flow_kernels.h). By "cells" one
+    thread makes all the rounds of one cell, which suits small ones. They
+    all leave the same gas, to the last bit."""
 
-    def __init__(self, backend, cost, seed, order, parts=1, by="slots"):
+    def __init__(self, backend, cost, seed, order, parts=1, by="slots", budget=0):
         self.backend = backend
         self.cost = cost
         self.seed = seed
         self.order = order
         self.parts = parts
         self.by = by
+        self.budget = budget
+        self.turns_at_the_end = 0
 
     def collide(self, step, clock=None):
         backend = self.backend
@@ -373,12 +391,38 @@ class RoundsInAFlow:
                     total = backend.pairs_before(column)
                     if total:
                         backend.round_packed(self.order, number, total, key, part, step, self.cost)
+                elif self.by == "tested":
+                    total = backend.pairs_before(column)
+                    if total:
+                        backend.round_tested(self.order, number, total, key, part, step, self.cost)
+                elif self.by == "unwaited":
+                    total = backend.pairs_before(column)
+                    if total:
+                        backend.round_unwaited(
+                            self.order, number, total, key, part, step, self.cost, self.budget
+                        )
                 else:
                     slots = backend.most(column)
                     if slots:
                         backend.round(self.order, number, slots, key, part, step, self.cost)
                 if clock:
                     clock("round %d" % number)
+        if self.by == "unwaited":
+            self.turns_at_the_end = backend.make_the_carried(step, self.cost)
+            if clock:
+                clock("the carried")
+
+
+def rounds_in_a_way(backend, cost, seed, order, parts, way, gas):
+    """The rounds of a contestant, made in one of their ways. The way
+    "unwaited 1.5" gives the path of a pair one and a half times the steps
+    of a straight path through the middle of the reach of its gas."""
+    if way.startswith("unwaited"):
+        words = way.split()
+        factor = float(words[1]) if len(words) > 1 else 1.5
+        budget = max(1, int(factor * 2.0 * gas.reach / gas.stride))
+        return RoundsInAFlow(backend, cost, seed, order, parts, by="unwaited", budget=budget)
+    return RoundsInAFlow(backend, cost, seed, order, parts, by=way)
 
 
 class Flow:
@@ -398,7 +442,7 @@ class Flow:
         elif name == "bird-batches":
             self.scheme = BirdInAFlow(backend, cost, batches=how or (True, 0, False))
         else:
-            self.scheme = RoundsInAFlow(backend, cost, seed, order, parts, by=how or "slots")
+            self.scheme = rounds_in_a_way(backend, cost, seed, order, parts, how or "slots", gap.gas)
         self.steps = 0
         self.sent = 0
 

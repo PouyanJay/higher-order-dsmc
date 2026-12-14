@@ -1,0 +1,362 @@
+flow-final-B200-F7-1e+09 135 checks, 0 failed, 134 s on NVIDIA B200, 183359 MiB, 620.70.10
+flow-final-B200-F7-2e+09 135 checks, 0 failed, 98 s on NVIDIA B200, 183359 MiB, 620.70.10
+flow-final-H100-F1-1e+08 135 checks, 0 failed, 94 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+flow-final-H100-F1-1e+09 135 checks, 0 failed, 397 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F2-1e+09 135 checks, 0 failed, 280 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F3-1e+07 135 checks, 0 failed, 43 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F4-1e+08-0 135 checks, 0 failed, 96 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+flow-final-H100-F4-1e+08-1 135 checks, 0 failed, 76 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F4-1e+08-2 135 checks, 0 failed, 74 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+flow-final-H100-F4-1e+09-0 135 checks, 0 failed, 513 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F4-1e+09-1 135 checks, 0 failed, 507 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F4-1e+09-2 135 checks, 0 failed, 442 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F5-1e+08-0 135 checks, 0 failed, 390 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+flow-final-H100-F5-1e+08-1 135 checks, 0 failed, 324 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F5-1e+08-2 135 checks, 0 failed, 338 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F5-1e+08-3 135 checks, 0 failed, 346 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+flow-final-H100-F6-7e+05 135 checks, 0 failed, 34 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+flow-final-H100-F6-7e+07 135 checks, 0 failed, 82 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+flow-final-H100-V-1e+08  135 checks, 0 failed, 216 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+
+==== NVIDIA B200, 183359 MiB
+
+F7: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.3                  44.09         52.13         45.22         50.13         46.05         46.32
+  N 1e+09, cells of 5000000  step 0.3                   1362         56.95         41.56         46.37         42.42         42.75
+  N 2e+09, cells of 500      step 0.3                  87.96           104         90.61         99.98         92.25         92.73
+
+F7: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.3                   1.00          0.85          0.98          0.88          0.96          0.95
+  N 1e+09, cells of 5000000  step 0.3                   0.04          1.00          1.37          1.23          1.34          1.33
+  N 2e+09, cells of 500      step 0.3                   1.00          0.85          0.97          0.88          0.95          0.95
+
+F7: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.3                   1.00          0.67          0.93          0.73          0.89          0.88
+  N 1e+09, cells of 5000000  step 0.3                   0.02          1.00          2.26          1.65          2.17          2.11
+  N 2e+09, cells of 500      step 0.3                   1.00          0.67          0.92          0.73          0.88          0.87
+
+F7: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.3                    37%           46%           38%           44%           39%           40%
+  N 1e+09, cells of 5000000  step 0.3                    98%           47%           29%           35%           29%           30%
+  N 2e+09, cells of 500      step 0.3                    36%           46%           38%           44%           39%           40%
+
+F7: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.3                               sift/0        packed         cells        packed        packed
+  N 1e+09, cells of 5000000  step 0.3                               sift/0         slots         slots         slots         slots
+  N 2e+09, cells of 500      step 0.3                               sift/0        packed         cells        packed        packed
+
+F7: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.3                      0             0             0             0             0             0
+  N 1e+09, cells of 5000000  step 0.3                      0             0             0             0             0             0
+  N 2e+09, cells of 500      step 0.3                      0             0             0             0             0             0
+
+==== NVIDIA H100 80GB HBM3, 81559 MiB
+
+F1: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 50       step 0.3                   84.1         114.9          80.3         102.1         81.08         82.41
+  N 1e+09, cells of 500      step 0.3                  102.2         97.91         72.78         84.04         74.36         75.26
+  N 1e+09, cells of 5000     step 0.3                  103.2         100.3         76.02         85.29         76.36         77.26
+  N 1e+09, cells of 50000    step 0.3                  85.85         102.5         74.51         84.87         77.65         77.93
+  N 1e+09, cells of 500000   step 0.3                  347.8         106.8         77.64          93.9         81.18         81.16
+  N 1e+09, cells of 5000000  step 0.3                   1456           127         84.88         91.51         86.06         86.33
+  N 1e+08, cells of 50       step 0.3                  8.582         11.78         8.074         10.31         8.178         8.363
+  N 1e+08, cells of 500      step 0.3                  10.08         10.03         7.358         8.598         7.608         7.751
+  N 1e+08, cells of 5000     step 0.3                  8.806         10.35         7.688         9.431         7.775         7.919
+  N 1e+08, cells of 50000    step 0.3                  22.64          10.6         7.556         9.987         7.913         8.011
+  N 1e+08, cells of 500000   step 0.3                  146.3         11.05         7.891         10.38         8.275         8.335
+
+F1: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 50       step 0.3                   1.00          0.73          1.05          0.82          1.04          1.02
+  N 1e+09, cells of 500      step 0.3                   0.96          1.00          1.35          1.17          1.32          1.30
+  N 1e+09, cells of 5000     step 0.3                   0.97          1.00          1.32          1.18          1.31          1.30
+  N 1e+09, cells of 50000    step 0.3                   1.00          0.84          1.15          1.01          1.11          1.10
+  N 1e+09, cells of 500000   step 0.3                   0.31          1.00          1.38          1.14          1.32          1.32
+  N 1e+09, cells of 5000000  step 0.3                   0.09          1.00          1.50          1.39          1.48          1.47
+  N 1e+08, cells of 50       step 0.3                   1.00          0.73          1.06          0.83          1.05          1.03
+  N 1e+08, cells of 500      step 0.3                   0.99          1.00          1.36          1.17          1.32          1.29
+  N 1e+08, cells of 5000     step 0.3                   1.00          0.85          1.15          0.93          1.13          1.11
+  N 1e+08, cells of 50000    step 0.3                   0.47          1.00          1.40          1.06          1.34          1.32
+  N 1e+08, cells of 500000   step 0.3                   0.08          1.00          1.40          1.06          1.34          1.33
+
+F1: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 50       step 0.3                   1.00          0.50          1.14          0.63          1.11          1.06
+  N 1e+09, cells of 500      step 0.3                   0.92          1.00          2.20          1.43          2.04          1.96
+  N 1e+09, cells of 5000     step 0.3                   0.94          1.00          2.02          1.45          1.98          1.91
+  N 1e+09, cells of 50000    step 0.3                   1.00          0.66          1.54          1.03          1.33          1.32
+  N 1e+09, cells of 500000   step 0.3                   0.18          1.00          2.31          1.33          1.98          1.98
+  N 1e+09, cells of 5000000  step 0.3                   0.05          1.00          2.38          1.95          2.29          2.27
+  N 1e+08, cells of 50       step 0.3                   1.00          0.50          1.19          0.65          1.14          1.07
+  N 1e+08, cells of 500      step 0.3                   0.99          1.00          2.25          1.42          2.01          1.89
+  N 1e+08, cells of 5000     step 0.3                   1.00          0.70          1.46          0.85          1.41          1.33
+  N 1e+08, cells of 50000    step 0.3                   0.30          1.00          2.38          1.13          2.05          1.97
+  N 1e+08, cells of 500000   step 0.3                   0.04          1.00          2.38          1.14          2.01          1.98
+
+F1: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 50       step 0.3                    36%           53%           33%           48%           34%           35%
+  N 1e+09, cells of 500      step 0.3                    49%           47%           29%           38%           30%           31%
+  N 1e+09, cells of 5000     step 0.3                    50%           48%           32%           39%           32%           33%
+  N 1e+09, cells of 50000    step 0.3                    38%           48%           29%           38%           32%           32%
+  N 1e+09, cells of 500000   step 0.3                    84%           48%           29%           41%           32%           32%
+  N 1e+09, cells of 5000000  step 0.3                    96%           57%           36%           41%           37%           37%
+  N 1e+08, cells of 50       step 0.3                    37%           54%           33%           48%           34%           36%
+  N 1e+08, cells of 500      step 0.3                    48%           48%           29%           39%           32%           33%
+  N 1e+08, cells of 5000     step 0.3                    41%           49%           32%           45%           33%           34%
+  N 1e+08, cells of 50000    step 0.3                    76%           50%           29%           47%           33%           33%
+  N 1e+08, cells of 500000   step 0.3                    96%           50%           29%           47%           33%           33%
+
+F1: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 50       step 0.3                               sift/4        packed         cells        packed        packed
+  N 1e+09, cells of 500      step 0.3                               sift/4        packed         cells        packed        packed
+  N 1e+09, cells of 5000     step 0.3                               sift/4         slots        packed         slots         slots
+  N 1e+09, cells of 50000    step 0.3                               sift/4         slots         cells         slots         slots
+  N 1e+09, cells of 500000   step 0.3                               sift/4         slots         slots        packed         slots
+  N 1e+09, cells of 5000000  step 0.3                             sift/0/g        packed        packed        packed        packed
+  N 1e+08, cells of 50       step 0.3                                all/8        packed         cells        packed        packed
+  N 1e+08, cells of 500      step 0.3                                all/8        packed         cells        packed        packed
+  N 1e+08, cells of 5000     step 0.3                                all/8         slots         slots         slots         slots
+  N 1e+08, cells of 50000    step 0.3                                all/8         slots         slots         slots         slots
+  N 1e+08, cells of 500000   step 0.3                                all/8         slots         slots        packed         slots
+
+F1: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 50       step 0.3                      0             0             0             0             0         0.011
+  N 1e+09, cells of 500      step 0.3                      0             0             0             0             0             0
+  N 1e+09, cells of 5000     step 0.3                      0             0             0             0             0             0
+  N 1e+09, cells of 50000    step 0.3                      0             0             0             0             0             0
+  N 1e+09, cells of 500000   step 0.3                      0             0             0             0             0             0
+  N 1e+09, cells of 5000000  step 0.3                      0             0             0             0             0             0
+  N 1e+08, cells of 50       step 0.3                      0             0             0             0             0         0.012
+  N 1e+08, cells of 500      step 0.3                      0             0             0             0             0             0
+  N 1e+08, cells of 5000     step 0.3                      0             0             0             0             0             0
+  N 1e+08, cells of 50000    step 0.3                      0             0             0             0             0             0
+  N 1e+08, cells of 500000   step 0.3                      0             0             0             0             0             0
+
+F2: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.1                  64.88         70.88         56.44         59.52          57.1         57.19
+  N 1e+09, cells of 500      step 0.5                  139.9           127         90.68         109.1         90.96         84.13
+  N 1e+09, cells of 500000   step 0.1                  146.6         74.18         60.29         64.13         61.11         61.19
+  N 1e+09, cells of 500000   step 0.5                  544.1         146.6         98.69         122.7         98.39         91.99
+
+F2: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.1                   1.00          0.92          1.15          1.09          1.14          1.13
+  N 1e+09, cells of 500      step 0.5                   0.91          1.00          1.40          1.16          1.40          1.51
+  N 1e+09, cells of 500000   step 0.1                   0.51          1.00          1.23          1.16          1.21          1.21
+  N 1e+09, cells of 500000   step 0.5                   0.27          1.00          1.49          1.20          1.49          1.59
+
+F2: times faster than the faster Bird over a unit of the time of the flow (at the step 0.5 the third order takes steps of 0.4)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.1                   1.00          0.92          1.15          1.09          1.14          1.13
+  N 1e+09, cells of 500      step 0.5                   0.91          1.00          1.40          1.16          1.40          1.21
+  N 1e+09, cells of 500000   step 0.1                   0.51          1.00          1.23          1.16          1.21          1.21
+  N 1e+09, cells of 500000   step 0.5                   0.27          1.00          1.49          1.20          1.49          1.28
+
+F2: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.1                   1.00          0.74          2.03          1.48          1.88          1.86
+  N 1e+09, cells of 500      step 0.5                   0.85          1.00          2.08          1.34          2.03          2.33
+  N 1e+09, cells of 500000   step 0.1                   0.25          1.00          2.34          1.72          2.17          2.16
+  N 1e+09, cells of 500000   step 0.5                   0.18          1.00          2.33          1.39          2.28          2.47
+
+F2: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.1                    26%           32%           15%           19%           16%           16%
+  N 1e+09, cells of 500      step 0.5                    60%           56%           38%           49%           38%           36%
+  N 1e+09, cells of 500000   step 0.1                    66%           33%           17%           22%           18%           18%
+  N 1e+09, cells of 500000   step 0.5                    89%           59%           37%           50%           38%           38%
+
+F2: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.1                               sift/4        packed         cells        packed        packed
+  N 1e+09, cells of 500      step 0.5                               sift/4         slots         cells        packed        packed
+  N 1e+09, cells of 500000   step 0.1                             sift/0/g        packed        packed        packed        packed
+  N 1e+09, cells of 500000   step 0.5                               sift/4         slots        packed         slots         slots
+
+F2: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+09, cells of 500      step 0.1                      0             0             0             0             0             0
+  N 1e+09, cells of 500      step 0.5                      0             0             0             0             0       7.1e-05
+  N 1e+09, cells of 500000   step 0.1                      0             0             0             0             0             0
+  N 1e+09, cells of 500000   step 0.5                      0             0             0             0             0             0
+
+F3: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+07, cells of 500      step 0.3                  0.963         1.201        0.8457          1.21        0.9267        0.9955
+  N 1e+07, cells of 50000    step 0.3                  14.76         1.251        0.8605          1.57        0.9333        0.9791
+
+F3: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+07, cells of 500      step 0.3                   1.00          0.80          1.14          0.80          1.04          0.97
+  N 1e+07, cells of 50000    step 0.3                   0.08          1.00          1.45          0.80          1.34          1.28
+
+F3: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+07, cells of 500      step 0.3                   1.00          0.63          1.40          0.62          1.10          0.92
+  N 1e+07, cells of 50000    step 0.3                   0.05          1.00          2.34          0.68          1.87          1.66
+
+F3: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+07, cells of 500      step 0.3                    42%           53%           34%           54%           39%           44%
+  N 1e+07, cells of 50000    step 0.3                    96%           54%           34%           64%           39%           42%
+
+F3: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+07, cells of 500      step 0.3                                all/8         slots         cells         slots         slots
+  N 1e+07, cells of 50000    step 0.3                                all/8         slots         slots         slots         slots
+
+F3: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 1e+07, cells of 500      step 0.3                      0             0             0             0             0             0
+  N 1e+07, cells of 50000    step 0.3                      0             0             0             0             0             0
+
+F4: the wall set in motion. The momentum given to the gas over the closed form at the times 25, 50 and 100 (what the step is to give), and the seconds to the time 100
+  N 1e+09, cells of 500      step 0.1
+    bird-cells    at the step 0.1  0.9668 (1.0001)  0.9818 (1.0001)  0.9904 (1.0001)     64.97 s   1.00 times the faster Bird  
+    bird-batches  at the step 0.1  0.9669 (1.0001)  0.9819 (1.0001)  0.9902 (1.0001)     70.96 s   0.92 times the faster Bird  sift True, blind 4, gather False
+    nanbu         at the step 0.1  0.9593 (0.9911)  0.9731 (0.9902)  0.9806 (0.9895)     56.74 s   1.14 times the faster Bird  packed
+    nanbu-16      at the step 0.1  0.9669 (0.9995)  0.9819 (0.9995)  0.9903 (0.9994)     59.53 s   1.09 times the faster Bird  cells
+    hdsmc-2       at the step 0.1  0.9672 (1.0002)  0.9828 (1.0002)  0.9912 (1.0003)     57.24 s   1.14 times the faster Bird  packed
+    hdsmc-3       at the step 0.1  0.9671 (1.0001)  0.9824 (1.0001)  0.9909 (1.0001)     57.45 s   1.13 times the faster Bird  packed
+  N 1e+09, cells of 500      step 0.3
+    bird-cells    at the step 0.3  0.9676 (1.0007)  0.9832 (1.0007)  0.9912 (1.0008)     33.86 s   0.96 times the faster Bird  
+    bird-batches  at the step 0.3  0.9680 (1.0007)  0.9830 (1.0007)  0.9914 (1.0008)     32.35 s   1.00 times the faster Bird  sift True, blind 4, gather False
+    nanbu         at the step 0.3  0.9427 (0.9728)  0.9540 (0.9700)  0.9597 (0.9678)     24.14 s   1.34 times the faster Bird  packed
+    nanbu-16      at the step 0.3  0.9665 (0.9990)  0.9816 (0.9989)  0.9899 (0.9988)     27.82 s   1.16 times the faster Bird  cells
+    hdsmc-2       at the step 0.3  0.9693 (1.0021)  0.9848 (1.0024)  0.9934 (1.0025)     24.57 s   1.32 times the faster Bird  packed
+    hdsmc-3       at the step 0.3  0.9685 (1.0006)  0.9833 (1.0007)  0.9916 (1.0007)     24.96 s   1.30 times the faster Bird  packed
+  N 1e+09, cells of 500      step 0.5
+    bird-cells    at the step 0.5  0.9705 (1.0018)  0.9855 (1.0020)  0.9935 (1.0022)     27.95 s   0.91 times the faster Bird  
+    bird-batches  at the step 0.5  0.9699 (1.0018)  0.9849 (1.0020)  0.9933 (1.0022)     25.41 s   1.00 times the faster Bird  sift True, blind 4, gather False
+    nanbu         at the step 0.5  0.9270 (0.9536)  0.9350 (0.9490)  0.9384 (0.9454)     18.14 s   1.40 times the faster Bird  slots
+    nanbu-16      at the step 0.5  0.9673 (0.9991)  0.9824 (0.9990)  0.9907 (0.9989)     21.78 s   1.17 times the faster Bird  cells
+    hdsmc-2       at the step 0.5  0.9743 (1.0062)  0.9898 (1.0069)  0.9984 (1.0074)     18.16 s   1.40 times the faster Bird  packed
+    hdsmc-3       at the step 0.4  0.9685 (1.0010)  0.9840 (1.0011)  0.9920 (1.0012)     21.09 s   1.20 times the faster Bird  packed
+  N 1e+09, cells of 2857142  step 0.1
+    bird-batches  at the step 0.1  0.9669 (1.0001)  0.9819 (1.0001)  0.9907 (1.0001)     75.57 s   1.00 times the faster Bird  sift True, blind 0, gather True
+    nanbu         at the step 0.1  0.9590 (0.9911)  0.9730 (0.9902)  0.9806 (0.9895)     60.65 s   1.25 times the faster Bird  packed
+    nanbu-16      at the step 0.1  0.9666 (0.9995)  0.9815 (0.9995)  0.9903 (0.9994)     64.25 s   1.18 times the faster Bird  packed
+    hdsmc-2       at the step 0.1  0.9667 (1.0002)  0.9823 (1.0002)  0.9909 (1.0003)     61.13 s   1.24 times the faster Bird  packed
+    hdsmc-3       at the step 0.1  0.9668 (1.0001)  0.9821 (1.0001)  0.9905 (1.0001)     61.16 s   1.24 times the faster Bird  packed
+  N 1e+09, cells of 2857142  step 0.3
+    bird-batches  at the step 0.3  0.9682 (1.0007)  0.9831 (1.0007)  0.9916 (1.0008)     40.09 s   1.00 times the faster Bird  sift True, blind 4, gather False
+    nanbu         at the step 0.3  0.9427 (0.9728)  0.9541 (0.9700)  0.9595 (0.9678)     26.75 s   1.50 times the faster Bird  packed
+    nanbu-16      at the step 0.3  0.9664 (0.9990)  0.9810 (0.9989)  0.9895 (0.9988)     30.38 s   1.32 times the faster Bird  packed
+    hdsmc-2       at the step 0.3  0.9699 (1.0021)  0.9848 (1.0024)  0.9933 (1.0025)     27.49 s   1.46 times the faster Bird  packed
+    hdsmc-3       at the step 0.3  0.9684 (1.0006)  0.9833 (1.0007)  0.9917 (1.0007)     27.64 s   1.45 times the faster Bird  packed
+  N 1e+09, cells of 2857142  step 0.5
+    bird-batches  at the step 0.5  0.9700 (1.0018)  0.9851 (1.0020)  0.9932 (1.0022)     32.20 s   1.00 times the faster Bird  sift True, blind 4, gather False
+    nanbu         at the step 0.5  0.9271 (0.9536)  0.9351 (0.9490)  0.9386 (0.9454)     20.59 s   1.56 times the faster Bird  packed
+    nanbu-16      at the step 0.5  0.9678 (0.9991)  0.9824 (0.9990)  0.9903 (0.9989)     24.01 s   1.34 times the faster Bird  packed
+    hdsmc-2       at the step 0.5  0.9740 (1.0062)  0.9897 (1.0069)  0.9986 (1.0074)     20.76 s   1.55 times the faster Bird  packed
+    hdsmc-3       at the step 0.4  0.9685 (1.0010)  0.9835 (1.0011)  0.9919 (1.0012)     23.84 s   1.35 times the faster Bird  packed
+  N 1e+08, cells of 500      step 0.1
+    bird-cells    at the step 0.1  0.9659 (1.0001)  0.9807 (1.0001)  0.9891 (1.0001)      6.57 s   1.00 times the faster Bird  
+    bird-batches  at the step 0.1  0.9656 (1.0001)  0.9808 (1.0001)  0.9894 (1.0001)      7.26 s   0.90 times the faster Bird  sift False, blind 8, gather False
+    nanbu         at the step 0.1  0.9564 (0.9911)  0.9720 (0.9902)  0.9799 (0.9895)      5.79 s   1.13 times the faster Bird  packed
+    nanbu-16      at the step 0.1  0.9638 (0.9995)  0.9797 (0.9995)  0.9891 (0.9994)      6.07 s   1.08 times the faster Bird  cells
+    hdsmc-2       at the step 0.1  0.9659 (1.0002)  0.9812 (1.0002)  0.9907 (1.0003)      5.93 s   1.11 times the faster Bird  packed
+    hdsmc-3       at the step 0.1  0.9670 (1.0001)  0.9815 (1.0001)  0.9914 (1.0001)      5.97 s   1.10 times the faster Bird  packed
+  N 1e+08, cells of 500      step 0.3
+    bird-cells    at the step 0.3  0.9653 (1.0007)  0.9815 (1.0007)  0.9906 (1.0008)      3.35 s   1.00 times the faster Bird  
+    bird-batches  at the step 0.3  0.9662 (1.0007)  0.9825 (1.0007)  0.9907 (1.0008)      3.34 s   1.00 times the faster Bird  sift False, blind 8, gather False
+    nanbu         at the step 0.3  0.9415 (0.9728)  0.9537 (0.9700)  0.9596 (0.9678)      2.44 s   1.37 times the faster Bird  packed
+    nanbu-16      at the step 0.3  0.9656 (0.9990)  0.9805 (0.9989)  0.9899 (0.9988)      2.85 s   1.17 times the faster Bird  cells
+    hdsmc-2       at the step 0.3  0.9683 (1.0021)  0.9836 (1.0024)  0.9927 (1.0025)      2.53 s   1.32 times the faster Bird  packed
+    hdsmc-3       at the step 0.3  0.9676 (1.0006)  0.9828 (1.0007)  0.9908 (1.0007)      2.57 s   1.30 times the faster Bird  packed
+  N 1e+08, cells of 500      step 0.5
+    bird-cells    at the step 0.5  0.9683 (1.0018)  0.9836 (1.0020)  0.9921 (1.0022)      2.74 s   0.99 times the faster Bird  
+    bird-batches  at the step 0.5  0.9691 (1.0018)  0.9845 (1.0020)  0.9936 (1.0022)      2.72 s   1.00 times the faster Bird  sift True, blind 4, gather False
+    nanbu         at the step 0.5  0.9267 (0.9536)  0.9345 (0.9490)  0.9376 (0.9454)      1.82 s   1.50 times the faster Bird  slots
+    nanbu-16      at the step 0.5  0.9678 (0.9991)  0.9827 (0.9990)  0.9898 (0.9989)      2.25 s   1.21 times the faster Bird  cells
+    hdsmc-2       at the step 0.5  0.9726 (1.0062)  0.9883 (1.0069)  0.9978 (1.0074)      1.85 s   1.47 times the faster Bird  packed
+    hdsmc-3       at the step 0.4  0.9683 (1.0010)  0.9839 (1.0011)  0.9922 (1.0012)      2.16 s   1.26 times the faster Bird  packed
+  N 1e+08, cells of 285714   step 0.1
+    bird-batches  at the step 0.1  0.9670 (1.0001)  0.9827 (1.0001)  0.9915 (1.0001)      7.70 s   1.00 times the faster Bird  sift False, blind 8, gather False
+    nanbu         at the step 0.1  0.9578 (0.9911)  0.9723 (0.9902)  0.9806 (0.9895)      6.01 s   1.28 times the faster Bird  packed
+    nanbu-16      at the step 0.1  0.9647 (0.9995)  0.9808 (0.9995)  0.9896 (0.9994)      7.21 s   1.07 times the faster Bird  slots
+    hdsmc-2       at the step 0.1  0.9653 (1.0002)  0.9816 (1.0002)  0.9906 (1.0003)      6.12 s   1.26 times the faster Bird  packed
+    hdsmc-3       at the step 0.1  0.9654 (1.0001)  0.9824 (1.0001)  0.9910 (1.0001)      6.16 s   1.25 times the faster Bird  packed
+  N 1e+08, cells of 285714   step 0.3
+    bird-batches  at the step 0.3  0.9669 (1.0007)  0.9822 (1.0007)  0.9913 (1.0008)      3.60 s   1.00 times the faster Bird  sift False, blind 8, gather False
+    nanbu         at the step 0.3  0.9420 (0.9728)  0.9542 (0.9700)  0.9586 (0.9678)      2.58 s   1.40 times the faster Bird  slots
+    nanbu-16      at the step 0.3  0.9652 (0.9990)  0.9803 (0.9989)  0.9888 (0.9988)      3.31 s   1.09 times the faster Bird  slots
+    hdsmc-2       at the step 0.3  0.9658 (1.0021)  0.9829 (1.0024)  0.9923 (1.0025)      2.66 s   1.35 times the faster Bird  slots
+    hdsmc-3       at the step 0.3  0.9661 (1.0006)  0.9822 (1.0007)  0.9914 (1.0007)      2.72 s   1.33 times the faster Bird  slots
+  N 1e+08, cells of 285714   step 0.5
+    bird-batches  at the step 0.5  0.9685 (1.0018)  0.9842 (1.0020)  0.9927 (1.0022)      3.08 s   1.00 times the faster Bird  sift True, blind 4, gather False
+    nanbu         at the step 0.5  0.9271 (0.9536)  0.9348 (0.9490)  0.9387 (0.9454)      2.01 s   1.53 times the faster Bird  slots
+    nanbu-16      at the step 0.5  0.9645 (0.9991)  0.9805 (0.9990)  0.9890 (0.9989)      2.57 s   1.20 times the faster Bird  slots
+    hdsmc-2       at the step 0.5  0.9720 (1.0062)  0.9887 (1.0069)  0.9973 (1.0074)      2.01 s   1.53 times the faster Bird  slots
+    hdsmc-3       at the step 0.4  0.9664 (1.0010)  0.9821 (1.0011)  0.9913 (1.0012)      2.34 s   1.31 times the faster Bird  slots
+
+F5: the shear wave. The viscosity over that of the theory (what the step is to give), and the seconds to the end
+  step 0.1  bird-batches  1.00121 +- 0.00037 (1.00020)  off by +0.12% of the theory's, +2.7 errors from its step;    11.48 s, 8 runs, sift False, blind 8, gather False
+  step 0.1  nanbu         0.97625 +- 0.00021 (0.97546)  off by -2.38% of the theory's, +3.7 errors from its step;     9.09 s, 8 runs, packed
+  step 0.1  nanbu-16      0.99935 +- 0.00025 (0.99867)  off by -0.07% of the theory's, +2.7 errors from its step;    10.82 s, 8 runs, packed
+  step 0.1  hdsmc-2       1.00118 +- 0.00030 (1.00063)  off by +0.12% of the theory's, +1.8 errors from its step;     9.28 s, 8 runs, packed
+  step 0.1  hdsmc-3       1.00107 +- 0.00033 (1.00020)  off by +0.11% of the theory's, +2.6 errors from its step;     9.33 s, 8 runs, packed
+  step 0.2  bird-batches  1.00168 +- 0.00020 (1.00082)  off by +0.17% of the theory's, +4.2 errors from its step;     6.67 s, 8 runs, sift False, blind 8, gather False
+  step 0.2  nanbu         0.95190 +- 0.00021 (0.95089)  off by -4.81% of the theory's, +4.9 errors from its step;     5.04 s, 8 runs, slots
+  step 0.2  nanbu-16      0.99842 +- 0.00029 (0.99775)  off by -0.16% of the theory's, +2.3 errors from its step;     6.45 s, 8 runs, slots
+  step 0.2  hdsmc-2       1.00332 +- 0.00034 (1.00259)  off by +0.33% of the theory's, +2.2 errors from its step;     5.25 s, 8 runs, slots
+  step 0.2  hdsmc-3       1.00139 +- 0.00021 (1.00077)  off by +0.14% of the theory's, +3.0 errors from its step;     5.27 s, 8 runs, slots
+  step 0.3  bird-batches  1.00282 +- 0.00031 (1.00184)  off by +0.28% of the theory's, +3.2 errors from its step;     5.30 s, 8 runs, sift True, blind 8, gather False
+  step 0.3  nanbu         0.92777 +- 0.00023 (0.92628)  off by -7.22% of the theory's, +6.3 errors from its step;     3.77 s, 8 runs, slots
+  step 0.3  nanbu-16      0.99809 +- 0.00028 (0.99725)  off by -0.19% of the theory's, +3.0 errors from its step;     4.99 s, 8 runs, slots
+  step 0.3  hdsmc-2       1.00621 +- 0.00034 (1.00598)  off by +0.62% of the theory's, +0.7 errors from its step;     3.98 s, 8 runs, slots
+  step 0.3  hdsmc-3       1.00248 +- 0.00026 (1.00169)  off by +0.25% of the theory's, +3.1 errors from its step;     4.00 s, 8 runs, slots
+  step 0.4  bird-batches  1.00411 +- 0.00028 (1.00327)  off by +0.41% of the theory's, +3.0 errors from its step;     4.78 s, 8 runs, sift True, blind 4, gather False
+  step 0.4  nanbu         0.90353 +- 0.00021 (0.90164)  off by -9.65% of the theory's, +9.1 errors from its step;     3.20 s, 8 runs, slots
+  step 0.4  nanbu-16      0.99781 +- 0.00023 (0.99715)  off by -0.22% of the theory's, +2.8 errors from its step;     4.26 s, 8 runs, slots
+  step 0.4  hdsmc-2       1.01161 +- 0.00017 (1.01092)  off by +1.16% of the theory's, +4.1 errors from its step;     3.28 s, 8 runs, slots
+  step 0.4  hdsmc-3       1.00395 +- 0.00032 (1.00289)  off by +0.39% of the theory's, +3.3 errors from its step;     3.42 s, 8 runs, slots
+
+F6: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 7e+05, cells of 500      step 0.3, cost 10000         27.64         3.021         1.326         5.551         1.387         1.722
+  N 7e+07, cells of 500      step 0.3, cost 10000         133.1         97.86         94.05         97.38         94.41         94.71
+
+F6: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 7e+05, cells of 500      step 0.3, cost 10000          0.11          1.00          2.28          0.54          2.18          1.75
+  N 7e+07, cells of 500      step 0.3, cost 10000          0.74          1.00          1.04          1.00          1.04          1.03
+
+F6: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 7e+05, cells of 500      step 0.3, cost 10000          0.11          1.00          2.36          0.53          2.25          1.79
+  N 7e+07, cells of 500      step 0.3, cost 10000          0.73          1.00          1.04          1.01          1.04          1.03
+
+F6: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 7e+05, cells of 500      step 0.3, cost 10000          100%           97%           93%           98%           93%           95%
+  N 7e+07, cells of 500      step 0.3, cost 10000           97%           96%           96%           96%           96%           96%
+
+F6: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 7e+05, cells of 500      step 0.3, cost 10000                      sift/0        packed         slots        packed        packed
+  N 7e+07, cells of 500      step 0.3, cost 10000                    sift/0/g        packed        packed        packed        packed
+
+F6: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  N 7e+05, cells of 500      step 0.3, cost 10000             0             0             0             0             0             0
+  N 7e+07, cells of 500      step 0.3, cost 10000             0             0             0             0             0             0
+
+V: the sheared gas, settled. The viscosity over that of the theory (what the step is to give)
+  walls at 0.3 and -0.3        bird-batches  0.99714 (1.00187), off by -0.47% of what its step is to give, 667 looks, 0 collisions in a thousand counted
+  walls at 0.3 and -0.3        nanbu         0.92216 (0.92500), off by -0.31% of what its step is to give, 667 looks, 0 collisions in a thousand counted
+  walls at 0.3 and -0.3        hdsmc-2       1.00183 (1.00608), off by -0.42% of what its step is to give, 667 looks, 0 collisions in a thousand counted
+  walls at 0.3 and -0.3        hdsmc-3       0.99722 (1.00172), off by -0.45% of what its step is to give, 667 looks, 0 collisions in a thousand counted
+  walls at 0.15 and -0.15      bird-batches  0.99955 (1.00187), off by -0.23% of what its step is to give, 2667 looks, 0 collisions in a thousand counted
+  walls at 0.15 and -0.15      hdsmc-3       0.99999 (1.00172), off by -0.17% of what its step is to give, 2667 looks, 0 collisions in a thousand counted

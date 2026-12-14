@@ -1,0 +1,5394 @@
+{
+ "label": "flow-final-H100-F4-1e+08-2",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06",
+ "cupy": "13.6.0",
+ "cuda": 12090,
+ "checks": [
+  "ok    layout: no pair of particles that had met, in 125 cases (faults 0)",
+  "ok    layout: every group within 0.231 of a particle of its share, on average",
+  "ok    layout: what it says a step leaves is what its places leave (2.2e-16 apart)",
+  "ok    layout: over many steps, cells of 20 000 and more leave what Eq. (34) says, to 3.5e-06 of it",
+  "ok    layout: over many steps, cells of 100 and of 1000 leave what Eq. (34) says, to 6.1e-05 of it",
+  "ok    random numbers: known answer 6627e8d5 e169c58d bc57ac4c 9b00dbd8",
+  "ok    random numbers: known answer 408f276d 41c83b0e a20bc7c6 6d5451fd",
+  "ok    random numbers: known answer d16cfe09 94fdcceb 5001e420 24126ea1",
+  "ok    order: one to one for 2 particles",
+  "ok    order: one to one for 3 particles",
+  "ok    order: one to one for 5 particles",
+  "ok    order: one to one for 16 particles",
+  "ok    order: one to one for 100 particles",
+  "ok    order: one to one for 1000 particles",
+  "ok    order: one to one for 65536 particles",
+  "ok    order: one to one for 1000003 particles",
+  "ok    order: places (0, 1, 2) of 5 particles hold each three as often (+0.4 deviations of chi-square, 60 kinds)",
+  "ok    order: places (0, 1, 2) of 16 particles hold each three as often (-0.2 deviations of chi-square, 3360 kinds)",
+  "ok    order: places (3, 17, 4) of 30 particles hold each three as often (-0.9 deviations of chi-square, 24360 kinds)",
+  "ok    order: places (0, 1, 2) of 100 particles hold each three as often (-0.6 deviations of chi-square, 970200 kinds)",
+  "ok    order: places (3, 50) of 100 particles hold each pair as often (+1.1 deviations of chi-square, 9900 kinds)",
+  "ok    order: places (0, 1) of 1000 particles hold each pair as often (-0.0 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (7, 600) of 1000 particles hold each pair as often (+0.1 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of lowest bits as often (+2.1 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 524288) of 1000000 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of sixty-fourths of the cell as often (-1.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of lowest bits as often (+1.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 1000000000 particles hold each pair of sixty-fourths of the cell as often (-0.5 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (5, 32768) of 1000000000 particles hold each pair of lowest bits as often (+0.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: the neighbouring places of one order of 2000000 hold each pair of sixty-fourths as often (+0.8 deviations)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 8, gather False; 1 batches)",
+  "ok    bird-cells keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    bird-batches keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    nanbu keeps momentum (2.4e-17) and energy (8.4e-15), 1 cells, cost 1",
+  "ok    nanbu keeps momentum (9.1e-18) and energy (3.3e-15), 2000 cells, cost 1",
+  "ok    nanbu keeps momentum (3.1e-17) and energy (8.4e-15), 1 cells, cost 5",
+  "ok    nanbu-16 keeps momentum (1.0e-17) and energy (3.8e-15), 1 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (2.0e-17) and energy (2.2e-15), 2000 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (8.0e-18) and energy (3.6e-15), 1 cells, cost 5",
+  "ok    hdsmc-2 keeps momentum (8.9e-18) and energy (7.5e-15), 1 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (2.3e-17) and energy (1.1e-15), 2000 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (1.1e-17) and energy (7.5e-15), 1 cells, cost 5",
+  "ok    hdsmc-3 keeps momentum (2.2e-17) and energy (2.2e-15), 1 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.5e-17) and energy (1.0e-14), 2000 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.6e-17) and energy (2.2e-15), 1 cells, cost 5",
+  "ok    hdsmc-4 keeps momentum (6.7e-18) and energy (9.3e-15), 1 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (3.5e-17) and energy (5.3e-15), 2000 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (7.5e-18) and energy (9.3e-15), 1 cells, cost 5",
+  "ok    hdsmc-5 keeps momentum (1.3e-17) and energy (1.8e-15), 1 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (2.7e-17) and energy (3.6e-15), 2000 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (1.6e-17) and energy (1.8e-15), 1 cells, cost 5",
+  "ok    cost: a collision in small turns is the same collision (moments differ by 2.2e-16)",
+  "ok    bird-batches, zeta 0.500, 1 cells: stress left 0.778874 against 0.778801 (+0.1 scatters of 1.4e-03), heat flux 0.846303 against 0.846482 (-0.1)",
+  "ok    nanbu, zeta 0.500, 1 cells: stress left 0.749985 against 0.750000 (-0.0 scatters of 1.4e-03), heat flux 0.833444 against 0.833333 (+0.0)",
+  "ok    nanbu-16, zeta 0.500, 1 cells: stress left 0.776197 against 0.777265 (-0.8 scatters of 1.4e-03), heat flux 0.845598 against 0.845742 (-0.1)",
+  "ok    hdsmc-2, zeta 0.500, 1 cells: stress left 0.780220 against 0.781250 (-0.8 scatters of 1.4e-03), heat flux 0.846929 against 0.847222 (-0.1)",
+  "ok    hdsmc-3, zeta 0.500, 1 cells: stress left 0.777745 against 0.778646 (-0.7 scatters of 1.4e-03), heat flux 0.846236 against 0.846451 (-0.1)",
+  "ok    hdsmc-4, zeta 0.400, 1 cells: stress left 0.817924 against 0.818734 (-0.6 scatters of 1.4e-03), heat flux 0.874717 against 0.875174 (-0.2)",
+  "ok    hdsmc-5, zeta 0.333, 1 cells: stress left 0.845950 against 0.846481 (-0.4 scatters of 1.4e-03), heat flux 0.894498 against 0.894839 (-0.1)",
+  "ok    bird-cells, zeta 0.500, 40000 cells: stress left 0.778874 against 0.778081 (+0.6 scatters of 1.4e-03), heat flux 0.846265 against 0.846482 (-0.1)",
+  "ok    nanbu, zeta 0.500, 40000 cells: stress left 0.749682 against 0.750000 (-0.2 scatters of 1.4e-03), heat flux 0.833090 against 0.833333 (-0.1)",
+  "ok    hdsmc-2, zeta 0.500, 40000 cells: stress left 0.785843 against 0.786250 (-0.3 scatters of 1.4e-03), heat flux 0.850520 against 0.850556 (-0.0)",
+  "ok    hdsmc-3, zeta 0.500, 40000 cells: stress left 0.782091 against 0.782500 (-0.3 scatters of 1.4e-03), heat flux 0.848901 against 0.849259 (-0.1)",
+  "ok    hdsmc-3, zeta 0.500, 4000 cells: stress left 0.779676 against 0.780500 (-0.6 scatters of 1.4e-03), heat flux 0.848144 against 0.847815 (+0.1)",
+  "ok    the places of the pairs: 208 cells gone through place by place, 0 faults",
+  "ok    the collisions of a cell over its steps are what Eq. (29) asks, to what a cell may be owed",
+  "ok    a cell of 50 particles or more makes every collision below its longest step (32 smaller cells or cells at their longest step could not: hdsmc-2 of 2, hdsmc-2 of 3, hdsmc-3 of 100, hdsmc-3 of 12, hdsmc-3 of 2, hdsmc-3 of 3, hdsmc-3 of 33, hdsmc-3 of 4, hdsmc-3 of 5, hdsmc-3 of 500, hdsmc-3 of 7, hdsmc-3 of 8, nanbu of 3, nanbu of 33, nanbu of 5, nanbu of 7)",
+  "ok    at the start every particle lies in the stretch of its cell",
+  "ok    with no ends, 20 flights keep every particle in its cell and lose none, with the momentum and the energy kept",
+  "ok    with no ends the gas stays even (-1.2 scatters)",
+  "ok    between two walls at its temperature, with no collisions, the gas of 200 flights is at the temperature 1.00152 across the gap and 1.00112 along the walls (one, within 0.00500), and even (+0.1 scatters)",
+  "ok    over a wall that slides at 0.5, with a mirror at the far end and no collisions, the gas of 400 flights has the velocity 0.48691, against 0.48671 for the particles that have met the wall by then",
+  "ok    the collisions of every contestant keep the momentum and the energy of a flow (the worst is off by 3.3e-16)",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow: the gas of one thread to a cell, bit for bit, in all 6 ways (72010 pairs in 7/7/7/4/1/1 batches)",
+  "ok    nanbu in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 3000 particles of a flow: the gas of one thread to a cell, bit for bit, in all 6 ways (179991 pairs in 7/7/7/4/1/1 batches)",
+  "ok    nanbu in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    bird-cells, cells of 200000: after 3 steps 0.638627 of the stress is left, against 0.637628 (+0.7 scatters of 1.5e-03); 0 collisions never made",
+  "ok    bird-batches, cells of 200000: after 3 steps 0.637992 of the stress is left, against 0.637628 (+0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu by slots, cells of 200000: after 3 steps 0.612456 of the stress is left, against 0.614125 (-1.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu by cells, cells of 200000: after 3 steps 0.612078 of the stress is left, against 0.614125 (-1.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by slots, cells of 200000: after 3 steps 0.635742 of the stress is left, against 0.636276 (-0.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by cells, cells of 200000: after 3 steps 0.634719 of the stress is left, against 0.636276 (-1.0 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-2 by slots, cells of 200000: after 3 steps 0.636705 of the stress is left, against 0.638834 (-1.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-2 by cells, cells of 200000: after 3 steps 0.637598 of the stress is left, against 0.638834 (-0.8 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by slots, cells of 200000: after 3 steps 0.637362 of the stress is left, against 0.637583 (-0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by cells, cells of 200000: after 3 steps 0.637741 of the stress is left, against 0.637583 (+0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by packed, cells of 200000: after 3 steps 0.635382 of the stress is left, against 0.636276 (-0.6 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by packed, cells of 200000: after 3 steps 0.636501 of the stress is left, against 0.637583 (-0.7 scatters of 1.5e-03); 0 collisions never made",
+  "ok    bird-cells, cells of 100: after 3 steps 0.637818 of the stress is left, against 0.637628 (+0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    bird-batches, cells of 100: after 3 steps 0.637587 of the stress is left, against 0.637628 (-0.0 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu by cells, cells of 100: after 3 steps 0.613204 of the stress is left, against 0.614125 (-0.6 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by cells, cells of 100: after 3 steps 0.636589 of the stress is left, against 0.636276 (+0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-2 by cells, cells of 100: after 3 steps 0.638425 of the stress is left, against 0.638834 (-0.3 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by cells, cells of 100: after 3 steps 0.637531 of the stress is left, against 0.637583 (-0.0 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by packed, cells of 100: after 3 steps 0.637066 of the stress is left, against 0.636276 (+0.5 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by packed, cells of 100: after 3 steps 0.639884 of the stress is left, against 0.637583 (+1.5 scatters of 1.5e-03); 0 collisions never made",
+  "ok    the shear wave, bird-batches at the step 0.3: a viscosity of 1.0025 of the theory's, against 1.0018 by its step (+0.4 scatters of 0.0017)",
+  "ok    the shear wave, nanbu at the step 0.3: a viscosity of 0.9284 of the theory's, against 0.9263 by its step (+1.3 scatters of 0.0017)",
+  "ok    the shear wave, hdsmc-2 at the step 0.3: a viscosity of 1.0100 of the theory's, against 1.0060 by its step (+2.4 scatters of 0.0017)",
+  "ok    the shear wave, hdsmc-3 at the step 0.3: a viscosity of 0.9986 of the theory's, against 1.0017 by its step (-1.8 scatters of 0.0017)"
+ ],
+ "runs": [
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "nanbu",
+   "copies": 571,
+   "per_cell": 500,
+   "zeta": 0.1,
+   "cost": 1,
+   "particles": 99925000,
+   "cells": 199850,
+   "long_step": false,
+   "id": "F4-137",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.0009389519999984941,
+    "packed": 0.0009187880000069981,
+    "cells": 0.001212656000006973
+   },
+   "looks": [
+    {
+     "time": 25.0,
+     "momentum_over_the_closed_form": 0.956402298735819,
+     "by_its_step": 0.9911023388419768,
+     "velocity": [
+      [
+       1.0,
+       0.734470782524696
+      ],
+      [
+       3.0,
+       0.566876990485434
+      ],
+      [
+       5.0,
+       0.4349444431046486
+      ],
+      [
+       7.0,
+       0.3212793660335096
+      ],
+      [
+       9.0,
+       0.2339084319344949
+      ],
+      [
+       11.0,
+       0.16677912885341004
+      ],
+      [
+       13.0,
+       0.11165913113205114
+      ],
+      [
+       15.0,
+       0.07294621580721383
+      ],
+      [
+       17.0,
+       0.048476843988728396
+      ],
+      [
+       19.0,
+       0.03148212226693347
+      ],
+      [
+       21.0,
+       0.019386571217410796
+      ],
+      [
+       23.0,
+       0.009090424886387036
+      ],
+      [
+       25.0,
+       0.006150621454687421
+      ],
+      [
+       27.0,
+       0.0037888170387425143
+      ],
+      [
+       29.0,
+       0.0014147962911510393
+      ],
+      [
+       31.0,
+       0.0015774580232668655
+      ],
+      [
+       33.0,
+       -0.00040629224818156454
+      ],
+      [
+       35.0,
+       0.0008958269773598344
+      ],
+      [
+       37.0,
+       6.588701291678791e-05
+      ],
+      [
+       39.0,
+       -0.00048003370937909186
+      ],
+      [
+       41.0,
+       -7.74070028399513e-05
+      ],
+      [
+       43.0,
+       0.0009817471093777638
+      ],
+      [
+       45.0,
+       -4.045248693391965e-05
+      ],
+      [
+       47.0,
+       -0.0001502641850087593
+      ],
+      [
+       49.0,
+       0.0003618320370937268
+      ],
+      [
+       51.0,
+       0.0012246737158379387
+      ],
+      [
+       53.0,
+       0.0016677026642197028
+      ],
+      [
+       55.0,
+       0.0011355783859131221
+      ],
+      [
+       57.0,
+       -0.0016444002825411956
+      ],
+      [
+       59.0,
+       0.0001238226848717828
+      ],
+      [
+       61.0,
+       -0.0006130717097285244
+      ],
+      [
+       63.0,
+       -0.0008006868841952444
+      ],
+      [
+       65.0,
+       0.0003980582222656946
+      ],
+      [
+       67.0,
+       -0.0021493036663660565
+      ],
+      [
+       69.0,
+       0.0017015740160294408
+      ]
+     ]
+    },
+    {
+     "time": 50.0,
+     "momentum_over_the_closed_form": 0.9720496487467061,
+     "by_its_step": 0.9901885908600586,
+     "velocity": [
+      [
+       1.0,
+       0.8082375952477386
+      ],
+      [
+       3.0,
+       0.6888805807316135
+      ],
+      [
+       5.0,
+       0.5799303511374155
+      ],
+      [
+       7.0,
+       0.4850946069609996
+      ],
+      [
+       9.0,
+       0.40148106106128806
+      ],
+      [
+       11.0,
+       0.32348268661534624
+      ],
+      [
+       13.0,
+       0.25993985619793897
+      ],
+      [
+       15.0,
+       0.20279251366121695
+      ],
+      [
+       17.0,
+       0.15893483384666865
+      ],
+      [
+       19.0,
+       0.12063422813054861
+      ],
+      [
+       21.0,
+       0.0918067906068535
+      ],
+      [
+       23.0,
+       0.06641469589629125
+      ],
+      [
+       25.0,
+       0.048255883530295494
+      ],
+      [
+       27.0,
+       0.03366502893990574
+      ],
+      [
+       29.0,
+       0.026844836762463457
+      ],
+      [
+       31.0,
+       0.017004499754634993
+      ],
+      [
+       33.0,
+       0.013025807996959776
+      ],
+      [
+       35.0,
+       0.008584492119207863
+      ],
+      [
+       37.0,
+       0.006663231151088613
+      ],
+      [
+       39.0,
+       0.002911169551321555
+      ],
+      [
+       41.0,
+       0.0019499617130111552
+      ],
+      [
+       43.0,
+       0.0035752342540089225
+      ],
+      [
+       45.0,
+       0.0012925349325009642
+      ],
+      [
+       47.0,
+       0.000777606343136896
+      ],
+      [
+       49.0,
+       0.001471015502872389
+      ],
+      [
+       51.0,
+       -0.0005193748954504071
+      ],
+      [
+       53.0,
+       0.0004295821861780783
+      ],
+      [
+       55.0,
+       0.000823295431576695
+      ],
+      [
+       57.0,
+       -0.0019387833614110332
+      ],
+      [
+       59.0,
+       -0.00036203750598781404
+      ],
+      [
+       61.0,
+       0.002619815324373639
+      ],
+      [
+       63.0,
+       -0.0008153351161644972
+      ],
+      [
+       65.0,
+       -0.0011240557770158812
+      ],
+      [
+       67.0,
+       -0.00012314362605352083
+      ],
+      [
+       69.0,
+       0.000582934513566231
+      ]
+     ]
+    },
+    {
+     "time": 100.0,
+     "momentum_over_the_closed_form": 0.9799040861896936,
+     "by_its_step": 0.9894574761367633,
+     "velocity": [
+      [
+       1.0,
+       0.8633437067797701
+      ],
+      [
+       3.0,
+       0.7732525969375781
+      ],
+      [
+       5.0,
+       0.6975211535497847
+      ],
+      [
+       7.0,
+       0.6207630880460047
+      ],
+      [
+       9.0,
+       0.5512993661420121
+      ],
+      [
+       11.0,
+       0.4846266479957763
+      ],
+      [
+       13.0,
+       0.42360493344592665
+      ],
+      [
+       15.0,
+       0.36783485893422313
+      ],
+      [
+       17.0,
+       0.3173098203199417
+      ],
+      [
+       19.0,
+       0.27213745440938725
+      ],
+      [
+       21.0,
+       0.23071982025203094
+      ],
+      [
+       23.0,
+       0.19336416206542623
+      ],
+      [
+       25.0,
+       0.16159962147789883
+      ],
+      [
+       27.0,
+       0.1339680119888012
+      ],
+      [
+       29.0,
+       0.10890425062194398
+      ],
+      [
+       31.0,
+       0.08793018814496945
+      ],
+      [
+       33.0,
+       0.07197663503116523
+      ],
+      [
+       35.0,
+       0.05747984338774393
+      ],
+      [
+       37.0,
+       0.04807029398229581
+      ],
+      [
+       39.0,
+       0.03408456855603363
+      ],
+      [
+       41.0,
+       0.02788326402999463
+      ],
+      [
+       43.0,
+       0.019966658279081048
+      ],
+      [
+       45.0,
+       0.016568835398597763
+      ],
+      [
+       47.0,
+       0.010581743819533588
+      ],
+      [
+       49.0,
+       0.011750978206301908
+      ],
+      [
+       51.0,
+       0.00793110028147775
+      ],
+      [
+       53.0,
+       0.005205328440245945
+      ],
+      [
+       55.0,
+       0.004180428479132714
+      ],
+      [
+       57.0,
+       0.004846054860278522
+      ],
+      [
+       59.0,
+       0.0018810824147213973
+      ],
+      [
+       61.0,
+       0.00252724192098119
+      ],
+      [
+       63.0,
+       0.0025322141922190424
+      ],
+      [
+       65.0,
+       -0.0009028180516642862
+      ],
+      [
+       67.0,
+       -0.00015036298839522872
+      ],
+      [
+       69.0,
+       0.0024383768344724602
+      ]
+     ]
+    }
+   ],
+   "steps": 1000,
+   "seconds_per_step": 0.005791403088000024,
+   "seconds_to_the_end": 5.791403088000024,
+   "viscosity_by_its_step": 0.9750000000000014,
+   "counted": {
+    "collisions": 4996290556.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 4996290.556,
+   "seconds_of_the_run": 5.922868051999998,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "hdsmc-3",
+   "copies": 571,
+   "per_cell": 500,
+   "zeta": 0.1,
+   "cost": 1,
+   "particles": 99925000,
+   "cells": 199850,
+   "long_step": false,
+   "id": "F4-140",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.001382151000001386,
+    "packed": 0.0011084570000008398,
+    "cells": 0.0012471339999962083
+   },
+   "looks": [
+    {
+     "time": 25.0,
+     "momentum_over_the_closed_form": 0.9669613945196256,
+     "by_its_step": 1.000071473822716,
+     "velocity": [
+      [
+       1.0,
+       0.7336779115391756
+      ],
+      [
+       3.0,
+       0.569846247997662
+      ],
+      [
+       5.0,
+       0.4364714000211256
+      ],
+      [
+       7.0,
+       0.3267639209877807
+      ],
+      [
+       9.0,
+       0.23948161803870263
+      ],
+      [
+       11.0,
+       0.16816980932328116
+      ],
+      [
+       13.0,
+       0.11489305152368258
+      ],
+      [
+       15.0,
+       0.0760575236953253
+      ],
+      [
+       17.0,
+       0.05047298952126754
+      ],
+      [
+       19.0,
+       0.03182685756896707
+      ],
+      [
+       21.0,
+       0.01955415963578309
+      ],
+      [
+       23.0,
+       0.011206083992618136
+      ],
+      [
+       25.0,
+       0.0058347435434301315
+      ],
+      [
+       27.0,
+       0.006172599254323184
+      ],
+      [
+       29.0,
+       0.003617989509944907
+      ],
+      [
+       31.0,
+       0.0003193430503291095
+      ],
+      [
+       33.0,
+       -0.0004253551635704891
+      ],
+      [
+       35.0,
+       0.0013525432640015408
+      ],
+      [
+       37.0,
+       0.0023936677325650025
+      ],
+      [
+       39.0,
+       0.002214873766070055
+      ],
+      [
+       41.0,
+       -0.001678912262409112
+      ],
+      [
+       43.0,
+       0.0004441108807181477
+      ],
+      [
+       45.0,
+       -0.0008885813238980796
+      ],
+      [
+       47.0,
+       0.0007927320861060942
+      ],
+      [
+       49.0,
+       0.0010191326201751754
+      ],
+      [
+       51.0,
+       0.00024574987718901063
+      ],
+      [
+       53.0,
+       0.0023316375959913293
+      ],
+      [
+       55.0,
+       -0.001206361114082594
+      ],
+      [
+       57.0,
+       -0.0026533461723558987
+      ],
+      [
+       59.0,
+       -0.0007471328431954445
+      ],
+      [
+       61.0,
+       -0.001267375842830047
+      ],
+      [
+       63.0,
+       -0.00023809431629379563
+      ],
+      [
+       65.0,
+       0.000807278836391858
+      ],
+      [
+       67.0,
+       -0.00010485953654265604
+      ],
+      [
+       69.0,
+       -0.00026124548136847536
+      ]
+     ]
+    },
+    {
+     "time": 50.0,
+     "momentum_over_the_closed_form": 0.9815285330029028,
+     "by_its_step": 1.000078892299332,
+     "velocity": [
+      [
+       1.0,
+       0.8071523239992029
+      ],
+      [
+       3.0,
+       0.6877003954384435
+      ],
+      [
+       5.0,
+       0.5795062285944076
+      ],
+      [
+       7.0,
+       0.4867934703424755
+      ],
+      [
+       9.0,
+       0.4034344052582743
+      ],
+      [
+       11.0,
+       0.32777766926808427
+      ],
+      [
+       13.0,
+       0.2648709422851799
+      ],
+      [
+       15.0,
+       0.2083404615744674
+      ],
+      [
+       17.0,
+       0.16216881059211238
+      ],
+      [
+       19.0,
+       0.1250923032551807
+      ],
+      [
+       21.0,
+       0.0952154543891828
+      ],
+      [
+       23.0,
+       0.07000075221008516
+      ],
+      [
+       25.0,
+       0.05325734739869086
+      ],
+      [
+       27.0,
+       0.0368341686436918
+      ],
+      [
+       29.0,
+       0.02419393019662598
+      ],
+      [
+       31.0,
+       0.020691960959925176
+      ],
+      [
+       33.0,
+       0.011609452710143879
+      ],
+      [
+       35.0,
+       0.010186109983680833
+      ],
+      [
+       37.0,
+       0.007290937141685328
+      ],
+      [
+       39.0,
+       0.003949313430209349
+      ],
+      [
+       41.0,
+       0.002811227094564297
+      ],
+      [
+       43.0,
+       0.002334465061296948
+      ],
+      [
+       45.0,
+       0.0026156493375040866
+      ],
+      [
+       47.0,
+       -0.0006596339959749332
+      ],
+      [
+       49.0,
+       0.0013102787040972948
+      ],
+      [
+       51.0,
+       0.0012447572341570765
+      ],
+      [
+       53.0,
+       0.0006068708567850034
+      ],
+      [
+       55.0,
+       0.0005967059984984667
+      ],
+      [
+       57.0,
+       -0.0014760214386931535
+      ],
+      [
+       59.0,
+       0.0016077686197780092
+      ],
+      [
+       61.0,
+       -0.0005143281684274526
+      ],
+      [
+       63.0,
+       -2.4142302239579616e-05
+      ],
+      [
+       65.0,
+       -0.001127141820044259
+      ],
+      [
+       67.0,
+       -0.0004839471501029922
+      ],
+      [
+       69.0,
+       0.0004196137365165083
+      ]
+     ]
+    },
+    {
+     "time": 100.0,
+     "momentum_over_the_closed_form": 0.9914257408085662,
+     "by_its_step": 1.0000848387376198,
+     "velocity": [
+      [
+       1.0,
+       0.8628978792905788
+      ],
+      [
+       3.0,
+       0.7769852484990445
+      ],
+      [
+       5.0,
+       0.6964732650611509
+      ],
+      [
+       7.0,
+       0.6235368182263015
+      ],
+      [
+       9.0,
+       0.5521368777759255
+      ],
+      [
+       11.0,
+       0.48931556198295395
+      ],
+      [
+       13.0,
+       0.43011042406493866
+      ],
+      [
+       15.0,
+       0.3721651088789039
+      ],
+      [
+       17.0,
+       0.32150114447045414
+      ],
+      [
+       19.0,
+       0.2752982230463297
+      ],
+      [
+       21.0,
+       0.23580258170656337
+      ],
+      [
+       23.0,
+       0.19804482651668395
+      ],
+      [
+       25.0,
+       0.16419312684571138
+      ],
+      [
+       27.0,
+       0.13736196031051226
+      ],
+      [
+       29.0,
+       0.11222544728811064
+      ],
+      [
+       31.0,
+       0.0935160639668469
+      ],
+      [
+       33.0,
+       0.07580897459454881
+      ],
+      [
+       35.0,
+       0.062189677626869874
+      ],
+      [
+       37.0,
+       0.04875363171775455
+      ],
+      [
+       39.0,
+       0.037693918404253006
+      ],
+      [
+       41.0,
+       0.030163991664487987
+      ],
+      [
+       43.0,
+       0.023216901303692233
+      ],
+      [
+       45.0,
+       0.01645714353925308
+      ],
+      [
+       47.0,
+       0.014300865776484501
+      ],
+      [
+       49.0,
+       0.011593214780788884
+      ],
+      [
+       51.0,
+       0.009187708468231281
+      ],
+      [
+       53.0,
+       0.005442068105894344
+      ],
+      [
+       55.0,
+       0.006962142930302854
+      ],
+      [
+       57.0,
+       0.0037299892297729606
+      ],
+      [
+       59.0,
+       0.004230857546979625
+      ],
+      [
+       61.0,
+       0.0030705534779620464
+      ],
+      [
+       63.0,
+       -0.0009913038350156985
+      ],
+      [
+       65.0,
+       -0.0018323623595092806
+      ],
+      [
+       67.0,
+       0.0015327892741233784
+      ],
+      [
+       69.0,
+       0.0018613785622951613
+      ]
+     ]
+    }
+   ],
+   "steps": 1000,
+   "seconds_per_step": 0.005969140999000416,
+   "seconds_to_the_end": 5.969140999000416,
+   "viscosity_by_its_step": 1.000202904741564,
+   "counted": {
+    "collisions": 4996293081.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 4996293.081,
+   "seconds_of_the_run": 6.107062289999988,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "nanbu",
+   "copies": 571,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 99925000,
+   "cells": 199850,
+   "long_step": false,
+   "id": "F4-143",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.002201759000001857,
+    "packed": 0.002162391000013031,
+    "cells": 0.0035973820000094747
+   },
+   "looks": [
+    {
+     "time": 24.9,
+     "momentum_over_the_closed_form": 0.9414691499100922,
+     "by_its_step": 0.9727569848637431,
+     "velocity": [
+      [
+       1.0,
+       0.7354796339599481
+      ],
+      [
+       3.0,
+       0.5674880916700096
+      ],
+      [
+       5.0,
+       0.4322991677365448
+      ],
+      [
+       7.0,
+       0.316382988018935
+      ],
+      [
+       9.0,
+       0.22392908317220364
+      ],
+      [
+       11.0,
+       0.15777729131859147
+      ],
+      [
+       13.0,
+       0.10483346333183448
+      ],
+      [
+       15.0,
+       0.06830797942292503
+      ],
+      [
+       17.0,
+       0.04562619448960718
+      ],
+      [
+       19.0,
+       0.028439645720356396
+      ],
+      [
+       21.0,
+       0.015067880878120549
+      ],
+      [
+       23.0,
+       0.009710333781616128
+      ],
+      [
+       25.0,
+       0.004664428135121141
+      ],
+      [
+       27.0,
+       0.0035418549432053347
+      ],
+      [
+       29.0,
+       0.0014377631173211594
+      ],
+      [
+       31.0,
+       0.002821557470250808
+      ],
+      [
+       33.0,
+       0.0005308597739672919
+      ],
+      [
+       35.0,
+       0.0007008090965810816
+      ],
+      [
+       37.0,
+       0.0009873391918071186
+      ],
+      [
+       39.0,
+       -0.003834803893193134
+      ],
+      [
+       41.0,
+       0.0005649929432527569
+      ],
+      [
+       43.0,
+       -0.0013091431662535517
+      ],
+      [
+       45.0,
+       0.0006758592990706464
+      ],
+      [
+       47.0,
+       0.001098053991477776
+      ],
+      [
+       49.0,
+       0.000159604536214382
+      ],
+      [
+       51.0,
+       0.0009851975178245583
+      ],
+      [
+       53.0,
+       -0.001463740492202843
+      ],
+      [
+       55.0,
+       0.0016851612613169539
+      ],
+      [
+       57.0,
+       0.00230287349439988
+      ],
+      [
+       59.0,
+       -0.0010501490061302122
+      ],
+      [
+       61.0,
+       0.0004608251291598959
+      ],
+      [
+       63.0,
+       3.367185292446787e-05
+      ],
+      [
+       65.0,
+       -0.0010672474245765748
+      ],
+      [
+       67.0,
+       -0.0021269514296756494
+      ],
+      [
+       69.0,
+       -0.0010435438097391883
+      ]
+     ]
+    },
+    {
+     "time": 50.1,
+     "momentum_over_the_closed_form": 0.9536506932425979,
+     "by_its_step": 0.9699939824499368,
+     "velocity": [
+      [
+       1.0,
+       0.8109336194800615
+      ],
+      [
+       3.0,
+       0.6844727817939108
+      ],
+      [
+       5.0,
+       0.5771358904020493
+      ],
+      [
+       7.0,
+       0.47995365495162107
+      ],
+      [
+       9.0,
+       0.3940120066261104
+      ],
+      [
+       11.0,
+       0.3199358703117883
+      ],
+      [
+       13.0,
+       0.25313221305238087
+      ],
+      [
+       15.0,
+       0.19661702442823986
+      ],
+      [
+       17.0,
+       0.1512462902790934
+      ],
+      [
+       19.0,
+       0.11547008448200524
+      ],
+      [
+       21.0,
+       0.08396108087903212
+      ],
+      [
+       23.0,
+       0.06437234610728608
+      ],
+      [
+       25.0,
+       0.04563115080805355
+      ],
+      [
+       27.0,
+       0.030530540129031784
+      ],
+      [
+       29.0,
+       0.021202251619647148
+      ],
+      [
+       31.0,
+       0.017207555831862696
+      ],
+      [
+       33.0,
+       0.009623367468690022
+      ],
+      [
+       35.0,
+       0.007212300004242925
+      ],
+      [
+       37.0,
+       0.00574102453207108
+      ],
+      [
+       39.0,
+       0.00553995599947284
+      ],
+      [
+       41.0,
+       0.0001646868687671568
+      ],
+      [
+       43.0,
+       4.77773280033777e-05
+      ],
+      [
+       45.0,
+       0.0010882795780511447
+      ],
+      [
+       47.0,
+       -0.0009618327471393385
+      ],
+      [
+       49.0,
+       -0.0012680353541387151
+      ],
+      [
+       51.0,
+       0.001620110466105002
+      ],
+      [
+       53.0,
+       0.0013027025553260024
+      ],
+      [
+       55.0,
+       0.0017252055003793793
+      ],
+      [
+       57.0,
+       0.0002634456889143641
+      ],
+      [
+       59.0,
+       0.0008844658296036806
+      ],
+      [
+       61.0,
+       -0.000640836231484423
+      ],
+      [
+       63.0,
+       -0.001644112495329895
+      ],
+      [
+       65.0,
+       -0.00040270611894207674
+      ],
+      [
+       67.0,
+       -9.002271282811968e-05
+      ],
+      [
+       69.0,
+       0.00027079154183321105
+      ]
+     ]
+    },
+    {
+     "time": 99.89999999999999,
+     "momentum_over_the_closed_form": 0.9596134955141526,
+     "by_its_step": 0.9678206965351104,
+     "velocity": [
+      [
+       1.0,
+       0.8658245895444907
+      ],
+      [
+       3.0,
+       0.7725421663651517
+      ],
+      [
+       5.0,
+       0.6924287345562671
+      ],
+      [
+       7.0,
+       0.6163743434706622
+      ],
+      [
+       9.0,
+       0.5449758492222972
+      ],
+      [
+       11.0,
+       0.478598900995651
+      ],
+      [
+       13.0,
+       0.41846237867601915
+      ],
+      [
+       15.0,
+       0.3589121755420143
+      ],
+      [
+       17.0,
+       0.3094015101175958
+      ],
+      [
+       19.0,
+       0.2607480359462678
+      ],
+      [
+       21.0,
+       0.2231582010729458
+      ],
+      [
+       23.0,
+       0.18367260122827117
+      ],
+      [
+       25.0,
+       0.1531495900200133
+      ],
+      [
+       27.0,
+       0.12546092457224792
+      ],
+      [
+       29.0,
+       0.10143468716182995
+      ],
+      [
+       31.0,
+       0.08330589784141444
+      ],
+      [
+       33.0,
+       0.06502068057044515
+      ],
+      [
+       35.0,
+       0.05061700638599313
+      ],
+      [
+       37.0,
+       0.04219630217222258
+      ],
+      [
+       39.0,
+       0.031146213951833902
+      ],
+      [
+       41.0,
+       0.023729392976373064
+      ],
+      [
+       43.0,
+       0.02007206799433061
+      ],
+      [
+       45.0,
+       0.015561548390154504
+      ],
+      [
+       47.0,
+       0.010653200386919538
+      ],
+      [
+       49.0,
+       0.007330367138921296
+      ],
+      [
+       51.0,
+       0.006425898335571317
+      ],
+      [
+       53.0,
+       0.005985095964040975
+      ],
+      [
+       55.0,
+       0.0014972832634997052
+      ],
+      [
+       57.0,
+       0.004250692948891849
+      ],
+      [
+       59.0,
+       0.0023921308051430504
+      ],
+      [
+       61.0,
+       0.00012955656392445397
+      ],
+      [
+       63.0,
+       0.00047637112695979794
+      ],
+      [
+       65.0,
+       0.0005724942094168919
+      ],
+      [
+       67.0,
+       0.0006853906185134502
+      ],
+      [
+       69.0,
+       -0.0005917705397839086
+      ]
+     ]
+    }
+   ],
+   "steps": 333,
+   "seconds_per_step": 0.007334160483483546,
+   "seconds_to_the_end": 2.442275441000021,
+   "viscosity_by_its_step": 0.9249999999999999,
+   "counted": {
+    "collisions": 4991303702.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14988900.006006006,
+   "seconds_of_the_run": 2.585996368999986,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "hdsmc-3",
+   "copies": 571,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 99925000,
+   "cells": 199850,
+   "long_step": false,
+   "id": "F4-146",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.002798622999989675,
+    "packed": 0.002545198999996501,
+    "cells": 0.003500580000007858
+   },
+   "looks": [
+    {
+     "time": 24.9,
+     "momentum_over_the_closed_form": 0.967597424484759,
+     "by_its_step": 1.0006037038340112,
+     "velocity": [
+      [
+       1.0,
+       0.7318876877186955
+      ],
+      [
+       3.0,
+       0.5705814324043614
+      ],
+      [
+       5.0,
+       0.4374688674265654
+      ],
+      [
+       7.0,
+       0.32700598805795983
+      ],
+      [
+       9.0,
+       0.23554227433498057
+      ],
+      [
+       11.0,
+       0.1686486359685418
+      ],
+      [
+       13.0,
+       0.11436577718043302
+      ],
+      [
+       15.0,
+       0.07541163523628985
+      ],
+      [
+       17.0,
+       0.04981741388055199
+      ],
+      [
+       19.0,
+       0.0316650836783162
+      ],
+      [
+       21.0,
+       0.02054453210325067
+      ],
+      [
+       23.0,
+       0.010741857193514852
+      ],
+      [
+       25.0,
+       0.006575452274920723
+      ],
+      [
+       27.0,
+       0.0055566821377188175
+      ],
+      [
+       29.0,
+       0.0032890954280064724
+      ],
+      [
+       31.0,
+       0.0012492451031437994
+      ],
+      [
+       33.0,
+       -0.0002141870140403106
+      ],
+      [
+       35.0,
+       -0.0010859304517142267
+      ],
+      [
+       37.0,
+       4.982820686786456e-05
+      ],
+      [
+       39.0,
+       -0.000580090964437239
+      ],
+      [
+       41.0,
+       -0.001214044696775883
+      ],
+      [
+       43.0,
+       -0.0004818545976479884
+      ],
+      [
+       45.0,
+       0.0016150724032831729
+      ],
+      [
+       47.0,
+       0.0013510568867457185
+      ],
+      [
+       49.0,
+       0.0016420845108132502
+      ],
+      [
+       51.0,
+       -0.00010485688691212828
+      ],
+      [
+       53.0,
+       -0.0009630521529062929
+      ],
+      [
+       55.0,
+       5.0963647887503615e-05
+      ],
+      [
+       57.0,
+       -0.0005096419532976629
+      ],
+      [
+       59.0,
+       0.0012063106543707782
+      ],
+      [
+       61.0,
+       0.00030953965443833697
+      ],
+      [
+       63.0,
+       0.002052079571074026
+      ],
+      [
+       65.0,
+       -0.0005912726924750412
+      ],
+      [
+       67.0,
+       -0.0007028726564287398
+      ],
+      [
+       69.0,
+       -0.0018254171091501312
+      ]
+     ]
+    },
+    {
+     "time": 50.1,
+     "momentum_over_the_closed_form": 0.9828481168413623,
+     "by_its_step": 1.0006670050042754,
+     "velocity": [
+      [
+       1.0,
+       0.8083249152651212
+      ],
+      [
+       3.0,
+       0.6879470958599625
+      ],
+      [
+       5.0,
+       0.5832272319167597
+      ],
+      [
+       7.0,
+       0.49022446829045974
+      ],
+      [
+       9.0,
+       0.4043017585262664
+      ],
+      [
+       11.0,
+       0.32820612263307
+      ],
+      [
+       13.0,
+       0.26367340027851877
+      ],
+      [
+       15.0,
+       0.20866600011589767
+      ],
+      [
+       17.0,
+       0.16376089195897472
+      ],
+      [
+       19.0,
+       0.12518737844689481
+      ],
+      [
+       21.0,
+       0.09435926170246084
+      ],
+      [
+       23.0,
+       0.06942846411910143
+      ],
+      [
+       25.0,
+       0.05358750735668668
+      ],
+      [
+       27.0,
+       0.03578503400824752
+      ],
+      [
+       29.0,
+       0.0281868828305685
+      ],
+      [
+       31.0,
+       0.017430246446270323
+      ],
+      [
+       33.0,
+       0.01205710489852122
+      ],
+      [
+       35.0,
+       0.010067070941969238
+      ],
+      [
+       37.0,
+       0.007311931127832363
+      ],
+      [
+       39.0,
+       0.00589882677771248
+      ],
+      [
+       41.0,
+       0.003640528285265885
+      ],
+      [
+       43.0,
+       0.0034740535596575056
+      ],
+      [
+       45.0,
+       0.002141643605705914
+      ],
+      [
+       47.0,
+       0.0011963564793777879
+      ],
+      [
+       49.0,
+       0.000864589164899294
+      ],
+      [
+       51.0,
+       0.00013083041350242565
+      ],
+      [
+       53.0,
+       0.0006546604443866421
+      ],
+      [
+       55.0,
+       0.0003964514077112558
+      ],
+      [
+       57.0,
+       0.0005523496500813557
+      ],
+      [
+       59.0,
+       -0.0018164641347688285
+      ],
+      [
+       61.0,
+       0.00016265923988837344
+      ],
+      [
+       63.0,
+       -0.0011465735772980107
+      ],
+      [
+       65.0,
+       -0.0014595351213547122
+      ],
+      [
+       67.0,
+       -0.00013709187626861604
+      ],
+      [
+       69.0,
+       8.468129475849823e-05
+      ]
+     ]
+    },
+    {
+     "time": 99.89999999999999,
+     "momentum_over_the_closed_form": 0.9907551563457522,
+     "by_its_step": 1.0007170749335528,
+     "velocity": [
+      [
+       1.0,
+       0.8615675627473396
+      ],
+      [
+       3.0,
+       0.7732375608700518
+      ],
+      [
+       5.0,
+       0.693877076896971
+      ],
+      [
+       7.0,
+       0.6238200425939173
+      ],
+      [
+       9.0,
+       0.554533375617768
+      ],
+      [
+       11.0,
+       0.490036333848084
+      ],
+      [
+       13.0,
+       0.4305260129926084
+      ],
+      [
+       15.0,
+       0.3705383326227714
+      ],
+      [
+       17.0,
+       0.32455761855488824
+      ],
+      [
+       19.0,
+       0.2731576198485055
+      ],
+      [
+       21.0,
+       0.2346614815394779
+      ],
+      [
+       23.0,
+       0.1971908325736555
+      ],
+      [
+       25.0,
+       0.16250082824372614
+      ],
+      [
+       27.0,
+       0.13799751673780816
+      ],
+      [
+       29.0,
+       0.11367075566770679
+      ],
+      [
+       31.0,
+       0.09291821278734447
+      ],
+      [
+       33.0,
+       0.07442114213135796
+      ],
+      [
+       35.0,
+       0.05892922735595428
+      ],
+      [
+       37.0,
+       0.04870946789431553
+      ],
+      [
+       39.0,
+       0.04116612695777429
+      ],
+      [
+       41.0,
+       0.031813620929564475
+      ],
+      [
+       43.0,
+       0.024758236592761974
+      ],
+      [
+       45.0,
+       0.017904030213076273
+      ],
+      [
+       47.0,
+       0.015132860310478103
+      ],
+      [
+       49.0,
+       0.01099906297702361
+      ],
+      [
+       51.0,
+       0.007965488409521318
+      ],
+      [
+       53.0,
+       0.006564225310096004
+      ],
+      [
+       55.0,
+       0.0036393309169197078
+      ],
+      [
+       57.0,
+       0.004684375574520866
+      ],
+      [
+       59.0,
+       4.2981642499934306e-05
+      ],
+      [
+       61.0,
+       0.003172102302797595
+      ],
+      [
+       63.0,
+       0.00252924009563863
+      ],
+      [
+       65.0,
+       -0.0013254485302755937
+      ],
+      [
+       67.0,
+       0.00027025200404756346
+      ],
+      [
+       69.0,
+       0.0004007275914692151
+      ]
+     ]
+    }
+   ],
+   "steps": 333,
+   "seconds_per_step": 0.007715273114113755,
+   "seconds_to_the_end": 2.5691859469998803,
+   "viscosity_by_its_step": 1.00171601615074,
+   "counted": {
+    "collisions": 4991299610.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14988887.717717718,
+   "seconds_of_the_run": 2.7155382500000087,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "nanbu",
+   "copies": 571,
+   "per_cell": 500,
+   "zeta": 0.5,
+   "cost": 1,
+   "particles": 99925000,
+   "cells": 199850,
+   "long_step": true,
+   "id": "F4-149",
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.003413028000011309,
+    "packed": 0.0034447020000243356,
+    "cells": 0.0059865990000105285
+   },
+   "looks": [
+    {
+     "time": 25.0,
+     "momentum_over_the_closed_form": 0.9267497068009659,
+     "by_its_step": 0.9535626835495833,
+     "velocity": [
+      [
+       1.0,
+       0.7390439155785453
+      ],
+      [
+       3.0,
+       0.5677134570834449
+      ],
+      [
+       5.0,
+       0.4284414948678229
+      ],
+      [
+       7.0,
+       0.3129559311925575
+      ],
+      [
+       9.0,
+       0.22192070223944296
+      ],
+      [
+       11.0,
+       0.15201584722978959
+      ],
+      [
+       13.0,
+       0.09995054947498312
+      ],
+      [
+       15.0,
+       0.06529585285727701
+      ],
+      [
+       17.0,
+       0.04161069707937135
+      ],
+      [
+       19.0,
+       0.022159953509327243
+      ],
+      [
+       21.0,
+       0.014094025260856909
+      ],
+      [
+       23.0,
+       0.00857725096640036
+      ],
+      [
+       25.0,
+       0.004628618288581752
+      ],
+      [
+       27.0,
+       0.0006662228283422905
+      ],
+      [
+       29.0,
+       0.0022319023654915667
+      ],
+      [
+       31.0,
+       0.0005473387616952713
+      ],
+      [
+       33.0,
+       -0.0014588913808280975
+      ],
+      [
+       35.0,
+       -0.0009302626318306053
+      ],
+      [
+       37.0,
+       0.0015507963241962132
+      ],
+      [
+       39.0,
+       -6.58503225098569e-05
+      ],
+      [
+       41.0,
+       0.0009761402054665661
+      ],
+      [
+       43.0,
+       0.001192724055959214
+      ],
+      [
+       45.0,
+       -0.0008674882558585493
+      ],
+      [
+       47.0,
+       0.0005750801026756939
+      ],
+      [
+       49.0,
+       -0.00016180093219416282
+      ],
+      [
+       51.0,
+       -0.0006058986220750266
+      ],
+      [
+       53.0,
+       0.001368578167517018
+      ],
+      [
+       55.0,
+       0.0009404074817296842
+      ],
+      [
+       57.0,
+       -0.00112281958223272
+      ],
+      [
+       59.0,
+       0.0004210068138151282
+      ],
+      [
+       61.0,
+       0.00018379278369182243
+      ],
+      [
+       63.0,
+       -0.00029396908540662745
+      ],
+      [
+       65.0,
+       0.0009233395924996155
+      ],
+      [
+       67.0,
+       -0.00198945171932654
+      ],
+      [
+       69.0,
+       -0.0012661094437776438
+      ]
+     ]
+    },
+    {
+     "time": 50.0,
+     "momentum_over_the_closed_form": 0.9344655359845359,
+     "by_its_step": 0.9490056084334034,
+     "velocity": [
+      [
+       1.0,
+       0.8113759264728277
+      ],
+      [
+       3.0,
+       0.6845223524789729
+      ],
+      [
+       5.0,
+       0.576243048968845
+      ],
+      [
+       7.0,
+       0.47553440727294066
+      ],
+      [
+       9.0,
+       0.3866086445037904
+      ],
+      [
+       11.0,
+       0.3094024219773668
+      ],
+      [
+       13.0,
+       0.24238482683485368
+      ],
+      [
+       15.0,
+       0.18917698346173178
+      ],
+      [
+       17.0,
+       0.14296652955401182
+      ],
+      [
+       19.0,
+       0.10756014566936538
+      ],
+      [
+       21.0,
+       0.078728841462355
+      ],
+      [
+       23.0,
+       0.05700078658810056
+      ],
+      [
+       25.0,
+       0.041358055607307896
+      ],
+      [
+       27.0,
+       0.027080737744315592
+      ],
+      [
+       29.0,
+       0.02043950610288093
+      ],
+      [
+       31.0,
+       0.013602310054138278
+      ],
+      [
+       33.0,
+       0.008301966779900565
+      ],
+      [
+       35.0,
+       0.004293444225872821
+      ],
+      [
+       37.0,
+       0.004058500207806293
+      ],
+      [
+       39.0,
+       0.003261214938556562
+      ],
+      [
+       41.0,
+       0.0029953590544139867
+      ],
+      [
+       43.0,
+       0.0005446933101926763
+      ],
+      [
+       45.0,
+       0.0010672069176279337
+      ],
+      [
+       47.0,
+       -0.00021197404165319492
+      ],
+      [
+       49.0,
+       0.0011717836426541764
+      ],
+      [
+       51.0,
+       0.0003520781196669651
+      ],
+      [
+       53.0,
+       -0.0007151120589585864
+      ],
+      [
+       55.0,
+       -0.0013714659262396764
+      ],
+      [
+       57.0,
+       0.00025057358045647474
+      ],
+      [
+       59.0,
+       0.00037200749473886136
+      ],
+      [
+       61.0,
+       -7.074528454665821e-05
+      ],
+      [
+       63.0,
+       0.00012884636957755186
+      ],
+      [
+       65.0,
+       -0.001098265991630819
+      ],
+      [
+       67.0,
+       -0.0019068577873895922
+      ],
+      [
+       69.0,
+       -9.806624517638678e-05
+      ]
+     ]
+    },
+    {
+     "time": 100.0,
+     "momentum_over_the_closed_form": 0.9375858235432756,
+     "by_its_step": 0.9453864734442009,
+     "velocity": [
+      [
+       1.0,
+       0.865766463133133
+      ],
+      [
+       3.0,
+       0.7734788541355386
+      ],
+      [
+       5.0,
+       0.6896081984645155
+      ],
+      [
+       7.0,
+       0.6122893387093337
+      ],
+      [
+       9.0,
+       0.5404696583782181
+      ],
+      [
+       11.0,
+       0.4735731184221495
+      ],
+      [
+       13.0,
+       0.408947003970913
+      ],
+      [
+       15.0,
+       0.35086253051200333
+      ],
+      [
+       17.0,
+       0.2984058489956315
+      ],
+      [
+       19.0,
+       0.2500176266231263
+      ],
+      [
+       21.0,
+       0.2112458544955645
+      ],
+      [
+       23.0,
+       0.17417500152850837
+      ],
+      [
+       25.0,
+       0.14205099750520642
+      ],
+      [
+       27.0,
+       0.11624857029438804
+      ],
+      [
+       29.0,
+       0.09536326400520898
+      ],
+      [
+       31.0,
+       0.0754340771920846
+      ],
+      [
+       33.0,
+       0.062304071339021064
+      ],
+      [
+       35.0,
+       0.04717140201313116
+      ],
+      [
+       37.0,
+       0.037309362699725464
+      ],
+      [
+       39.0,
+       0.02726449609071385
+      ],
+      [
+       41.0,
+       0.02136035725613887
+      ],
+      [
+       43.0,
+       0.014874504974823842
+      ],
+      [
+       45.0,
+       0.012426103076758819
+      ],
+      [
+       47.0,
+       0.010160519326855588
+      ],
+      [
+       49.0,
+       0.007211635573446879
+      ],
+      [
+       51.0,
+       0.005165257528007356
+      ],
+      [
+       53.0,
+       0.003862046642554655
+      ],
+      [
+       55.0,
+       0.002847154323303345
+      ],
+      [
+       57.0,
+       0.0009127746692079663
+      ],
+      [
+       59.0,
+       0.0007652808529658423
+      ],
+      [
+       61.0,
+       -0.0005574391952760593
+      ],
+      [
+       63.0,
+       0.0005051361038302322
+      ],
+      [
+       65.0,
+       0.00035187991068844136
+      ],
+      [
+       67.0,
+       7.502761853161274e-05
+      ],
+      [
+       69.0,
+       0.00029242283948113475
+      ]
+     ]
+    }
+   ],
+   "steps": 200,
+   "seconds_per_step": 0.009078883755001498,
+   "seconds_to_the_end": 1.8157767510002996,
+   "viscosity_by_its_step": 0.875,
+   "counted": {
+    "collisions": 4996299025.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 24981495.125,
+   "seconds_of_the_run": 2.0176751570000135,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "hdsmc-3",
+   "copies": 571,
+   "per_cell": 500,
+   "zeta": 0.4,
+   "cost": 1,
+   "particles": 99925000,
+   "cells": 199850,
+   "long_step": true,
+   "id": "F4-152",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.0035670120000190764,
+    "packed": 0.0032437010000023747,
+    "cells": 0.004673345000014706
+   },
+   "looks": [
+    {
+     "time": 24.8,
+     "momentum_over_the_closed_form": 0.9683466999342561,
+     "by_its_step": 1.0010335237118915,
+     "velocity": [
+      [
+       1.0,
+       0.733074772532132
+      ],
+      [
+       3.0,
+       0.5692934489938662
+      ],
+      [
+       5.0,
+       0.43592980145460314
+      ],
+      [
+       7.0,
+       0.3256198756369254
+      ],
+      [
+       9.0,
+       0.23447333994895564
+      ],
+      [
+       11.0,
+       0.16694442550746408
+      ],
+      [
+       13.0,
+       0.11338052445175323
+      ],
+      [
+       15.0,
+       0.07691311573543147
+      ],
+      [
+       17.0,
+       0.04960669654905367
+      ],
+      [
+       19.0,
+       0.03291794954506118
+      ],
+      [
+       21.0,
+       0.018422580035907243
+      ],
+      [
+       23.0,
+       0.012143648941691136
+      ],
+      [
+       25.0,
+       0.007438261871223668
+      ],
+      [
+       27.0,
+       0.00674259078426013
+      ],
+      [
+       29.0,
+       0.0019070311805249548
+      ],
+      [
+       31.0,
+       0.0027558477286127917
+      ],
+      [
+       33.0,
+       0.00046018562090466617
+      ],
+      [
+       35.0,
+       -0.00014688450156705608
+      ],
+      [
+       37.0,
+       -0.00045082695823067014
+      ],
+      [
+       39.0,
+       0.0008120348836596028
+      ],
+      [
+       41.0,
+       -0.000587020542307335
+      ],
+      [
+       43.0,
+       0.0004695658458620152
+      ],
+      [
+       45.0,
+       -0.0018510415283064883
+      ],
+      [
+       47.0,
+       6.475540039537888e-05
+      ],
+      [
+       49.0,
+       -0.0021045202042392582
+      ],
+      [
+       51.0,
+       0.0009039037883109507
+      ],
+      [
+       53.0,
+       0.0005768699701832547
+      ],
+      [
+       55.0,
+       0.0009694496476584171
+      ],
+      [
+       57.0,
+       3.3702397635982094e-05
+      ],
+      [
+       59.0,
+       0.000725077599241568
+      ],
+      [
+       61.0,
+       -0.0010031529073716043
+      ],
+      [
+       63.0,
+       -0.0018985673509726594
+      ],
+      [
+       65.0,
+       -0.00014548771915051816
+      ],
+      [
+       67.0,
+       0.0008324287623404256
+      ],
+      [
+       69.0,
+       0.00039508667440346445
+      ]
+     ]
+    },
+    {
+     "time": 50.0,
+     "momentum_over_the_closed_form": 0.9838645073267174,
+     "by_its_step": 1.0011424254731902,
+     "velocity": [
+      [
+       1.0,
+       0.8075560219835114
+      ],
+      [
+       3.0,
+       0.6847039104469982
+      ],
+      [
+       5.0,
+       0.5838560373268534
+      ],
+      [
+       7.0,
+       0.4896228441652619
+      ],
+      [
+       9.0,
+       0.4036474824240104
+      ],
+      [
+       11.0,
+       0.32778187250530344
+      ],
+      [
+       13.0,
+       0.26409050013518703
+      ],
+      [
+       15.0,
+       0.2094195549358319
+      ],
+      [
+       17.0,
+       0.16441002842650748
+      ],
+      [
+       19.0,
+       0.12683894763836528
+      ],
+      [
+       21.0,
+       0.09483838092819302
+      ],
+      [
+       23.0,
+       0.06990425777579651
+      ],
+      [
+       25.0,
+       0.05249956231264782
+      ],
+      [
+       27.0,
+       0.037501305544375745
+      ],
+      [
+       29.0,
+       0.027868208311917674
+      ],
+      [
+       31.0,
+       0.020306628087894005
+      ],
+      [
+       33.0,
+       0.012422629173136458
+      ],
+      [
+       35.0,
+       0.011583406287597074
+      ],
+      [
+       37.0,
+       0.00495820510216898
+      ],
+      [
+       39.0,
+       0.0038712448258682993
+      ],
+      [
+       41.0,
+       0.001928978423344119
+      ],
+      [
+       43.0,
+       0.003558674338917739
+      ],
+      [
+       45.0,
+       0.0013529625405214133
+      ],
+      [
+       47.0,
+       0.0025704411499677666
+      ],
+      [
+       49.0,
+       -0.0012897429916207956
+      ],
+      [
+       51.0,
+       0.0007480524679357946
+      ],
+      [
+       53.0,
+       -0.0005224208145279929
+      ],
+      [
+       55.0,
+       -0.0008841256341716187
+      ],
+      [
+       57.0,
+       -0.00034804298155823775
+      ],
+      [
+       59.0,
+       0.0012156485074778737
+      ],
+      [
+       61.0,
+       -0.0005985462541387848
+      ],
+      [
+       63.0,
+       -0.000294146598722429
+      ],
+      [
+       65.0,
+       -0.0005403819493314143
+      ],
+      [
+       67.0,
+       0.00017934303409935964
+      ],
+      [
+       69.0,
+       -7.979705267607136e-05
+      ]
+     ]
+    },
+    {
+     "time": 100.0,
+     "momentum_over_the_closed_form": 0.992167629409778,
+     "by_its_step": 1.0012286402740493,
+     "velocity": [
+      [
+       1.0,
+       0.8642164130352711
+      ],
+      [
+       3.0,
+       0.7745386538318969
+      ],
+      [
+       5.0,
+       0.695395393284606
+      ],
+      [
+       7.0,
+       0.624281441955177
+      ],
+      [
+       9.0,
+       0.5556347858778049
+      ],
+      [
+       11.0,
+       0.4906751257064069
+      ],
+      [
+       13.0,
+       0.4292449277888903
+      ],
+      [
+       15.0,
+       0.3748275778069118
+      ],
+      [
+       17.0,
+       0.3210177677022314
+      ],
+      [
+       19.0,
+       0.2759932135847869
+      ],
+      [
+       21.0,
+       0.23483115585142364
+      ],
+      [
+       23.0,
+       0.19842888585331306
+      ],
+      [
+       25.0,
+       0.1642743128149947
+      ],
+      [
+       27.0,
+       0.1396528988206979
+      ],
+      [
+       29.0,
+       0.114139796454999
+      ],
+      [
+       31.0,
+       0.0938811092614298
+      ],
+      [
+       33.0,
+       0.07512328225361169
+      ],
+      [
+       35.0,
+       0.06039153728494507
+      ],
+      [
+       37.0,
+       0.049252888699561556
+      ],
+      [
+       39.0,
+       0.035597790766460274
+      ],
+      [
+       41.0,
+       0.03259856214149572
+      ],
+      [
+       43.0,
+       0.02310274787291008
+      ],
+      [
+       45.0,
+       0.020251144493087354
+      ],
+      [
+       47.0,
+       0.013889043796121523
+      ],
+      [
+       49.0,
+       0.010438566899743559
+      ],
+      [
+       51.0,
+       0.010844276629346145
+      ],
+      [
+       53.0,
+       0.002240426184761334
+      ],
+      [
+       55.0,
+       0.004934796061826904
+      ],
+      [
+       57.0,
+       0.0026460992932509364
+      ],
+      [
+       59.0,
+       0.0028909790909198057
+      ],
+      [
+       61.0,
+       0.0032522891630780907
+      ],
+      [
+       63.0,
+       -0.0019425891855715223
+      ],
+      [
+       65.0,
+       0.0014768773333455488
+      ],
+      [
+       67.0,
+       0.0013481297838843025
+      ],
+      [
+       69.0,
+       -1.9738633560860374e-05
+      ]
+     ]
+    }
+   ],
+   "steps": 250,
+   "seconds_per_step": 0.00863903168399986,
+   "seconds_to_the_end": 2.159757920999965,
+   "viscosity_by_its_step": 1.0029411764705882,
+   "counted": {
+    "collisions": 4996290997.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 160.0
+   },
+   "counted_in_a_thousand": 3.2023755240851915e-05,
+   "collisions_per_step": 19985163.988,
+   "seconds_of_the_run": 2.3509732340000085,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "nanbu-16",
+   "copies": 1,
+   "per_cell": 285714,
+   "zeta": 0.1,
+   "cost": 1,
+   "particles": 99999900,
+   "cells": 350,
+   "long_step": false,
+   "id": "F4-155",
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.002169565000002649,
+    "packed": 0.0022234330000117097
+   },
+   "looks": [
+    {
+     "time": 25.0,
+     "momentum_over_the_closed_form": 0.9647163148558674,
+     "by_its_step": 0.9995225134804538,
+     "velocity": [
+      [
+       1.0,
+       0.7306264715580232
+      ],
+      [
+       3.0,
+       0.5681523640992072
+      ],
+      [
+       5.0,
+       0.4370215082348311
+      ],
+      [
+       7.0,
+       0.3268540200397422
+      ],
+      [
+       9.0,
+       0.23765784252030606
+      ],
+      [
+       11.0,
+       0.1666982920878902
+      ],
+      [
+       13.0,
+       0.11625278728709863
+      ],
+      [
+       15.0,
+       0.07503190454575291
+      ],
+      [
+       17.0,
+       0.04704394318460642
+      ],
+      [
+       19.0,
+       0.0301224725367466
+      ],
+      [
+       21.0,
+       0.02139130381876483
+      ],
+      [
+       23.0,
+       0.011372158613677949
+      ],
+      [
+       25.0,
+       0.009820736707792915
+      ],
+      [
+       27.0,
+       0.004102031703015275
+      ],
+      [
+       29.0,
+       0.003942619174841063
+      ],
+      [
+       31.0,
+       -0.00022193641263145046
+      ],
+      [
+       33.0,
+       0.0016530862782139924
+      ],
+      [
+       35.0,
+       -0.0004361196069357618
+      ],
+      [
+       37.0,
+       0.0006450822512731244
+      ],
+      [
+       39.0,
+       0.0016928363830366361
+      ],
+      [
+       41.0,
+       0.0013588284157848218
+      ],
+      [
+       43.0,
+       -0.00030309994337591556
+      ],
+      [
+       45.0,
+       -0.000521708378351767
+      ],
+      [
+       47.0,
+       0.0006380896061950368
+      ],
+      [
+       49.0,
+       0.0005511679966768451
+      ],
+      [
+       51.0,
+       0.0008578622956704548
+      ],
+      [
+       53.0,
+       6.296535501106251e-06
+      ],
+      [
+       55.0,
+       -0.0003110804381559322
+      ],
+      [
+       57.0,
+       0.00032021779606583757
+      ],
+      [
+       59.0,
+       -0.0008707227786094741
+      ],
+      [
+       61.0,
+       -0.0002952763610812452
+      ],
+      [
+       63.0,
+       0.0008555321702382079
+      ],
+      [
+       65.0,
+       8.738303562045098e-05
+      ],
+      [
+       67.0,
+       -0.0024956992940888224
+      ],
+      [
+       69.0,
+       -0.0006305458469269922
+      ]
+     ]
+    },
+    {
+     "time": 50.0,
+     "momentum_over_the_closed_form": 0.980843535219346,
+     "by_its_step": 0.99947298588014,
+     "velocity": [
+      [
+       1.0,
+       0.8082215489727125
+      ],
+      [
+       3.0,
+       0.6870680496963236
+      ],
+      [
+       5.0,
+       0.5823358544026247
+      ],
+      [
+       7.0,
+       0.4884135732941837
+      ],
+      [
+       9.0,
+       0.40250947891795574
+      ],
+      [
+       11.0,
+       0.32834822274664915
+      ],
+      [
+       13.0,
+       0.2631279007715332
+      ],
+      [
+       15.0,
+       0.2106668400598604
+      ],
+      [
+       17.0,
+       0.16093709361228228
+      ],
+      [
+       19.0,
+       0.12413128093214851
+      ],
+      [
+       21.0,
+       0.09459870009442797
+      ],
+      [
+       23.0,
+       0.07030697239609623
+      ],
+      [
+       25.0,
+       0.050622758738809885
+      ],
+      [
+       27.0,
+       0.036601255232317866
+      ],
+      [
+       29.0,
+       0.026828349373403653
+      ],
+      [
+       31.0,
+       0.01920177598211022
+      ],
+      [
+       33.0,
+       0.011162651540079416
+      ],
+      [
+       35.0,
+       0.009175519374523357
+      ],
+      [
+       37.0,
+       0.006280736968432522
+      ],
+      [
+       39.0,
+       0.0033944580953662955
+      ],
+      [
+       41.0,
+       0.0041485737975240225
+      ],
+      [
+       43.0,
+       4.8921414478351144e-05
+      ],
+      [
+       45.0,
+       -1.2008447059946462e-05
+      ],
+      [
+       47.0,
+       0.002086783234842983
+      ],
+      [
+       49.0,
+       0.001470211771032565
+      ],
+      [
+       51.0,
+       0.00035708416557709546
+      ],
+      [
+       53.0,
+       0.0009047123065653802
+      ],
+      [
+       55.0,
+       -0.0012246227330037056
+      ],
+      [
+       57.0,
+       0.00014169732620126517
+      ],
+      [
+       59.0,
+       0.00218935311686758
+      ],
+      [
+       61.0,
+       -0.0016838893756611125
+      ],
+      [
+       63.0,
+       0.00010280463258814669
+      ],
+      [
+       65.0,
+       -0.0004420945368847867
+      ],
+      [
+       67.0,
+       -0.0013934406580303742
+      ],
+      [
+       69.0,
+       0.0018019818002818905
+      ]
+     ]
+    },
+    {
+     "time": 100.0,
+     "momentum_over_the_closed_form": 0.9895954283253209,
+     "by_its_step": 0.9994332903648837,
+     "velocity": [
+      [
+       1.0,
+       0.8640769708094778
+      ],
+      [
+       3.0,
+       0.7743937674230478
+      ],
+      [
+       5.0,
+       0.6975195187623234
+      ],
+      [
+       7.0,
+       0.6223355021871446
+      ],
+      [
+       9.0,
+       0.5547805727998912
+      ],
+      [
+       11.0,
+       0.4880056106206618
+      ],
+      [
+       13.0,
+       0.4293069646670853
+      ],
+      [
+       15.0,
+       0.3731457714898975
+      ],
+      [
+       17.0,
+       0.32292170928994407
+      ],
+      [
+       19.0,
+       0.27556407260499977
+      ],
+      [
+       21.0,
+       0.2323895600788453
+      ],
+      [
+       23.0,
+       0.19626975849351994
+      ],
+      [
+       25.0,
+       0.16457213668833143
+      ],
+      [
+       27.0,
+       0.13652796132560913
+      ],
+      [
+       29.0,
+       0.1139665285091845
+      ],
+      [
+       31.0,
+       0.09339550882169523
+      ],
+      [
+       33.0,
+       0.07677024774583856
+      ],
+      [
+       35.0,
+       0.05793493551151805
+      ],
+      [
+       37.0,
+       0.04841873839704169
+      ],
+      [
+       39.0,
+       0.038708219083361445
+      ],
+      [
+       41.0,
+       0.03098472807983689
+      ],
+      [
+       43.0,
+       0.021165362493249015
+      ],
+      [
+       45.0,
+       0.018566250923249
+      ],
+      [
+       47.0,
+       0.012138131123091795
+      ],
+      [
+       49.0,
+       0.009828603037963029
+      ],
+      [
+       51.0,
+       0.007363094014891865
+      ],
+      [
+       53.0,
+       0.005754613644373794
+      ],
+      [
+       55.0,
+       0.004459998229626562
+      ],
+      [
+       57.0,
+       0.0021289468530692308
+      ],
+      [
+       59.0,
+       0.002219722949266158
+      ],
+      [
+       61.0,
+       0.0019150855747453676
+      ],
+      [
+       63.0,
+       0.0029164922707363475
+      ],
+      [
+       65.0,
+       0.0008337903309793381
+      ],
+      [
+       67.0,
+       0.0015910398365745176
+      ],
+      [
+       69.0,
+       0.000816174214157017
+      ]
+     ]
+    }
+   ],
+   "steps": 1000,
+   "seconds_per_step": 0.007206671122999751,
+   "seconds_to_the_end": 7.206671122999751,
+   "viscosity_by_its_step": 0.9986453357369055,
+   "counted": {
+    "collisions": 5000070208.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 5000070.208,
+   "seconds_of_the_run": 7.3453271099999995,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "bird-batches",
+   "copies": 1,
+   "per_cell": 285714,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 99999900,
+   "cells": 350,
+   "long_step": false,
+   "id": "F4-158",
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.007914053999996895,
+    "sift True, blind 0, gather False": 0.006217667000015581,
+    "sift False, blind 0, gather False": 0.005700179999990951,
+    "sift True, blind 4, gather False": 0.005776072999992721,
+    "sift True, blind 8, gather False": 0.005462824000005639,
+    "sift False, blind 8, gather False": 0.005352503000011666
+   },
+   "looks": [
+    {
+     "time": 24.9,
+     "momentum_over_the_closed_form": 0.9668840874850579,
+     "by_its_step": 1.0006593456616417,
+     "velocity": [
+      [
+       1.0,
+       0.7351992504370378
+      ],
+      [
+       3.0,
+       0.5672162320704173
+      ],
+      [
+       5.0,
+       0.437142261349399
+      ],
+      [
+       7.0,
+       0.32730208520977844
+      ],
+      [
+       9.0,
+       0.2357927093107628
+      ],
+      [
+       11.0,
+       0.1669497423054827
+      ],
+      [
+       13.0,
+       0.11427694714877484
+      ],
+      [
+       15.0,
+       0.0762027135973395
+      ],
+      [
+       17.0,
+       0.05083126286455545
+      ],
+      [
+       19.0,
+       0.03129122553910165
+      ],
+      [
+       21.0,
+       0.019886431022958975
+      ],
+      [
+       23.0,
+       0.012174151703801976
+      ],
+      [
+       25.0,
+       0.007052548320067535
+      ],
+      [
+       27.0,
+       0.0012542951828908014
+      ],
+      [
+       29.0,
+       0.0020076051024393122
+      ],
+      [
+       31.0,
+       0.00297325338417539
+      ],
+      [
+       33.0,
+       0.00023165170214379022
+      ],
+      [
+       35.0,
+       0.0001104517244080105
+      ],
+      [
+       37.0,
+       0.00044313757261164904
+      ],
+      [
+       39.0,
+       0.0015387355190806533
+      ],
+      [
+       41.0,
+       -0.0007154505376680069
+      ],
+      [
+       43.0,
+       0.0005652977699594541
+      ],
+      [
+       45.0,
+       0.0001659338612405105
+      ],
+      [
+       47.0,
+       -0.0005067444303390157
+      ],
+      [
+       49.0,
+       0.002503505760356823
+      ],
+      [
+       51.0,
+       -0.0002495206416772609
+      ],
+      [
+       53.0,
+       -0.00034180658176428665
+      ],
+      [
+       55.0,
+       -0.0016613529778366084
+      ],
+      [
+       57.0,
+       0.00029545274103843946
+      ],
+      [
+       59.0,
+       0.0004131004217439298
+      ],
+      [
+       61.0,
+       -0.0007236160914599605
+      ],
+      [
+       63.0,
+       0.0003043185539661371
+      ],
+      [
+       65.0,
+       0.0015542337555692423
+      ],
+      [
+       67.0,
+       -0.00023214431211104243
+      ],
+      [
+       69.0,
+       -0.0021789790044985666
+      ]
+     ]
+    },
+    {
+     "time": 50.1,
+     "momentum_over_the_closed_form": 0.9821626202716994,
+     "by_its_step": 1.0007284856814938,
+     "velocity": [
+      [
+       1.0,
+       0.8101061275740332
+      ],
+      [
+       3.0,
+       0.6872011249958124
+      ],
+      [
+       5.0,
+       0.5821355597400312
+      ],
+      [
+       7.0,
+       0.4876014088444652
+      ],
+      [
+       9.0,
+       0.40320345234852345
+      ],
+      [
+       11.0,
+       0.3298739115579221
+      ],
+      [
+       13.0,
+       0.26195345209516474
+      ],
+      [
+       15.0,
+       0.2102802273535113
+      ],
+      [
+       17.0,
+       0.16263545771167584
+      ],
+      [
+       19.0,
+       0.12567905869199653
+      ],
+      [
+       21.0,
+       0.09468613995793215
+      ],
+      [
+       23.0,
+       0.0707204028996745
+      ],
+      [
+       25.0,
+       0.048983528078198856
+      ],
+      [
+       27.0,
+       0.03795940632897831
+      ],
+      [
+       29.0,
+       0.02661660619714978
+      ],
+      [
+       31.0,
+       0.020551062319832104
+      ],
+      [
+       33.0,
+       0.01241673349361014
+      ],
+      [
+       35.0,
+       0.009180766731752337
+      ],
+      [
+       37.0,
+       0.004696542977748181
+      ],
+      [
+       39.0,
+       0.005773797851613733
+      ],
+      [
+       41.0,
+       0.0029710813016676167
+      ],
+      [
+       43.0,
+       0.0025083211695788926
+      ],
+      [
+       45.0,
+       0.002236357072838412
+      ],
+      [
+       47.0,
+       0.0015288484996718583
+      ],
+      [
+       49.0,
+       -0.0009419472116114631
+      ],
+      [
+       51.0,
+       0.0007944211035144738
+      ],
+      [
+       53.0,
+       -0.0016351503048757444
+      ],
+      [
+       55.0,
+       0.0023775199805447698
+      ],
+      [
+       57.0,
+       -0.0012302425821050032
+      ],
+      [
+       59.0,
+       9.784373129651594e-05
+      ],
+      [
+       61.0,
+       -0.0007911888925680476
+      ],
+      [
+       63.0,
+       0.0002617214017012166
+      ],
+      [
+       65.0,
+       0.0008442849750581087
+      ],
+      [
+       67.0,
+       0.0006313481453784056
+      ],
+      [
+       69.0,
+       2.755426878708363e-05
+      ]
+     ]
+    },
+    {
+     "time": 99.89999999999999,
+     "momentum_over_the_closed_form": 0.9912758422555794,
+     "by_its_step": 1.0007831746367148,
+     "velocity": [
+      [
+       1.0,
+       0.8629812469759279
+      ],
+      [
+       3.0,
+       0.7749894629597871
+      ],
+      [
+       5.0,
+       0.6949425489470897
+      ],
+      [
+       7.0,
+       0.6230405631270691
+      ],
+      [
+       9.0,
+       0.5553419498233646
+      ],
+      [
+       11.0,
+       0.4910099056510374
+      ],
+      [
+       13.0,
+       0.4308912624970072
+      ],
+      [
+       15.0,
+       0.3741801202580083
+      ],
+      [
+       17.0,
+       0.32186140041494254
+      ],
+      [
+       19.0,
+       0.2742798552190482
+      ],
+      [
+       21.0,
+       0.23237340952758648
+      ],
+      [
+       23.0,
+       0.1993949937929686
+      ],
+      [
+       25.0,
+       0.16428921151840267
+      ],
+      [
+       27.0,
+       0.13640041705298397
+      ],
+      [
+       29.0,
+       0.11466548027204765
+      ],
+      [
+       31.0,
+       0.09154927165605745
+      ],
+      [
+       33.0,
+       0.07255585165581643
+      ],
+      [
+       35.0,
+       0.06336782945883776
+      ],
+      [
+       37.0,
+       0.04742680264481018
+      ],
+      [
+       39.0,
+       0.03709182786767534
+      ],
+      [
+       41.0,
+       0.03178142287566599
+      ],
+      [
+       43.0,
+       0.025299655306592422
+      ],
+      [
+       45.0,
+       0.01642062195472428
+      ],
+      [
+       47.0,
+       0.014899079115065893
+      ],
+      [
+       49.0,
+       0.010779691532140279
+      ],
+      [
+       51.0,
+       0.007472819650081899
+      ],
+      [
+       53.0,
+       0.007518345221911059
+      ],
+      [
+       55.0,
+       0.005039639853586633
+      ],
+      [
+       57.0,
+       0.0011490658834751668
+      ],
+      [
+       59.0,
+       0.0018167849619052778
+      ],
+      [
+       61.0,
+       0.0007190472095473565
+      ],
+      [
+       63.0,
+       0.003368410204248169
+      ],
+      [
+       65.0,
+       0.0004682962092438757
+      ],
+      [
+       67.0,
+       0.0009882155495831858
+      ],
+      [
+       69.0,
+       0.00010721892197046952
+      ]
+     ]
+    }
+   ],
+   "steps": 333,
+   "seconds_per_step": 0.01082544071771735,
+   "seconds_to_the_end": 3.6048717589998773,
+   "viscosity_by_its_step": 1.0018742972514623,
+   "counted": {
+    "collisions": 4995066260.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 15000198.978978978,
+   "seconds_of_the_run": 3.9111933169999986,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "hdsmc-2",
+   "copies": 1,
+   "per_cell": 285714,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 99999900,
+   "cells": 350,
+   "long_step": false,
+   "id": "F4-161",
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.0025869540000087454,
+    "packed": 0.0026684879999834266
+   },
+   "looks": [
+    {
+     "time": 24.9,
+     "momentum_over_the_closed_form": 0.9658403173349492,
+     "by_its_step": 1.0021355790872113,
+     "velocity": [
+      [
+       1.0,
+       0.732975194589588
+      ],
+      [
+       3.0,
+       0.5702271241868357
+      ],
+      [
+       5.0,
+       0.4334376077822723
+      ],
+      [
+       7.0,
+       0.3255587970834057
+      ],
+      [
+       9.0,
+       0.23606394590128307
+      ],
+      [
+       11.0,
+       0.1666051641772624
+      ],
+      [
+       13.0,
+       0.11405162183124555
+      ],
+      [
+       15.0,
+       0.07652772948364779
+      ],
+      [
+       17.0,
+       0.05015675957371969
+      ],
+      [
+       19.0,
+       0.030605211780966597
+      ],
+      [
+       21.0,
+       0.01863793409194691
+      ],
+      [
+       23.0,
+       0.013710986791727001
+      ],
+      [
+       25.0,
+       0.007739614558063623
+      ],
+      [
+       27.0,
+       0.005641165135848502
+      ],
+      [
+       29.0,
+       0.0016722087936754714
+      ],
+      [
+       31.0,
+       -0.0007841430704697461
+      ],
+      [
+       33.0,
+       0.0022140177498341566
+      ],
+      [
+       35.0,
+       0.000633906753225076
+      ],
+      [
+       37.0,
+       -0.001704079245113635
+      ],
+      [
+       39.0,
+       0.0005344475665238408
+      ],
+      [
+       41.0,
+       0.00218639945160668
+      ],
+      [
+       43.0,
+       -0.001079012185046104
+      ],
+      [
+       45.0,
+       0.0011253074113661947
+      ],
+      [
+       47.0,
+       0.0010757824675219848
+      ],
+      [
+       49.0,
+       -0.0018045017044505188
+      ],
+      [
+       51.0,
+       0.0008167083551388764
+      ],
+      [
+       53.0,
+       -0.0008107571420949602
+      ],
+      [
+       55.0,
+       -0.0009028648185933576
+      ],
+      [
+       57.0,
+       0.0012911184848183866
+      ],
+      [
+       59.0,
+       -0.0012133481607282414
+      ],
+      [
+       61.0,
+       0.0001116611453564299
+      ],
+      [
+       63.0,
+       -0.002566761361916606
+      ],
+      [
+       65.0,
+       0.00034334220436777027
+      ],
+      [
+       67.0,
+       0.0005411880768877834
+      ],
+      [
+       69.0,
+       0.0015010711244627989
+      ]
+     ]
+    },
+    {
+     "time": 50.1,
+     "momentum_over_the_closed_form": 0.9829160409726787,
+     "by_its_step": 1.002359909804636,
+     "velocity": [
+      [
+       1.0,
+       0.8097482668209172
+      ],
+      [
+       3.0,
+       0.6883818644906005
+      ],
+      [
+       5.0,
+       0.5828855477998311
+      ],
+      [
+       7.0,
+       0.4883836772343893
+      ],
+      [
+       9.0,
+       0.40332998081826255
+      ],
+      [
+       11.0,
+       0.3289048119817676
+      ],
+      [
+       13.0,
+       0.26453016632987447
+      ],
+      [
+       15.0,
+       0.20891460727817215
+      ],
+      [
+       17.0,
+       0.16148328798733538
+      ],
+      [
+       19.0,
+       0.12697637061412562
+      ],
+      [
+       21.0,
+       0.09527626716344957
+      ],
+      [
+       23.0,
+       0.07238668718013097
+      ],
+      [
+       25.0,
+       0.051559464174560914
+      ],
+      [
+       27.0,
+       0.03858922391090387
+      ],
+      [
+       29.0,
+       0.028052483194721062
+      ],
+      [
+       31.0,
+       0.016529461504713853
+      ],
+      [
+       33.0,
+       0.011278213820032247
+      ],
+      [
+       35.0,
+       0.008983829925736127
+      ],
+      [
+       37.0,
+       0.0058183553594303205
+      ],
+      [
+       39.0,
+       0.00508242854725239
+      ],
+      [
+       41.0,
+       0.0044005434232364206
+      ],
+      [
+       43.0,
+       0.003952552936620339
+      ],
+      [
+       45.0,
+       5.180241713332283e-05
+      ],
+      [
+       47.0,
+       0.0014359528395820036
+      ],
+      [
+       49.0,
+       0.0011120061275597334
+      ],
+      [
+       51.0,
+       -0.0005228011429005232
+      ],
+      [
+       53.0,
+       -0.0008758637881029861
+      ],
+      [
+       55.0,
+       -0.002324920840748592
+      ],
+      [
+       57.0,
+       0.0003266673458215295
+      ],
+      [
+       59.0,
+       -0.0020975879135504256
+      ],
+      [
+       61.0,
+       0.002941239606867882
+      ],
+      [
+       63.0,
+       -1.798447951482196e-06
+      ],
+      [
+       65.0,
+       0.00027312942800933023
+      ],
+      [
+       67.0,
+       0.0011652929896492385
+      ],
+      [
+       69.0,
+       -0.00043019808810478114
+      ]
+     ]
+    },
+    {
+     "time": 99.89999999999999,
+     "momentum_over_the_closed_form": 0.9922546483249536,
+     "by_its_step": 1.0025374058161272,
+     "velocity": [
+      [
+       1.0,
+       0.8624675683989694
+      ],
+      [
+       3.0,
+       0.7746528414574544
+      ],
+      [
+       5.0,
+       0.6956921433866567
+      ],
+      [
+       7.0,
+       0.6214365663900542
+      ],
+      [
+       9.0,
+       0.5547862342687516
+      ],
+      [
+       11.0,
+       0.49078794472638815
+      ],
+      [
+       13.0,
+       0.4291328364897045
+      ],
+      [
+       15.0,
+       0.3714459168416651
+      ],
+      [
+       17.0,
+       0.32160260753452385
+      ],
+      [
+       19.0,
+       0.27661334360114676
+      ],
+      [
+       21.0,
+       0.2360209858884795
+      ],
+      [
+       23.0,
+       0.19883187739301242
+      ],
+      [
+       25.0,
+       0.16540653940150815
+      ],
+      [
+       27.0,
+       0.1356268349091035
+      ],
+      [
+       29.0,
+       0.1149813100313011
+      ],
+      [
+       31.0,
+       0.09047001764078823
+      ],
+      [
+       33.0,
+       0.07754239574631219
+      ],
+      [
+       35.0,
+       0.06163635174477448
+      ],
+      [
+       37.0,
+       0.04775307701781114
+      ],
+      [
+       39.0,
+       0.03748031531687284
+      ],
+      [
+       41.0,
+       0.030253274205783446
+      ],
+      [
+       43.0,
+       0.023990978902797225
+      ],
+      [
+       45.0,
+       0.01985336184104863
+      ],
+      [
+       47.0,
+       0.014443895791775251
+      ],
+      [
+       49.0,
+       0.010469553571065842
+      ],
+      [
+       51.0,
+       0.0072476893952320145
+      ],
+      [
+       53.0,
+       0.007816647964792115
+      ],
+      [
+       55.0,
+       0.007202275522907697
+      ],
+      [
+       57.0,
+       0.0007535043897178125
+      ],
+      [
+       59.0,
+       0.0032791887256994052
+      ],
+      [
+       61.0,
+       0.0032800802395387264
+      ],
+      [
+       63.0,
+       0.0008701213461055361
+      ],
+      [
+       65.0,
+       -8.189198573172364e-05
+      ],
+      [
+       67.0,
+       0.0016119859222203255
+      ],
+      [
+       69.0,
+       0.00083096822432322
+      ]
+     ]
+    }
+   ],
+   "steps": 333,
+   "seconds_per_step": 0.007994916021019564,
+   "seconds_to_the_end": 2.662307034999515,
+   "viscosity_by_its_step": 1.0060810810810807,
+   "counted": {
+    "collisions": 4995065514.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 15000196.738738738,
+   "seconds_of_the_run": 2.8043002180000087,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "nanbu",
+   "copies": 1,
+   "per_cell": 285714,
+   "zeta": 0.5,
+   "cost": 1,
+   "particles": 99999900,
+   "cells": 350,
+   "long_step": true,
+   "id": "F4-164",
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.0038584540000101697,
+    "packed": 0.004083159999993313
+   },
+   "looks": [
+    {
+     "time": 25.0,
+     "momentum_over_the_closed_form": 0.9270899209596998,
+     "by_its_step": 0.9535626835495833,
+     "velocity": [
+      [
+       1.0,
+       0.7395841766093932
+      ],
+      [
+       3.0,
+       0.5662838774976104
+      ],
+      [
+       5.0,
+       0.4266131829337486
+      ],
+      [
+       7.0,
+       0.31247481448891834
+      ],
+      [
+       9.0,
+       0.22096078866026614
+      ],
+      [
+       11.0,
+       0.15127466667850475
+      ],
+      [
+       13.0,
+       0.1024772554206228
+      ],
+      [
+       15.0,
+       0.0658584210610077
+      ],
+      [
+       17.0,
+       0.040465280753147835
+      ],
+      [
+       19.0,
+       0.022054554651180818
+      ],
+      [
+       21.0,
+       0.013599648949158119
+      ],
+      [
+       23.0,
+       0.008391770029483117
+      ],
+      [
+       25.0,
+       0.004030879189485647
+      ],
+      [
+       27.0,
+       0.0009543896438750688
+      ],
+      [
+       29.0,
+       0.0006198335559991192
+      ],
+      [
+       31.0,
+       0.0014217607820608544
+      ],
+      [
+       33.0,
+       0.0018824118255314493
+      ],
+      [
+       35.0,
+       0.0016369524965009535
+      ],
+      [
+       37.0,
+       0.0009138833421823
+      ],
+      [
+       39.0,
+       -0.0003535623825429262
+      ],
+      [
+       41.0,
+       -0.000987908375167809
+      ],
+      [
+       43.0,
+       0.0015348456278469886
+      ],
+      [
+       45.0,
+       -0.0009617489888196944
+      ],
+      [
+       47.0,
+       -0.0001147424510062943
+      ],
+      [
+       49.0,
+       0.0008436242850549986
+      ],
+      [
+       51.0,
+       0.0016562154968502373
+      ],
+      [
+       53.0,
+       -0.0016467410870060323
+      ],
+      [
+       55.0,
+       -0.0004907569189751348
+      ],
+      [
+       57.0,
+       -0.0003673997613216954
+      ],
+      [
+       59.0,
+       0.002406962074981015
+      ],
+      [
+       61.0,
+       0.0014453604982809947
+      ],
+      [
+       63.0,
+       -0.0008018192047997481
+      ],
+      [
+       65.0,
+       -0.0019041851776469786
+      ],
+      [
+       67.0,
+       0.00045890861076624536
+      ],
+      [
+       69.0,
+       -0.0009402436420901966
+      ]
+     ]
+    },
+    {
+     "time": 50.0,
+     "momentum_over_the_closed_form": 0.9348004317249657,
+     "by_its_step": 0.9490056084334034,
+     "velocity": [
+      [
+       1.0,
+       0.8127098638375659
+      ],
+      [
+       3.0,
+       0.6841963640150717
+      ],
+      [
+       5.0,
+       0.5718822939456284
+      ],
+      [
+       7.0,
+       0.47233181334260493
+      ],
+      [
+       9.0,
+       0.38559192115302293
+      ],
+      [
+       11.0,
+       0.308564539416598
+      ],
+      [
+       13.0,
+       0.24628226803574035
+      ],
+      [
+       15.0,
+       0.18998095641444626
+      ],
+      [
+       17.0,
+       0.14241929328315125
+      ],
+      [
+       19.0,
+       0.10851941742761291
+      ],
+      [
+       21.0,
+       0.07835621815487133
+      ],
+      [
+       23.0,
+       0.054853521563686745
+      ],
+      [
+       25.0,
+       0.039997126903352706
+      ],
+      [
+       27.0,
+       0.029373014948400708
+      ],
+      [
+       29.0,
+       0.01941062553947921
+      ],
+      [
+       31.0,
+       0.01440289146904702
+      ],
+      [
+       33.0,
+       0.008332519940142476
+      ],
+      [
+       35.0,
+       0.00554670782311691
+      ],
+      [
+       37.0,
+       0.0059090953408959465
+      ],
+      [
+       39.0,
+       0.003939006932455453
+      ],
+      [
+       41.0,
+       0.001703264012496564
+      ],
+      [
+       43.0,
+       0.002636442967061665
+      ],
+      [
+       45.0,
+       0.00100868620587783
+      ],
+      [
+       47.0,
+       0.0012506517332947905
+      ],
+      [
+       49.0,
+       -0.0015034410933407005
+      ],
+      [
+       51.0,
+       0.0005886243814800928
+      ],
+      [
+       53.0,
+       -0.0006262177316901294
+      ],
+      [
+       55.0,
+       -0.002083552913614657
+      ],
+      [
+       57.0,
+       0.0007623535665373285
+      ],
+      [
+       59.0,
+       -0.0012180320435630902
+      ],
+      [
+       61.0,
+       0.002007467521003509
+      ],
+      [
+       63.0,
+       -0.0011459907151540082
+      ],
+      [
+       65.0,
+       -0.0006212084899470524
+      ],
+      [
+       67.0,
+       0.0005806054871547204
+      ],
+      [
+       69.0,
+       -0.00012760321881442253
+      ]
+     ]
+    },
+    {
+     "time": 100.0,
+     "momentum_over_the_closed_form": 0.9386940848001368,
+     "by_its_step": 0.9453864734442009,
+     "velocity": [
+      [
+       1.0,
+       0.8662040054135114
+      ],
+      [
+       3.0,
+       0.7757914776396923
+      ],
+      [
+       5.0,
+       0.6910847935064155
+      ],
+      [
+       7.0,
+       0.6119368118969337
+      ],
+      [
+       9.0,
+       0.5400327355995599
+      ],
+      [
+       11.0,
+       0.4720349349227891
+      ],
+      [
+       13.0,
+       0.4086233987572219
+      ],
+      [
+       15.0,
+       0.3508035620278851
+      ],
+      [
+       17.0,
+       0.2974349306985932
+      ],
+      [
+       19.0,
+       0.25117213803641225
+      ],
+      [
+       21.0,
+       0.21145904070932775
+      ],
+      [
+       23.0,
+       0.17405118692513064
+      ],
+      [
+       25.0,
+       0.14427151574853928
+      ],
+      [
+       27.0,
+       0.11640605631960295
+      ],
+      [
+       29.0,
+       0.09334911869804761
+      ],
+      [
+       31.0,
+       0.07632195423851301
+      ],
+      [
+       33.0,
+       0.06190633555423731
+      ],
+      [
+       35.0,
+       0.046634234979852654
+      ],
+      [
+       37.0,
+       0.03731451629195702
+      ],
+      [
+       39.0,
+       0.029078049369444855
+      ],
+      [
+       41.0,
+       0.019604623806627416
+      ],
+      [
+       43.0,
+       0.016512358230866504
+      ],
+      [
+       45.0,
+       0.01233409940526195
+      ],
+      [
+       47.0,
+       0.00995850473706594
+      ],
+      [
+       49.0,
+       0.006851555124269489
+      ],
+      [
+       51.0,
+       0.004017897310138464
+      ],
+      [
+       53.0,
+       0.003360877876581195
+      ],
+      [
+       55.0,
+       0.002474161044552849
+      ],
+      [
+       57.0,
+       0.0013390983836369713
+      ],
+      [
+       59.0,
+       0.0007896841305791696
+      ],
+      [
+       61.0,
+       0.00198868708870249
+      ],
+      [
+       63.0,
+       8.711508117248697e-05
+      ],
+      [
+       65.0,
+       -0.000243583225703674
+      ],
+      [
+       67.0,
+       0.003269073475419253
+      ],
+      [
+       69.0,
+       0.001114009477441486
+      ]
+     ]
+    }
+   ],
+   "steps": 200,
+   "seconds_per_step": 0.010032178379999408,
+   "seconds_to_the_end": 2.0064356759998816,
+   "viscosity_by_its_step": 0.875,
+   "counted": {
+    "collisions": 5000064029.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 25000320.145,
+   "seconds_of_the_run": 2.160977573999986,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  },
+  {
+   "block": "F4",
+   "what": "wall",
+   "flow": "wall",
+   "contestant": "hdsmc-3",
+   "copies": 1,
+   "per_cell": 285714,
+   "zeta": 0.4,
+   "cost": 1,
+   "particles": 99999900,
+   "cells": 350,
+   "long_step": true,
+   "id": "F4-167",
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.003609911000012289,
+    "packed": 0.0036635970000133966
+   },
+   "looks": [
+    {
+     "time": 24.8,
+     "momentum_over_the_closed_form": 0.966389011155677,
+     "by_its_step": 1.0010335237118915,
+     "velocity": [
+      [
+       1.0,
+       0.7319976995470105
+      ],
+      [
+       3.0,
+       0.5700029991402893
+      ],
+      [
+       5.0,
+       0.43284720956017636
+      ],
+      [
+       7.0,
+       0.3261158903837713
+      ],
+      [
+       9.0,
+       0.23618356216624417
+      ],
+      [
+       11.0,
+       0.1667599469266351
+      ],
+      [
+       13.0,
+       0.11226906206178801
+      ],
+      [
+       15.0,
+       0.07590006719774632
+      ],
+      [
+       17.0,
+       0.04743218356907805
+      ],
+      [
+       19.0,
+       0.029927704659167057
+      ],
+      [
+       21.0,
+       0.0203402511028122
+      ],
+      [
+       23.0,
+       0.012788069374502532
+      ],
+      [
+       25.0,
+       0.0071707147347780005
+      ],
+      [
+       27.0,
+       0.005261750634903646
+      ],
+      [
+       29.0,
+       0.0015713519886812663
+      ],
+      [
+       31.0,
+       0.0027166172571231185
+      ],
+      [
+       33.0,
+       -0.0017361103408771246
+      ],
+      [
+       35.0,
+       -0.0001625640427625701
+      ],
+      [
+       37.0,
+       0.002223762989600434
+      ],
+      [
+       39.0,
+       -0.00125410991541644
+      ],
+      [
+       41.0,
+       0.0008971236978906885
+      ],
+      [
+       43.0,
+       0.0010219404539791321
+      ],
+      [
+       45.0,
+       7.953374509481881e-05
+      ],
+      [
+       47.0,
+       0.0014006649103289102
+      ],
+      [
+       49.0,
+       0.0014177034269858778
+      ],
+      [
+       51.0,
+       -0.0015201506415478232
+      ],
+      [
+       53.0,
+       -0.0008243572515010938
+      ],
+      [
+       55.0,
+       -0.0005205724789444975
+      ],
+      [
+       57.0,
+       -0.0019070654090281585
+      ],
+      [
+       59.0,
+       0.0012087940607345637
+      ],
+      [
+       61.0,
+       -0.0014866659972000813
+      ],
+      [
+       63.0,
+       0.0008557325341921867
+      ],
+      [
+       65.0,
+       -0.00023224971875976497
+      ],
+      [
+       67.0,
+       0.0016029749483809864
+      ],
+      [
+       69.0,
+       -0.0009574188103502258
+      ]
+     ]
+    },
+    {
+     "time": 50.0,
+     "momentum_over_the_closed_form": 0.9820575374457369,
+     "by_its_step": 1.0011424254731902,
+     "velocity": [
+      [
+       1.0,
+       0.8075742962467828
+      ],
+      [
+       3.0,
+       0.6877873490187421
+      ],
+      [
+       5.0,
+       0.5822911677286748
+      ],
+      [
+       7.0,
+       0.4868270413084503
+      ],
+      [
+       9.0,
+       0.4040622868515582
+      ],
+      [
+       11.0,
+       0.329075698678468
+      ],
+      [
+       13.0,
+       0.26635997567423264
+      ],
+      [
+       15.0,
+       0.2104076706989552
+      ],
+      [
+       17.0,
+       0.16112214872764866
+      ],
+      [
+       19.0,
+       0.12593335219453744
+      ],
+      [
+       21.0,
+       0.0926314852550245
+      ],
+      [
+       23.0,
+       0.07010583987090685
+      ],
+      [
+       25.0,
+       0.05295338402431798
+      ],
+      [
+       27.0,
+       0.036713321326732815
+      ],
+      [
+       29.0,
+       0.027252768070253473
+      ],
+      [
+       31.0,
+       0.021026230876230696
+      ],
+      [
+       33.0,
+       0.012274440984059276
+      ],
+      [
+       35.0,
+       0.007691954612084858
+      ],
+      [
+       37.0,
+       0.007226055063335713
+      ],
+      [
+       39.0,
+       0.0031050940759419503
+      ],
+      [
+       41.0,
+       0.0025854668359894736
+      ],
+      [
+       43.0,
+       0.002400675881669021
+      ],
+      [
+       45.0,
+       0.000791747418624308
+      ],
+      [
+       47.0,
+       0.0009506555914040273
+      ],
+      [
+       49.0,
+       0.003586907369481191
+      ],
+      [
+       51.0,
+       0.00018247586484468553
+      ],
+      [
+       53.0,
+       0.0005383808804120852
+      ],
+      [
+       55.0,
+       0.0013780011759340206
+      ],
+      [
+       57.0,
+       -0.003081831193958554
+      ],
+      [
+       59.0,
+       0.000433201812222718
+      ],
+      [
+       61.0,
+       -0.002147421011279301
+      ],
+      [
+       63.0,
+       0.00037705099022888926
+      ],
+      [
+       65.0,
+       0.0005786368479393149
+      ],
+      [
+       67.0,
+       -0.0015494532738575288
+      ],
+      [
+       69.0,
+       -0.0007095176849170134
+      ]
+     ]
+    },
+    {
+     "time": 100.0,
+     "momentum_over_the_closed_form": 0.9912979609005931,
+     "by_its_step": 1.0012286402740493,
+     "velocity": [
+      [
+       1.0,
+       0.8631853721490044
+      ],
+      [
+       3.0,
+       0.7748589105001316
+      ],
+      [
+       5.0,
+       0.6975278384427277
+      ],
+      [
+       7.0,
+       0.623591637296352
+      ],
+      [
+       9.0,
+       0.5518137151866439
+      ],
+      [
+       11.0,
+       0.4890350211007763
+      ],
+      [
+       13.0,
+       0.42904272473368155
+      ],
+      [
+       15.0,
+       0.3734026726841595
+      ],
+      [
+       17.0,
+       0.32252118596175894
+      ],
+      [
+       19.0,
+       0.27572790285669513
+      ],
+      [
+       21.0,
+       0.23524961461855468
+      ],
+      [
+       23.0,
+       0.19765973445160478
+      ],
+      [
+       25.0,
+       0.16540034018174382
+      ],
+      [
+       27.0,
+       0.1396825018024109
+      ],
+      [
+       29.0,
+       0.11179662572337332
+      ],
+      [
+       31.0,
+       0.09224442454350903
+      ],
+      [
+       33.0,
+       0.07500820788607751
+      ],
+      [
+       35.0,
+       0.06100178985370192
+      ],
+      [
+       37.0,
+       0.04825068282806256
+      ],
+      [
+       39.0,
+       0.03649198749633489
+      ],
+      [
+       41.0,
+       0.030522152755042914
+      ],
+      [
+       43.0,
+       0.025134074722009014
+      ],
+      [
+       45.0,
+       0.018432663467963333
+      ],
+      [
+       47.0,
+       0.013140569672580924
+      ],
+      [
+       49.0,
+       0.010312361479230677
+      ],
+      [
+       51.0,
+       0.006917695512531681
+      ],
+      [
+       53.0,
+       0.008129907758098418
+      ],
+      [
+       55.0,
+       0.0034548253700586247
+      ],
+      [
+       57.0,
+       0.004773392153780358
+      ],
+      [
+       59.0,
+       0.0019738428171879228
+      ],
+      [
+       61.0,
+       0.005240025964757922
+      ],
+      [
+       63.0,
+       -8.071439345727162e-06
+      ],
+      [
+       65.0,
+       0.001361650801804671
+      ],
+      [
+       67.0,
+       -0.000481753929762447
+      ],
+      [
+       69.0,
+       -0.00012764341580781972
+      ]
+     ]
+    }
+   ],
+   "steps": 250,
+   "seconds_per_step": 0.009371363576000932,
+   "seconds_to_the_end": 2.3428408940002328,
+   "viscosity_by_its_step": 1.0029411764705882,
+   "counted": {
+    "collisions": 5000069694.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 20000278.776,
+   "seconds_of_the_run": 2.492942395,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06"
+  }
+ ],
+ "checks_failed": 0,
+ "seconds_of_the_checks": 24.91716742515564,
+ "seconds": 74.25102686882019
+}

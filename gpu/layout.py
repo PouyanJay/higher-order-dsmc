@@ -36,8 +36,10 @@ import math
 import random
 
 
-def shares_of_the_groups(order, zeta):
-    """The share of the particles that end a step in each group, Eq. (22)."""
+def series_of_the_shares(order):
+    """The shares of the groups as polynomials of the collision fraction:
+    the share of the group `j` is `zeta ** j` times the polynomial whose
+    coefficients, from the lowest power up, are the row `j`."""
     coefficients = [[] for _ in range(order + 1)]
     row = [0.0] * (order + 1)
     row[0] = 1.0
@@ -47,6 +49,12 @@ def shares_of_the_groups(order, zeta):
             from_below = j * row[j - 1] if j > 0 else 0.0
             row[j] = (from_below - (j + 1) * row[j]) / k
             coefficients[j].append(row[j])
+    return coefficients
+
+
+def shares_of_the_groups(order, zeta):
+    """The share of the particles that end a step in each group, Eq. (22)."""
+    coefficients = series_of_the_shares(order)
     shares = []
     power = 1.0
     for of_the_group in coefficients:

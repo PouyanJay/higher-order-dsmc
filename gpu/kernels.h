@@ -157,21 +157,90 @@ DEV u64 places_of_an_order(u64 sample, u64 particles, u32 bits, u64 p0, u64 p1, 
  * turned to it in `cost` small turns, one after another, as a collision
  * that has to be followed along its path is. Both end at the same
  * direction.
+ *
+ * The gas is given as numbers (GAS of them). A pair collides at a rate
+ * that goes as a power of its relative speed: the power 0 is Maxwell
+ * molecules, 1 hard spheres, and what lies between the variable hard
+ * spheres. The pairs of a step are counted for the rate of a pair at the
+ * speed FASTEST, which is the bound, and a pair passes the test with the
+ * chance of its own rate over that. A pair that is turned down keeps its
+ * velocities.
+ *
+ * SOFTNESS is the exponent of the variable soft spheres: the cosine of the
+ * angle by which the relative velocity is turned is 2 u^(1/softness) - 1
+ * for u drawn evenly, so that 1 is a direction drawn evenly over the
+ * sphere, and above 1 the small angles come more often.
+ *
+ * With two kinds of particles, `kinds` says which each is. MASSES are
+ * their masses, and RATES the rates of the pairs of two of the first
+ * kind, of one of each, and of two of the second, each over the largest
+ * of the three, which the pairs of a step are counted for.
  */
-DEV void collide(double *velocities, u64 first, u64 second, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0,
-                 u32 k1, int cost) {
+#define GAS 10
+#define COST 0
+#define POWER 1
+#define FASTEST 2
+#define SOFTNESS 3
+#define KINDS 4
+#define MASSES 5
+#define RATES 7
+#define FOR_THE_TEST 0x54455354u
+
+DEV void collide_in_a_gas(double *velocities, const unsigned char *kinds, u64 first, u64 second,
+                          u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1, const double *gas) {
     double *v = velocities + 3 * first;
     double *w = velocities + 3 * second;
     double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
-    double mx = 0.5 * (v[0] + w[0]), my = 0.5 * (v[1] + w[1]), mz = 0.5 * (v[2] + w[2]);
     double speed = sqrt(gx * gx + gy * gy + gz * gz);
+    int cost = (int)gas[COST];
+
+    /* The test, and what the first particle takes of the new relative
+     * velocity: the share of the second in the mass of the two. */
+    double chance = 1.0, share = 0.5;
+    if (gas[KINDS] > 1.0) {
+        int s = kinds[first], t = kinds[second];
+        chance = gas[RATES + s + t];
+        if (s != t) share = gas[MASSES + t] / (gas[MASSES + s] + gas[MASSES + t]);
+    }
+    double power = gas[POWER];
+    if (power != 0.0) {
+        double ratio = speed / gas[FASTEST];
+        chance *= power == 1.0 ? ratio : pow(ratio, power);
+    }
+    if (chance < 1.0) {
+        u32 q[4];
+        philox(c0, c1, c2 ^ FOR_THE_TEST, c3, k0, k1, q);
+        if (uniform(q[0], q[1]) >= chance) return;
+    }
 
     u32 r[4];
     philox(c0, c1, c2, c3, k0, k1, r);
-    double cosine = 2.0 * uniform(r[0], r[1]) - 1.0;
-    double sine = sqrt(1.0 - cosine * cosine);
+    double softness = gas[SOFTNESS];
     double angle = 6.283185307179586 * uniform(r[2], r[3]);
-    double nx = cosine, ny = sine * cos(angle), nz = sine * sin(angle);
+    double nx, ny, nz;
+    if (softness == 1.0) {
+        double cosine = 2.0 * uniform(r[0], r[1]) - 1.0;
+        double sine = sqrt(1.0 - cosine * cosine);
+        nx = cosine;
+        ny = sine * cos(angle);
+        nz = sine * sin(angle);
+    } else {
+        /* Turned by an angle from where it points now. */
+        double cosine = 2.0 * pow(uniform(r[0], r[1]), 1.0 / softness) - 1.0;
+        double sine = sqrt(1.0 - cosine * cosine);
+        double c = cos(angle), s = sin(angle);
+        double beside = sqrt(gy * gy + gz * gz);
+        if (beside > 1e-12 * speed) {
+            nx = (cosine * gx + sine * s * beside) / speed;
+            ny = (cosine * gy + sine * (speed * gz * c - gx * gy * s) / beside) / speed;
+            nz = (cosine * gz - sine * (speed * gy * c + gx * gz * s) / beside) / speed;
+        } else {
+            double along = gx < 0.0 ? -1.0 : 1.0;
+            nx = cosine * along;
+            ny = sine * c;
+            nz = sine * s;
+        }
+    }
 
     double hx = speed * nx, hy = speed * ny, hz = speed * nz;
     if (cost > 1 && speed > 0.0) {
@@ -200,12 +269,33 @@ DEV void collide(double *velocities, u64 first, u64 second, u32 c0, u32 c1, u32 
         }
     }
 
-    v[0] = mx + 0.5 * hx;
-    v[1] = my + 0.5 * hy;
-    v[2] = mz + 0.5 * hz;
-    w[0] = mx - 0.5 * hx;
-    w[1] = my - 0.5 * hy;
-    w[2] = mz - 0.5 * hz;
+    if (share == 0.5) {
+        double mx = 0.5 * (v[0] + w[0]), my = 0.5 * (v[1] + w[1]), mz = 0.5 * (v[2] + w[2]);
+        v[0] = mx + 0.5 * hx;
+        v[1] = my + 0.5 * hy;
+        v[2] = mz + 0.5 * hz;
+        w[0] = mx - 0.5 * hx;
+        w[1] = my - 0.5 * hy;
+        w[2] = mz - 0.5 * hz;
+    } else {
+        double other = 1.0 - share;
+        double mx = other * v[0] + share * w[0], my = other * v[1] + share * w[1];
+        double mz = other * v[2] + share * w[2];
+        v[0] = mx + share * hx;
+        v[1] = my + share * hy;
+        v[2] = mz + share * hz;
+        w[0] = mx - other * hx;
+        w[1] = my - other * hy;
+        w[2] = mz - other * hz;
+    }
+}
+
+/* The collision of the first experiment: Maxwell molecules of one kind,
+ * whose direction is drawn evenly. */
+DEV void collide(double *velocities, u64 first, u64 second, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0,
+                 u32 k1, int cost) {
+    double gas[GAS] = {(double)cost, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+    collide_in_a_gas(velocities, 0, first, second, c0, c1, c2, c3, k0, k1, gas);
 }
 
 /* ---- The start: two streams against each other, one colder. ----

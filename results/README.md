@@ -70,4 +70,31 @@ The folder `gpu` holds the experiment of step 12 (build-plan.md, Section 7), whi
 | `final-H100-checks.json` | The 92 checks alone, with a billion particles and four seeds |
 | `tables.txt` | The tables of all of it, as `python3 gpu/analysis.py results/gpu/final-*.json` prints them |
 
+The same folder holds the experiment of step 13 (build-plan.md, Section 7): a whole flow on the cards, with its flight, its walls and its cells, for the sheared gas, the shear wave and the wall set in motion of Tests 5 and 10, made by the `flow_` programs of the folder `gpu`. Every file has the 135 checks that its card made before its runs. On a card the particles of a cell end in no set order when they are put side by side, so a run made again has its numbers within their scatter and not digit for digit.
+
+| File | What was run |
+|---|---|
+| `flow-final-H100-F1-1e+09.json`, `-F1-1e+08` | Block F1, cells: the sheared gas of a billion particles and of a hundred million at the step 0.3, in cells of 50 particles to 5 million, for the six contestants |
+| `flow-final-H100-F2-1e+09.json` | Block F2, step: a billion particles at the step 0.1 and at the longest step (0.5, and 0.4 for the third order), in cells of 500 and of 500 000 |
+| `flow-final-H100-F3-1e+07.json` | Block F3: ten million particles in cells of 500 and of 50 000 |
+| `flow-final-H100-F4-1e+09-0.json` to `-2`, `-F4-1e+08-0` to `-2` | Block F4, a flow that changes: the wall set in motion taken to the time 100 at the steps 0.1, 0.3 and 0.5, in cells of 500 and in one copy of the flow, with the momentum given to the gas and its velocity at the times 25, 50 and 100 |
+| `flow-final-H100-F5-1e+08-0.json` to `-3` | Block F5, accuracy: the shear wave of a hundred million particles at the steps 0.1 to 0.4, eight runs each, with the viscosity and the seconds to the end |
+| `flow-final-H100-F6-7e+05.json`, `-F6-7e+07` | Block F6, cost: a collision of 10 000 turns with a hundred thousand collisions a step and with ten million |
+| `flow-final-B200-F7-1e+09.json`, `-F7-2e+09` | Block F7, the second card: one and two billion particles on a B200 |
+| `flow-final-H100-V-1e+08.json` | The sheared gas settled and measured, for four contestants, and with the walls at half their speed for two |
+| `flow-first-H100-F6-7e+05.json`, `-F6-7e+07` | Block F6 as it was first run, before the rounds were given threads with no pair left idle: kept because it is what led to that change (build-plan.md, Section 7) |
+| `flow-tables.txt` | The tables of all of it, as `python3 gpu/flow_analysis.py results/gpu/flow-final-*.json` prints them |
+
+The same folder holds the experiment of step 14 (build-plan.md, Section 7): the other gases, the mixture and the other flows of the solver's tests on the cards, made by `second_matrix.py` of the folder `gpu`. Every file has the 197 checks that its card made before its runs. The runs of one size of gas are in one file or shared out among a few, and a run says its block, its flow, its gas and what it is (`timing`, or what a run to its end was measured by).
+
+| File | What was run |
+|---|---|
+| `second-H100-1e+09-0.json` to `-3` | The runs of a billion particles: the timings of a whole step in the blocks G (the gases), H (heat), B (the beam), D (the drift), M (mixing), T (the torque) and S (the mixture spun up), and the runs to their end of the heated gas, the beam, the drift, the torque at its fastest speed and the mixture spun up |
+| `second-H100-1e+08-0.json`, `-1` | The runs of a hundred million particles to their end: the shear wave in four gases, the heated hard spheres, the two gases left to mix, the torque at four speeds and the mixture spun up |
+| `second-B200-1e+09.json` | Block R: a whole step of the vortices with a billion particles, in the cells of 42 particles of the solver's Test 11 and in one copy of the flow |
+| `second-after-H100-1e+09-0.json`, `-1`, `-1e+08`, `second-after-B200-1e+09.json` | Every run of the third order, made again after its third round was mended (build-plan.md, Section 7). These take the place of the runs of the third order in the files above, which are kept because they are what led to the change |
+| `second-after-H100-1e+07-0.json` to `-3` | Block R to its end: the vortices of Test 11 with 12 million particles, twenty copies of the solver's gas, to the time 20 000 at the speeds 1.5, 1.9, 2.1 and 2.3 for four contestants, with the strength of the rings of every copy, their growth and the torque |
+| `second-L4-checks.json` | The 206 checks alone, the long ones with them, on an L4 |
+| `second-tables.txt` | The tables of all of it, as `python3 gpu/second_analysis.py results/gpu/second-H100-*.json results/gpu/second-B200-*.json results/gpu/second-after-*.json` prints them |
+
 Every file has the card, the versions, the 92 checks as they came out on that card before its runs, and then its runs. A run has its contestant and its gas; the seconds of each of its three sets of timed steps (`sets`) and the least of them for one step (`seconds_per_step`); the time the host took to lay a step out, which is not in those (`host_seconds_per_step`); the parts of a step; for Bird's scheme in batches the way that was the fastest and the number of batches; and after each of its first steps the stress and the heat flux that were left, beside what the scheme is to leave by Eq. (34), what its own layout leaves, and what the Boltzmann equation leaves. `timed_on_a_part` marks the runs of Bird's scheme with one thread to a cell that would have taken more than 15 seconds a step: a part of a step was timed and scaled to the whole.

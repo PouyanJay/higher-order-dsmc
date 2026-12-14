@@ -66,14 +66,14 @@ class Backend:
 # ---------------------------------------------------------------- laptop
 
 
-def _library():
-    """Builds the library of cpu_backend.c, with the first system kit that
-    the linker takes."""
-    out = os.path.join(tempfile.gettempdir(), "libhdsmc_cpu_%d.so" % os.getuid())
-    sources = [os.path.join(HERE, name) for name in ("cpu_backend.c", "kernels.h")]
-    if os.path.exists(out) and all(os.path.getmtime(out) > os.path.getmtime(s) for s in sources):
+def _library(source="cpu_backend.c"):
+    """Builds the library of one of the C files of this folder, with the
+    first system kit that the linker takes."""
+    out = os.path.join(tempfile.gettempdir(), "libhdsmc_%s_%d.so" % (source[:-2], os.getuid()))
+    read = [os.path.join(HERE, name) for name in os.listdir(HERE) if name.endswith((".c", ".h"))]
+    if os.path.exists(out) and all(os.path.getmtime(out) > os.path.getmtime(s) for s in read):
         return out
-    base = ["cc", "-O2", "-shared", "-fPIC", "-o", out, sources[0], "-lm"]
+    base = ["cc", "-O2", "-shared", "-fPIC", "-o", out, os.path.join(HERE, source), "-lm"]
     attempts = [base]
     kits = "/Library/Developer/CommandLineTools/SDKs"
     if os.path.isdir(kits):
@@ -89,10 +89,11 @@ def _library():
 
 class Cpu(Backend):
     name = "cpu"
+    SOURCE = "cpu_backend.c"
 
     def __init__(self, particles):
         self.particles = particles
-        self.lib = ctypes.CDLL(_library())
+        self.lib = ctypes.CDLL(_library(self.SOURCE))
         self.lib.k_make.restype = ctypes.c_uint64
         self.velocities = (ctypes.c_double * (3 * particles))()
         self._bird = None
@@ -171,18 +172,28 @@ class Cpu(Backend):
         total = pairs * cells
         if total == 0:
             return []
+        first, second, made, held_by = self._tables_of_bird(total)
+        self.lib.k_pairs_of_bird(
+            self._u64(total), self._u64(pairs), self._u64(per_cell), self._u32(self.k0),
+            self._u32(self.k1), self._u32(step), first, second,
+        )
+        return self._batches(total, step, cost, sift, blind, gather)
+
+    def _tables_of_bird(self, total):
+        """The two particles of each pair, whether it is made, and which
+        pair holds each particle; no pair is made yet."""
         if self._bird is None or len(self._bird[0]) < total:
             self._bird = (
                 (ctypes.c_uint32 * total)(), (ctypes.c_uint32 * total)(),
                 (ctypes.c_ubyte * total)(), (ctypes.c_uint32 * self.particles)(),
             )
             ctypes.memset(self._bird[3], 0xFF, 4 * self.particles)
+        ctypes.memset(self._bird[2], 0, total)
+        return self._bird
+
+    def _batches(self, total, step, cost, sift, blind, gather, clock=None):
+        """Makes the pairs that are drawn, in batches."""
         first, second, made, held_by = self._bird
-        ctypes.memset(made, 0, total)
-        self.lib.k_pairs_of_bird(
-            self._u64(total), self._u64(pairs), self._u64(per_cell), self._u32(self.k0),
-            self._u32(self.k1), self._u32(step), first, second,
-        )
         batches = []
         left = None
         remaining = total
@@ -197,20 +208,12 @@ class Cpu(Backend):
                 source = left if some else range(total)
                 marked = [p for p in source if made[p] == 2]
                 kept = [p for p in source if made[p] == 0]
-                self.lib.k_marked(
-                    self.velocities, self._u64(len(marked)), (ctypes.c_longlong * len(marked))(*marked),
-                    made, first, second, self._u32(self.k0), self._u32(self.k1), self._u32(step),
-                    ctypes.c_int(cost),
-                )
+                self._make_the_marked(marked, step, cost)
                 left = (ctypes.c_longlong * len(kept))(*kept)
                 batches.append(len(marked))
                 remaining = len(kept)
                 continue
-            done += self.lib.k_make(
-                self.velocities, self._u64(threads), ctypes.c_int(some), pointer, made, first,
-                second, held_by, self._u32(self.k0), self._u32(self.k1), self._u32(step),
-                ctypes.c_int(cost),
-            )
+            done += self._make_the_held(threads, some, pointer, step, cost)
             if blind > 1:
                 blind -= 1
                 continue
@@ -222,6 +225,22 @@ class Cpu(Backend):
                 kept = [p for p in source if not made[p]]
                 left = (ctypes.c_longlong * len(kept))(*kept)
         return batches
+
+    def _make_the_held(self, threads, some, pointer, step, cost):
+        first, second, made, held_by = self._bird
+        return self.lib.k_make(
+            self.velocities, self._u64(threads), ctypes.c_int(some), pointer, made, first,
+            second, held_by, self._u32(self.k0), self._u32(self.k1), self._u32(step),
+            ctypes.c_int(cost),
+        )
+
+    def _make_the_marked(self, marked, step, cost):
+        first, second, made, held_by = self._bird
+        self.lib.k_marked(
+            self.velocities, self._u64(len(marked)), (ctypes.c_longlong * len(marked))(*marked),
+            made, first, second, self._u32(self.k0), self._u32(self.k1), self._u32(step),
+            ctypes.c_int(cost),
+        )
 
     def nothing_is_held(self):
         if self._bird is None:
@@ -256,6 +275,11 @@ class Cpu(Backend):
 class Gpu(Backend):
     name = "gpu"
     BLOCK = 256
+    SOURCES = ("kernels.h", "kernels_cuda.cu")
+    KERNELS = (
+        "start", "shift", "sums", "round", "cells_of_bird", "pairs_of_bird", "claim", "make",
+        "mark", "marked", "philox", "order", "orders",
+    )
 
     def __init__(self, particles):
         import cupy
@@ -264,18 +288,12 @@ class Gpu(Backend):
         self.cp = cupy
         self.np = numpy
         self.particles = particles
-        with open(os.path.join(HERE, "kernels.h")) as f:
-            source = "#define HDSMC_CUDA 1\n" + f.read()
-        with open(os.path.join(HERE, "kernels_cuda.cu")) as f:
-            source += f.read()
+        source = "#define HDSMC_CUDA 1\n"
+        for name in self.SOURCES:
+            with open(os.path.join(HERE, name)) as f:
+                source += f.read()
         self.module = cupy.RawModule(code=source, options=("--std=c++14",))
-        self.k = {
-            name: self.module.get_function("k_" + name)
-            for name in (
-                "start", "shift", "sums", "round", "cells_of_bird", "pairs_of_bird", "claim",
-                "make", "mark", "marked", "philox", "order", "orders",
-            )
-        }
+        self.k = {name: self.module.get_function("k_" + name) for name in self.KERNELS}
         self.velocities = cupy.empty(3 * particles, dtype=cupy.float64)
         self._bird = None
         self._nothing = cupy.zeros(1, dtype=cupy.int64)
@@ -379,20 +397,37 @@ class Gpu(Backend):
         total = pairs * cells
         if total == 0:
             return []
-        if self._bird is None or self._bird[0].size < total:
-            self._bird = None
-            self._bird = (
-                cp.empty(total, dtype=cp.uint32), cp.empty(total, dtype=cp.uint32),
-                cp.empty(total, dtype=cp.uint8), cp.full(self.particles, UNCLAIMED, dtype=cp.uint32),
-            )
-        first, second, made, held_by = self._bird
-        made[:total] = 0
+        first, second, made, held_by = self._tables_of_bird(total)
         self._launch(
             "pairs_of_bird", total, u64(total), u64(pairs), u64(per_cell), u32(self.k0),
             u32(self.k1), u32(step), first, second,
         )
         if clock:
             clock("draw")
+        return self._batches(total, step, cost, sift, blind, gather, clock)
+
+    def _tables_of_bird(self, total):
+        """The two particles of each pair, whether it is made, and which
+        pair holds each particle; no pair is made yet."""
+        cp = self.cp
+        if self._bird is None or self._bird[0].size < total:
+            held_by = None if self._bird is None else self._bird[3]
+            self._bird = None
+            room = total + total // 8 + 1024
+            if held_by is None:
+                held_by = cp.full(self.particles, UNCLAIMED, dtype=cp.uint32)
+            self._bird = (
+                cp.empty(room, dtype=cp.uint32), cp.empty(room, dtype=cp.uint32),
+                cp.empty(room, dtype=cp.uint8), held_by,
+            )
+        self._bird[2][:total] = 0
+        return self._bird
+
+    def _batches(self, total, step, cost, sift, blind, gather, clock=None):
+        """Makes the pairs that are drawn, in batches."""
+        cp = self.cp
+        u32, u64, i32 = self.np.uint32, self.np.uint64, self.np.int32
+        first, second, made, held_by = self._bird
         batches = []
         left = None
         remaining = total
@@ -415,19 +450,13 @@ class Gpu(Backend):
                 if clock:
                     clock("sift")
                 if marked.size:
-                    self._launch(
-                        "marked", int(marked.size), self.velocities, u64(int(marked.size)), marked,
-                        made, first, second, u32(self.k0), u32(self.k1), u32(step), i32(cost),
-                    )
+                    self._make_the_marked(marked, step, cost)
                 if clock:
                     clock("collide")
                 batches.append(int(marked.size))
                 remaining = int(left.size)
                 continue
-            self._launch(
-                "make", threads, self.velocities, u64(threads), i32(some), pointer, made, first,
-                second, held_by, u32(self.k0), u32(self.k1), u32(step), i32(cost),
-            )
+            self._make_the_held(threads, some, pointer, step, cost)
             if clock:
                 clock("collide")
             if blind > 1:
@@ -446,6 +475,22 @@ class Gpu(Backend):
             batches.append(remaining - now)
             remaining = now
         return batches
+
+    def _make_the_held(self, threads, some, pointer, step, cost):
+        u32, u64, i32 = self.np.uint32, self.np.uint64, self.np.int32
+        first, second, made, held_by = self._bird
+        self._launch(
+            "make", threads, self.velocities, u64(threads), i32(some), pointer, made, first,
+            second, held_by, u32(self.k0), u32(self.k1), u32(step), i32(cost),
+        )
+
+    def _make_the_marked(self, marked, step, cost):
+        u32, u64, i32 = self.np.uint32, self.np.uint64, self.np.int32
+        first, second, made, held_by = self._bird
+        self._launch(
+            "marked", int(marked.size), self.velocities, u64(int(marked.size)), marked,
+            made, first, second, u32(self.k0), u32(self.k1), u32(step), i32(cost),
+        )
 
     def nothing_is_held(self):
         if self._bird is None:

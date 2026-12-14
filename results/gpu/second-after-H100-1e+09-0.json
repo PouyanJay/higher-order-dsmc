@@ -1,0 +1,1327 @@
+{
+ "label": "second-after-H100-1e+09-0",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+ "cupy": "13.6.0",
+ "cuda": 12090,
+ "checks": [
+  "ok    layout: no pair of particles that had met, in 125 cases (faults 0)",
+  "ok    layout: every group within 0.231 of a particle of its share, on average",
+  "ok    layout: what it says a step leaves is what its places leave (2.2e-16 apart)",
+  "ok    layout: over many steps, cells of 20 000 and more leave what Eq. (34) says, to 3.5e-06 of it",
+  "ok    layout: over many steps, cells of 100 and of 1000 leave what Eq. (34) says, to 6.1e-05 of it",
+  "ok    random numbers: known answer 6627e8d5 e169c58d bc57ac4c 9b00dbd8",
+  "ok    random numbers: known answer 408f276d 41c83b0e a20bc7c6 6d5451fd",
+  "ok    random numbers: known answer d16cfe09 94fdcceb 5001e420 24126ea1",
+  "ok    order: one to one for 2 particles",
+  "ok    order: one to one for 3 particles",
+  "ok    order: one to one for 5 particles",
+  "ok    order: one to one for 16 particles",
+  "ok    order: one to one for 100 particles",
+  "ok    order: one to one for 1000 particles",
+  "ok    order: one to one for 65536 particles",
+  "ok    order: one to one for 1000003 particles",
+  "ok    order: places (0, 1, 2) of 5 particles hold each three as often (+0.4 deviations of chi-square, 60 kinds)",
+  "ok    order: places (0, 1, 2) of 16 particles hold each three as often (-0.2 deviations of chi-square, 3360 kinds)",
+  "ok    order: places (3, 17, 4) of 30 particles hold each three as often (-0.9 deviations of chi-square, 24360 kinds)",
+  "ok    order: places (0, 1, 2) of 100 particles hold each three as often (-0.6 deviations of chi-square, 970200 kinds)",
+  "ok    order: places (3, 50) of 100 particles hold each pair as often (+1.1 deviations of chi-square, 9900 kinds)",
+  "ok    order: places (0, 1) of 1000 particles hold each pair as often (-0.0 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (7, 600) of 1000 particles hold each pair as often (+0.1 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of lowest bits as often (+2.1 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 524288) of 1000000 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of sixty-fourths of the cell as often (-1.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of lowest bits as often (+1.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 1000000000 particles hold each pair of sixty-fourths of the cell as often (-0.5 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (5, 32768) of 1000000000 particles hold each pair of lowest bits as often (+0.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: the neighbouring places of one order of 2000000 hold each pair of sixty-fourths as often (+0.8 deviations)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 8, gather False; 1 batches)",
+  "ok    bird-cells keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    bird-batches keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    nanbu keeps momentum (2.4e-17) and energy (8.4e-15), 1 cells, cost 1",
+  "ok    nanbu keeps momentum (9.1e-18) and energy (3.3e-15), 2000 cells, cost 1",
+  "ok    nanbu keeps momentum (3.1e-17) and energy (8.4e-15), 1 cells, cost 5",
+  "ok    nanbu-16 keeps momentum (1.0e-17) and energy (3.8e-15), 1 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (2.0e-17) and energy (2.2e-15), 2000 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (8.0e-18) and energy (3.6e-15), 1 cells, cost 5",
+  "ok    hdsmc-2 keeps momentum (8.9e-18) and energy (7.5e-15), 1 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (2.3e-17) and energy (1.1e-15), 2000 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (1.1e-17) and energy (7.5e-15), 1 cells, cost 5",
+  "ok    hdsmc-3 keeps momentum (2.2e-17) and energy (2.2e-15), 1 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.5e-17) and energy (1.0e-14), 2000 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.6e-17) and energy (2.2e-15), 1 cells, cost 5",
+  "ok    hdsmc-4 keeps momentum (6.7e-18) and energy (9.3e-15), 1 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (3.5e-17) and energy (5.3e-15), 2000 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (7.5e-18) and energy (9.3e-15), 1 cells, cost 5",
+  "ok    hdsmc-5 keeps momentum (1.3e-17) and energy (1.8e-15), 1 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (2.7e-17) and energy (3.6e-15), 2000 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (1.6e-17) and energy (1.8e-15), 1 cells, cost 5",
+  "ok    cost: a collision in small turns is the same collision (moments differ by 2.2e-16)",
+  "ok    bird-batches, zeta 0.500, 1 cells: stress left 0.778874 against 0.778801 (+0.1 scatters of 1.4e-03), heat flux 0.846303 against 0.846482 (-0.1)",
+  "ok    nanbu, zeta 0.500, 1 cells: stress left 0.749985 against 0.750000 (-0.0 scatters of 1.4e-03), heat flux 0.833444 against 0.833333 (+0.0)",
+  "ok    nanbu-16, zeta 0.500, 1 cells: stress left 0.776197 against 0.777265 (-0.8 scatters of 1.4e-03), heat flux 0.845598 against 0.845742 (-0.1)",
+  "ok    hdsmc-2, zeta 0.500, 1 cells: stress left 0.780220 against 0.781250 (-0.8 scatters of 1.4e-03), heat flux 0.846929 against 0.847222 (-0.1)",
+  "ok    hdsmc-3, zeta 0.500, 1 cells: stress left 0.777745 against 0.778646 (-0.7 scatters of 1.4e-03), heat flux 0.846236 against 0.846451 (-0.1)",
+  "ok    hdsmc-4, zeta 0.400, 1 cells: stress left 0.817924 against 0.818734 (-0.6 scatters of 1.4e-03), heat flux 0.874717 against 0.875174 (-0.2)",
+  "ok    hdsmc-5, zeta 0.333, 1 cells: stress left 0.845950 against 0.846481 (-0.4 scatters of 1.4e-03), heat flux 0.894498 against 0.894839 (-0.1)",
+  "ok    bird-cells, zeta 0.500, 40000 cells: stress left 0.778874 against 0.778081 (+0.6 scatters of 1.4e-03), heat flux 0.846265 against 0.846482 (-0.1)",
+  "ok    nanbu, zeta 0.500, 40000 cells: stress left 0.749682 against 0.750000 (-0.2 scatters of 1.4e-03), heat flux 0.833090 against 0.833333 (-0.1)",
+  "ok    hdsmc-2, zeta 0.500, 40000 cells: stress left 0.785843 against 0.786250 (-0.3 scatters of 1.4e-03), heat flux 0.850520 against 0.850556 (-0.0)",
+  "ok    hdsmc-3, zeta 0.500, 40000 cells: stress left 0.782091 against 0.782500 (-0.3 scatters of 1.4e-03), heat flux 0.848901 against 0.849259 (-0.1)",
+  "ok    hdsmc-3, zeta 0.500, 4000 cells: stress left 0.779676 against 0.780500 (-0.6 scatters of 1.4e-03), heat flux 0.848144 against 0.847815 (+0.1)",
+  "ok    the places of the pairs: 208 cells gone through place by place, 0 faults (a place outside its cell or twice in a round, a pair not of its groups, a pair that had met, or a third round that takes more of the one particle of a pair of the second round than of the other)",
+  "ok    the collisions of a cell over its steps are what Eq. (29) asks, to what a cell may be owed",
+  "ok    a cell of 50 particles or more makes every collision below its longest step (32 smaller cells or cells at their longest step could not: hdsmc-2 of 2, hdsmc-2 of 3, hdsmc-3 of 100, hdsmc-3 of 12, hdsmc-3 of 2, hdsmc-3 of 3, hdsmc-3 of 33, hdsmc-3 of 4, hdsmc-3 of 5, hdsmc-3 of 500, hdsmc-3 of 7, hdsmc-3 of 8, nanbu of 3, nanbu of 33, nanbu of 5, nanbu of 7)",
+  "ok    at the start every particle lies in the stretch of its cell",
+  "ok    with no ends, 20 flights keep every particle in its cell and lose none, with the momentum and the energy kept",
+  "ok    with no ends the gas stays even (-1.2 scatters)",
+  "ok    between two walls at its temperature, with no collisions, the gas of 200 flights is at the temperature 1.00016 across the gap and 0.99961 along the walls (one, within 0.00500), and even (+1.2 scatters)",
+  "ok    over a wall that slides at 0.5, with a mirror at the far end and no collisions, the gas of 400 flights has the velocity 0.48723, against 0.48671 for the particles that have met the wall by then",
+  "ok    the collisions of every contestant keep the momentum and the energy of a flow (the worst is off by 2.2e-16)",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow: the gas of one thread to a cell, bit for bit, in all 6 ways (72019 pairs in 5/5/5/2/1/1 batches)",
+  "ok    nanbu in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 3000 particles of a flow: the gas of one thread to a cell, bit for bit, in all 6 ways (180027 pairs in 7/7/7/4/1/1 batches)",
+  "ok    nanbu in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 3000 particles: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    bird-cells, cells of 200000: after 3 steps 0.638278 of the stress is left, against 0.637628 (+0.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    bird-batches, cells of 200000: after 3 steps 0.638191 of the stress is left, against 0.637628 (+0.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu by slots, cells of 200000: after 3 steps 0.612883 of the stress is left, against 0.614125 (-0.8 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu by cells, cells of 200000: after 3 steps 0.611556 of the stress is left, against 0.614125 (-1.7 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by slots, cells of 200000: after 3 steps 0.635320 of the stress is left, against 0.636276 (-0.6 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by cells, cells of 200000: after 3 steps 0.635279 of the stress is left, against 0.636276 (-0.7 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-2 by slots, cells of 200000: after 3 steps 0.637450 of the stress is left, against 0.638834 (-0.9 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-2 by cells, cells of 200000: after 3 steps 0.638993 of the stress is left, against 0.638834 (+0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by slots, cells of 200000: after 3 steps 0.637530 of the stress is left, against 0.637583 (-0.0 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by cells, cells of 200000: after 3 steps 0.636753 of the stress is left, against 0.637583 (-0.6 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by packed, cells of 200000: after 3 steps 0.636012 of the stress is left, against 0.636276 (-0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by packed, cells of 200000: after 3 steps 0.637370 of the stress is left, against 0.637583 (-0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    bird-cells, cells of 100: after 3 steps 0.636566 of the stress is left, against 0.637628 (-0.7 scatters of 1.5e-03); 0 collisions never made",
+  "ok    bird-batches, cells of 100: after 3 steps 0.637453 of the stress is left, against 0.637628 (-0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu by cells, cells of 100: after 3 steps 0.614028 of the stress is left, against 0.614125 (-0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by cells, cells of 100: after 3 steps 0.636599 of the stress is left, against 0.636276 (+0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-2 by cells, cells of 100: after 3 steps 0.639591 of the stress is left, against 0.638834 (+0.5 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by cells, cells of 100: after 3 steps 0.637945 of the stress is left, against 0.637583 (+0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    nanbu-16 by packed, cells of 100: after 3 steps 0.636553 of the stress is left, against 0.636276 (+0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    hdsmc-3 by packed, cells of 100: after 3 steps 0.639098 of the stress is left, against 0.637583 (+1.0 scatters of 1.5e-03); 0 collisions never made",
+  "ok    the shear wave, bird-batches at the step 0.3: a viscosity of 1.0020 of the theory's, against 1.0018 by its step (+0.1 scatters of 0.0017)",
+  "ok    the shear wave, nanbu at the step 0.3: a viscosity of 0.9268 of the theory's, against 0.9263 by its step (+0.3 scatters of 0.0017)",
+  "ok    the shear wave, hdsmc-2 at the step 0.3: a viscosity of 1.0058 of the theory's, against 1.0060 by its step (-0.1 scatters of 0.0017)",
+  "ok    the shear wave, hdsmc-3 at the step 0.3: a viscosity of 1.0012 of the theory's, against 1.0017 by its step (-0.3 scatters of 0.0017)",
+  "ok    hard spheres: 0.28219 of 1000002 pairs pass the test, against 0.28209 for the rate of a pair over the bound (+0.2 scatters)",
+  "ok    variable hard spheres: 0.54525 of 1000002 pairs pass the test, against 0.54547 for the rate of a pair over the bound (-0.4 scatters)",
+  "ok    variable soft spheres: 0.60411 of 1000002 pairs pass the test, against 0.60419 for the rate of a pair over the bound (-0.2 scatters)",
+  "ok    argon and helium: 0.84909 of 1000002 pairs pass the test, against 0.84905 for the rate of a pair over the bound (+0.1 scatters)",
+  "ok    the collisions of hard spheres, of soft spheres and of argon with helium keep the momentum and the energy (the worst is off by 2.2e-16)",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of hard spheres: the gas of one thread to a cell, bit for bit, in all 6 ways (72018 pairs in 6/6/6/3/1/1 batches)",
+  "ok    nanbu in cells of about 40 particles of hard spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 40 particles of hard spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 40 particles of hard spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles of hard spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 3000 particles of a flow of variable soft spheres: the gas of one thread to a cell, bit for bit, in all 6 ways (179986 pairs in 7/7/7/4/1/1 batches)",
+  "ok    nanbu in cells of about 3000 particles of variable soft spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 3000 particles of variable soft spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 3000 particles of variable soft spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 3000 particles of variable soft spheres: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of argon and helium: the gas of one thread to a cell, bit for bit, in all 6 ways (3604 pairs in 6/6/6/3/1/1 batches)",
+  "ok    nanbu in cells of about 40 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 40 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 40 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 3000 particles of a flow of argon and helium: the gas of one thread to a cell, bit for bit, in all 6 ways (9000 pairs in 5/5/5/2/1/1 batches)",
+  "ok    nanbu in cells of about 3000 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 3000 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 3000 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 3000 particles of argon and helium: by slots, packed and cell by cell, the same gas bit for bit",
+  "ok    soft Maxwell molecules, bird-cells, cells of 200000: after 3 steps 0.628916 of the stress is left, against 0.629245 (-0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, bird-batches, cells of 200000: after 3 steps 0.629520 of the stress is left, against 0.629245 (+0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu by slots, cells of 200000: after 3 steps 0.602586 of the stress is left, against 0.604612 (-1.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu by cells, cells of 200000: after 3 steps 0.604366 of the stress is left, against 0.604612 (-0.2 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu-16 by slots, cells of 200000: after 3 steps 0.627995 of the stress is left, against 0.627830 (+0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu-16 by cells, cells of 200000: after 3 steps 0.628757 of the stress is left, against 0.627830 (+0.6 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-2 by slots, cells of 200000: after 3 steps 0.628375 of the stress is left, against 0.630547 (-1.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-2 by cells, cells of 200000: after 3 steps 0.629740 of the stress is left, against 0.630547 (-0.5 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-3 by slots, cells of 200000: after 3 steps 0.629063 of the stress is left, against 0.629194 (-0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-3 by cells, cells of 200000: after 3 steps 0.628513 of the stress is left, against 0.629194 (-0.5 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu-16 by packed, cells of 200000: after 3 steps 0.627918 of the stress is left, against 0.627830 (+0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-3 by packed, cells of 200000: after 3 steps 0.628393 of the stress is left, against 0.629194 (-0.5 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, bird-cells, cells of 100: after 3 steps 0.630106 of the stress is left, against 0.629245 (+0.6 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, bird-batches, cells of 100: after 3 steps 0.628674 of the stress is left, against 0.629245 (-0.4 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu by cells, cells of 100: after 3 steps 0.605686 of the stress is left, against 0.604612 (+0.7 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu-16 by cells, cells of 100: after 3 steps 0.627824 of the stress is left, against 0.627830 (-0.0 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-2 by cells, cells of 100: after 3 steps 0.630068 of the stress is left, against 0.630547 (-0.3 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-3 by cells, cells of 100: after 3 steps 0.630749 of the stress is left, against 0.629194 (+1.0 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, nanbu-16 by packed, cells of 100: after 3 steps 0.627633 of the stress is left, against 0.627830 (-0.1 scatters of 1.5e-03); 0 collisions never made",
+  "ok    soft Maxwell molecules, hdsmc-3 by packed, cells of 100: after 3 steps 0.629881 of the stress is left, against 0.629194 (+0.5 scatters of 1.5e-03); 0 collisions never made",
+  "ok    argon adrift in helium, bird-cells at the step 0.3: the drift dies at 1.0030 of the exact rate, against 1.0000 by its step (+1.1 scatters of 0.0027; 0 of 11865998 collisions were of cells over the longest step)",
+  "ok    argon adrift in helium, nanbu at the step 0.3: the drift dies at 1.1044 of the exact rate, against 1.0989 by its step (+2.0 scatters of 0.0027; 0 of 11865998 collisions were of cells over the longest step)",
+  "ok    argon adrift in helium, hdsmc-2 at the step 0.3: the drift dies at 0.9962 of the exact rate, against 0.9942 by its step (+0.7 scatters of 0.0027; 0 of 11866050 collisions were of cells over the longest step)",
+  "ok    argon adrift in helium, hdsmc-3 at the step 0.3: the drift dies at 0.9978 of the exact rate, against 1.0003 by its step (-0.9 scatters of 0.0027; 0 of 11866147 collisions were of cells over the longest step)",
+  "ok    the beam, bird-cells at the step 0.3: 0.1153 of it is left at 2.25 free paths, against 0.1148 by its steps and 0.1146 by the law (+1.3 scatters of 0.0004)",
+  "ok    the beam, nanbu at the step 0.3: 0.0775 of it is left at 2.25 free paths, against 0.0780 by its steps and 0.1148 by the law (-1.3 scatters of 0.0004)",
+  "ok    the beam, hdsmc-2 at the step 0.3: 0.1199 of it is left at 2.25 free paths, against 0.1191 by its steps and 0.1145 by the law (+1.9 scatters of 0.0004)",
+  "ok    the beam, hdsmc-3 at the step 0.3: 0.1137 of it is left at 2.25 free paths, against 0.1144 by its steps and 0.1146 by the law (-1.8 scatters of 0.0004)",
+  "ok    a particle that meets no wall flies in a straight line: at the radius 5.939697 with the angular momentum 2.100000 (off by 0.0e+00)",
+  "ok    between two mirrors, 40 flights of many gaps each keep every particle in its ring and lose none, with the angular momentum kept to 0.0e+00 and the energy to 0.0e+00",
+  "ok    a height past the ends of the axis is brought back, by a turn round or by mirrors: 8 cases, 0 faults",
+  "ok    bird-cells in a cylinder filled to its axis: 2399995 collisions in 4 steps, against 2400000 for the number density one (-0.00%); the rings hold what their volume asks (0.97 of the scatter squared)",
+  "ok    hdsmc-3 in a cylinder filled to its axis: 2399993 collisions in 4 steps, against 2400000 for the number density one (-0.00%); the rings hold what their volume asks (0.93 of the scatter squared)",
+  "ok    hdsmc-2 in a cylinder filled to its axis: 2399996 collisions in 4 steps, against 2400000 for the number density one (-0.00%); the rings hold what their volume asks (0.87 of the scatter squared)",
+  "ok    between two cylinders that turn as one body the gas turns with them (the worst shell is off by 0.0046 in its velocity) and is as dense as the law says (the worst by 0.37%; the wall is 49.1% denser than the inner one)",
+  "ok    a ring of vortices of the height 0.4 is found with the strength 0.200000 in one copy and -0.200000 in the other, which turns the other way, and the other rings with nothing (the worst 4.9e-17)",
+  "ok    the flow of the vortices, 120 by 120 rings of 42 particles: every particle in its ring after 20 steps, and hdsmc-3 makes 1811701 collisions in 20 steps against 1814400, 0.0 in a thousand of cells over the longest step"
+ ],
+ "runs": [
+  {
+   "block": "B",
+   "what": "timing",
+   "flow": "beam",
+   "contestant": "hdsmc-3",
+   "copies": 50000,
+   "per_cell": 2500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 400000,
+   "gas_of_the_flow": "Maxwell molecules",
+   "id": "B-085",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.024975495999996156,
+    "packed": 0.02490367800000115,
+    "cells": 0.034365944000001036
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.15442986690000104,
+    0.15455522685000034,
+    0.1545544230499992
+   ],
+   "seconds_per_step": 0.15454598300000555,
+   "seconds_of_flight_and_sorting": 0.1295224139999931,
+   "seconds_of_the_collisions": 0.025001977000002285,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 11869882603.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 150251678.51898733,
+   "parts": {
+    "move": 0.4301461664497885,
+    "sort": 0.40782706465247826,
+    "plan": 0.0005112639874594612,
+    "round 1": 0.11649553366885268,
+    "round 2": 0.027092952049327233,
+    "round 3": 0.01792701919209391
+   },
+   "energy": 3.3474525312701484,
+   "seconds_of_the_run": 12.505532445,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "B",
+   "what": "beam",
+   "flow": "beam",
+   "contestant": "hdsmc-3",
+   "copies": 50000,
+   "per_cell": 2500,
+   "zeta": 0.1,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 400000,
+   "gas_of_the_flow": "Maxwell molecules",
+   "id": "B-089",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.009324528999997028,
+    "packed": 0.008668596999996225,
+    "cells": 0.011482035000000224
+   },
+   "time_step": 0.1,
+   "left": [
+    0.7960745101194597,
+    0.4939603270301833,
+    0.3055625885025559,
+    0.18792733617778895,
+    0.11464477146960202,
+    0.06924146938709301,
+    0.041320355468110505,
+    0.024301562594507494
+   ],
+   "density": [
+    0.9530895043466667,
+    0.9563691981733333,
+    0.96566638736,
+    0.9798622353333334,
+    0.99820933552,
+    1.0203727356666665,
+    1.0467315209066665,
+    1.0796990826933335
+   ],
+   "by_the_law": [
+    0.7954653964630384,
+    0.4935517217840953,
+    0.3053028368079632,
+    0.18776827069060958,
+    0.11455639282289341,
+    0.0691920352783088,
+    0.041292246665916625,
+    0.02428342269773274
+   ],
+   "by_its_steps": [
+    0.7959087511030377,
+    0.49391797543086274,
+    0.30558749362522486,
+    0.1879798509733622,
+    0.11470811237857578,
+    0.0692975251856794,
+    0.04136358061095533,
+    0.024330424143775693
+   ],
+   "found": 0.11464477146960202,
+   "sent": 153873381,
+   "steps": 900,
+   "seconds_per_step": 0.13625661000000377,
+   "seconds_of_flight_and_sorting": 0.12756043000001682,
+   "seconds_of_the_collisions": 0.008697401000006266,
+   "seconds_to_the_end": 122.6309490000034,
+   "counted": {
+    "collisions": 45578655704.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 50086434.83956044,
+   "seconds_of_the_run": 144.401245598,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "D",
+   "what": "timing",
+   "flow": "adrift",
+   "contestant": "hdsmc-3",
+   "copies": 500,
+   "per_cell": 100000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 10000,
+   "gas_of_the_flow": "argon and helium",
+   "id": "D-108",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.02758676300001639,
+    "packed": 0.026514878000000408,
+    "cells": 0.08962876399999686
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.026524857449993534,
+    0.026534142650001515,
+    0.026502351750001197
+   ],
+   "seconds_per_step": 0.0265204689999905,
+   "seconds_of_flight_and_sorting": 3.739000021596439e-06,
+   "seconds_of_the_collisions": 0.026516762999989396,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 13785556714.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 174500717.89873418,
+   "parts": {
+    "plan": 0.0007824383271752085,
+    "round 1": 0.6076085153683937,
+    "round 2": 0.20949068139762048,
+    "round 3": 0.1821183649068107
+   },
+   "energy": 10.27571486263488,
+   "seconds_of_the_run": 2.5110260900000014,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "D",
+   "what": "drift",
+   "flow": "adrift",
+   "contestant": "hdsmc-3",
+   "copies": 50000,
+   "per_cell": 1000,
+   "zeta": 0.1,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 1000000,
+   "gas_of_the_flow": "argon and helium",
+   "id": "D-112",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.012970762999998442,
+    "packed": 0.009857419000013579,
+    "cells": 0.016170926000000918
+   },
+   "time_step": 0.09877302383647542,
+   "found": 1.0007096935998732,
+   "by_its_step": 1.0000085910358891,
+   "collision_fraction_of_a_cell": 0.11633381164978661,
+   "steps": 51,
+   "seconds_per_step": 0.00981090700000209,
+   "seconds_of_flight_and_sorting": 4.028999995853155e-06,
+   "seconds_of_the_collisions": 0.009803901999987374,
+   "seconds_to_the_end": 0.5003562570001066,
+   "counted": {
+    "collisions": 3548180050.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 58166886.06557377,
+   "seconds_of_the_run": 5.787114145999993,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "D",
+   "what": "drift",
+   "flow": "adrift",
+   "contestant": "hdsmc-3",
+   "copies": 50000,
+   "per_cell": 1000,
+   "zeta": 0.4,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 1000000,
+   "gas_of_the_flow": "argon and helium",
+   "id": "D-120",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.03094663000001674,
+    "packed": 0.02946703599999978,
+    "cells": 0.06462511700001983
+   },
+   "time_step": 0.3950920953459017,
+   "found": 1.0015384799804425,
+   "by_its_step": 1.0006326666225414,
+   "collision_fraction_of_a_cell": 0.46533524659914643,
+   "steps": 13,
+   "seconds_per_step": 0.029505207999989125,
+   "seconds_of_flight_and_sorting": 4.125000003796231e-06,
+   "seconds_of_the_collisions": 0.029498771000021407,
+   "seconds_to_the_end": 0.3835677039998586,
+   "counted": {
+    "collisions": 5351355142.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 232667614.86956522,
+   "seconds_of_the_run": 2.5832026369999994,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "G",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 100,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "gas": "hard",
+   "particles": 1000000000,
+   "cells": 20000,
+   "gas_of_the_flow": "hard spheres",
+   "id": "G-011",
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.01225828900001602,
+    "packed": 0.012976180000009663,
+    "cells": 0.029434438999999202
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.06889262185000007,
+    0.06885559110000088,
+    0.06886088410000042
+   ],
+   "seconds_per_step": 0.06886158599999703,
+   "seconds_of_flight_and_sorting": 0.0566048269999726,
+   "seconds_of_the_collisions": 0.01225741800001856,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 11849999475.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 149999993.35443038,
+   "parts": {
+    "move": 0.37454759015584377,
+    "sort": 0.4470735181130604,
+    "plan": 0.0003026722587923599,
+    "round 1": 0.1184687785047371,
+    "round 2": 0.0362397361482813,
+    "round 3": 0.02336770481928507
+   },
+   "energy": 3.031645672662662,
+   "seconds_of_the_run": 5.987066561000006,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "G",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 10000,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "gas": "vhs",
+   "particles": 1000000000,
+   "cells": 2000000,
+   "gas_of_the_flow": "variable hard spheres",
+   "id": "G-023",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.03008780700000102,
+    "packed": 0.02138607500000944,
+    "cells": 0.02481178799999384
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.07672285425000211,
+    0.07681120570000104,
+    0.07680634209999652
+   ],
+   "seconds_per_step": 0.07680469199999607,
+   "seconds_of_flight_and_sorting": 0.05528424999997128,
+   "seconds_of_the_collisions": 0.021519520999987662,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 11849877487.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 149998449.20253164,
+   "parts": {
+    "move": 0.32939622136380714,
+    "sort": 0.38988317046633114,
+    "plan": 0.0023915716353861264,
+    "round 1": 0.20282485520129218,
+    "round 2": 0.04583342186457237,
+    "round 3": 0.02967075946861108
+   },
+   "energy": 3.0343201141668814,
+   "seconds_of_the_run": 6.478677916999999,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "G",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 10000,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "gas": "vss",
+   "particles": 1000000000,
+   "cells": 2000000,
+   "gas_of_the_flow": "variable soft spheres",
+   "id": "G-035",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.03237658500000862,
+    "packed": 0.02322687200000928,
+    "cells": 0.027424977000009676
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.07883180864999702,
+    0.07881306319999766,
+    0.07883069850000197
+   ],
+   "seconds_per_step": 0.07881581699999174,
+   "seconds_of_flight_and_sorting": 0.05541979999998148,
+   "seconds_of_the_collisions": 0.023394435999989582,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 11849870046.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 149998355.01265824,
+   "parts": {
+    "move": 0.3211190735369789,
+    "sort": 0.38159501233188403,
+    "plan": 0.0022484071999307044,
+    "round 1": 0.21595054153009882,
+    "round 2": 0.04812516035406993,
+    "round 3": 0.030961805047037636
+   },
+   "energy": 3.0347579222052006,
+   "seconds_of_the_run": 6.653282375999993,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "H",
+   "what": "timing",
+   "flow": "heat",
+   "contestant": "hdsmc-3",
+   "copies": 10000,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 2000000,
+   "gas_of_the_flow": "Maxwell molecules",
+   "id": "H-071",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.027798937000000024,
+    "packed": 0.023235237999983838,
+    "cells": 0.031753311999977996
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.08043048450000327,
+    0.08060864159999995,
+    0.0808239977999989
+   ],
+   "seconds_per_step": 0.08061835499998438,
+   "seconds_of_flight_and_sorting": 0.05713797599997861,
+   "seconds_of_the_collisions": 0.023484994999989794,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 11860704344.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 150135498.02531645,
+   "parts": {
+    "move": 0.31546064368311894,
+    "sort": 0.39059263569880526,
+    "plan": 0.0022317211838110414,
+    "round 1": 0.20307624590820117,
+    "round 2": 0.053022009225875875,
+    "round 3": 0.03561674430018772
+   },
+   "energy": 2.998951142637973,
+   "seconds_of_the_run": 6.790203675000015,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "S",
+   "what": "timing",
+   "flow": "spin",
+   "contestant": "hdsmc-3",
+   "copies": 5000,
+   "per_cell": 2000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 500000,
+   "gas_of_the_flow": "argon and helium",
+   "id": "S-199",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.018902979999950276,
+    "packed": 0.01768240999996351,
+    "cells": 0.03215036599999621
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.16542932304999453,
+    0.16548345830000244,
+    0.16553640934999123
+   ],
+   "seconds_per_step": 0.16547768800000995,
+   "seconds_of_flight_and_sorting": 0.147645753000063,
+   "seconds_of_the_collisions": 0.01783492100003059,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 9226920950.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 10.0
+   },
+   "counted_in_a_thousand": 1.083785160205583e-06,
+   "collisions_per_step": 116796467.721519,
+   "parts": {
+    "move": 0.49467677591011044,
+    "sort": 0.39681405802475284,
+    "plan": 0.0003670360803794373,
+    "round 1": 0.07723906794318282,
+    "round 2": 0.021062650922693535,
+    "round 3": 0.00984041111888094
+   },
+   "energy": 9.29350588169724,
+   "seconds_of_the_run": 13.754962920999958,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "S",
+   "what": "spin",
+   "flow": "spin",
+   "contestant": "hdsmc-3",
+   "copies": 5000,
+   "per_cell": 2000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 1000000000,
+   "cells": 500000,
+   "gas_of_the_flow": "argon and helium",
+   "id": "S-201",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.01926150899998902,
+    "packed": 0.017741235000016786,
+    "cells": 0.03220527700000275
+   },
+   "time_step": 0.19832885480723397,
+   "found": 68.2465178783512,
+   "separation": 170.2263374273747,
+   "rings": [
+    [
+     1.0,
+     [
+      0.6135985643564356,
+      0.9549366584158415
+     ],
+     [
+      0.6138978914929327,
+      0.9552254344075948
+     ]
+    ],
+    [
+     3.0,
+     [
+      0.6157705816831682,
+      0.9553124587458746
+     ],
+     [
+      0.6156864926205111,
+      0.9555038586651322
+     ]
+    ],
+    [
+     5.0,
+     [
+      0.6192618465346534,
+      0.9559442004950495
+     ],
+     [
+      0.6192793434103403,
+      0.9560609506660869
+     ]
+    ],
+    [
+     7.000000000000001,
+     [
+      0.6245457956152757,
+      0.9567491124469588
+     ],
+     [
+      0.6247079693357719,
+      0.9568971977339878
+     ]
+    ],
+    [
+     9.0,
+     [
+      0.6320611826182615,
+      0.9578677929042899
+     ],
+     [
+      0.6320202342897886,
+      0.9580133317434731
+     ]
+    ],
+    [
+     11.0,
+     [
+      0.6413221500900094,
+      0.95923543429343
+     ],
+     [
+      0.6412810446080422,
+      0.95941033018709
+     ]
+    ],
+    [
+     13.0,
+     [
+      0.6526459339299311,
+      0.9609933815689254
+     ],
+     [
+      0.6525733101464463,
+      0.9610894176018309
+     ]
+    ],
+    [
+     15.000000000000002,
+     [
+      0.6661300016501651,
+      0.9629173927392741
+     ],
+     [
+      0.6659991823534855,
+      0.9630520673589363
+     ]
+    ],
+    [
+     17.0,
+     [
+      0.6818722568433316,
+      0.9651907476703556
+     ],
+     [
+      0.681681595240786,
+      0.9653000038182522
+     ]
+    ],
+    [
+     19.0,
+     [
+      0.6999559770713905,
+      0.9678194795466376
+     ],
+     [
+      0.6997661418141151,
+      0.9678352048537759
+     ]
+    ],
+    [
+     21.000000000000004,
+     [
+      0.7205405156765684,
+      0.9705991100895814
+     ],
+     [
+      0.7204233260719083,
+      0.9706599047541394
+     ]
+    ],
+    [
+     23.0,
+     [
+      0.7438923999139044,
+      0.9736953890443392
+     ],
+     [
+      0.7438512393254199,
+      0.9737765975050766
+     ]
+    ],
+    [
+     25.0,
+     [
+      0.7702858955445537,
+      0.9771133678217813
+     ],
+     [
+      0.770278719598494,
+      0.9771880404589499
+     ]
+    ],
+    [
+     27.0,
+     [
+      0.8000076013017966,
+      0.9808521135863583
+     ],
+     [
+      0.7999690645260135,
+      0.9808972584013506
+     ]
+    ],
+    [
+     29.000000000000004,
+     [
+      0.8331740990952554,
+      0.9849074159269388
+     ],
+     [
+      0.833224381846311,
+      0.984907548020698
+     ]
+    ],
+    [
+     31.0,
+     [
+      0.8703702283615452,
+      0.9891969925742569
+     ],
+     [
+      0.8703906777014461,
+      0.9892224827917633
+     ]
+    ],
+    [
+     33.0,
+     [
+      0.9118895015751562,
+      0.9938468230573044
+     ],
+     [
+      0.911863802035539,
+      0.9938459182824432
+     ]
+    ],
+    [
+     35.0,
+     [
+      0.9580063178925056,
+      0.9987605597595496
+     ],
+     [
+      0.9580963930355133,
+      0.998781997895223
+     ]
+    ],
+    [
+     37.0,
+     [
+      1.009508744982606,
+      1.0040518885469623
+     ],
+     [
+      1.0096059895424387,
+      1.004035159054991
+     ]
+    ],
+    [
+     39.0,
+     [
+      1.0669788388550372,
+      1.0096113889946667
+     ],
+     [
+      1.0669845125868656,
+      1.0096101398561608
+     ]
+    ],
+    [
+     41.0,
+     [
+      1.1308912083433993,
+      1.0155452562786802
+     ],
+     [
+      1.1309093557778598,
+      1.0155119861834625
+     ]
+    ],
+    [
+     43.0,
+     [
+      1.202162804513008,
+      1.0218247999654604
+     ],
+     [
+      1.2021563705551837,
+      1.0217460593208343
+     ]
+    ],
+    [
+     45.0,
+     [
+      1.2816265236523643,
+      1.0284190079757967
+     ],
+     [
+      1.281615087949451,
+      1.0283180440645951
+     ]
+    ],
+    [
+     47.0,
+     [
+      1.3702708113018762,
+      1.0353608581735843
+     ],
+     [
+      1.370306585508368,
+      1.035233957358583
+     ]
+    ],
+    [
+     49.0,
+     [
+      1.4693211653869465,
+      1.0425605885027276
+     ],
+     [
+      1.469404488917846,
+      1.0425001574688642
+     ]
+    ]
+   ],
+   "argon_at_the_wall": 1.4693211653869465,
+   "argon_by_the_law": 1.469404488917846,
+   "helium_at_the_wall": 1.0425605885027276,
+   "helium_by_the_law": 1.0425001574688642,
+   "turned": [
+    1.6359230050696758e-05,
+    0.21662210000762755,
+    0.3521752271175109,
+    0.4532563110418224,
+    0.5299537568075746,
+    0.5924800041486115,
+    0.6428300564284544,
+    0.68523951122721,
+    0.7222699496290523,
+    0.7535046699286732,
+    0.7810626222967862,
+    0.8043028198851678,
+    0.8248973722068336,
+    0.8426124418511075,
+    0.8582416507606492,
+    0.8723925100522639,
+    0.8847676381609323,
+    0.8959855942947339,
+    0.9057600298716826,
+    0.9147043777969781,
+    0.9225951381149942,
+    0.9296778179323295,
+    0.9361840496074801,
+    0.941990070972275,
+    0.9472737359283191,
+    0.9519910378774006,
+    0.9563182463035478,
+    0.960200215577355,
+    0.9637956037576064,
+    0.9670070238822286,
+    0.9699390195937335,
+    0.9726144984652114,
+    0.9750223479758174,
+    0.9772456257533157,
+    0.9792620920325535,
+    0.9810995837935126,
+    0.9827958662521282,
+    0.9842737542919273,
+    0.9857096068114504,
+    0.9869859827145426,
+    0.9881485232314087,
+    0.9892312430995375,
+    0.9901783478201376,
+    0.9910746086294785,
+    0.9918397447848177,
+    0.9925671112734937,
+    0.9932166576121833,
+    0.9938717551835464,
+    0.9944859791897859,
+    0.9950179338867156,
+    0.9954167918409629,
+    0.9958586051715652,
+    0.9962463681156473,
+    0.9966353066036943,
+    0.9969429754056741,
+    0.9972351396444917,
+    0.9975126899917093,
+    0.9978051808718272,
+    0.9979957305290482,
+    0.9982333363101868,
+    0.9983807048466669,
+    0.9985602717667423,
+    0.998734466852082,
+    0.9988904334920631,
+    0.9990366779951394,
+    0.9991422645330903,
+    0.9992467164916071,
+    0.999355813692374,
+    0.9994546628705543,
+    0.9995746298210256,
+    0.9996835839627694,
+    0.999754897381503,
+    0.9997593031103525,
+    0.9998618060353779,
+    0.9998689914229887,
+    0.9999634628244111,
+    1.000022387349685,
+    1.0000614762763793,
+    1.0000623216789415,
+    1.0001502908545876,
+    1.0001900821349654
+   ],
+   "apart": [
+    0.00022029805489908158,
+    0.004934888982882833,
+    0.016679125852357837,
+    0.03322106778270349,
+    0.05731632756693407,
+    0.0914919291436116,
+    0.1342867480770158,
+    0.1817954898179093,
+    0.23116014361760634,
+    0.27794474480219017,
+    0.3234662779258122,
+    0.36668625168869995,
+    0.41057551631478506,
+    0.4520856854675924,
+    0.49262699504751944,
+    0.5315981920555963,
+    0.5672478483800225,
+    0.601573463452227,
+    0.6331149402078263,
+    0.6629025036735124,
+    0.6905174285292064,
+    0.7159094055368564,
+    0.7399703954852365,
+    0.7612875608661867,
+    0.7815208144913142,
+    0.7998787419459723,
+    0.81731375383315,
+    0.8325551292048167,
+    0.8466232936923354,
+    0.8600029480964115,
+    0.8716414882201766,
+    0.8827734596510464,
+    0.8926192524653854,
+    0.9017087704381402,
+    0.9102246283883583,
+    0.9181146083328411,
+    0.9256645542794241,
+    0.9320006964220182,
+    0.93782770554272,
+    0.9431838189963205,
+    0.9479850169996558,
+    0.9526341888897781,
+    0.956998363410602,
+    0.9608267650286624,
+    0.9642037612492748,
+    0.96735759473605,
+    0.9701855863306897,
+    0.9727014528953866,
+    0.9748990418319744,
+    0.9774379786108861,
+    0.9795626047236609,
+    0.9813478978795227,
+    0.9832077039444196,
+    0.9846058053477449,
+    0.9863829081219642,
+    0.9877395565621736,
+    0.9889359940764705,
+    0.9899833714051097,
+    0.9911255630449618,
+    0.9920150827113892,
+    0.9925676166213871,
+    0.9931699685179636,
+    0.9939118967529474,
+    0.994935414158553,
+    0.9953267426769292,
+    0.9963049755924589,
+    0.9968124997053326,
+    0.9970609072938401,
+    0.9973967875983145,
+    0.997451017163185,
+    0.9976655015231104,
+    0.9979620276461253,
+    0.9983586704715645,
+    0.9989007512170907,
+    0.9991683385476764,
+    0.9993269228881976,
+    0.9996817690032391,
+    0.9995407499983686,
+    0.9999559430144056,
+    1.0002856311241528,
+    1.00007915852287
+   ],
+   "times": [
+    0.0,
+    10.114771595168932,
+    20.03121433553063,
+    30.145985930699563,
+    40.06242867106126,
+    50.177200266230194,
+    60.0936430065919,
+    70.01008574695359,
+    80.12485734212252,
+    90.04130008248423,
+    100.15607167765316,
+    110.07251441801486,
+    120.1872860131838,
+    130.10372875354548,
+    140.02017149390718,
+    150.13494308907613,
+    160.0513858294378,
+    170.16615742460675,
+    180.08260016496845,
+    190.19737176013737,
+    200.11381450049907,
+    210.03025724086078,
+    220.14502883602972,
+    230.0614715763914,
+    240.17624317156034,
+    250.09268591192205,
+    260.20745750709096,
+    270.1239002474527,
+    280.04034298781437,
+    290.1551145829833,
+    300.071557323345,
+    310.18632891851394,
+    320.1027716588756,
+    330.2175432540446,
+    340.13398599440626,
+    350.050428734768,
+    360.1652003299369,
+    370.0816430702986,
+    380.1964146654675,
+    390.11285740582923,
+    400.0293001461909,
+    410.1440717413599,
+    420.06051448172155,
+    430.1752860768905,
+    440.0917288172522,
+    450.2065004124211,
+    460.1229431527828,
+    470.0393858931445,
+    480.15415748831344,
+    490.0706002286752,
+    500.1853718238441,
+    510.10181456420577,
+    520.2165861593747,
+    530.1330288997364,
+    540.0494716400981,
+    550.164243235267,
+    560.0806859756287,
+    570.1954575707977,
+    580.1119003111594,
+    590.2266719063283,
+    600.14311464669,
+    610.0595573870517,
+    620.1743289822207,
+    630.0907717225823,
+    640.2055433177512,
+    650.121986058113,
+    660.2367576532819,
+    670.1532003936436,
+    680.0696431340053,
+    690.1844147291743,
+    700.100857469536,
+    710.2156290647049,
+    720.1320718050665,
+    730.2468434002354,
+    740.1632861405972,
+    750.0797288809589,
+    760.1945004761278,
+    770.1109432164895,
+    780.2257148116585,
+    790.1421575520202,
+    800.0586002923818
+   ],
+   "steps": 4034,
+   "seconds_per_step": 0.1670208600000933,
+   "seconds_of_flight_and_sorting": 0.14796790499997314,
+   "seconds_of_the_collisions": 0.019044068999960473,
+   "seconds_to_the_end": 673.7621492403764,
+   "counted": {
+    "collisions": 479609252775.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 65.0
+   },
+   "counted_in_a_thousand": 1.355269933261558e-07,
+   "collisions_per_step": 118597738.07492581,
+   "seconds_of_the_run": 716.2711242820001,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "T",
+   "what": "timing",
+   "flow": "torque",
+   "contestant": "hdsmc-3",
+   "copies": 1,
+   "per_cell": 5000000,
+   "zeta": 0.3,
+   "cost": 1,
+   "speed": 1.5409,
+   "particles": 1000000000,
+   "cells": 200,
+   "gas_of_the_flow": "variable hard spheres",
+   "id": "T-145",
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.02132217700000183,
+    "packed": 0.020639610999978686
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.08928030139999237,
+    0.08928561974999524,
+    0.08927350325000134
+   ],
+   "seconds_per_step": 0.0892763990000276,
+   "seconds_of_flight_and_sorting": 0.06865482799992151,
+   "seconds_of_the_collisions": 0.020623375000013766,
+   "steps_before": 16,
+   "counted": {
+    "collisions": 11422625422.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 150297702.92105263,
+   "parts": {
+    "move": 0.41537268072815137,
+    "sort": 0.3532961431564195,
+    "plan": 0.00022801511094925828,
+    "round 1": 0.1702803932401332,
+    "round 2": 0.037230946813271305,
+    "round 3": 0.023591820951075357
+   },
+   "energy": 3.866328841139556,
+   "seconds_of_the_run": 7.606557457000008,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  }
+ ],
+ "checks_failed": 0,
+ "seconds_of_the_checks": 55.138566970825195,
+ "seconds": 996.4461975097656
+}

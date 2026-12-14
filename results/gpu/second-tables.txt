@@ -1,0 +1,412 @@
+second-H100-1e+08-0          197 checks, 0 failed, 2579 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06
+second-H100-1e+08-1          197 checks, 0 failed, 2216 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-H100-1e+09-0          197 checks, 0 failed, 1778 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-H100-1e+09-1          197 checks, 0 failed, 1128 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-H100-1e+09-2          197 checks, 0 failed, 1042 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-H100-1e+09-3          197 checks, 0 failed, 1883 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-B200-1e+09            197 checks, 0 failed, 154 s on NVIDIA B200, 183359 MiB, 620.70.10
+second-after-B200-1e+09      197 checks, 0 failed, 77 s on NVIDIA B200, 183359 MiB, 620.70.10
+second-after-H100-1e+07-0    197 checks, 0 failed, 2631 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-after-H100-1e+07-1    197 checks, 0 failed, 2674 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-after-H100-1e+07-2    197 checks, 0 failed, 2659 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-after-H100-1e+07-3    197 checks, 0 failed, 2745 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-after-H100-1e+08      197 checks, 0 failed, 984 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-after-H100-1e+09-0    197 checks, 0 failed, 996 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+second-after-H100-1e+09-1    197 checks, 0 failed, 682 s on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10
+
+==== NVIDIA B200, 183359 MiB
+
+R: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the vortices, variable hard spheres, N 1e+09, cells of 42         58.43         93.47         79.54         98.96         80.29          80.7
+  the vortices, variable hard spheres, N 1e+09, cells of 69444         85.51         73.18         63.01         65.49         63.19         63.45
+
+R: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the vortices, variable hard spheres, N 1e+09, cells of 42          1.00          0.63          0.73          0.59          0.73          0.72
+  the vortices, variable hard spheres, N 1e+09, cells of 69444          0.86          1.00          1.16          1.12          1.16          1.15
+
+R: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the vortices, variable hard spheres, N 1e+09, cells of 42          1.00          0.20          0.29          0.17          0.28          0.28
+  the vortices, variable hard spheres, N 1e+09, cells of 69444          0.65          1.00          1.80          1.51          1.77          1.74
+
+R: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the vortices, variable hard spheres, N 1e+09, cells of 42           15%           47%           37%           50%           38%           38%
+  the vortices, variable hard spheres, N 1e+09, cells of 69444           41%           31%           20%           23%           20%           21%
+
+R: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the vortices, variable hard spheres, N 1e+09, cells of 42                      sift/0        packed        packed        packed        packed
+  the vortices, variable hard spheres, N 1e+09, cells of 69444                      sift/0         slots         slots         slots         slots
+
+R: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the vortices, variable hard spheres, N 1e+09, cells of 42             0             0             0             0             0             0
+  the vortices, variable hard spheres, N 1e+09, cells of 69444             0             0             0             0             0             0
+
+==== NVIDIA H100 80GB HBM3, 81559 MiB
+
+B: the beam. What is left of it at 2.25 of its free paths (the law gives 0.1146)
+  the beam, Maxwell molecules, N 1e+09, cells of 2500, step 0.1
+    bird-batches  0.11454  (0.11472 by its step, off by -0.16%)     136.7 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.10268  (0.10272 by its step, off by -0.04%)     122.8 s to the end,  1.11 times Bird in batches, 1 run 
+    hdsmc-2       0.11506  (0.11513 by its step, off by -0.06%)     123.2 s to the end,  1.11 times Bird in batches, 1 run 
+    hdsmc-3       0.11464  (0.11471 by its step, off by -0.06%)     122.6 s to the end,  1.12 times Bird in batches, 1 run 
+  the beam, Maxwell molecules, N 1e+09, cells of 2500, step 0.3
+    bird-batches  0.11456  (0.11476 by its step, off by -0.18%)      53.6 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.07787  (0.07800 by its step, off by -0.16%)      46.1 s to the end,  1.16 times Bird in batches, 1 run 
+    hdsmc-2       0.11904  (0.11914 by its step, off by -0.08%)      46.5 s to the end,  1.15 times Bird in batches, 1 run 
+    hdsmc-3       0.11432  (0.11444 by its step, off by -0.11%)      46.4 s to the end,  1.16 times Bird in batches, 1 run 
+  the beam, Maxwell molecules, N 1e+09, cells of 2500, step 0.5
+    bird-batches  0.11681  (0.11704 by its step, off by -0.20%)      37.3 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.05451  (0.05464 by its step, off by -0.24%)      30.4 s to the end,  1.23 times Bird in batches, 1 run 
+    hdsmc-2       0.13145  (0.13159 by its step, off by -0.10%)      30.5 s to the end,  1.22 times Bird in batches, 1 run 
+
+B: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the beam, Maxwell molecules, N 1e+09, cells of 2500         177.3         177.8         152.9         163.2         154.7         154.5
+
+B: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the beam, Maxwell molecules, N 1e+09, cells of 2500          1.00          1.00          1.16          1.09          1.15          1.15
+
+B: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the beam, Maxwell molecules, N 1e+09, cells of 2500          1.00          0.99          2.04          1.41          1.92          1.89
+
+B: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the beam, Maxwell molecules, N 1e+09, cells of 2500           27%           27%           15%           21%           16%           16%
+
+B: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the beam, Maxwell molecules, N 1e+09, cells of 2500                      sift/4         slots        packed         slots        packed
+
+B: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the beam, Maxwell molecules, N 1e+09, cells of 2500             0             0             0             0             0             0
+
+D: argon adrift in helium. The rate at which the drift dies over the exact rate
+  two gases adrift, argon and helium, N 1e+09, cells of 1000, step 0.1
+    bird-batches  1.00144  (1.00000 by its step, off by +0.14%)       1.3 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         1.03142  (1.03026 by its step, off by +0.11%)       0.4 s to the end,  2.85 times Bird in batches, 1 run 
+    hdsmc-2       1.00022  (0.99941 by its step, off by +0.08%)       0.5 s to the end,  2.58 times Bird in batches, 1 run 
+    hdsmc-3       1.00071  (1.00001 by its step, off by +0.07%)       0.5 s to the end,  2.52 times Bird in batches, 1 run 
+  two gases adrift, argon and helium, N 1e+09, cells of 1000, step 0.3
+    bird-batches  1.00157  (1.00000 by its step, off by +0.16%)       0.9 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         1.10043  (1.09895 by its step, off by +0.13%)       0.3 s to the end,  3.06 times Bird in batches, 1 run 
+    hdsmc-2       0.99519  (0.99421 by its step, off by +0.10%)       0.4 s to the end,  2.35 times Bird in batches, 1 run 
+    hdsmc-3       1.00129  (1.00025 by its step, off by +0.10%)       0.4 s to the end,  2.20 times Bird in batches, 1 run 
+  two gases adrift, argon and helium, N 1e+09, cells of 1000, step 0.4
+    bird-batches  1.00117  (1.00000 by its step, off by +0.12%)       0.9 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         1.13954  (1.13826 by its step, off by +0.11%)       0.3 s to the end,  3.19 times Bird in batches, 1 run 
+    hdsmc-2       0.99013  (0.98926 by its step, off by +0.09%)       0.4 s to the end,  2.46 times Bird in batches, 1 run 
+    hdsmc-3       1.00154  (1.00063 by its step, off by +0.09%)       0.4 s to the end,  2.26 times Bird in batches, 1 run 
+
+D: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases adrift, argon and helium, N 1e+09, cells of 1000          57.4         52.56         16.79         41.67         22.12          23.6
+  two gases adrift, argon and helium, N 1e+09, cells of 100000         66.78         55.53         20.64         45.54         25.16         26.52
+
+D: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases adrift, argon and helium, N 1e+09, cells of 1000          0.92          1.00          3.13          1.26          2.38          2.23
+  two gases adrift, argon and helium, N 1e+09, cells of 100000          0.83          1.00          2.69          1.22          2.21          2.09
+
+D: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases adrift, argon and helium, N 1e+09, cells of 1000          0.92          1.00          3.13          1.26          2.38          2.23
+  two gases adrift, argon and helium, N 1e+09, cells of 100000          0.83          1.00          2.69          1.22          2.21          2.09
+
+D: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases adrift, argon and helium, N 1e+09, cells of 1000          100%          100%          100%          100%          100%          100%
+  two gases adrift, argon and helium, N 1e+09, cells of 100000          100%          100%          100%          100%          100%          100%
+
+D: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases adrift, argon and helium, N 1e+09, cells of 1000                      sift/0         slots        packed        packed        packed
+  two gases adrift, argon and helium, N 1e+09, cells of 100000                      sift/4        packed        packed        packed        packed
+
+D: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases adrift, argon and helium, N 1e+09, cells of 1000             0             0             0             0             0             0
+  two gases adrift, argon and helium, N 1e+09, cells of 100000             0             0             0             0             0             0
+
+G: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the sheared gas, hard spheres, N 1e+09, cells of 500         74.41         92.95         74.76         79.87         75.43         75.81
+  the sheared gas, hard spheres, N 1e+09, cells of 50000         77.07         94.15         66.98          74.9         68.56         68.86
+  the sheared gas, hard spheres, N 1e+09, cells of 5000000          1444         111.2         72.08         75.93         72.67         72.82
+  the sheared gas, variable hard spheres, N 1e+09, cells of 500         82.93         95.63         75.54         83.29         76.57          76.8
+  the sheared gas, variable hard spheres, N 1e+09, cells of 50000         82.06         100.2         69.08         80.37         72.28         72.58
+  the sheared gas, variable soft spheres, N 1e+09, cells of 500         85.11         96.88         77.63         85.25         78.61         78.82
+  the sheared gas, variable soft spheres, N 1e+09, cells of 50000         86.82         101.6         70.44         82.01         73.42         73.95
+
+G: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the sheared gas, hard spheres, N 1e+09, cells of 500          1.00          0.80          1.00          0.93          0.99          0.98
+  the sheared gas, hard spheres, N 1e+09, cells of 50000          1.00          0.82          1.15          1.03          1.12          1.12
+  the sheared gas, hard spheres, N 1e+09, cells of 5000000          0.08          1.00          1.54          1.46          1.53          1.53
+  the sheared gas, variable hard spheres, N 1e+09, cells of 500          1.00          0.87          1.10          1.00          1.08          1.08
+  the sheared gas, variable hard spheres, N 1e+09, cells of 50000          1.00          0.82          1.19          1.02          1.14          1.13
+  the sheared gas, variable soft spheres, N 1e+09, cells of 500          1.00          0.88          1.10          1.00          1.08          1.08
+  the sheared gas, variable soft spheres, N 1e+09, cells of 50000          1.00          0.85          1.23          1.06          1.18          1.17
+
+G: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the sheared gas, hard spheres, N 1e+09, cells of 500          1.00          0.51          0.98          0.78          0.95          0.93
+  the sheared gas, hard spheres, N 1e+09, cells of 50000          1.00          0.54          1.98          1.12          1.73          1.66
+  the sheared gas, hard spheres, N 1e+09, cells of 5000000          0.04          1.00          3.74          2.94          3.61          3.55
+  the sheared gas, variable hard spheres, N 1e+09, cells of 500          1.00          0.68          1.36          0.99          1.30          1.28
+  the sheared gas, variable hard spheres, N 1e+09, cells of 50000          1.00          0.58          2.07          1.07          1.63          1.60
+  the sheared gas, variable soft spheres, N 1e+09, cells of 500          1.00          0.72          1.33          0.99          1.28          1.27
+  the sheared gas, variable soft spheres, N 1e+09, cells of 50000          1.00          0.67          2.22          1.19          1.81          1.76
+
+G: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the sheared gas, hard spheres, N 1e+09, cells of 500           25%           40%           26%           30%           26%           27%
+  the sheared gas, hard spheres, N 1e+09, cells of 50000           26%           40%           15%           24%           17%           18%
+  the sheared gas, hard spheres, N 1e+09, cells of 5000000           96%           48%           20%           24%           20%           21%
+  the sheared gas, variable hard spheres, N 1e+09, cells of 500           33%           42%           27%           34%           28%           28%
+  the sheared gas, variable hard spheres, N 1e+09, cells of 50000           31%           43%           18%           29%           21%           22%
+  the sheared gas, variable soft spheres, N 1e+09, cells of 500           35%           43%           29%           35%           29%           30%
+  the sheared gas, variable soft spheres, N 1e+09, cells of 50000           34%           44%           19%           31%           23%           23%
+
+G: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the sheared gas, hard spheres, N 1e+09, cells of 500                      sift/0        packed         cells        packed        packed
+  the sheared gas, hard spheres, N 1e+09, cells of 50000                      sift/0         slots        packed         slots         slots
+  the sheared gas, hard spheres, N 1e+09, cells of 5000000                    sift/0/g         slots        packed        packed        packed
+  the sheared gas, variable hard spheres, N 1e+09, cells of 500                      sift/0        packed         cells        packed        packed
+  the sheared gas, variable hard spheres, N 1e+09, cells of 50000                      sift/0         slots        packed        packed        packed
+  the sheared gas, variable soft spheres, N 1e+09, cells of 500                      sift/0        packed        packed        packed        packed
+  the sheared gas, variable soft spheres, N 1e+09, cells of 50000                      sift/0         slots        packed        packed         slots
+
+G: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the sheared gas, hard spheres, N 1e+09, cells of 500             0             0             0             0             0             0
+  the sheared gas, hard spheres, N 1e+09, cells of 50000             0             0             0             0             0             0
+  the sheared gas, hard spheres, N 1e+09, cells of 5000000             0             0             0             0             0             0
+  the sheared gas, variable hard spheres, N 1e+09, cells of 500             0             0             0             0             0             0
+  the sheared gas, variable hard spheres, N 1e+09, cells of 50000             0             0             0             0             0             0
+  the sheared gas, variable soft spheres, N 1e+09, cells of 500             0             0             0             0             0             0
+  the sheared gas, variable soft spheres, N 1e+09, cells of 50000             0             0             0             0             0             0
+
+G: the shear wave. The viscosity over that of the theory
+  the shear wave, hard spheres, N 1e+08, cells of 200000, step 0.3
+    bird-batches  1.00300 +- 0.00014  (1.00033 by its step, off by +0.27%)      26.3 s to the end,  1.00 times Bird in batches, 4 runs 
+    nanbu         0.97076 +- 0.00040  (0.96846 by its step, off by +0.24%)      18.0 s to the end,  1.46 times Bird in batches, 4 runs 
+    nanbu-16      1.00165 +- 0.00026  (0.99836 by its step, off by +0.33%)      21.7 s to the end,  1.21 times Bird in batches, 4 runs 
+    hdsmc-2       1.00409 +- 0.00040  (1.00104 by its step, off by +0.31%)      18.5 s to the end,  1.42 times Bird in batches, 4 runs 
+    hdsmc-3       1.00273 +- 0.00014  (1.00032 by its step, off by +0.24%)      19.0 s to the end,  1.38 times Bird in batches, 4 runs 
+  the shear wave, variable hard spheres, N 1e+08, cells of 200000, step 0.3
+    bird-batches  1.00329 +- 0.00001  (1.00083 by its step, off by +0.25%)      11.4 s to the end,  1.00 times Bird in batches, 2 runs 
+    nanbu         0.95272 +- 0.00059  (0.95032 by its step, off by +0.25%)       7.8 s to the end,  1.47 times Bird in batches, 2 runs 
+    nanbu-16      1.00033 +- 0.00010  (0.99773 by its step, off by +0.26%)       9.8 s to the end,  1.16 times Bird in batches, 2 runs 
+    hdsmc-2       1.00454 +- 0.00016  (1.00263 by its step, off by +0.19%)       8.2 s to the end,  1.39 times Bird in batches, 2 runs 
+    hdsmc-3       1.00297 +- 0.00050  (1.00079 by its step, off by +0.22%)       8.4 s to the end,  1.36 times Bird in batches, 2 runs 
+  the shear wave, variable soft spheres, N 1e+08, cells of 200000, step 0.3
+    bird-batches  1.00341 +- 0.00046  (1.00101 by its step, off by +0.24%)      10.5 s to the end,  1.00 times Bird in batches, 2 runs 
+    nanbu         0.94734 +- 0.00062  (0.94521 by its step, off by +0.23%)       7.0 s to the end,  1.49 times Bird in batches, 2 runs 
+    nanbu-16      1.00015 +- 0.00011  (0.99759 by its step, off by +0.26%)       9.0 s to the end,  1.16 times Bird in batches, 2 runs 
+    hdsmc-2       1.00504 +- 0.00006  (1.00322 by its step, off by +0.18%)       7.4 s to the end,  1.42 times Bird in batches, 2 runs 
+    hdsmc-3       1.00306 +- 0.00097  (1.00095 by its step, off by +0.21%)       7.6 s to the end,  1.38 times Bird in batches, 2 runs 
+  the shear wave, soft Maxwell molecules, N 1e+08, cells of 200000, step 0.3
+    bird-batches  1.00227 +- 0.00061  (1.00195 by its step, off by +0.03%)       5.7 s to the end,  1.00 times Bird in batches, 2 runs 
+    nanbu         0.92593 +- 0.00016  (0.92403 by its step, off by +0.21%)       4.0 s to the end,  1.41 times Bird in batches, 2 runs 
+    nanbu-16      0.99829 +- 0.00078  (0.99722 by its step, off by +0.11%)       5.4 s to the end,  1.06 times Bird in batches, 2 runs 
+    hdsmc-2       1.00668 +- 0.00034  (1.00636 by its step, off by +0.03%)       4.3 s to the end,  1.34 times Bird in batches, 2 runs 
+    hdsmc-3       1.00254 +- 0.00049  (1.00178 by its step, off by +0.08%)       4.4 s to the end,  1.30 times Bird in batches, 2 runs 
+  the shear wave, hard spheres, N 1e+08, cells of 200000, step 0.5
+    bird-batches  1.00391 +- 0.00062  (1.00093 by its step, off by +0.30%)      20.5 s to the end,  1.00 times Bird in batches, 2 runs 
+    nanbu         0.94940 +- 0.00038  (0.94742 by its step, off by +0.21%)      11.8 s to the end,  1.73 times Bird in batches, 2 runs 
+    nanbu-16      1.00176 +- 0.00011  (0.99764 by its step, off by +0.41%)      14.8 s to the end,  1.39 times Bird in batches, 2 runs 
+    hdsmc-2       1.00579 +- 0.00058  (1.00294 by its step, off by +0.28%)      12.0 s to the end,  1.70 times Bird in batches, 2 runs 
+
+H: the heated gas. The heat conduction over that of the theory (the solver finds 0.991 of what the step gives)
+  the heated gas, Maxwell molecules, N 1e+09, cells of 500, step 0.3
+    bird-batches  0.99088  (1.00083 by its step, off by -0.99%)     207.8 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.94242  (0.95000 by its step, off by -0.80%)     157.4 s to the end,  1.32 times Bird in batches, 1 run 
+    hdsmc-2       0.99214  (1.00263 by its step, off by -1.05%)     159.2 s to the end,  1.31 times Bird in batches, 1 run 
+    hdsmc-3       0.99135  (1.00079 by its step, off by -0.94%)     161.6 s to the end,  1.29 times Bird in batches, 1 run 
+  the heated gas, hard spheres, N 1e+08, cells of 500, step 0.3
+    bird-batches  0.99997  (1.00013 by its step, off by -0.02%)     152.7 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.97974  (0.97999 by its step, off by -0.03%)     120.0 s to the end,  1.27 times Bird in batches, 1 run 
+    hdsmc-2       0.99998  (1.00041 by its step, off by -0.04%)     122.0 s to the end,  1.25 times Bird in batches, 1 run 
+    hdsmc-3       0.99999  (1.00013 by its step, off by -0.01%)     124.8 s to the end,  1.22 times Bird in batches, 1 run 
+
+H: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the heated gas, Maxwell molecules, N 1e+09, cells of 500         103.5         103.9         78.37         89.79         79.47         80.62
+
+H: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the heated gas, Maxwell molecules, N 1e+09, cells of 500          1.00          1.00          1.32          1.15          1.30          1.28
+
+H: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the heated gas, Maxwell molecules, N 1e+09, cells of 500          1.00          0.99          2.19          1.42          2.08          1.98
+
+H: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the heated gas, Maxwell molecules, N 1e+09, cells of 500           45%           45%           27%           36%           28%           29%
+
+H: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the heated gas, Maxwell molecules, N 1e+09, cells of 500                      sift/4        packed         cells        packed        packed
+
+H: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the heated gas, Maxwell molecules, N 1e+09, cells of 500             0             0             0             0             0             0
+
+M: two gases left to mix. The coefficient of diffusion over that of the theory
+  two gases left to mix, argon and helium, N 1e+08, cells of 800, step 0.3
+    bird-batches  1.00095  (1.00197 by its step, off by -0.10%)     340.1 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.92423  (0.92477 by its step, off by -0.06%)     283.5 s to the end,  1.20 times Bird in batches, 1 run 
+    hdsmc-2       1.00658  (1.00644 by its step, off by +0.01%)     289.0 s to the end,  1.18 times Bird in batches, 1 run 
+    hdsmc-3       1.00169  (1.00179 by its step, off by -0.01%)     294.7 s to the end,  1.15 times Bird in batches, 1 run 
+  two gases left to mix, argon and helium, N 1e+08, cells of 800, step 0.5
+    bird-batches  1.00488  (1.00546 by its step, off by -0.06%)     239.7 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.87372  (0.87428 by its step, off by -0.06%)     182.7 s to the end,  1.31 times Bird in batches, 1 run 
+    hdsmc-2       1.01844  (1.01896 by its step, off by -0.05%)     183.9 s to the end,  1.30 times Bird in batches, 1 run 
+
+M: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases left to mix, argon and helium, N 1e+09, cells of 800         173.1           175         148.5         164.2           149         150.7
+
+M: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases left to mix, argon and helium, N 1e+09, cells of 800          1.00          0.99          1.17          1.05          1.16          1.15
+
+M: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases left to mix, argon and helium, N 1e+09, cells of 800          1.00          0.96          2.34          1.27          2.23          2.08
+
+M: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases left to mix, argon and helium, N 1e+09, cells of 800           25%           26%           13%           21%           13%           14%
+
+M: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases left to mix, argon and helium, N 1e+09, cells of 800                      sift/0        packed        packed        packed        packed
+
+M: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  two gases left to mix, argon and helium, N 1e+09, cells of 800             0             0             0             0             0             0
+
+R: the vortices. The strength of the rings in the end over the speed of the cylinder, the torque over that of the flow without rings, and the rate at which the rings grew
+  the vortices, variable hard spheres, N 1e+07, cells of 42, step 0.3, 20 copies
+    bird-cells    speed 1.5  strength 0.00136 +- 0.00016 (rings are seen from 0.00857)  torque 0.9963  growth none in 0 of 20 copies, 0 still growing     182.2 s to the end
+    bird-cells    speed 1.9  strength 0.02681 +- 0.00006 (rings are seen from 0.00677)  torque 1.2540  growth 6.78e-04 in 20 of 20 copies, 0 still growing     185.6 s to the end
+    bird-cells    speed 2.1  strength 0.03138 +- 0.00005 (rings are seen from 0.00612)  torque 1.3628  growth 1.08e-03 in 20 of 20 copies, 0 still growing     187.6 s to the end
+    bird-cells    speed 2.3  strength 0.03428 +- 0.00003 (rings are seen from 0.00559)  torque 1.4478  growth 1.40e-03 in 20 of 20 copies, 0 still growing     190.0 s to the end
+    bird-cells    the critical speed: 1.6157, against 1.6279 by the equations (the solver: 1.61 to 1.62)
+    nanbu         speed 1.5  strength 0.00298 +- 0.00049 (rings are seen from 0.00857)  torque 0.9577  growth none in 0 of 20 copies, 0 still growing     196.7 s to the end
+    nanbu         speed 1.9  strength 0.02991 +- 0.00004 (rings are seen from 0.00677)  torque 1.2680  growth 8.18e-04 in 20 of 20 copies, 0 still growing     201.7 s to the end
+    nanbu         speed 2.1  strength 0.03374 +- 0.00003 (rings are seen from 0.00612)  torque 1.3677  growth 1.22e-03 in 20 of 20 copies, 0 still growing     203.6 s to the end
+    nanbu         speed 2.3  strength 0.03636 +- 0.00004 (rings are seen from 0.00559)  torque 1.4494  growth 1.61e-03 in 20 of 20 copies, 0 still growing     204.4 s to the end
+    nanbu         the critical speed: 1.5600, against 1.6279 by the equations (the solver: 1.61 to 1.62)
+    hdsmc-2       speed 1.5  strength 0.00117 +- 0.00016 (rings are seen from 0.00857)  torque 1.0051  growth none in 0 of 20 copies, 0 still growing     201.8 s to the end
+    hdsmc-2       speed 1.9  strength 0.02623 +- 0.00005 (rings are seen from 0.00677)  torque 1.2521  growth 6.60e-04 in 20 of 20 copies, 0 still growing     206.2 s to the end
+    hdsmc-2       speed 2.1  strength 0.03090 +- 0.00005 (rings are seen from 0.00612)  torque 1.3609  growth 1.03e-03 in 20 of 20 copies, 0 still growing     211.5 s to the end
+    hdsmc-2       speed 2.3  strength 0.03403 +- 0.00003 (rings are seen from 0.00559)  torque 1.4508  growth 1.42e-03 in 20 of 20 copies, 0 still growing     215.2 s to the end
+    hdsmc-2       the critical speed: 1.6307, against 1.6279 by the equations (the solver: 1.61 to 1.62)
+    hdsmc-3       speed 1.5  strength 0.00111 +- 0.00014 (rings are seen from 0.00857)  torque 1.0028  growth none in 0 of 20 copies, 0 still growing     211.0 s to the end
+    hdsmc-3       speed 1.9  strength 0.02631 +- 0.00006 (rings are seen from 0.00677)  torque 1.2519  growth 6.17e-04 in 20 of 20 copies, 0 still growing     217.5 s to the end
+    hdsmc-3       speed 2.1  strength 0.03101 +- 0.00003 (rings are seen from 0.00612)  torque 1.3617  growth 1.01e-03 in 20 of 20 copies, 0 still growing     221.7 s to the end
+    hdsmc-3       speed 2.3  strength 0.03404 +- 0.00003 (rings are seen from 0.00559)  torque 1.4497  growth 1.38e-03 in 20 of 20 copies, 0 still growing     226.2 s to the end
+    hdsmc-3       the critical speed: 1.6276, against 1.6279 by the equations (the solver: 1.61 to 1.62)
+
+S: the mixture spun up. The time in which it turns with the wall and that in which its gases come apart (the solver: 68.6 and 170.5), and the gas at the wall in the end over its mean (by the law)
+  the mixture spun up, argon and helium, N 1e+09, cells of 2000, step 0.3
+    bird-batches  spin-up 68.210, separation 170.21; argon 1.4695 (1.4694), helium 1.0426 (1.0425)     760.0 s to the end,  1.00 times Bird in batches
+    hdsmc-3       spin-up 68.247, separation 170.23; argon 1.4693 (1.4694), helium 1.0426 (1.0425)     673.8 s to the end,  1.13 times Bird in batches
+  the mixture spun up, argon and helium, N 1e+08, cells of 2000, step 0.3
+    bird-batches  spin-up 68.323, separation 170.60; argon 1.4694 (1.4694), helium 1.0425 (1.0425)      77.3 s to the end,  1.00 times Bird in batches
+    nanbu         spin-up 69.952, separation 175.57; argon 1.4692 (1.4694), helium 1.0426 (1.0425)      67.3 s to the end,  1.15 times Bird in batches
+    hdsmc-2       spin-up 68.189, separation 170.17; argon 1.4690 (1.4694), helium 1.0428 (1.0425)      67.9 s to the end,  1.14 times Bird in batches
+    hdsmc-3       spin-up 68.297, separation 170.34; argon 1.4691 (1.4694), helium 1.0423 (1.0425)      69.1 s to the end,  1.12 times Bird in batches
+
+S: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the mixture spun up, argon and helium, N 1e+09, cells of 2000         183.4         186.9           163           178           165         165.5
+
+S: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the mixture spun up, argon and helium, N 1e+09, cells of 2000          1.00          0.98          1.13          1.03          1.11          1.11
+
+S: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the mixture spun up, argon and helium, N 1e+09, cells of 2000          1.00          0.91          2.28          1.17          2.07          2.00
+
+S: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the mixture spun up, argon and helium, N 1e+09, cells of 2000           19%           21%           10%           17%           10%           11%
+
+S: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the mixture spun up, argon and helium, N 1e+09, cells of 2000                      sift/4        packed        packed        packed        packed
+
+S: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  the mixture spun up, argon and helium, N 1e+09, cells of 2000             0             0             0             0             0       1.1e-06
+
+T: milliseconds for a whole step (* the collisions timed on a part of their pairs)
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  between two cylinders, variable hard spheres, N 1e+09, cells of 500         92.54         107.8         88.73         94.09         89.25         89.28
+  between two cylinders, variable hard spheres, N 1e+09, cells of 5000000          2306         129.1         88.65         92.85            89         89.28
+
+T: times faster than the faster Bird, a whole step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  between two cylinders, variable hard spheres, N 1e+09, cells of 500          1.00          0.86          1.04          0.98          1.04          1.04
+  between two cylinders, variable hard spheres, N 1e+09, cells of 5000000          0.06          1.00          1.46          1.39          1.45          1.45
+
+T: times faster than the faster Bird, the collisions alone
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  between two cylinders, variable hard spheres, N 1e+09, cells of 500          1.00          0.63          1.18          0.95          1.15          1.15
+  between two cylinders, variable hard spheres, N 1e+09, cells of 5000000          0.03          1.00          3.03          2.50          2.97          2.93
+
+T: the share of the collisions in a step
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  between two cylinders, variable hard spheres, N 1e+09, cells of 500           28%           38%           25%           29%           25%           25%
+  between two cylinders, variable hard spheres, N 1e+09, cells of 5000000           97%           47%           22%           26%           23%           23%
+
+T: the way that was the fastest
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  between two cylinders, variable hard spheres, N 1e+09, cells of 500                      sift/0        packed        packed        packed        packed
+  between two cylinders, variable hard spheres, N 1e+09, cells of 5000000                    sift/0/g        packed        packed        packed        packed
+
+T: collisions never made or over the longest step, in a thousand
+                                                  bird-cells  bird-batches         nanbu      nanbu-16       hdsmc-2       hdsmc-3
+  between two cylinders, variable hard spheres, N 1e+09, cells of 500             0             0             0             0             0             0
+  between two cylinders, variable hard spheres, N 1e+09, cells of 5000000             0             0             0             0             0             0
+
+T: the torque between two cylinders, over that of a slow flow that sticks
+  between two cylinders, variable hard spheres, N 1e+09, cells of 500, step 0.3, speed 1.5409
+    bird-batches  0.96676  (0.97020 by its step, off by -0.35%)     345.3 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.92248  (0.92550 by its step, off by -0.33%)     287.9 s to the end,  1.20 times Bird in batches, 1 run 
+    hdsmc-2       0.96920  (0.97174 by its step, off by -0.26%)     288.5 s to the end,  1.20 times Bird in batches, 1 run 
+    hdsmc-3       0.96775  (0.97016 by its step, off by -0.25%)     290.0 s to the end,  1.19 times Bird in batches, 1 run 
+  between two cylinders, variable hard spheres, N 1e+08, cells of 500, step 0.3, speed 0.4403
+    bird-batches  0.91804  (0.92132 by its step, off by -0.36%)      56.8 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.87610  (0.87813 by its step, off by -0.23%)      44.8 s to the end,  1.27 times Bird in batches, 1 run 
+    hdsmc-2       0.92180  (0.92284 by its step, off by -0.11%)      45.3 s to the end,  1.26 times Bird in batches, 1 run 
+    hdsmc-3       0.92046  (0.92128 by its step, off by -0.09%)      46.3 s to the end,  1.23 times Bird in batches, 1 run 
+  between two cylinders, variable hard spheres, N 1e+08, cells of 500, step 0.3, speed 0.8805
+    bird-batches  0.93150  (0.93443 by its step, off by -0.31%)      56.8 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.88855  (0.89083 by its step, off by -0.26%)      45.3 s to the end,  1.25 times Bird in batches, 1 run 
+    hdsmc-2       0.93347  (0.93595 by its step, off by -0.27%)      45.7 s to the end,  1.24 times Bird in batches, 1 run 
+    hdsmc-3       0.93229  (0.93439 by its step, off by -0.22%)      46.9 s to the end,  1.21 times Bird in batches, 1 run 
+  between two cylinders, variable hard spheres, N 1e+08, cells of 500, step 0.3, speed 1.2107
+    bird-batches  0.94691  (0.94992 by its step, off by -0.32%)      57.6 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.90317  (0.90585 by its step, off by -0.30%)      46.0 s to the end,  1.25 times Bird in batches, 1 run 
+    hdsmc-2       0.94922  (0.95145 by its step, off by -0.23%)      46.4 s to the end,  1.24 times Bird in batches, 1 run 
+    hdsmc-3       0.94761  (0.94989 by its step, off by -0.24%)      47.6 s to the end,  1.21 times Bird in batches, 1 run 
+  between two cylinders, variable hard spheres, N 1e+08, cells of 500, step 0.3, speed 1.5409
+    bird-batches  0.96648  (0.97020 by its step, off by -0.38%)      59.0 s to the end,  1.00 times Bird in batches, 1 run 
+    nanbu         0.92243  (0.92550 by its step, off by -0.33%)      46.6 s to the end,  1.27 times Bird in batches, 1 run 
+    hdsmc-2       0.96901  (0.97174 by its step, off by -0.28%)      47.0 s to the end,  1.26 times Bird in batches, 1 run 
+    hdsmc-3       0.96748  (0.97016 by its step, off by -0.28%)      48.1 s to the end,  1.23 times Bird in batches, 1 run 

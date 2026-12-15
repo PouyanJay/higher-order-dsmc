@@ -14,7 +14,10 @@ import json
 import math
 import sys
 
-ORDER = ("bird-cells", "bird-batches", "nanbu", "nanbu-16", "hdsmc-2", "hdsmc-3")
+ORDER = (
+    "bird-cells", "bird-batches", "nanbu", "nanbu-3", "nanbu-6", "nanbu-16", "hdsmc-2", "hdsmc-2-5",
+    "hdsmc-2-6", "hdsmc-3", "hdsmc-3-6",
+)
 
 
 def read(paths):

@@ -1,0 +1,291 @@
+path-H100-1e+05: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 58 s
+path-H100-1e+06-0: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06, 109 s
+path-H100-1e+06-1: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 111 s
+path-H100-1e+07-0: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 205 s
+path-H100-1e+07-1: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 204 s
+path-H100-1e+07-2: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06, 186 s
+path-H100-1e+08: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.06, 87 s
+path-wave-H100-5e+07-0: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 783 s
+path-wave-H100-5e+07-1: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 843 s
+path-wave-H100-5e+07-2: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 652 s
+path-wave-H100-5e+07-3: 62 checks, 0 failed, on NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10, 351 s
+
+P1: the size of the gas, in cells of 500 particles
+  atoms followed along their path
+    N 1e+05, cells of 500    step 0.3
+      bird-cells         5.515 ms a step   0.19 times the faster Bird   one thread to a cell   collisions 97% of the step
+      bird-batches       1.067 ms a step   1.00 times the faster Bird   blind 8        1 batches  collisions 85% of the step
+      nanbu              0.484 ms a step   2.20 times the faster Bird   packed           collisions 71% of the step
+      nanbu-16           3.104 ms a step   0.34 times the faster Bird   slots            collisions 95% of the step
+      hdsmc-2           0.7053 ms a step   1.51 times the faster Bird   slots            collisions 78% of the step
+      hdsmc-3           0.8958 ms a step   1.19 times the faster Bird   packed           collisions 84% of the step
+    N 1e+06, cells of 500    step 0.3
+      bird-cells          5.81 ms a step   0.23 times the faster Bird   one thread to a cell   collisions 98% of the step
+      bird-batches        1.35 ms a step   1.00 times the faster Bird   blind 8, plain 1 batches  collisions 92% of the step
+      nanbu             0.5738 ms a step   2.35 times the faster Bird   packed           collisions 79% of the step
+      nanbu-16           3.812 ms a step   0.35 times the faster Bird   slots            collisions 97% of the step
+      hdsmc-2           0.8545 ms a step   1.58 times the faster Bird   slots            collisions 85% of the step
+      hdsmc-3            1.012 ms a step   1.33 times the faster Bird   packed           collisions 90% of the step
+    N 1e+07, cells of 500    step 0.3
+      bird-cells         6.541 ms a step   0.77 times the faster Bird   one thread to a cell   collisions 90% of the step
+      bird-batches        5.06 ms a step   1.00 times the faster Bird   blind 8, plain 1 batches  collisions 87% of the step
+      nanbu              1.805 ms a step   2.80 times the faster Bird   tested           collisions 64% of the step
+      nanbu-16           6.852 ms a step   0.74 times the faster Bird   packed           collisions 90% of the step
+      hdsmc-2            2.455 ms a step   2.06 times the faster Bird   tested           collisions 73% of the step
+      hdsmc-3            2.703 ms a step   1.87 times the faster Bird   tested           collisions 76% of the step
+    N 1e+08, cells of 500    step 0.3
+      bird-cells         24.19 ms a step   0.75 times the faster Bird   one thread to a cell   collisions 76% of the step
+      bird-batches       18.07 ms a step   1.00 times the faster Bird   tested         9 batches  collisions 68% of the step
+      nanbu              13.95 ms a step   1.30 times the faster Bird   tested           collisions 58% of the step
+      nanbu-16           20.85 ms a step   0.87 times the faster Bird   tested           collisions 72% of the step
+      hdsmc-2            14.46 ms a step   1.25 times the faster Bird   tested           collisions 59% of the step
+      hdsmc-3            14.89 ms a step   1.21 times the faster Bird   tested           collisions 61% of the step
+  atoms followed along their path by way
+    N 1e+05, cells of 500    step 0.3
+      bird-cells         20.31 ms a step   0.12 times the faster Bird   one thread to a cell   collisions 99% of the step
+      bird-batches       2.363 ms a step   1.00 times the faster Bird   blind 8        1 batches  collisions 93% of the step
+      nanbu             0.8641 ms a step   2.73 times the faster Bird   slots            collisions 82% of the step
+      nanbu-16           7.249 ms a step   0.33 times the faster Bird   slots            collisions 98% of the step
+      hdsmc-2            1.412 ms a step   1.67 times the faster Bird   packed           collisions 89% of the step
+      hdsmc-3            1.839 ms a step   1.28 times the faster Bird   slots            collisions 92% of the step
+    N 1e+06, cells of 500    step 0.3
+      bird-cells          21.2 ms a step   0.17 times the faster Bird   one thread to a cell   collisions 99% of the step
+      bird-batches       3.603 ms a step   1.00 times the faster Bird   blind 8, plain 1 batches  collisions 97% of the step
+      nanbu               1.12 ms a step   3.22 times the faster Bird   tested           collisions 89% of the step
+      nanbu-16           9.529 ms a step   0.38 times the faster Bird   slots            collisions 99% of the step
+      hdsmc-2             1.95 ms a step   1.85 times the faster Bird   tested           collisions 94% of the step
+      hdsmc-3            2.419 ms a step   1.49 times the faster Bird   packed           collisions 95% of the step
+    N 1e+07, cells of 500    step 0.3
+      bird-cells         22.14 ms a step   0.40 times the faster Bird   one thread to a cell   collisions 97% of the step
+      bird-batches       8.873 ms a step   1.00 times the faster Bird   tested         7 batches  collisions 93% of the step
+      nanbu              3.423 ms a step   2.59 times the faster Bird   tested           collisions 81% of the step
+      nanbu-16           15.96 ms a step   0.56 times the faster Bird   packed           collisions 96% of the step
+      hdsmc-2            4.508 ms a step   1.97 times the faster Bird   tested           collisions 85% of the step
+      hdsmc-3            5.061 ms a step   1.75 times the faster Bird   tested           collisions 87% of the step
+    N 1e+08, cells of 500    step 0.3
+      bird-cells         73.89 ms a step   0.45 times the faster Bird   one thread to a cell   collisions 92% of the step
+      bird-batches       33.48 ms a step   1.00 times the faster Bird   tested         8 batches  collisions 82% of the step
+      nanbu              27.13 ms a step   1.23 times the faster Bird   tested           collisions 78% of the step
+      nanbu-16           39.24 ms a step   0.85 times the faster Bird   tested           collisions 85% of the step
+      hdsmc-2            27.99 ms a step   1.20 times the faster Bird   tested           collisions 79% of the step
+      hdsmc-3            28.77 ms a step   1.16 times the faster Bird   tested           collisions 80% of the step
+
+P2: the size of a cell
+  atoms followed along their path
+    N 1e+07, cells of 50     step 0.3
+      bird-cells         3.298 ms a step   1.00 times the faster Bird   one thread to a cell   collisions 81% of the step
+      bird-batches       4.852 ms a step   0.68 times the faster Bird   sifted         7 batches  collisions 87% of the step
+      nanbu              2.651 ms a step   1.24 times the faster Bird   packed           collisions 76% of the step
+      nanbu-16           4.655 ms a step   0.71 times the faster Bird   cells            collisions 86% of the step
+      hdsmc-2            2.546 ms a step   1.29 times the faster Bird   tested           collisions 75% of the step
+      hdsmc-3            2.668 ms a step   1.24 times the faster Bird   tested           collisions 77% of the step
+    N 1e+07, cells of 5000   step 0.3
+      bird-batches       5.012 ms a step   1.00 times the faster Bird   blind 8, plain 1 batches  collisions 87% of the step
+      nanbu              2.011 ms a step   2.49 times the faster Bird   tested           collisions 67% of the step
+      nanbu-16           6.501 ms a step   0.77 times the faster Bird   packed           collisions 90% of the step
+      hdsmc-2            2.626 ms a step   1.91 times the faster Bird   tested           collisions 74% of the step
+      hdsmc-3            3.058 ms a step   1.64 times the faster Bird   tested           collisions 78% of the step
+    N 1e+07, cells of 50000  step 0.3
+      bird-batches       4.424 ms a step   1.00 times the faster Bird   sifted         8 batches  collisions 85% of the step
+      nanbu              2.651 ms a step   1.67 times the faster Bird   packed           collisions 75% of the step
+      nanbu-16           6.838 ms a step   0.65 times the faster Bird   slots            collisions 90% of the step
+      hdsmc-2             2.85 ms a step   1.55 times the faster Bird   packed           collisions 77% of the step
+      hdsmc-3            3.226 ms a step   1.37 times the faster Bird   slots            collisions 80% of the step
+    N 1e+06, cells of 50     step 0.3
+      bird-cells          1.11 ms a step   1.00 times the faster Bird   one thread to a cell   collisions 89% of the step
+      bird-batches       1.313 ms a step   0.85 times the faster Bird   blind 8        1 batches  collisions 92% of the step
+      nanbu             0.5812 ms a step   1.91 times the faster Bird   packed           collisions 80% of the step
+      nanbu-16           1.349 ms a step   0.82 times the faster Bird   cells            collisions 92% of the step
+      hdsmc-2           0.8412 ms a step   1.32 times the faster Bird   packed           collisions 86% of the step
+      hdsmc-3             1.05 ms a step   1.06 times the faster Bird   packed           collisions 90% of the step
+    N 1e+06, cells of 5000   step 0.3
+      bird-batches       1.416 ms a step   1.00 times the faster Bird   blind 8        1 batches  collisions 91% of the step
+      nanbu             0.5455 ms a step   2.60 times the faster Bird   packed           collisions 81% of the step
+      nanbu-16           3.945 ms a step   0.36 times the faster Bird   packed           collisions 97% of the step
+      hdsmc-2           0.7903 ms a step   1.79 times the faster Bird   slots            collisions 86% of the step
+      hdsmc-3            1.013 ms a step   1.40 times the faster Bird   slots            collisions 89% of the step
+  atoms followed along their path by way
+    N 1e+07, cells of 50     step 0.3
+      bird-cells         9.878 ms a step   0.73 times the faster Bird   one thread to a cell   collisions 94% of the step
+      bird-batches       7.222 ms a step   1.00 times the faster Bird   tested         6 batches  collisions 91% of the step
+      nanbu              3.631 ms a step   1.99 times the faster Bird   tested           collisions 82% of the step
+      nanbu-16           14.47 ms a step   0.50 times the faster Bird   cells            collisions 96% of the step
+      hdsmc-2            4.299 ms a step   1.68 times the faster Bird   tested           collisions 86% of the step
+      hdsmc-3             5.43 ms a step   1.33 times the faster Bird   tested           collisions 88% of the step
+    N 1e+07, cells of 5000   step 0.3
+      bird-batches       9.031 ms a step   1.00 times the faster Bird   tested         8 batches  collisions 93% of the step
+      nanbu              3.487 ms a step   2.59 times the faster Bird   tested           collisions 81% of the step
+      nanbu-16           15.89 ms a step   0.57 times the faster Bird   packed           collisions 96% of the step
+      hdsmc-2              4.5 ms a step   2.01 times the faster Bird   tested           collisions 85% of the step
+      hdsmc-3            5.026 ms a step   1.80 times the faster Bird   tested           collisions 87% of the step
+    N 1e+07, cells of 50000  step 0.3
+      bird-batches       9.237 ms a step   1.00 times the faster Bird   tested         9 batches  collisions 93% of the step
+      nanbu               3.51 ms a step   2.63 times the faster Bird   tested           collisions 81% of the step
+      nanbu-16           15.66 ms a step   0.59 times the faster Bird   slots            collisions 96% of the step
+      hdsmc-2            4.493 ms a step   2.06 times the faster Bird   tested           collisions 85% of the step
+      hdsmc-3            5.301 ms a step   1.74 times the faster Bird   tested           collisions 87% of the step
+    N 1e+06, cells of 50     step 0.3
+      bird-cells         3.438 ms a step   1.00 times the faster Bird   one thread to a cell   collisions 97% of the step
+      bird-batches       3.421 ms a step   1.00 times the faster Bird   blind 8        1 batches  collisions 96% of the step
+      nanbu               1.27 ms a step   2.69 times the faster Bird   packed           collisions 92% of the step
+      nanbu-16           4.357 ms a step   0.79 times the faster Bird   cells            collisions 97% of the step
+      hdsmc-2             1.81 ms a step   1.89 times the faster Bird   packed           collisions 94% of the step
+      hdsmc-3            2.475 ms a step   1.38 times the faster Bird   packed           collisions 95% of the step
+    N 1e+06, cells of 5000   step 0.3
+      bird-batches       3.562 ms a step   1.00 times the faster Bird   blind 8, plain 1 batches  collisions 97% of the step
+      nanbu              1.137 ms a step   3.13 times the faster Bird   tested           collisions 89% of the step
+      nanbu-16           9.599 ms a step   0.37 times the faster Bird   packed           collisions 99% of the step
+      hdsmc-2            1.903 ms a step   1.87 times the faster Bird   slots            collisions 93% of the step
+      hdsmc-3            2.503 ms a step   1.42 times the faster Bird   tested           collisions 96% of the step
+
+P3: the length of a step. Seconds of the card for a unit of the time of the gas
+  atoms followed along their path
+    N 1e+06, cells of 500   
+      bird-cells    step 0.3     0.4128 s for a unit of time   0.15 times the faster Bird   one thread to a cell   collisions 98% of the step
+      bird-batches  step 0.3    0.09592 s for a unit of time   0.64 times the faster Bird   blind 8, plain 1 batches  collisions 92% of the step
+      bird-batches  step 0.6    0.07739 s for a unit of time   0.80 times the faster Bird   blind 8, plain 2 batches  collisions 94% of the step
+      bird-batches  step 1.2    0.07074 s for a unit of time   0.87 times the faster Bird   blind 8, plain 5 batches  collisions 97% of the step
+      bird-batches  step 2.4    0.07149 s for a unit of time   0.86 times the faster Bird   tested         20 batches  collisions 98% of the step
+      bird-batches  step 4.8     0.0616 s for a unit of time   1.00 times the faster Bird   tested         29 batches  collisions 99% of the step
+      bird-batches  step 9.6    0.06401 s for a unit of time   0.96 times the faster Bird   tested         52 batches  collisions 99% of the step
+      nanbu         step 0.3    0.04076 s for a unit of time   1.51 times the faster Bird   packed           collisions 79% of the step
+      nanbu         step 0.5    0.02827 s for a unit of time   2.18 times the faster Bird   packed           collisions 84% of the step
+      nanbu-16      step 0.3     0.2708 s for a unit of time   0.23 times the faster Bird   slots            collisions 97% of the step
+      hdsmc-2       step 0.3    0.06071 s for a unit of time   1.01 times the faster Bird   slots            collisions 85% of the step
+      hdsmc-2       step 0.5    0.04093 s for a unit of time   1.50 times the faster Bird   packed           collisions 87% of the step
+      hdsmc-3       step 0.3    0.07187 s for a unit of time   0.86 times the faster Bird   packed           collisions 90% of the step
+      hdsmc-3       step 0.4    0.05864 s for a unit of time   1.05 times the faster Bird   packed           collisions 90% of the step
+    N 1e+07, cells of 500   
+      bird-cells    step 0.3     0.4647 s for a unit of time   0.36 times the faster Bird   one thread to a cell   collisions 90% of the step
+      bird-batches  step 0.3     0.3595 s for a unit of time   0.47 times the faster Bird   blind 8, plain 1 batches  collisions 87% of the step
+      bird-batches  step 0.6     0.2179 s for a unit of time   0.77 times the faster Bird   tested         9 batches  collisions 90% of the step
+      bird-batches  step 1.2     0.2254 s for a unit of time   0.74 times the faster Bird   tested         14 batches  collisions 95% of the step
+      bird-batches  step 2.4     0.1872 s for a unit of time   0.90 times the faster Bird   tested         21 batches  collisions 97% of the step
+      bird-batches  step 4.8     0.1677 s for a unit of time   1.00 times the faster Bird   tested         31 batches  collisions 98% of the step
+      bird-batches  step 9.6     0.2403 s for a unit of time   0.70 times the faster Bird   tested         55 batches  collisions 99% of the step
+      nanbu         step 0.3     0.1282 s for a unit of time   1.31 times the faster Bird   tested           collisions 64% of the step
+      nanbu         step 0.5     0.1041 s for a unit of time   1.61 times the faster Bird   tested           collisions 73% of the step
+      nanbu-16      step 0.3     0.4868 s for a unit of time   0.34 times the faster Bird   packed           collisions 90% of the step
+      hdsmc-2       step 0.3     0.1744 s for a unit of time   0.96 times the faster Bird   tested           collisions 73% of the step
+      hdsmc-2       step 0.5     0.1184 s for a unit of time   1.42 times the faster Bird   tested           collisions 77% of the step
+      hdsmc-3       step 0.3      0.192 s for a unit of time   0.87 times the faster Bird   tested           collisions 76% of the step
+      hdsmc-3       step 0.4     0.1776 s for a unit of time   0.94 times the faster Bird   tested           collisions 80% of the step
+    N 1e+07, cells of 50000 
+      bird-batches  step 0.3     0.3143 s for a unit of time   0.57 times the faster Bird   sifted         8 batches  collisions 85% of the step
+      bird-batches  step 0.6     0.2931 s for a unit of time   0.61 times the faster Bird   tested         11 batches  collisions 92% of the step
+      bird-batches  step 1.2     0.1803 s for a unit of time   1.00 times the faster Bird   tested         14 batches  collisions 94% of the step
+      bird-batches  step 2.4     0.2029 s for a unit of time   0.89 times the faster Bird   tested         20 batches  collisions 97% of the step
+      bird-batches  step 4.8     0.2018 s for a unit of time   0.89 times the faster Bird   tested         34 batches  collisions 99% of the step
+      bird-batches  step 9.6     0.2492 s for a unit of time   0.72 times the faster Bird   tested         53 batches  collisions 99% of the step
+      nanbu         step 0.3     0.1884 s for a unit of time   0.96 times the faster Bird   packed           collisions 75% of the step
+      nanbu         step 0.5     0.1566 s for a unit of time   1.15 times the faster Bird   slots            collisions 82% of the step
+      nanbu-16      step 0.3     0.4858 s for a unit of time   0.37 times the faster Bird   slots            collisions 90% of the step
+      hdsmc-2       step 0.3     0.2025 s for a unit of time   0.89 times the faster Bird   packed           collisions 77% of the step
+      hdsmc-2       step 0.5     0.1214 s for a unit of time   1.49 times the faster Bird   tested           collisions 77% of the step
+      hdsmc-3       step 0.3     0.2292 s for a unit of time   0.79 times the faster Bird   slots            collisions 80% of the step
+      hdsmc-3       step 0.4     0.1512 s for a unit of time   1.19 times the faster Bird   tested           collisions 77% of the step
+  atoms followed along their path by way
+    N 1e+06, cells of 500   
+      bird-cells    step 0.3      1.506 s for a unit of time   0.08 times the faster Bird   one thread to a cell   collisions 99% of the step
+      bird-batches  step 0.3      0.256 s for a unit of time   0.44 times the faster Bird   blind 8, plain 1 batches  collisions 97% of the step
+      bird-batches  step 0.6     0.2274 s for a unit of time   0.50 times the faster Bird   blind 8        2 batches  collisions 98% of the step
+      bird-batches  step 1.2     0.1621 s for a unit of time   0.70 times the faster Bird   tested         13 batches  collisions 99% of the step
+      bird-batches  step 2.4     0.1344 s for a unit of time   0.85 times the faster Bird   tested         19 batches  collisions 99% of the step
+      bird-batches  step 4.8     0.1139 s for a unit of time   1.00 times the faster Bird   tested         30 batches  collisions 99% of the step
+      bird-batches  step 9.6     0.1137 s for a unit of time   1.00 times the faster Bird   tested         53 batches  collisions 100% of the step
+      nanbu         step 0.3    0.07959 s for a unit of time   1.43 times the faster Bird   tested           collisions 89% of the step
+      nanbu         step 0.5    0.04956 s for a unit of time   2.29 times the faster Bird   tested           collisions 91% of the step
+      nanbu-16      step 0.3      0.677 s for a unit of time   0.17 times the faster Bird   slots            collisions 99% of the step
+      hdsmc-2       step 0.3     0.1386 s for a unit of time   0.82 times the faster Bird   tested           collisions 94% of the step
+      hdsmc-2       step 0.5    0.08899 s for a unit of time   1.28 times the faster Bird   tested           collisions 94% of the step
+      hdsmc-3       step 0.3     0.1718 s for a unit of time   0.66 times the faster Bird   packed           collisions 95% of the step
+      hdsmc-3       step 0.4      0.145 s for a unit of time   0.78 times the faster Bird   tested           collisions 96% of the step
+    N 1e+07, cells of 500   
+      bird-cells    step 0.3      1.573 s for a unit of time   0.19 times the faster Bird   one thread to a cell   collisions 97% of the step
+      bird-batches  step 0.3     0.6304 s for a unit of time   0.48 times the faster Bird   tested         7 batches  collisions 93% of the step
+      bird-batches  step 0.6     0.4835 s for a unit of time   0.63 times the faster Bird   tested         11 batches  collisions 95% of the step
+      bird-batches  step 1.2      0.377 s for a unit of time   0.80 times the faster Bird   tested         14 batches  collisions 97% of the step
+      bird-batches  step 2.4     0.3024 s for a unit of time   1.00 times the faster Bird   tested         20 batches  collisions 98% of the step
+      bird-batches  step 4.8     0.3253 s for a unit of time   0.93 times the faster Bird   tested         31 batches  collisions 99% of the step
+      bird-batches  step 9.6     0.3675 s for a unit of time   0.82 times the faster Bird   tested         53 batches  collisions 100% of the step
+      nanbu         step 0.3     0.2432 s for a unit of time   1.24 times the faster Bird   tested           collisions 81% of the step
+      nanbu         step 0.5     0.2046 s for a unit of time   1.48 times the faster Bird   tested           collisions 87% of the step
+      nanbu-16      step 0.3      1.134 s for a unit of time   0.27 times the faster Bird   packed           collisions 96% of the step
+      hdsmc-2       step 0.3     0.3203 s for a unit of time   0.94 times the faster Bird   tested           collisions 85% of the step
+      hdsmc-2       step 0.5     0.4944 s for a unit of time   0.61 times the faster Bird   packed           collisions 94% of the step
+      hdsmc-3       step 0.3     0.3596 s for a unit of time   0.84 times the faster Bird   tested           collisions 87% of the step
+      hdsmc-3       step 0.4     0.3196 s for a unit of time   0.95 times the faster Bird   tested           collisions 89% of the step
+    N 1e+07, cells of 50000 
+      bird-batches  step 0.3     0.6562 s for a unit of time   0.49 times the faster Bird   tested         9 batches  collisions 93% of the step
+      bird-batches  step 0.6     0.4269 s for a unit of time   0.75 times the faster Bird   tested         11 batches  collisions 95% of the step
+      bird-batches  step 1.2     0.3901 s for a unit of time   0.82 times the faster Bird   tested         16 batches  collisions 97% of the step
+      bird-batches  step 2.4     0.3394 s for a unit of time   0.94 times the faster Bird   tested         21 batches  collisions 98% of the step
+      bird-batches  step 4.8     0.3185 s for a unit of time   1.00 times the faster Bird   tested         31 batches  collisions 99% of the step
+      bird-batches  step 9.6     0.3924 s for a unit of time   0.81 times the faster Bird   tested         54 batches  collisions 100% of the step
+      nanbu         step 0.3     0.2494 s for a unit of time   1.28 times the faster Bird   tested           collisions 81% of the step
+      nanbu         step 0.5     0.2035 s for a unit of time   1.57 times the faster Bird   tested           collisions 86% of the step
+      nanbu-16      step 0.3      1.113 s for a unit of time   0.29 times the faster Bird   slots            collisions 96% of the step
+      hdsmc-2       step 0.3     0.3192 s for a unit of time   1.00 times the faster Bird   tested           collisions 85% of the step
+      hdsmc-2       step 0.5     0.2276 s for a unit of time   1.40 times the faster Bird   tested           collisions 88% of the step
+      hdsmc-3       step 0.3     0.3766 s for a unit of time   0.85 times the faster Bird   tested           collisions 87% of the step
+      hdsmc-3       step 0.4     0.3173 s for a unit of time   1.00 times the faster Bird   tested           collisions 89% of the step
+
+P4: a stride a quarter as long
+  atoms followed along their path
+    N 1e+06, cells of 500    step 0.3, stride 0.0025
+      bird-cells         21.67 ms a step   0.21 times the faster Bird   one thread to a cell   collisions 99% of the step
+      bird-batches       4.509 ms a step   1.00 times the faster Bird   blind 4        4 batches  collisions 97% of the step
+      nanbu              1.686 ms a step   2.68 times the faster Bird   packed           collisions 92% of the step
+      nanbu-16           12.67 ms a step   0.36 times the faster Bird   slots            collisions 99% of the step
+      hdsmc-2            2.423 ms a step   1.86 times the faster Bird   packed           collisions 95% of the step
+      hdsmc-3             3.21 ms a step   1.40 times the faster Bird   packed           collisions 97% of the step
+    N 1e+07, cells of 500    step 0.3, stride 0.0025
+      bird-cells          23.1 ms a step   0.40 times the faster Bird   one thread to a cell   collisions 97% of the step
+      bird-batches       9.262 ms a step   1.00 times the faster Bird   tested         8 batches  collisions 93% of the step
+      nanbu              4.303 ms a step   2.15 times the faster Bird   tested           collisions 84% of the step
+      nanbu-16            21.8 ms a step   0.42 times the faster Bird   packed           collisions 97% of the step
+      hdsmc-2            5.521 ms a step   1.68 times the faster Bird   tested           collisions 88% of the step
+      hdsmc-3            6.944 ms a step   1.33 times the faster Bird   tested           collisions 90% of the step
+    N 1e+07, cells of 50000  step 0.3, stride 0.0025
+      bird-batches       10.83 ms a step   1.00 times the faster Bird   tested         9 batches  collisions 94% of the step
+      nanbu              4.076 ms a step   2.66 times the faster Bird   tested           collisions 84% of the step
+      nanbu-16           21.63 ms a step   0.50 times the faster Bird   slots            collisions 97% of the step
+      hdsmc-2            5.611 ms a step   1.93 times the faster Bird   tested           collisions 88% of the step
+      hdsmc-3            6.379 ms a step   1.70 times the faster Bird   tested           collisions 90% of the step
+  atoms followed along their path by way
+    N 1e+06, cells of 500    step 0.3, stride 0.0025
+      bird-cells         81.57 ms a step   0.15 times the faster Bird   one thread to a cell   collisions 100% of the step
+      bird-batches       12.59 ms a step   1.00 times the faster Bird   sifted         7 batches  collisions 99% of the step
+      nanbu               3.45 ms a step   3.65 times the faster Bird   tested           collisions 96% of the step
+      nanbu-16           35.17 ms a step   0.36 times the faster Bird   packed           collisions 100% of the step
+      hdsmc-2            6.495 ms a step   1.94 times the faster Bird   packed           collisions 98% of the step
+      hdsmc-3            8.235 ms a step   1.53 times the faster Bird   tested           collisions 99% of the step
+    N 1e+07, cells of 500    step 0.3, stride 0.0025
+      bird-cells         84.28 ms a step   0.28 times the faster Bird   one thread to a cell   collisions 99% of the step
+      bird-batches       23.43 ms a step   1.00 times the faster Bird   tested         7 batches  collisions 97% of the step
+      nanbu              10.36 ms a step   2.26 times the faster Bird   tested           collisions 94% of the step
+      nanbu-16           52.66 ms a step   0.44 times the faster Bird   tested           collisions 99% of the step
+      hdsmc-2            13.08 ms a step   1.79 times the faster Bird   tested           collisions 95% of the step
+      hdsmc-3            15.66 ms a step   1.50 times the faster Bird   tested           collisions 96% of the step
+    N 1e+07, cells of 50000  step 0.3, stride 0.0025
+      bird-batches          24 ms a step   1.00 times the faster Bird   tested         8 batches  collisions 97% of the step
+      nanbu              10.39 ms a step   2.31 times the faster Bird   tested           collisions 94% of the step
+      nanbu-16           49.69 ms a step   0.48 times the faster Bird   tested           collisions 99% of the step
+      hdsmc-2            13.31 ms a step   1.80 times the faster Bird   tested           collisions 95% of the step
+      hdsmc-3            15.93 ms a step   1.51 times the faster Bird   tested           collisions 96% of the step
+
+P5: the shear wave to its end. The viscosity over the theory's
+  atoms followed along their path          N 5e+07  bird-batches  step 0.3  1.00269 +- 0.00071  (1.00001 by its step)   15251 steps,   160.8 s to the end, 2 runs
+  atoms followed along their path          N 5e+07  hdsmc-3       step 0.3  1.00257 +- 0.00022  (1.00001 by its step)   15251 steps,   115.2 s to the end, 2 runs
+  atoms followed along their path          N 5e+07  hdsmc-2       step 0.3  1.00345            (1.00003 by its step)   15251 steps,   109.3 s to the end, 1 run
+  atoms followed along their path          N 5e+07  nanbu         step 0.3  0.99691            (0.99442 by its step)   15251 steps,   103.3 s to the end, 1 run
+  atoms followed along their path          N 5e+07  nanbu-16      step 0.3  1.00287            (0.99966 by its step)   15251 steps,   195.4 s to the end, 1 run
+  atoms followed along their path by way   N 5e+07  bird-batches  step 0.3  1.00322            (1.00001 by its step)   15251 steps,   293.8 s to the end, 1 run
+  atoms followed along their path by way   N 5e+07  hdsmc-3       step 0.3  1.00165            (1.00001 by its step)   15251 steps,   229.7 s to the end, 1 run
+  atoms followed along their path          N 5e+07  bird-batches  step 1.2  1.00336            (1.00017 by its step)    3813 steps,   110.8 s to the end, 1 run
+  atoms followed along their path          N 5e+07  bird-batches  step 2.4  1.00272            (1.00067 by its step)    1907 steps,   116.8 s to the end, 1 run
+  atoms followed along their path          N 5e+07  bird-batches  step 4.8  1.00446            (1.00267 by its step)     954 steps,   149.4 s to the end, 1 run
+  atoms followed along their path          N 5e+07  bird-batches  step 9.6  1.01413            (1.01067 by its step)     477 steps,   232.6 s to the end, 1 run
+  atoms followed along their path          N 5e+07  nanbu         step 0.5  0.99192            (0.99071 by its step)    9151 steps,    82.5 s to the end, 1 run
+  atoms followed along their path          N 5e+07  hdsmc-2       step 0.5  1.00162            (1.00009 by its step)    9151 steps,    85.9 s to the end, 1 run
+  atoms followed along their path          N 5e+07  hdsmc-3       step 0.4  1.00221            (1.00002 by its step)   11439 steps,    99.1 s to the end, 1 run

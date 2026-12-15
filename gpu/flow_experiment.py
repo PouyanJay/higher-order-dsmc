@@ -46,7 +46,10 @@ import time
 import cylinders
 import flow
 import gases
-from flow import FLOWS, WAYS_OF_THE_BATCHES, WAYS_OF_THE_ROUNDS, BirdInAFlow, Flow, RoundsInAFlow
+from flow import (
+    FLOWS, TESTED_BATCHES, WAYS_OF_THE_BATCHES, WAYS_OF_THE_FOLLOWED, WAYS_OF_THE_ROUNDS, BirdInAFlow,
+    Flow, rounds_in_a_way,
+)
 
 # Every flow that a run can name: those between two planes, and those
 # between two cylinders.
@@ -64,7 +67,10 @@ def gap_of(run):
     turns in it."""
     more = {}
     if "gas" in run:
-        more["gas"] = gases.GASES[run["gas"]]()
+        # A gas whose collisions are followed along their path may name
+        # the stride of its paths.
+        of_the_gas = {"stride": run["stride"]} if "stride" in run else {}
+        more["gas"] = gases.GASES[run["gas"]](**of_the_gas)
     if "speed" in run:
         more["speed"] = run["speed"]
     return EVERY_FLOW[run["flow"]](run["copies"], run["per_cell"], run["zeta"], **more)
@@ -173,7 +179,11 @@ def _profile(backend, f):
 
 
 def _name_of(way):
-    return way if isinstance(way, str) else "sift %s, blind %d, gather %s" % way
+    if isinstance(way, str):
+        return way
+    if way == TESTED_BATCHES:
+        return "sift True, blind 0, gather the tested"
+    return "sift %s, blind %d, gather %s" % way
 
 
 def fastest_way(backend, f, run, seed):
@@ -184,12 +194,19 @@ def fastest_way(backend, f, run, seed):
     order, parts = flow.what_it_is(name)
     if name == "bird-cells":
         return None, {}
+    # In a gas whose collisions are followed along their path, the pairs
+    # can be put to the test before any is made.
+    followed = hasattr(f.gap.gas, "well")
     if name == "bird-batches":
-        ways = WAYS_OF_THE_BATCHES
+        ways = WAYS_OF_THE_BATCHES + ((TESTED_BATCHES,) if followed else ())
     else:
         # One thread to a cell of a million particles would take a second
         # a step, and need not be tried.
         ways = [way for way in WAYS_OF_THE_ROUNDS if way != "cells" or run["per_cell"] <= 200000]
+        if followed:
+            ways.extend(WAYS_OF_THE_FOLLOWED)
+        if "ways" in run:
+            ways = [way for way in ways if way.split()[0] in run["ways"]]
     times = {}
     began = time.perf_counter()
     for way in ways:
@@ -198,14 +215,14 @@ def fastest_way(backend, f, run, seed):
         if name == "bird-batches":
             f.scheme = BirdInAFlow(backend, run["cost"], batches=way)
         else:
-            f.scheme = RoundsInAFlow(backend, run["cost"], seed, order, parts, by=way)
+            f.scheme = rounds_in_a_way(backend, run["cost"], seed, order, parts, way, f.gap.gas)
         _timed(backend, f)
         times[way] = min(_timed(backend, f)[1] for _ in range(2))
     chosen = min(times, key=times.get)
     if name == "bird-batches":
         f.scheme = BirdInAFlow(backend, run["cost"], batches=chosen)
     else:
-        f.scheme = RoundsInAFlow(backend, run["cost"], seed, order, parts, by=chosen)
+        f.scheme = rounds_in_a_way(backend, run["cost"], seed, order, parts, chosen, f.gap.gas)
     return chosen, {_name_of(way): seconds for way, seconds in times.items()}
 
 
@@ -221,12 +238,18 @@ def _started(backend, run, seed, afresh=False):
     if tried:
         out["way"] = _name_of(chosen)
         out["ways"] = tried
+    backend.carried_at_the_most = backend.carried_in_all = 0
     if afresh:
         f = Flow(backend, gap, run["contestant"], cost=run["cost"], seed=seed, how=chosen)
     return gap, f, out
 
 
 def _counted(f, out):
+    if getattr(f.scheme, "by", "") == "unwaited":
+        # The pairs that a round did not see to their end.
+        out["carried_at_the_most"] = f.backend.carried_at_the_most
+        out["carried_in_all"] = f.backend.carried_in_all
+        out["budget"] = f.scheme.budget
     counted = f.counted()
     out["counted"] = counted
     made = max(counted["collisions"], 1.0)

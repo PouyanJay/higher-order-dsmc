@@ -1323,6 +1323,144 @@ Three things set the lead. *The share of the collisions.* The beam, the mixing a
 
 **What step 14 is worth for the use of the method.** It says that the result of step 13 was not of one gas and one flow, in both of its halves. The third order is as accurate as Bird's scheme in every flow of the solver's tests that was run, in gases whose pairs are turned down and in a mixture of unlike masses, with a billion particles; and its lead for a whole step is small, smaller than in step 13 where the collisions are less of a step. And it found a fault that Maxwell molecules could not show, in how these kernels chose the particles of the third round, which a gas of one law for both particles of a pair hides.
 
+### The experiment of step 15, as built
+
+Step 15 is the fourth part of the folder [gpu](gpu) ([gpu/README.md](gpu/README.md), fourth part, has what each file holds). Step 12 made a collision costly by turning its relative velocity in ten thousand small turns, the same for every pair, and found H-DSMC three times as fast as Bird's scheme there; step 13 found 1.75 in a flow. Step 15 asks whether that holds for a collision that is costly in earnest.
+
+**The gas.** Atoms of argon at about 300 kelvin that pull and push each other by the force of Lennard-Jones, at a temperature of 2.5 times the depth of its well. The force is cut at 2.5 widths of the atom and the energy shifted to end there at nought, so a pair that passes farther apart does not turn at all and the cut is the gas, not an error of it. Pairs are counted as those of hard spheres 2.5 widths across, for one bound at 8 thermal speeds; a pair collides if a uniform number times the bound is under its relative speed, and about 28 in a hundred do. A pair that collides is given how far apart it would pass, and its path is followed by the velocity Verlet scheme from where the force begins to where it ends: 378 steps in the mean and 4644 at the most, in strides of a hundredth of a width. The relative velocity is turned by the angle of the path. A second pace, of steps of one length of way, has 341 steps in the mean and 1484 at the most.
+
+**The theory.** The angle of a pair by quadrature, the integrals of Chapman and Enskog over it, and the viscosity and the heat conduction in the second approximation. The collision integral agrees with the table of Hirschfelder, Curtiss and Bird at five temperatures to four parts in ten thousand with the force cut at six widths; cut at 2.5 it is 1.0902 where the table has 1.093.
+
+**Only the pairs that collide are given to the costly threads.** Whether a pair collides is settled by its own random numbers, so the pairs of a round or of a batch are asked ahead, those that collide are put side by side, and a thread is started for each of them alone. It is built for the rounds and for Bird's batches alike, leaves the gas of every other way bit for bit, and each contestant is timed in all its ways with the fastest kept.
+
+**The checks.** 62 on every card before its runs: the 39 of the flow and 23 of this gas. The collision integrals against the table; the angles of the paths against the quadrature, to a ten-thousandth by time and eight by way; pairs at three relative speeds that collide as often as their speed says and turn as the theory says; momentum and energy kept to 15 digits; and one gas bit for bit in eleven ways of making the collisions. On a small card the shear wave with 4 million particles gave 1.0019 and 1.0015 of the theory's viscosity for Bird's scheme and the third order, within half a scatter.
+
+**The runs.** 198, in five blocks: *P1* the size of the gas, a hundred thousand particles to a hundred million in cells of 500; *P2* cells of 50 to 50 000; *P3* Bird's scheme at steps two to thirty-two times as long and the orders at their longest; *P4* paths in strides a quarter as long, for a collision four times as costly; *P5* the shear wave of 50 million particles to its end, for the viscosity of every contestant at every step it was timed at. All on H100 cards: 16 minutes for the timings and 44 for the waves.
+
+**What was fixed ahead of the runs.** The measure of step 13: a whole step against the faster of Bird's two ways, 1.5 times or more a win, 1.15 to 1.5 a modest lead. And three things that could spoil it were named: paths of unequal cost, small cells, and a card that is full.
+
+**What was changed after a rehearsal, and why.** A rehearsal on small cards showed that Bird's scheme at a step eight times as long made a unit of the time of the gas for 0.6 of the cost. Steps of sixteen and thirty-two times were added, each with its shear wave, so that the step at which Bird's scheme stops being as accurate is measured and not chosen. Bird's scheme with one thread to a cell was left out of cells of more than 500, where it was a hundred times behind.
+
+### What step 15 shows
+
+**With a collision followed along its path the third order is 1.2 to 1.9 times as fast as Bird's scheme at an equal step, and level with it at equal accuracy (0.9 to 1.2), because Bird's scheme takes a step eight times as long with the same viscosity. The second order is 1.3 to 1.5 times as fast at equal accuracy. The three of step 12 does not carry over to a real force.**
+
+*Accuracy.* The viscosity of the shear wave with 50 million particles, over the theory's. The scatter of one run is near 0.001.
+
+| | Step | Viscosity | By its step | Seconds to the end |
+|---|---|---|---|---|
+| Bird's scheme | 0.3 | 1.0027 ± 0.0007 | 1.0000 | 161 |
+| Bird's scheme | 1.2 | 1.0034 | 1.0002 | 111 |
+| Bird's scheme | 2.4 | 1.0027 | 1.0007 | 117 |
+| Bird's scheme | 4.8 | 1.0045 | 1.0027 | 149 |
+| Bird's scheme | 9.6 | 1.0141 | 1.0107 | 233 |
+| Third order | 0.3 | 1.0026 ± 0.0002 | 1.0000 | 115 |
+| Third order | 0.4 | 1.0022 | 1.0000 | 99 |
+| Second order | 0.3 | 1.0035 | 1.0000 | 109 |
+| Second order | 0.5 | 1.0016 | 1.0001 | 86 |
+| Nanbu's scheme | 0.3 | 0.9969 | 0.9944 | 103 |
+| Nanbu's scheme | 0.5 | 0.9919 | 0.9907 | 83 |
+| Nanbu's scheme in 16 steps | 0.3 | 1.0029 | 0.9997 | 195 |
+
+Every contestant reads a quarter of a hundredth over the theory, as the gases of step 14 did in this wave, and over that each has what its step says. With the paths by way Bird's scheme has 1.0032 and the third order 1.0017.
+
+*Speed at an equal step.* A whole step at 0.3, in milliseconds, with the paths in steps of time.
+
+| Particles, cells of | Bird, a thread to a cell | Bird in batches | Nanbu | Second order | Third order | Third order over the faster Bird |
+|---|---|---|---|---|---|---|
+| $10^5$, 500 | 5.52 | 1.07 | 0.48 | 0.71 | 0.90 | 1.19 |
+| $10^6$, 500 | 5.81 | 1.35 | 0.57 | 0.85 | 1.01 | 1.33 |
+| $10^7$, 500 | 6.54 | 5.06 | 1.81 | 2.46 | 2.70 | 1.87 |
+| $10^8$, 500 | 24.2 | 18.1 | 14.0 | 14.5 | 14.9 | 1.21 |
+| $10^7$, 50 | 3.30 | 4.85 | 2.65 | 2.55 | 2.67 | 1.24 |
+| $10^7$, 5000 | | 5.01 | 2.01 | 2.63 | 3.06 | 1.64 |
+| $10^7$, 50 000 | | 4.42 | 2.65 | 2.85 | 3.23 | 1.37 |
+| $10^7$, 500, a stride a quarter as long | 23.1 | 9.26 | 4.30 | 5.52 | 6.94 | 1.33 |
+
+*Speed at equal accuracy.* Seconds of the card for a unit of the time of the gas, ten million particles in cells of 500: Bird's scheme 0.36 at the step 0.3, 0.19 at 2.4 and 0.17 at 4.8; the third order 0.18 at its longest step, the second order 0.12, Nanbu's scheme 0.10. Against Bird's scheme at the best of its steps the third order has 0.94 there, 1.05 with a million particles and 1.19 in cells of 50 000, and 1.12 in the shear wave to its end; the second order has 1.4 to 1.5, and 1.29 in the wave.
+
+Four things set this.
+
+- **A round waits for its slowest path.** A path can be twelve times as long as the mean. A round of H-DSMC holds a third of the collisions of a step and so some of the longest; Bird's late batches are small and seldom do. Where every collision cost the same, a round and a batch took the same time.
+- **Sorting out the pairs that collide helps Bird's batches as much.** 72 pairs in a hundred are turned down, and a thread that is started for one of them idles through a wave. Both schemes gain from starting no such thread.
+- **A full card.** With a hundred million particles a step is bound by the work in all and not by its waves, and the lead is 1.2.
+- **The longest step of H-DSMC is counted in the pairs that are asked, and a real force asks many.** A sphere 2.5 widths across at 8 thermal speeds has twenty pairs for each collision that a hard sphere of the same viscosity would make. The longest step of the third order is then a sixty-seventh of the time in which the gas loses its stress. Bird's scheme at a step eight times as long has the same viscosity to the scatter, and at sixteen times is off by a fifth of a hundredth.
+
+A collision four times as costly does not widen the lead (1.3 to 1.7), since the collisions are three quarters to nine tenths of a step already. Steps of one length of way, which cut the longest path to a third, cost more each and made a whole step 1.8 to 2.7 times as long for every contestant.
+
+**What step 15 does not show.**
+
+- A molecule that spins or reacts. Its collisions would cost more; the stride a quarter as long says that a costlier collision alone does not change the lead.
+- A bound for each cell, or a force cut nearer. Either would have fewer pairs asked for a collision, and the longest step of H-DSMC would be that much longer in the time of the gas. With the bound at 5 thermal speeds, not 8, it would be 1.6 times as long.
+- A flow whose step is set by its flight. Where the cells are so small that Bird's scheme cannot take a step eight times as long either, the comparison is that of an equal step.
+
+**What step 15 is worth for the use of the method.** It closes the best case that steps 12 and 13 left open. A costly collision was where H-DSMC was three times as fast, and with a real force it is not: the third order is as fast as Bird's scheme at the accuracy of Bird's scheme, and the second order a third faster. And it names a cost of the method that Maxwell molecules hide: a scheme whose longest step is counted in the pairs it asks pays for every pair that a long force makes it ask.
+
+### The experiment of step 16, as built
+
+Step 16 is the fifth part of the folder [gpu](gpu) ([gpu/README.md](gpu/README.md), fifth part). Step 15 left the third order level with Bird's scheme at equal accuracy, and named two things that held it there: the longest step of an order is short in the time of this gas, and a round waits for its slowest path. Step 16 completes the way H-DSMC is computed on such a machine with an answer to each, for any order, and asks of each order by itself whether it is then ahead of Bird's scheme at the accuracy of Bird's scheme.
+
+**A step in parts.** A step of the flow of 2.4 is made as six collision steps of 0.4 for the third order, five of 0.48 for the second and three of 0.8 for Nanbu's scheme, each within the longest step of its order, and the particles fly and are put side by side once for all of them. The parts are steps of H-DSMC as the article has them. The step of the flow is then the 2.4 that Bird's scheme takes, with the error of taking flight and collisions in turn that Bird's scheme has there.
+
+**Rounds that do not wait.** Each path is given a budget of steps in its round, 300 to 600 where the mean path has 378. A pair whose path is not at its end by then is carried: written down with how far it came, and gone on with beside the pairs of the rounds that follow. The gas is to be the one that the rounds leave when each waits, so a particle of a carried pair is in no later pair until the carried one is made: a later pair that holds it is kept back and carried too. Two numbers for each particle keep the order, the turns asked of it and the turns served. The carried pairs go from part to part and are all made before the particles fly.
+
+**Bird's scheme, for comparison,** is run in the two ways of steps 12 to 15: one thread to a cell, and in batches made one after another, each when the one before it is done, at the steps 1.2, 2.4 and 4.8 with the fastest kept.
+
+**One compiled copy of the collision.** A graphics processor's compiler joins a product and a sum into one rounding where it sees fit, and not alike in every place that a function is written into. A pair gone on with by another kernel than the one that began it came out with other last digits on the card, and not on a laptop. The collision of this gas is now compiled once and called from every kernel, of Bird's scheme too. On small cards that cost every contestant 7 to 12 hundredths of its speed.
+
+**The checks.** 71 on every card before its runs: the 39 of the flow and 32 of this gas. Those that are new: every order leaves the same gas bit for bit by rounds that wait and by rounds that do not, with a budget of 50 steps, at which most pairs are carried, and of 600, at the step 0.3 and at 2.4 in parts, in cells of 40 and of 3000; and the pairs carried are counted at three budgets, with no particle held when a step is over.
+
+**The runs.** 68, in two blocks: *P6* a whole step at a million, ten million and a hundred million particles in cells of 500 and at ten million in cells of 50 and 50 000, for each order with its step in parts and its rounds waiting, the same with every way open to it, Bird's scheme with one thread to a cell and in batches at three steps, and at ten million the orders at their longest step without parts and in six parts; *P7* the shear wave of 50 million particles to its end for nine of them. On H100 cards, each size on one card: 9 minutes for the timings and 18 for the waves.
+
+**What was changed after the first runs, and why.** As first built, the rounds that do not wait were no faster on the H100 than those that wait. The processor asked the card three times a round how many pairs there were, and the pairs still carried lay scattered among those made already, each holding a group of threads to itself. They were built again: the pairs that pass are counted on the card, the pairs still carried are written side by side into a second list each round, and the processor asks the card once a round. The checks are the same and pass. The runs were made again; the shear waves of the first build are kept, as a second sample of each viscosity.
+
+### What step 16 shows
+
+**With its step in parts and its rounds not waiting, the third order is 1.7 times as fast as Bird's scheme in batches at the viscosity of Bird's scheme, with a million and with ten million particles and in the shear wave of fifty million to its end, and 1.4 times with a hundred million. The second order is 1.8 to 2.3 times as fast, and 1.4 with a hundred million. Step 15 had 0.9 to 1.2 and 1.3 to 1.5.**
+
+*Accuracy.* The viscosity of the shear wave with 50 million particles, over the theory's, in two runs of each. A wave on the card is not the same to the bit from run to run, since the particles of a cell are put side by side in the order that their threads come; two runs are two samples, and the scatter of one is near 0.001.
+
+| | Step | Viscosity, two runs | By its step | Seconds to the end |
+|---|---|---|---|---|
+| Bird's scheme | 1.2 | 1.0014, 1.0008 | 1.0002 | 133 |
+| Bird's scheme | 2.4 | 1.0031, 1.0023 | 1.0007 | 134 |
+| Third order, in six parts | 2.4 | 1.0016, 1.0020 | 1.0007 | 77 |
+| Second order, in five parts | 2.4 | 1.0033, 1.0019 | 1.0007 | 74 |
+| Second order, in six parts | 2.4 | 1.0017, 1.0037 | 1.0007 | 76 |
+| Nanbu's scheme, in three parts | 2.4 | 0.9895, 0.9886 | 0.9857 | 67 |
+| Nanbu's scheme, in six parts | 2.4 | 0.9948, 0.9958 | 0.9932 | 70 |
+| Third order, at its longest step | 0.4 | 1.0006, 1.0041 | 1.0000 | 111 |
+| Second order, at its longest step | 0.5 | 1.0028, 1.0033 | 1.0001 | 96 |
+
+The second and the third order in parts have the viscosity of Bird's scheme at the same step, to the scatter. Nanbu's scheme is a hundredth under in three parts and half a hundredth in six, which is what its step says. The seconds are those of the second runs, all on one card: the third order is 1.73 times as fast as Bird's scheme there, the second order 1.78.
+
+*Speed.* Seconds of the card for a unit of the time of the gas, with the step 2.4 in parts, and how many times as fast as Bird's scheme in batches at the best of its three steps on the same card.
+
+| Particles, cells of | Bird, a thread to a cell | Bird in batches | Third order | Second order | Nanbu's scheme | Third order over Bird in batches | Second order | Nanbu's |
+|---|---|---|---|---|---|---|---|---|
+| $10^6$, 500 | 0.481 | 0.0670 | 0.0398 | 0.0288 | 0.0172 | 1.69 | 2.33 | 3.90 |
+| $10^7$, 500 | 0.492 | 0.175 | 0.102 | 0.0913 | 0.0779 | 1.71 | 1.91 | 2.24 |
+| $10^8$, 500 | 1.51 | 0.963 | 0.688 | 0.692 | 0.668 | 1.40 | 1.39 | 1.44 |
+| $10^7$, 50 | 0.195 | 0.177 | 0.107 | 0.0983 | 0.0843 | 1.65 | 1.80 | 2.10 |
+| $10^7$, 50 000 | | 0.185 | 0.0959 | 0.0887 | 0.0720 | 1.93 | 2.08 | 2.57 |
+
+Against Bird's scheme with one thread to a cell the third order is 12 times as fast with a million particles, 4.8 with ten million, 2.2 with a hundred million and 1.8 in cells of 50.
+
+*What each of the two gives.* With ten million particles in cells of 500, against Bird's scheme in batches: the third order at its longest step 1.00; in six parts with its rounds waiting 1.22; in six parts with no round waiting 1.71. The second order: 1.35, 1.61 and 1.91. Nanbu's scheme: 1.59, 2.24 and 2.24. Within one run on one card, not waiting made a whole step of the third order 1.6 times as fast with a million particles, 1.5 with ten million and 1.07 with a hundred million; of the second order 1.5, 1.2 and 1.0; of Nanbu's scheme 1.1, 1.0 and 1.0. One to seven pairs in a hundred were carried at budgets of 500 and 600 steps, which were the fastest in every run but one, and fourteen at 400.
+
+Two things set this.
+
+- **A step in parts takes the flight out of the count.** The flight and the putting side by side are a fifth of a step of the third order at its longest step, and are made once in six.
+- **Not waiting pays where a round is bound by its slowest path.** That is so up to ten million particles on this card. A higher order has more rounds and fewer pairs in each, so its rounds wait more and it gains more. With a hundred million particles a step is bound by the work in all, and a budget only saves the threads that idle beside a long path in their own group.
+
+**What step 16 does not show.**
+
+- A build without the single compiled copy. It cost every contestant 7 to 12 hundredths on small cards. On the H100 the wave of Bird's scheme took 15 to 19 hundredths longer than in step 15 and those of the orders 12 to 14, on other cards. Against the 111 seconds that Bird's scheme took in step 15, the third order's 77 is 1.45.
+- More than one run of a timing, and more than two of a viscosity.
+- A gas with fewer pairs asked for a collision, a molecule that spins, or a flow whose step is set by its flight: as step 15.
+
+**What step 16 is worth for the use of the method.** Step 15 closed the best case of steps 12 and 13: with a real force the third order was level with Bird's scheme at equal accuracy. Step 16 opens it again with two things in the way the method is computed, which leave what it computes as it is. An order of H-DSMC whose step is made in parts, and whose rounds do not wait for their slowest collision, is 1.4 to 1.9 times as fast as Bird's scheme in batches at the viscosity of Bird's scheme for the third order, and 1.4 to 2.3 for the second, and 2 to 12 times as fast as Bird's scheme with one thread to a cell in cells of 500.
+
 ### Rules of every comparison
 
 - **Equal work.** Every method makes $N\zeta/2$ collisions a step, so two methods at the same $\zeta$ have done the same work.
@@ -1581,6 +1719,10 @@ The steps beyond the article (Section 10, steps 9 to 11) add to the same parts a
 
 14. The other gases and the other flows on a graphics processor. **Done**, in the same folder, on H100s and a B200 with a billion particles: hard spheres, variable hard and soft spheres and a mixture of argon and helium, in the flows of the solver's Tests 5 to 9 and 11 to 13, give the solver's numbers for Bird's scheme and for the third order alike, the rings of vortices of Test 11 and their critical speed among them; a whole step of the third order is 1.0 to 1.3 times as fast as the faster Bird in cells of 500 to 2500 particles, 2.1 to 2.2 times where a step is its collisions alone, and behind in the cells of 42 particles of the vortices (Section 7, what step 14 shows).
 
+15. A collision that is costly in earnest, on a graphics processor. **Done**, in the same folder, on H100s with up to a hundred million particles: argon by the force of Lennard-Jones, each collision followed along its path, has the viscosity of its theory for Bird's scheme and for the third order alike. The third order is 1.2 to 1.9 times as fast as Bird's scheme at an equal step and level with it at equal accuracy, since Bird's scheme takes a step eight times as long; the second order is 1.3 to 1.5 times as fast (Section 7, what step 15 shows).
+
+16. A step in parts, and rounds that do not wait for their slowest collision. **Done**, in the same folder, on H100s with up to a hundred million particles: the gas of step 15, with a step of the flow made as several collision steps of H-DSMC and one flight, and with the pairs whose paths are long carried from round to round, which leaves the gas of the waiting rounds bit for bit. The third order is 1.4 to 1.9 times as fast as Bird's scheme in batches at the viscosity of Bird's scheme, and the second order 1.4 to 2.3 times (Section 7, what step 16 shows).
+
 Each step ends with its results as data files and its checks passing. The papers that this section and Section 11 name for steps 9 to 11 are to be read before their step is built: the plan has them from their abstracts.
 
 ### Beyond the article: what the method is for
@@ -1601,6 +1743,8 @@ So what is sure is the ladder from Nanbu's scheme to Bird's and the formula for 
 - **Step 12, the collision step on a graphics processor.** Step 8 ran on a laptop of ten processors and left open what a machine of thousands of threads would say (Section 11, item 6). Step 12 runs the collision step alone on such a machine, with a million to a billion particles, against Bird's scheme in batches made as fast as it could be made there, against Bird's scheme with a thread to a cell, and against Nanbu's scheme in one round and in many. What is asked: is H-DSMC ahead of the best of Bird's by 2 times or more at equal error, which was fixed as a win before the runs. **Done. It is, in one large cell and where a collision is costly and a step holds few of them.** With a hundred million particles and more, a step of H-DSMC takes a third of the time of Bird's scheme in batches, and its error at two mean collision times is under the scatter of a billion particles from the third order at $\zeta=0.25$ on. Nanbu's scheme takes the same time, so the speed is that of making pairs in rounds; the orders give the accuracy in three or four rounds where Nanbu's scheme needs a hundred and more, and that is worth 9% with a billion particles and 39 times where a collision costs ten thousand turns and a step holds a hundred thousand of them. In many cells the lead over Bird's scheme is 1.4 to 2.0 times at an equal step, with a larger error of the cell in cells of 100, and with a costly collision and ten million of them a step there is none (Section 7, what step 12 shows).
 - **Step 13, a whole flow on a graphics processor.** Step 12 timed the collision step in a gas that does not move, and reckoned that a flow would gain a tenth at the most. Step 13 runs the flow: flight, walls, the putting of the particles side by side, and the collisions of cells that hold what the flow gives them, for three flows of the solver with up to two billion particles. What is asked: is a whole step of H-DSMC ahead of the faster of Bird's two ways by 1.5 times or more at Bird's accuracy, fixed as a win before the runs, with 1.15 to 1.5 a modest lead. **Done. It is a modest lead, and none in small cells.** In cells of 500 particles and more the third order is 1.3 to 1.5 times as fast for a whole step, with collisions twice as fast and the rest of the step shared; in cells of 50 it is level. In a flow it is as accurate as Bird's scheme and not more, since both pay for flight and collisions taken in turn; against Nanbu's scheme, which is as fast, it is the accuracy that it adds (Section 7, what step 13 shows).
 - **Step 14, the other gases and the other flows on a graphics processor.** Step 13 ran Maxwell molecules between two planes and said that it showed nothing of a mixture, of a gas whose pairs can be turned down, or of another flow. Step 14 runs them: hard spheres, variable hard spheres, variable soft spheres (which the solver does not have) and argon with helium, in the flows of the solver's Tests 5 to 9 and 11 to 13, with a billion particles. What is asked: do the two halves of step 13 hold there, the accuracy of Bird's scheme and a modest lead in speed. **Done. The first holds, and the second is smaller.** The third order and Bird's scheme agree to two parts in a thousand or nearer in every flow, and both give the solver's numbers; the rings of vortices of Test 11 come at the solver's critical speed, with its strength and at its rate. A whole step of the third order is 1.04 to 1.28 times as fast as the faster Bird in cells of 500 to 2500 particles, level with it in hard spheres in cells of 500, 1.1 to 1.5 in larger cells, 2.1 to 2.2 with no flight, and behind in the cells of 42 particles of the vortices. A first run had the third order off by a quarter of a hundredth outside Maxwell molecules, by a fault in how these kernels chose the particles of its third round; it was mended and the runs made again (Section 7, what step 14 shows).
+- **Step 15, a collision that is costly in earnest.** Steps 12 and 13 found H-DSMC furthest ahead where a collision is costly, with a cost that was made up and the same for every pair. Step 15 follows each collision of argon along its path under the force of Lennard-Jones, and asks the same: is the third order ahead of Bird's scheme at an equal step, and at equal accuracy. **Done: 1.2 to 1.9 times at an equal step, and level at equal accuracy.**
+- **Step 16, a step in parts and rounds that do not wait.** Step 15 named what held the third order level with Bird's scheme: a longest step that is short in the time of a gas with a real force, and rounds that wait for their slowest path. Step 16 makes a step of the flow as several collision steps of H-DSMC with one flight, and carries a pair whose path is long from round to round, with the gas left bit for bit, and asks of each order whether it is then ahead at the accuracy of Bird's scheme. **Done: the third order is 1.4 to 1.9 times as fast as Bird's scheme in batches and the second order 1.4 to 2.3 times, at the viscosity of Bird's scheme (Section 7, what step 16 shows).**
 
 A step beyond the article ends as the others do, with its results as data files and its checks passing, and with a paragraph here that says what it showed about the use of the method.
 

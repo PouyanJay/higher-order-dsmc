@@ -5,10 +5,13 @@
     modal run gpu/flow_modal.py --what runs --card B200 --blocks F7
     modal run gpu/flow_modal.py --what runs --card H100 --matrix second --blocks G,H,B,D,M,T,S
     modal run gpu/flow_modal.py --what runs --card B200 --matrix second --blocks R --kinds timing
+    modal run gpu/flow_modal.py --what runs --card H100 --matrix path --blocks P1,P2,P3,P4,P5
 
 Every call first makes the checks of checks.py, flow_checks.py,
 gas_checks.py and cylinder_checks.py on the card it was given, and makes
-no run if one of them fails. The runs of
+no run if one of them fails; a call of the matrix of the followed paths
+makes those of flow_checks.py and path_checks.py, which are the ones of
+its gas. The runs of
 a call are shared out among a few cards of the one kind, the gases of one
 size together. Each run is written to a Modal volume as it is made, and a
 call that is made again takes up where the one before it stopped. What
@@ -62,6 +65,7 @@ def work(job):
     import flow_checks
     import flow_experiment
     import gas_checks
+    import path_checks
     import second_matrix
     from backends import Gpu
     from flow_backends import FlowGpu
@@ -91,15 +95,26 @@ def work(job):
     def say(line):
         print(line, flush=True)
 
-    still = checks.all_checks(make_still, job["particles_of_the_checks"], say=say, seeds=2)
-    moving = flow_checks.all_flow_checks(
-        make, job["particles_of_the_checks"], say=say, particles_of_the_wave=job["particles_of_the_wave"]
-    )
     long = job.get("long_checks", False)
-    of_the_gases = gas_checks.all_gas_checks(make, job["particles_of_the_checks"], say=say, long=long)
-    of_the_cylinders = cylinder_checks.all_cylinder_checks(make, job["particles_of_the_checks"], say=say, long=long)
-    out["checks"] = still.lines + moving.lines + of_the_gases.lines + of_the_cylinders.lines
-    out["checks_failed"] = still.failed + moving.failed + of_the_gases.failed + of_the_cylinders.failed
+    if job.get("matrix") == "path":
+        reports = [
+            flow_checks.all_flow_checks(make, job["particles_of_the_checks"], say=say),
+            path_checks.all_path_checks(
+                make, job["particles_of_the_checks"], say=say, long=long,
+                particles_of_the_wave=job["particles_of_the_wave"],
+            ),
+        ]
+    else:
+        reports = [
+            checks.all_checks(make_still, job["particles_of_the_checks"], say=say, seeds=2),
+            flow_checks.all_flow_checks(
+                make, job["particles_of_the_checks"], say=say, particles_of_the_wave=job["particles_of_the_wave"]
+            ),
+            gas_checks.all_gas_checks(make, job["particles_of_the_checks"], say=say, long=long),
+            cylinder_checks.all_cylinder_checks(make, job["particles_of_the_checks"], say=say, long=long),
+        ]
+    out["checks"] = [line for report in reports for line in report.lines]
+    out["checks_failed"] = sum(report.failed for report in reports)
     out["seconds_of_the_checks"] = time.time() - began
     if out["checks_failed"]:
         say("%d checks failed: no run is made" % out["checks_failed"])
@@ -130,7 +145,7 @@ def work(job):
             out["out_of_time"] = True
             break
         try:
-            matrix = second_matrix if job.get("matrix") == "second" else flow_experiment
+            matrix = second_matrix if job.get("matrix") in ("second", "path") else flow_experiment
             matrix.some_runs(make_kept(make), [run], say=say, done=done, made=made)
         except Exception as error:  # a run that the card has no room for
             say("the run %s stopped: %r" % (run["id"], error))
@@ -219,12 +234,15 @@ def main(
     shorter: float = 1.0,
     seeds: int = 0,
     contestants: str = "",
+    wave: int = 20000000,
+    gases_of_the_runs: str = "",
 ):
     """`fewer` makes every gas that many times smaller, by its copies or,
     where it has one copy, by its cells: for a trial on a small card."""
     sys.path.insert(0, HERE)
     import flow
     import flow_experiment
+    import path_matrix
     import second_matrix
 
     function = FUNCTIONS[card]
@@ -240,10 +258,14 @@ def main(
         jobs = {"checks": dict(common, label=name + "-checks", runs=[])}
     else:
         wanted = blocks.split(",")
-        if matrix == "second":
+        if matrix in ("second", "path"):
             # `kinds` keeps the runs of some kinds: "timing", or what a
-            # run to its end is measured by.
-            runs = [run for run in second_matrix.matrix(fewer) if run["block"] in wanted]
+            # run to its end is measured by. `wave` is the particles of
+            # the shear wave of the followed paths.
+            every = second_matrix.matrix(fewer) if matrix == "second" else path_matrix.matrix(fewer, wave)
+            runs = [run for run in every if run["block"] in wanted]
+            if gases_of_the_runs:
+                runs = [run for run in runs if run.get("gas") in gases_of_the_runs.split(",")]
             if kinds:
                 runs = [run for run in runs if run["what"] in kinds.split(",")]
             if contestants:
@@ -258,7 +280,7 @@ def main(
                     run["seeds"] = min(seeds, run["seeds"])
         else:
             runs = [run for run in flow_experiment.matrix() if run["block"] in wanted]
-        if fewer > 1 and matrix != "second":
+        if fewer > 1 and matrix == "first":
             for run in runs:
                 if run["copies"] >= fewer:
                     run["copies"] //= fewer
@@ -269,7 +291,7 @@ def main(
         if most_particles:
             runs = [run for run in runs if run["particles"] <= most_particles]
         parts = {pair.split(":")[0]: int(pair.split(":")[1]) for pair in split.split(",") if pair}
-        if matrix == "second":
+        if matrix in ("second", "path"):
             # Every job makes the checks first, so the runs of the second
             # matrix are shared out by their size alone, in as many jobs
             # as `split` gives the size ("1e+09:4"), the long runs dealt

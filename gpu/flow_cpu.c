@@ -127,6 +127,14 @@ void k_flow_marked(double *velocities, const unsigned char *kinds, u64 threads,
     }
 }
 
+void k_flow_turned_down(const double *velocities, const unsigned char *kinds, u64 threads,
+                        int some, const long long *left, unsigned char *made, const u32 *first,
+                        const u32 *second, u32 k0, u32 k1, u32 step, const double *gas) {
+    for (u64 t = 0; t < threads; t++)
+        turn_down_if_marked(velocities, kinds, some ? (u64)left[t] : t, first, second, made, k0,
+                            k1, step, gas);
+}
+
 /* What the host of a graphics processor does with its own tools. */
 
 /* The most that any cell has in one column of `made`. */
@@ -155,6 +163,63 @@ void k_flow_round_packed(double *velocities, const unsigned char *kinds, const u
     for (u64 t = 0; t < threads; t++)
         pair_of_a_packed_thread(velocities, kinds, starts, made, before, t, cells, order, round,
                                 key, part, step, k0, k1, gas);
+}
+
+void k_flow_round_tested(const double *velocities, const unsigned char *kinds, const u32 *starts,
+                         const u32 *made, const u32 *before, u64 threads, u64 cells, int order,
+                         int round, u64 key, u32 part, u32 step, u32 k0, u32 k1, const double *gas,
+                         unsigned char *passed) {
+    for (u64 t = 0; t < threads; t++)
+        test_of_a_packed_thread(velocities, kinds, starts, made, before, t, cells, order, round,
+                                key, part, step, k0, k1, gas, passed);
+}
+
+void k_flow_round_of_the_passed(double *velocities, const unsigned char *kinds, const u32 *starts,
+                                const u32 *made, const u32 *before, u64 threads,
+                                const long long *passed, u64 cells, int order, int round, u64 key,
+                                u32 part, u32 step, u32 k0, u32 k1, const double *gas) {
+    for (u64 t = 0; t < threads; t++)
+        pair_of_a_packed_thread(velocities, kinds, starts, made, before, (u64)passed[t], cells,
+                                order, round, key, part, step, k0, k1, gas);
+}
+
+void k_flow_round_asked(const double *velocities, const unsigned char *kinds, const u32 *starts,
+                        const u32 *made, const u32 *before, u64 threads, u64 cells, int order,
+                        int round, u64 key, u32 part, u32 step, u32 k0, u32 k1, const double *gas,
+                        int held, u32 *turns, const u32 *served, u32 *passed, CARRIED *next,
+                        u32 *counts, u32 passed_before, u32 written_before) {
+    for (u64 t = 0; t < threads; t++)
+        ask_a_packed_thread(velocities, kinds, starts, made, before, t, cells, order, round, key,
+                            part, step, k0, k1, gas, held, turns, served, passed, next, counts,
+                            passed_before, written_before);
+}
+
+void k_flow_round_unwaited(double *velocities, const unsigned char *kinds, const u32 *starts,
+                           const u32 *made, const u32 *before, u64 threads, u64 carried_before,
+                           const u32 *passed, u64 cells, int order, int round, u64 key, u32 part,
+                           u32 step, u32 k0, u32 k1, const double *gas, int budget, u32 *turns,
+                           const u32 *served, CARRIED *carried, CARRIED *next, u32 *counts,
+                           u32 passed_before, u32 written_before) {
+    u64 that_passed = (u32)(counts[PASSED] - passed_before);
+    for (u64 t = 0; t < threads; t++) {
+        if (t < carried_before)
+            go_on_with(velocities, kinds, carried + t, served, step, k0, k1, gas, budget);
+        else if (t - carried_before < that_passed)
+            pair_for_a_while(velocities, kinds, starts, made, before,
+                             (u64)passed[t - carried_before], cells, order, round, key, part, step,
+                             k0, k1, gas, budget, turns, next, counts, written_before);
+    }
+}
+
+void k_flow_carried(double *velocities, const unsigned char *kinds, u64 threads, u32 step, u32 k0,
+                    u32 k1, const double *gas, int budget, const u32 *served, CARRIED *carried) {
+    for (u64 t = 0; t < threads; t++)
+        go_on_with(velocities, kinds, carried + t, served, step, k0, k1, gas, budget);
+}
+
+void k_flow_let_go(u64 threads, const CARRIED *carried, u32 *served, CARRIED *next, u32 *counts,
+                   u32 written_before) {
+    for (u64 t = 0; t < threads; t++) let_go_of(carried + t, served, next, counts, written_before);
 }
 
 double k_flow_kept(const double *kept, u64 cells, int column) {
@@ -197,4 +262,13 @@ void k_flow_collide(double *velocities, const unsigned char *kinds, u64 pairs, u
                     const double *gas) {
     for (u64 p = 0; p < pairs; p++)
         collide_in_a_gas(velocities, kinds, 2 * p, 2 * p + 1, (u32)p, 0, 7, 0, k0, k1, gas);
+}
+
+/* One collision followed along its path: the cosine and the sine of the
+ * angle it turns by, and the steps it took. */
+void k_flow_path(double impact, double energy, double reach, double stride, int by_way,
+                 double *out) {
+    int steps;
+    turned_along_a_path(impact, energy, reach, stride, by_way, out, out + 1, &steps);
+    out[2] = (double)steps;
 }

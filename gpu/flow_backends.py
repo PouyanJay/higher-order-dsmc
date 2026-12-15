@@ -18,11 +18,20 @@ from backends import Cpu, Gpu
 
 KEPT = 8
 MOMENTS = 11
-GAS = 10
+GAS = 14
 EVERY_PAIR = 0xFFFFFFFF
+# A carried pair as the kernels write it down (flow_kernels.h), in words
+# of eight bytes.
+WORDS_OF_A_CARRIED = 11
 # Where the numbers of a flow lie (flow_kernels.h).
 FROM, WIDTH, ACROSS, HEIGHT, ALONG, PER_COPY, TIME_STEP, KINDS = 1, 3, 4, 5, 6, 8, 9, 20
 MAXWELL_MOLECULES = [1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+
+def as_the_kernels_take_it(numbers):
+    """The numbers of a gas, with nothing for those it does not give: a
+    gas whose collisions are not followed along their path has no well."""
+    return list(numbers) + [0.0] * (GAS - len(numbers))
 
 
 def shapes_of_the_rings(layers, shells, modes):
@@ -56,11 +65,14 @@ class FlowCpu(Cpu):
         self._x = (ctypes.c_double * particles)()
         self._v = (ctypes.c_double * (3 * particles))()
         self.z = self._z = self.kinds = self._kinds = None
+        self._carried = self._turns = None
+        self._left = 0
+        self.carried_at_the_most = self.carried_in_all = 0
         self.set_gas(MAXWELL_MOLECULES)
 
     def set_gas(self, numbers):
         """The gas, as the kernels are given it (kernels.h)."""
-        self.model = list(numbers)
+        self.model = as_the_kernels_take_it(numbers)
         self._gases = {}
 
     def _gas(self, cost):
@@ -170,6 +182,134 @@ class FlowCpu(Cpu):
             self._u32(part), self._u32(step), self._u32(self.k0), self._u32(self.k1),
             self._gas(cost),
         )
+
+    def round_tested(self, order, number, total, key, part, step, cost):
+        """A round in two halves: the pairs are asked whether they pass
+        the test, and those that do are made. Gives how many passed."""
+        flags = (ctypes.c_ubyte * total)()
+        args = (
+            self._u64(self.cells), ctypes.c_int(order), ctypes.c_int(number), self._u64(key),
+            self._u32(part), self._u32(step), self._u32(self.k0), self._u32(self.k1),
+            self._gas(cost),
+        )
+        self.lib.k_flow_round_tested(
+            self.velocities, self.kinds, self.starts, self.made, self.before, self._u64(total),
+            *args, flags,
+        )
+        passed = [t for t in range(total) if flags[t]]
+        self.lib.k_flow_round_of_the_passed(
+            self.velocities, self.kinds, self.starts, self.made, self.before,
+            self._u64(len(passed)), (ctypes.c_longlong * len(passed))(*passed), *args,
+        )
+        return len(passed)
+
+    def _room_for_the_carried(self, room):
+        """Room to write down `room` carried pairs (flow_kernels.h) in the
+        list that the next kernels write into."""
+        if self._turns is None:
+            self._turns = (ctypes.c_uint32 * self.particles)()
+            self._served = (ctypes.c_uint32 * self.particles)()
+            self._counts = (ctypes.c_uint32 * 3)()
+            self._before = [0, 0, 0]
+            self._left = 0
+            self._carried = (ctypes.c_uint64 * WORDS_OF_A_CARRIED)()
+            self._next = None
+            self._room = [1, 0]
+        if room > self._room[1]:
+            self._room[1] = room + room // 4 + 256
+            self._next = (ctypes.c_uint64 * (WORDS_OF_A_CARRIED * self._room[1]))()
+
+    def round_unwaited(self, order, number, total, key, part, step, cost, budget):
+        """A round whose pairs are given `budget` steps for their paths:
+        those not at their end are carried, and gone on with beside the
+        rounds that follow. Gives how many pairs are carried still."""
+        self._room_for_the_carried((self._left if self._turns is not None else 0) + total)
+        left = self._left
+        passed = (ctypes.c_uint32 * max(total, 1))()
+        args = (
+            self._u64(self.cells), ctypes.c_int(order), ctypes.c_int(number), self._u64(key),
+            self._u32(part),
+        )
+        more = (self._u32(step), self._u32(self.k0), self._u32(self.k1), self._gas(cost))
+        before = (self._u32(self._before[0]), self._u32(self._before[1]))
+        self.lib.k_flow_round_asked(
+            self.velocities, self.kinds, self.starts, self.made, self.before, self._u64(total),
+            *args, *more, ctypes.c_int(left > 0), self._turns, self._served, passed, self._next,
+            self._counts, *before,
+        )
+        self.lib.k_flow_round_unwaited(
+            self.velocities, self.kinds, self.starts, self.made, self.before,
+            self._u64(left + total), self._u64(left), passed, *args, *more, ctypes.c_int(budget),
+            self._turns, self._served, self._carried, self._next, self._counts, *before,
+        )
+        return self._let_go()
+
+    def _let_go(self):
+        """Lets the particles of the carried pairs that are made go, and
+        writes the others into the other list, which is then the list of
+        the carried. Gives how many pairs are carried still."""
+        if self._left:
+            self.lib.k_flow_let_go(
+                self._u64(self._left), self._carried, self._served, self._next, self._counts,
+                self._u32(self._before[1]),
+            )
+        now = list(self._counts)
+        self._left = (now[1] - self._before[1]) & 0xFFFFFFFF
+        self.carried_in_all += (now[2] - self._before[2]) & 0xFFFFFFFF
+        self._before = now
+        self._carried, self._next = self._next, self._carried
+        self._room.reverse()
+        self.carried_at_the_most = max(self.carried_at_the_most, self._left)
+        return self._left
+
+    def make_the_carried(self, step, cost):
+        """Every pair that is carried still is made, before the particles
+        fly. Gives how many turns it took."""
+        if self._turns is None:
+            return 0
+        turns = 0
+        while self._left:
+            self._room_for_the_carried(self._left)
+            self.lib.k_flow_carried(
+                self.velocities, self.kinds, self._u64(self._left), self._u32(step),
+                self._u32(self.k0), self._u32(self.k1), self._gas(cost), ctypes.c_int(-1),
+                self._served, self._carried,
+            )
+            self._let_go()
+            turns += 1
+        return turns
+
+    def every_particle_is_free(self):
+        """Whether no particle is held by a carried pair."""
+        if self._turns is None:
+            return True
+        return all(self._turns[i] == self._served[i] for i in range(self.particles))
+
+    def _turn_down(self, threads, some, pointer, step, cost):
+        first, second, made, held_by = self._bird
+        self.lib.k_flow_turned_down(
+            self.velocities, self.kinds, self._u64(threads), ctypes.c_int(some), pointer, made,
+            first, second, self._u32(self.k0), self._u32(self.k1), self._u32(step),
+            self._gas(cost),
+        )
+
+    def collide_pairs(self, pairs):
+        """For the checks: the particles 2p and 2p + 1 as the pair p, each
+        put to the test of the gas and made if it passes."""
+        self.lib.k_flow_collide(
+            self.velocities, self.kinds, self._u64(pairs), self._u32(self.k0), self._u32(self.k1),
+            self._gas(1),
+        )
+
+    def path(self, impact, energy, reach, stride, by_way=False):
+        """One collision followed along its path: the cosine and the sine
+        of the angle it turns by, and its steps."""
+        out = (ctypes.c_double * 3)()
+        self.lib.k_flow_path(
+            ctypes.c_double(impact), ctypes.c_double(energy), ctypes.c_double(reach),
+            ctypes.c_double(stride), ctypes.c_int(1 if by_way else 0), out,
+        )
+        return out[0], out[1], int(out[2])
 
     def bird_by_cell(self, step, cost, most=EVERY_PAIR):
         self.lib.k_flow_cells_of_bird(
@@ -344,7 +484,9 @@ class FlowGpu(Gpu):
     KERNELS = Gpu.KERNELS + (
         "flow_start", "flow_move", "flow_scatter", "flow_sums", "flow_in_the_cells", "flow_owed",
         "flow_plan", "flow_round", "flow_round_packed", "flow_cells", "flow_pairs_of_bird",
-        "flow_cells_of_bird", "flow_make", "flow_marked",
+        "flow_cells_of_bird", "flow_make", "flow_marked", "flow_turned_down", "flow_round_tested",
+        "flow_round_of_the_passed", "flow_round_asked", "flow_round_unwaited",
+        "flow_carried", "flow_let_go",
     )
 
     def __init__(self, particles):
@@ -357,11 +499,15 @@ class FlowGpu(Gpu):
         self._no_kinds = cp.zeros(1, dtype=cp.uint8)
         self.z = self._z = self._no_heights
         self.kinds = self._kinds = self._no_kinds
+        self._flags = self._passed = None
+        self._carried = self._turns = None
+        self._left = 0
+        self.carried_at_the_most = self.carried_in_all = 0
         self.set_gas(MAXWELL_MOLECULES)
 
     def set_gas(self, numbers):
         """The gas, as the kernels are given it (kernels.h)."""
-        self.model = list(numbers)
+        self.model = as_the_kernels_take_it(numbers)
         self._gases = {}
 
     def _gas(self, cost):
@@ -488,6 +634,131 @@ class FlowGpu(Gpu):
             "flow_round_packed", total, self.velocities, self.kinds, self.starts, self.made,
             self.before, u64(total), u64(self.cells), i32(order), i32(number), u64(key), u32(part),
             u32(step), u32(self.k0), u32(self.k1), self._gas(cost),
+        )
+
+    def round_tested(self, order, number, total, key, part, step, cost):
+        """A round in two halves: the pairs are asked whether they pass
+        the test, and those that do are made. Gives how many passed."""
+        cp = self.cp
+        u32, u64, i32 = self.np.uint32, self.np.uint64, self.np.int32
+        if self._flags is None or self._flags.size < total:
+            self._flags = None
+            self._flags = cp.empty(total + total // 8 + 1024, dtype=cp.uint8)
+        args = (
+            u64(self.cells), i32(order), i32(number), u64(key), u32(part), u32(step),
+            u32(self.k0), u32(self.k1), self._gas(cost),
+        )
+        self._launch(
+            "flow_round_tested", total, self.velocities, self.kinds, self.starts, self.made,
+            self.before, u64(total), *args, self._flags,
+        )
+        passed = cp.flatnonzero(self._flags[:total])
+        count = int(passed.size)
+        if count:
+            self._launch(
+                "flow_round_of_the_passed", count, self.velocities, self.kinds, self.starts,
+                self.made, self.before, u64(count), passed, *args,
+            )
+        return count
+
+    def _room_for_the_carried(self, room):
+        """Room to write down `room` carried pairs (flow_kernels.h) in the
+        list that the next kernels write into."""
+        cp = self.cp
+        if self._turns is None:
+            self._turns = cp.zeros(self.particles, dtype=cp.uint32)
+            self._served = cp.zeros(self.particles, dtype=cp.uint32)
+            self._counts = cp.zeros(3, dtype=cp.uint32)
+            self._before = [0, 0, 0]
+            self._left = 0
+            self._carried = cp.empty(WORDS_OF_A_CARRIED, dtype=cp.uint64)
+            self._next = None
+            self._room = [1, 0]
+        if room > self._room[1]:
+            self._next = None
+            self._room[1] = room + room // 4 + 4096
+            self._next = cp.empty(WORDS_OF_A_CARRIED * self._room[1], dtype=cp.uint64)
+
+    def round_unwaited(self, order, number, total, key, part, step, cost, budget):
+        """A round whose pairs are given `budget` steps for their paths:
+        those not at their end are carried, and gone on with beside the
+        rounds that follow. Gives how many pairs are carried still.
+
+        The processor asks the card for nothing but the three numbers of
+        `_let_go`, once: the pairs that passed are counted up on the card,
+        and the kernel that makes them is launched over as many threads as
+        pairs were asked."""
+        cp = self.cp
+        u32, u64, i32 = self.np.uint32, self.np.uint64, self.np.int32
+        self._room_for_the_carried((self._left if self._turns is not None else 0) + total)
+        left = self._left
+        if self._passed is None or self._passed.size < total:
+            self._passed = None
+            self._passed = cp.empty(total + total // 8 + 1024, dtype=cp.uint32)
+        args = (u64(self.cells), i32(order), i32(number), u64(key), u32(part))
+        more = (u32(step), u32(self.k0), u32(self.k1), self._gas(cost))
+        before = (u32(self._before[0]), u32(self._before[1]))
+        self._launch(
+            "flow_round_asked", total, self.velocities, self.kinds, self.starts, self.made,
+            self.before, u64(total), *args, *more, i32(left > 0), self._turns, self._served,
+            self._passed, self._next, self._counts, *before,
+        )
+        self._launch(
+            "flow_round_unwaited", left + total, self.velocities, self.kinds, self.starts,
+            self.made, self.before, u64(left + total), u64(left), self._passed, *args, *more,
+            i32(budget), self._turns, self._served, self._carried, self._next, self._counts,
+            *before,
+        )
+        return self._let_go()
+
+    def _let_go(self):
+        """Lets the particles of the carried pairs that are made go, and
+        writes the others into the other list, which is then the list of
+        the carried. Gives how many pairs are carried still."""
+        if self._left:
+            self._launch(
+                "flow_let_go", self._left, self.np.uint64(self._left), self._carried,
+                self._served, self._next, self._counts, self.np.uint32(self._before[1]),
+            )
+        now = [int(n) for n in self._counts.get()]
+        self._left = (now[1] - self._before[1]) & 0xFFFFFFFF
+        self.carried_in_all += (now[2] - self._before[2]) & 0xFFFFFFFF
+        self._before = now
+        self._carried, self._next = self._next, self._carried
+        self._room.reverse()
+        self.carried_at_the_most = max(self.carried_at_the_most, self._left)
+        return self._left
+
+    def make_the_carried(self, step, cost):
+        """Every pair that is carried still is made, before the particles
+        fly. Gives how many turns it took."""
+        if self._turns is None:
+            return 0
+        u32, u64, i32 = self.np.uint32, self.np.uint64, self.np.int32
+        turns = 0
+        while self._left:
+            self._room_for_the_carried(self._left)
+            self._launch(
+                "flow_carried", self._left, self.velocities, self.kinds, u64(self._left),
+                u32(step), u32(self.k0), u32(self.k1), self._gas(cost), i32(-1), self._served,
+                self._carried,
+            )
+            self._let_go()
+            turns += 1
+        return turns
+
+    def every_particle_is_free(self):
+        """Whether no particle is held by a carried pair."""
+        if self._turns is None:
+            return True
+        return bool((self._turns == self._served).all())
+
+    def _turn_down(self, threads, some, pointer, step, cost):
+        u32, u64, i32 = self.np.uint32, self.np.uint64, self.np.int32
+        first, second, made, held_by = self._bird
+        self._launch(
+            "flow_turned_down", threads, self.velocities, self.kinds, u64(threads), i32(some),
+            pointer, made, first, second, u32(self.k0), u32(self.k1), u32(step), self._gas(cost),
         )
 
     def bird_by_cell(self, step, cost, most=EVERY_PAIR):

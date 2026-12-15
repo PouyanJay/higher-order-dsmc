@@ -1,0 +1,13 @@
+# Argon over a circular cylinder of diameter 0.3048 m (12 inches), DSMC, Tables 4.1 to 4.4 of Lofthouse 2008. Simulation, not experiment. Grade T.
+# Free stream temperature 200 K, diffuse wall at T_wall. Variable hard spheres: omega 0.734, d_ref 3.595e-10 m at T_ref 1000 K.
+# drag is the whole cylinder, both halves, per metre of span. peak_heat is the mean over the first degree from the stagnation point.
+# C_D = drag / (0.5 rho U^2 D), worked out here.
+mach,kn_label,n_inf_m3,rho_inf_kg_m3,U_inf_m_s,T_wall_K,drag_N_per_m,peak_heat_kW_m2,C_D
+10,0.002,2.124e+21,0.0001408,2624,500,187.6,89.8,1.2697
+10,0.01,4.247e+20,2.818e-05,2624,500,40.02,39.13,1.3534
+10,0.05,8.494e+19,5.636e-06,2624,500,8.866,15.85,1.4991
+10,0.25,1.699e+19,1.127e-06,2624,500,2.092,5.926,1.7690
+25,0.002,2.124e+21,0.0001408,6585,1500,1171,1746,1.2585
+25,0.01,4.247e+20,2.818e-05,6585,1500,250.8,749.6,1.3468
+25,0.05,8.494e+19,5.636e-06,6585,1500,56.92,304.5,1.5283
+25,0.25,1.699e+19,1.127e-06,6585,1500,13.19,108.2,1.7710

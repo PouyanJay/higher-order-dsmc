@@ -1,0 +1,18 @@
+# Reciprocal density thickness of argon shocks measured by Alsmeyer 1976, as re-plotted by three later groups.
+# Marker centres recovered from vector drawings. A: arXiv:2106.16092 Fig. 6(a). B: arXiv:physics/0611275 Fig. 10. C: Dias and Sharipov 2017 (doi 10.5540/03.2017.005.01.0256) Fig. 3.
+# Blank: no matching marker in that drawing.
+# C is plotted there as D = l/delta with l = mu1 sqrt(2RT1)/p1 and was multiplied here by 0.9027 = (16/5)/(sqrt(2 pi) sqrt(2)) to give lambda1/delta.
+# error_bar_C is half the length of the error bar drawn in C, in the same units. It is 4 per cent of the value at every point.
+# lambda1 = (16/5) mu1 / (rho1 sqrt(2 pi R T1)); delta = (rho2-rho1)/max(drho/dx). Dimensionless.
+mach_A,lambda1_over_delta_A,mach_B,lambda1_over_delta_B,mach_C,lambda1_over_delta_C,error_bar_C
+1.55,0.1365,1.55,0.136,1.55,0.1368,0.0055
+1.74,0.1757,1.74,0.176,1.75,0.1759,0.007
+2.07,0.2117,2.08,0.211,2.05,0.2122,0.0085
+2.26,0.2359,,,2.25,0.2354,0.0094
+2.31,0.2297,,,,,
+2.37,0.2405,2.39,0.241,2.38,0.2403,0.0096
+3.42,0.2753,3.42,0.272,3.4,0.2751,0.011
+3.59,0.2749,3.61,0.274,3.58,0.2751,0.011
+3.81,0.2733,3.82,0.276,3.81,0.2734,0.0109
+6.52,0.2522,6.5,0.254,6.52,0.2533,0.0101
+9.02,0.2301,9.0,0.233,9.0,0.2307,0.0092

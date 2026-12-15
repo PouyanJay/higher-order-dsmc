@@ -1,0 +1,21 @@
+# Onset of Taylor vortices in a rarefied gas, inner cylinder turning, outer at rest, radius ratio 1.12.
+# experiment_kuhlthau1960: dry air, onset seen as a sharp rise of the torque on the outer cylinder. dsmc: largest Kn at which vortices were seen in the simulation, Maxwell gas, diffuse walls.
+# Both as drawn in Manela and Frankel 2007 (doi 10.1017/S0022112007007422), Fig. 2. Marker centres recovered from the vector drawing. Grade V, error below 0.0001 in Kn.
+# mach = wall speed of the inner cylinder over the sound speed at the wall temperature. kn = mean free path at mean density and wall temperature over the gap width, variable hard sphere definition, Kn = sqrt(10/(3 pi)) Ma/Re for the Maxwell gas.
+# The flow has vortices below the critical kn and none above it.
+kind,mach,critical_kn
+experiment_kuhlthau1960,0.84,0.0077
+experiment_kuhlthau1960,1.01,0.0087
+experiment_kuhlthau1960,1.18,0.00908
+dsmc_manela_frankel2007,1.0,0.008
+dsmc_manela_frankel2007,1.5,0.0115
+dsmc_manela_frankel2007,2.0,0.014
+dsmc_manela_frankel2007,3.0,0.0166
+dsmc_manela_frankel2007,3.5,0.0172
+dsmc_manela_frankel2007,4.0,0.0171
+dsmc_manela_frankel2007,4.5,0.0167
+dsmc_manela_frankel2007,5.0,0.0163
+dsmc_manela_frankel2007,7.0,0.014
+dsmc_manela_frankel2007,8.99,0.0115
+dsmc_manela_frankel2007,10.99,0.01
+dsmc_manela_frankel2007,12.98,0.0085

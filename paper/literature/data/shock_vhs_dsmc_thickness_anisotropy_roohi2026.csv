@@ -1,0 +1,32 @@
+# DSMC of variable hard spheres, Table 6 of arXiv:2611.20302. Simulation, not experiment.
+# l1 = mu1 sqrt(R T1)/p1. delta is the maximum slope density thickness. Columns 1 to 4 are printed in the source.
+# lambda1_over_delta = 1.2766/delta_over_l1, worked out here, lambda1 = (16/5) mu1/(rho1 sqrt(2 pi R T1)).
+# delta has one decimal only, so lambda1_over_delta is good to 1 to 3 per cent at best.
+viscosity_exponent,mach,delta_over_l1,max_Tparallel_over_Tperpendicular,lambda1_over_delta
+0.5,2.0,5.1,1.38,0.25
+0.5,3.0,3.7,1.77,0.345
+0.5,4.0,3.3,2.04,0.387
+0.5,5.0,3.2,2.25,0.399
+0.5,6.0,3.1,2.4,0.412
+0.5,8.0,3.0,2.61,0.426
+0.5,10.0,3.0,2.75,0.426
+0.5,12.0,3.0,2.85,0.426
+0.5,25.0,2.9,3.11,0.44
+0.81,2.0,5.9,1.37,0.216
+0.81,3.0,5.0,1.75,0.255
+0.81,4.0,5.1,2.0,0.25
+0.81,5.0,5.4,2.19,0.236
+0.81,6.0,5.8,2.32,0.22
+0.81,8.0,6.7,2.51,0.191
+0.81,10.0,7.5,2.62,0.17
+0.81,12.0,8.3,2.71,0.154
+0.81,25.0,12.8,2.91,0.1
+1.0,2.0,6.5,1.37,0.196
+1.0,3.0,6.0,1.73,0.213
+1.0,4.0,6.7,1.98,0.191
+1.0,5.0,7.6,2.15,0.168
+1.0,6.0,8.7,2.28,0.147
+1.0,8.0,11.0,2.45,0.116
+1.0,10.0,13.5,2.56,0.095
+1.0,12.0,15.9,2.63,0.08
+1.0,25.0,32.3,2.81,0.04

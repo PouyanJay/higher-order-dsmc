@@ -1,0 +1,18 @@
+# Density asymmetry Q = int_{-inf}^0 R dx / int_0^inf (1-R) dx, R=(rho-rho1)/(rho2-rho1), R(0)=0.5.
+# A: marker centres from arXiv:2106.16092 Fig. 7(a). B: from arXiv:physics/0611275 Fig. 11. Both are later readings of the original figures.
+experiment,mach_A,Q_A,mach_B,Q_B
+Alsmeyer 1976,1.48,0.925,1.479,0.9245
+Alsmeyer 1976,1.75,0.947,1.752,0.9479
+Alsmeyer 1976,2.06,0.955,2.06,0.9583
+Alsmeyer 1976,2.29,0.984,2.299,0.9844
+Alsmeyer 1976,2.31,0.999,2.299,1.0
+Alsmeyer 1976,2.4,0.992,2.402,0.9948
+Alsmeyer 1976,3.42,1.014,3.393,1.0156
+Alsmeyer 1976,3.69,1.041,3.667,1.0417
+Alsmeyer 1976,3.93,1.047,3.94,1.0469
+Alsmeyer 1976,6.61,1.12,6.641,1.1224
+Alsmeyer 1976,9.01,1.145,9.0,1.1484
+Schmidt 1969,2.84,1.013,2.846,1.013
+Schmidt 1969,4.02,1.022,4.009,1.0234
+Schmidt 1969,6.01,1.082,5.991,1.0833
+Schmidt 1969,8.0,1.151,8.009,1.1511

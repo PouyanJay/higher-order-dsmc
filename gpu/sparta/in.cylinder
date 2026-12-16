@@ -1,0 +1,74 @@
+# Argon at Mach 10 past a cylinder, after Lofthouse (2008, chapter 4), in
+# SPARTA: the flow of gpu/stream.py, with the numbers of that file. Only the
+# half above the axis is followed, as there. sparta_runs.py gives the
+# variables and writes the circle.
+#
+#   density, real   the molecules of a cubic metre, and those that one
+#                   particle stands for
+#   x0, x1, y1      the box, in metres; nx, ny its first cells
+#   dt              the step, in seconds
+#   coarse, settle  steps before the cells are made finer, twice each, and
+#                   after it
+#   stretch         steps of each of the ten stretches that are added up
+#   fine            a cell is cut in four while it is over 1/fine of a mean
+#                   free path wide, at most `levels` times
+
+seed            ${seed}
+dimension       2
+global          gridcut 0.0 particle/reorder ${reorder}
+boundary        o ro p
+create_box      ${x0} ${x1} 0.0 ${y1} -0.5 0.5
+create_grid     ${nx} ${ny} 1
+global          nrho ${density} fnum ${real}
+
+species         argon.species Ar
+mixture         gas Ar vstream 2624.0 0.0 0.0 temp 200.0
+read_surf       circle.surf
+surf_collide    wall diffuse 500.0 1.0
+surf_modify     all collide wall
+
+collide         vss gas argon.vss
+collide_modify  vremax 0 no partners ${partners}
+fix             in emit/face gas xlo yhi
+create_particles gas n 0
+timestep        ${dt}
+
+compute         n grid all species nrho
+compute         t thermal/grid all gas temp
+stats_style     step cpu np nattempt ncoll ngrid maxlevel
+stats           ${every}
+
+# The cells: coarse ones first, then by the mean free path that is found.
+run             ${coarse}
+label           again
+variable        k loop 2 ${levels}
+fix             n ave/grid all 1 200 200 c_n[*]
+fix             t ave/grid all 1 200 200 c_t[*]
+compute         l lambda/grid f_n f_t knall
+run             200
+adapt_grid      all refine value c_l ${fine} 0.0 thresh less more maxlevel ${k}
+uncompute       l
+unfix           n
+unfix           t
+run             ${coarse}
+next            k
+jump            SELF again
+
+run             ${settle}
+
+compute         w surf all gas fx fy press shx shy etot norm flux
+compute         f surf all gas fx norm flow
+fix             w ave/surf all 1 ${stretch} ${stretch} c_w[*] ave one
+fix             d ave/surf all 1 ${stretch} ${stretch} c_f[*] ave one
+dump            w surf all ${stretch} wall.*.txt id v1x v1y v2x v2y f_w[*] f_d
+variable        all equal 10*${stretch}
+run             ${all}
+
+# The time of a step, with nothing looked at.
+undump          w
+unfix           w
+unfix           d
+uncompute       f
+uncompute       w
+stats           1000000
+run             ${timed}

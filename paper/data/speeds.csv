@@ -1,0 +1,927 @@
+card,block,what,flow,gas,particles,cells,per_cell,cost,stride,method,step,rounds_wait,seconds_for_a_unit_of_time,over_batches,over_a_thread_to_a_cell,error_of_over_batches,error_of_over_a_thread_to_a_cell,collisions_over_batches,collisions_over_a_thread_to_a_cell,spread,runs,way,collisions_each_step
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,bird-cells,0.1,,0.437245,0.00462933,1,,,,,0.0133242,1,,50000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,bird-batches,0.1,,0.00202415,1,216.014,,,,,0.15163,1,"sift True, blind 4, gather False",50000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu,0.1,,0.00030678,6.59805,1425.27,,,,,0.181087,1,,50000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,hdsmc-2,0.1,,0.00041067,4.9289,1064.71,,,,,0.147031,1,,50000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,hdsmc-3,0.1,,0.00055818,3.62634,783.34,,,,,0.125393,1,,49999
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu-16,0.1,,0.0026328,0.76882,166.076,,,,,0.0313487,1,,50000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu-160,0.1,,0.0250696,0.0807411,17.4412,,,,,0.00508989,1,,50000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,bird-cells,0.3,,0.436573,0.00143963,1,,,,,0.00417522,1,,150000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,bird-batches,0.3,,0.000628503,1,694.624,,,,,0.0406351,1,"sift False, blind 8, gather False",150000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu,0.3,,0.000142877,4.39892,3055.59,,,,,0.0563271,1,,150000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,hdsmc-2,0.3,,0.000159807,3.9329,2731.88,,,,,0.0436071,1,,150000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,hdsmc-3,0.3,,0.00018248,3.44423,2392.44,,,,,0.0431739,1,,150000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu-16,0.3,,0.00087123,0.721398,501.1,,,,,0.0182231,1,,150000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu-160,0.3,,0.00834869,0.0752816,52.2924,,,,,0.00429963,1,,150000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,bird-cells,0.5,,0.436574,0.000857174,1,,,,,0.00130765,1,,250000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,bird-batches,0.5,,0.00037422,1,1166.62,,,,,0.0158607,1,"sift False, blind 8, gather False",250000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu,0.5,,0.000108784,3.44003,4013.22,,,,,0.023146,1,,250000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,hdsmc-2,0.5,,0.000117804,3.17663,3705.94,,,,,0.029041,1,,250000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,hdsmc-3,0.5,,0.000127122,2.94379,3434.29,,,,,0.0296877,1,,250002
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu-16,0.5,,0.000546826,0.684349,798.379,,,,,0.0151733,1,,250000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000,1,1000000,1,,nanbu-160,0.5,,0.00522305,0.0716478,83.5862,,,,,0.00219307,1,,250000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,bird-cells,0.1,,5.45957,0.000707398,1,,,,,0.000609852,1,,500000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,bird-batches,0.1,,0.00386209,1,1413.63,,,,,0.0221411,1,"sift False, blind 8, gather False",500000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu,0.1,,0.00158045,2.44366,3454.44,,,,,0.0126934,1,,500000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,hdsmc-2,0.1,,0.00153689,2.51293,3552.35,,,,,0.00107984,1,,500000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,hdsmc-3,0.1,,0.00163625,2.36033,3336.64,,,,,0.0136791,1,,499999
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu-16,0.1,,0.00296622,1.30202,1840.58,,,,,0.0706306,1,,500000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu-160,0.1,,0.0262185,0.147304,208.233,,,,,0.00718825,1,,500000
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,bird-cells,0.3,,5.45936,0.000577338,1,,,,,0.000200965,1,,1.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,bird-batches,0.3,,0.0031519,1,1732.09,,,,,0.00540752,1,"sift False, blind 8, gather False",1.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu,0.3,,0.0012772,2.46781,4274.47,,,,,0.000666481,1,,1.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,hdsmc-2,0.3,,0.00133171,2.3668,4099.5,,,,,0.00117249,1,,1.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,hdsmc-3,0.3,,0.0013468,2.34029,4053.58,,,,,0.0030036,1,,1.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu-16,0.3,,0.00150126,2.09951,3636.53,,,,,0.00150616,1,,1.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu-160,0.3,,0.00876999,0.359396,622.505,,,,,0.00484173,1,,1.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,bird-cells,0.5,,5.45904,0.000570819,1,,,,,0.000138076,1,,2.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,bird-batches,0.5,,0.00311613,1,1751.87,,,,,0.00490167,1,"sift False, blind 8, gather False",2.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu,0.5,,0.00123681,2.51948,4413.8,,,,,0.000917162,1,,2.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,hdsmc-2,0.5,,0.00127163,2.45049,4292.94,,,,,0.00301029,1,,2.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,hdsmc-3,0.5,,0.00128256,2.42961,4256.37,,,,,0.0013586,1,,2.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu-16,0.5,,0.00151867,2.05187,3594.61,,,,,0.00106126,1,,2.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,10000000,1,10000000,1,,nanbu-160,0.5,,0.0049936,0.624024,1093.21,,,,,0.00506134,1,,2.5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,bird-cells,0.1,,55.2594,0.00072463,1,,,,,2.14664e-05,1,,5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,bird-batches,0.1,,0.0400426,1,1380.02,,,,,0.00499662,1,"sift False, blind 8, gather False",5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu,0.1,,0.0140516,2.84969,3932.62,,,,,0.00473439,1,,5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-2,0.1,,0.0143201,2.79626,3858.87,,,,,0.00285312,1,,5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-3,0.1,,0.014424,2.77612,3831.08,,,,,0.00191917,1,,5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-16,0.1,,0.0170227,2.35231,3246.22,,,,,0.00494995,1,,5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-160,0.1,,0.0316002,1.26716,1748.71,,,,,0.0144323,1,,5e+06
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,bird-cells,0.3,,55.26,0.000705768,1,,,,,2.74579e-06,1,,1.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,bird-batches,0.3,,0.0390007,1,1416.9,,,,,0.00190963,1,"sift False, blind 8, gather False",1.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu,0.3,,0.0136501,2.85718,4048.32,,,,,0.000737016,1,,1.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-2,0.3,,0.0137328,2.83996,4023.93,,,,,0.0018702,1,,1.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-3,0.3,,0.013828,2.82042,3996.24,,,,,0.000878147,1,,1.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-16,0.3,,0.0150235,2.59599,3678.25,,,,,0.000246186,1,,1.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-160,0.3,,0.0176477,2.20996,3131.28,,,,,0.000659691,1,,1.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,bird-cells,0.5,,54.9601,0.000732775,1,,,,,2.00597e-05,1,,2.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,bird-batches,0.5,,0.0402734,1,1364.68,,,,,0.00630074,1,"sift True, blind 4, gather False",2.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu,0.5,,0.013562,2.96958,4052.51,,,,,0.00041141,1,,2.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-2,0.5,,0.0135393,2.97455,4059.3,,,,,0.000653847,1,,2.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-3,0.5,,0.0136939,2.94097,4013.47,,,,,0.000482263,1,,2.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-16,0.5,,0.0144558,2.78597,3801.95,,,,,0.00056885,1,,2.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-160,0.5,,0.0186691,2.15722,2943.91,,,,,0.00102531,1,,2.5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-cells,0.1,,552.352,0.000720459,1,,,,,0.00252285,1,,5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-batches,0.1,,0.397947,1,1388,,,,,0.00189489,1,"sift True, blind 0, gather True",5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.1,,0.14023,2.83782,3938.9,,,,,0.000491781,1,,5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.1,,0.140324,2.83592,3936.27,,,,,0.000167745,1,,5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.1,,0.140546,2.83145,3930.06,,,,,0.000863272,1,,5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-16,0.1,,0.1454,2.73691,3798.84,,,,,0.00111795,1,,5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-160,0.1,,0.175196,2.27144,3152.77,,,,,0.00301799,1,,5e+07
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-cells,0.3,,555.357,0.000734555,1,,,,,5.7981e-05,1,,1.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-batches,0.3,,0.40794,1,1361.37,,,,,0.000358435,1,"sift True, blind 4, gather False",1.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.3,,0.139707,2.91998,3975.17,,,,,0.000214345,1,,1.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.3,,0.139015,2.9345,3994.94,,,,,0.000131036,1,,1.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.3,,0.139199,2.93063,3989.67,,,,,0.000203198,1,,1.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-16,0.3,,0.141447,2.88405,3926.26,,,,,0.000429718,1,,1.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-160,0.3,,0.155624,2.62132,3568.58,,,,,0.000353015,1,,1.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-cells,0.5,,555.357,0.000741987,1,,,,,4.14027e-05,1,,2.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-batches,0.5,,0.412068,1,1347.73,,,,,0.000228517,1,"sift True, blind 4, gather False",2.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.5,,0.139598,2.95182,3978.26,,,,,0.000252132,1,,2.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.5,,0.138281,2.97994,4016.16,,,,,9.47037e-05,1,,2.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.5,,0.138473,2.9758,4010.58,,,,,0.000113673,1,,2.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-16,0.5,,0.140618,2.9304,3949.4,,,,,0.000165927,1,,2.5e+08
+H100,A,"one cell, by its size",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-160,0.5,,0.150394,2.73993,3692.69,,,,,0.000150005,1,,2.5e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,bird-cells,0.3,,0.591038,1.00289,1,,,1.00764,1,0.000372555,1,,1.5025e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,bird-batches,0.3,,0.592746,1,0.997119,,,1,0.99242,0.000555294,1,"sift True, blind 4, gather False",1.50247e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,nanbu,0.3,,0.509714,1.1629,1.15955,,,2.05752,2.04193,0.001529,1,slots,1.50266e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,hdsmc-2,0.3,,0.515759,1.14927,1.14596,,,1.93607,1.92139,0.000732423,1,slots,1.50251e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,hdsmc-3,0.3,,0.515153,1.15062,1.14731,,,1.90862,1.89416,0.000405553,1,packed,1.50252e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,nanbu-16,0.3,,0.543931,1.08975,1.08661,,,1.42573,1.41493,0.000611961,1,packed,1.50252e+08
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,100,1000000,1,,bird-cells,0.3,,0.685159,0.0277235,1,,,,,0.000267328,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,100,1000000,1,,bird-batches,0.3,,0.018995,1,36.0705,,,,,0.00577832,1,"sift False, blind 8, gather False",1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,100,1000000,1,,nanbu,0.3,,0.0079866,2.37836,85.7886,,,,,0.0012815,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,100,1000000,1,,hdsmc-2,0.3,,0.0092746,2.04807,73.8748,,,,,0.00160243,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,100,1000000,1,,hdsmc-3,0.3,,0.00939364,2.02211,72.9386,,,,,0.000737399,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,100,1000000,1,,nanbu-16,0.3,,0.0143526,1.32346,47.7378,,,,,0.000793573,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,100,1000000,1,,nanbu-160,0.3,,0.0171691,1.10635,39.9065,,,,,0.0010129,1,,1.5e+07
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,bird-batches,0.1,,136.747,1,,,,,,,1,"sift True, blind 4, gather False",5.00866e+07
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,nanbu,0.1,,122.757,1.11396,,,,,,,1,packed,5.00884e+07
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,hdsmc-2,0.1,,123.192,1.11003,,,,,,,1,packed,5.00865e+07
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,hdsmc-3,0.1,,122.631,1.11511,,,,,,,1,packed,5.00864e+07
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,bird-batches,0.3,,53.6152,1,,,,,,,1,"sift True, blind 4, gather False",1.5026e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,nanbu,0.3,,46.082,1.16347,,,,,,,1,slots,1.50278e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,hdsmc-2,0.3,,46.4835,1.15342,,,,,,,1,slots,1.50259e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,hdsmc-3,0.3,,46.4025,1.15544,,,,,,,1,packed,1.5026e+08
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,10000,10000,1,,bird-cells,0.3,,0.0119693,1.41176,1,,,,,0.000920063,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,10000,10000,1,,bird-batches,0.3,,0.0168978,1,0.708333,,,,,0.00337168,1,"sift False, blind 8, gather False",1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,10000,10000,1,,nanbu,0.3,,0.00778189,2.17142,1.53809,,,,,0.00110475,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,10000,10000,1,,hdsmc-2,0.3,,0.00805484,2.09784,1.48597,,,,,0.00268023,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,10000,10000,1,,hdsmc-3,0.3,,0.00844118,2.00183,1.41796,,,,,0.000739659,1,,1.499e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,10000,10000,1,,nanbu-16,0.3,,0.012108,1.39558,0.988539,,,,,0.000195988,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,10000,10000,1,,nanbu-160,0.3,,0.0159039,1.06249,0.752598,,,,,0.00341178,1,,1.5e+07
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,bird-batches,0.5,,37.2717,1,,,,,,,1,"sift True, blind 4, gather False",2.50433e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,nanbu,0.5,,30.3551,1.22786,,,,,,,1,slots,2.50486e+08
+H100,B2,a beam,beam,Maxwell molecules,1000000000,400000,2500,1,,hdsmc-2,0.5,,30.5427,1.22032,,,,,,,1,slots,2.50431e+08
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,1000000,100,1,,bird-cells,0.3,,0.0173749,0.838673,1,,,,,0.000931007,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,1000000,100,1,,bird-batches,0.3,,0.0145718,1,1.19236,,,,,0.000312806,1,"sift False, blind 8, gather False",1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,1000000,100,1,,nanbu,0.3,,0.00688557,2.11629,2.52337,,,,,0.0017208,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,1000000,100,1,,hdsmc-2,0.3,,0.00728028,2.00155,2.38657,,,,,0.00399352,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,1000000,100,1,,hdsmc-3,0.3,,0.0079123,1.84167,2.19593,,,,,0.00279588,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,1000000,100,1,,nanbu-16,0.3,,0.0121402,1.2003,1.43119,,,,,0.00105461,1,,1.5e+07
+H100,B,"many cells, collisions alone",one cell,Maxwell molecules,100000000,1000000,100,1,,nanbu-160,0.3,,0.0121668,1.19767,1.42806,,,,,0.00157836,1,,1.5e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,1,,bird-cells,0.5,,0.173579,0.00358578,1,,,,,0.000311542,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,1,,bird-batches,0.5,,0.000622416,1,278.879,,,,,0.0194474,1,"sift False, blind 8, gather False",100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,1,,nanbu,0.5,,9.0422e-05,6.88346,1919.65,,,,,0.0522438,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,1,,hdsmc-2,0.5,,0.000115222,5.40189,1506.47,,,,,0.0775412,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,1,,hdsmc-3,0.5,,0.000223066,2.79028,778.151,,,,,0.18219,1,,100002
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,1,,nanbu-16,0.5,,0.000711478,0.874821,243.97,,,,,0.00901383,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,1,,nanbu-160,0.5,,0.00706376,0.088114,24.5732,,,,,0.0290611,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,100,,bird-cells,0.5,,0.719043,0.00092172,1,,,,,3.94457e-05,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,100,,bird-batches,0.5,,0.000662756,1,1084.93,,,,,0.0203163,1,"sift False, blind 8, gather False",100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,100,,nanbu,0.5,,0.000140424,4.71968,5120.51,,,,,0.112554,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,100,,hdsmc-2,0.5,,0.000131824,5.02758,5454.56,,,,,0.0389349,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,100,,hdsmc-3,0.5,,0.000167024,3.96803,4305.03,,,,,0.0348072,1,,100002
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,100,,nanbu-16,0.5,,0.00077056,0.860097,933.143,,,,,0.00756686,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,100,,nanbu-160,0.5,,0.00777275,0.0852666,92.5081,,,,,0.00315758,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,10000,,bird-cells,0.5,,36.2093,0.00020436,1,,,,,4.84965e-05,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,10000,,bird-batches,0.5,,0.00739975,1,4893.32,,,,,0.00261194,1,"sift True, blind 0, gather False",100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,10000,,nanbu,0.5,,0.0017912,4.13116,20215.1,,,,,0.00354572,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,10000,,hdsmc-2,0.5,,0.00240376,3.0784,15063.6,,,,,0.00500097,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,10000,,hdsmc-3,0.5,,0.00242488,3.05159,14932.4,,,,,0.000714147,1,,100002
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,10000,,nanbu-16,0.5,,0.0095078,0.778282,3808.38,,,,,0.0010006,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,400000,1,400000,10000,,nanbu-160,0.5,,0.0942172,0.0785392,384.317,,,,,8.90156e-05,1,,100000
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,1,,bird-cells,0.5,,22.1637,0.000695926,1,,,,,1.5659e-05,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,1,,bird-batches,0.5,,0.0154243,1,1436.93,,,,,0.00126599,1,"sift False, blind 8, gather False",1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,1,,nanbu,0.5,,0.00509459,3.02758,4350.44,,,,,0.000529661,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,1,,hdsmc-2,0.5,,0.00512453,3.00989,4325.02,,,,,0.000625674,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,1,,hdsmc-3,0.5,,0.00519673,2.96808,4264.93,,,,,0.000957649,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,1,,nanbu-16,0.5,,0.00576172,2.67703,3846.71,,,,,0.000936612,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,1,,nanbu-160,0.5,,0.0080053,1.92676,2768.63,,,,,0.00773068,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,100,,bird-cells,0.5,,77.0785,0.000231209,1,,,,,1.91216e-05,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,100,,bird-batches,0.5,,0.0178212,1,4325.1,,,,,0.00129739,1,"sift False, blind 8, gather False",1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,100,,nanbu,0.5,,0.00598359,2.97835,12881.6,,,,,0.00117342,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,100,,hdsmc-2,0.5,,0.00601161,2.96446,12821.6,,,,,0.000504339,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,100,,hdsmc-3,0.5,,0.00604837,2.94645,12743.7,,,,,0.000686171,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,100,,nanbu-16,0.5,,0.00661705,2.69323,11648.5,,,,,0.00268777,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,100,,nanbu-160,0.5,,0.00730144,2.44078,10556.6,,,,,0.00611355,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,10000,,bird-cells,0.5,,3652.28,5.16421e-05,1,,,,,1.39531e-05,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,10000,,bird-batches,0.5,,0.188612,1,19364,,,,,0.00574822,1,"sift True, blind 0, gather True",1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,10000,,nanbu,0.5,,0.169149,1.11507,21592.2,,,,,0.00100751,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,10000,,hdsmc-2,0.5,,0.169159,1.115,21590.9,,,,,0.00029537,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,10000,,hdsmc-3,0.5,,0.169688,1.11152,21523.5,,,,,0.00117317,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,10000,,nanbu-16,0.5,,0.173988,1.08405,20991.6,,,,,0.0001467,1,,1e+07
+H100,C,"one cell, by the cost of a collision",one cell,Maxwell molecules,40000000,1,40000000,10000,,nanbu-160,0.5,,0.187873,1.00393,19440.2,,,,,9.42709e-05,1,,1e+07
+H100,C1,past a cylinder,stream,variable hard spheres,19200000,86400,131,1,,bird-batches,1.55,,0.179981,1,,,,1,,,4,"sift False, blind 8, gather False",698506
+H100,C1,past a cylinder,stream,variable hard spheres,19200000,86400,131,1,,nanbu-2,1.55,,0.144717,1.24367,,,,2.07611,,,4,packed,695666
+H100,C1,past a cylinder,stream,variable hard spheres,19200000,86400,131,1,,hdsmc-2-3,1.55,,0.178749,1.00689,,,,1.02435,,,4,packed,698646
+H100,C1,past a cylinder,stream,variable hard spheres,19200000,86400,131,1,,hdsmc-3-4,1.55,,0.237211,0.758738,,,,0.555102,,,4,cells,698585
+H100,C3,"past a cylinder, a denser stream",stream,variable hard spheres,64000000,432000,85,1,,bird-batches,2,,0.525906,1,,,,1,,,1,"sift False, blind 8, gather False",2.27455e+06
+H100,C3,"past a cylinder, a denser stream",stream,variable hard spheres,64000000,432000,85,1,,hdsmc-3-5,2,,0.507614,1.03604,,,,1.11186,,,1,packed,2.27577e+06
+H100,C3,"past a cylinder, a denser stream",stream,variable hard spheres,64000000,432000,85,1,,nanbu-3,2,,0.429357,1.22487,,,,2.24817,,,1,packed,2.2706e+06
+H100,C4,"past a cylinder, a rarer stream",stream,variable hard spheres,19200000,28800,409,1,,bird-batches,1.15,,0.192628,1,,,,1,,,1,"sift False, blind 8, gather False",495773
+H100,C4,"past a cylinder, a rarer stream",stream,variable hard spheres,19200000,28800,409,1,,nanbu-2,1.15,,0.132673,1.4519,,,,3.60364,,,1,packed,494610
+H100,C4,"past a cylinder, a rarer stream",stream,variable hard spheres,19200000,28800,409,1,,hdsmc-3-3,1.15,,0.167874,1.14746,,,,1.37363,,,1,packed,495809
+H100,C5,"past a cylinder, longer steps",stream,variable hard spheres,19200000,86400,131,1,,bird-batches,3.1,,0.169774,1,,,,1,,,4,"sift False, blind 8, gather False",1.39901e+06
+H100,C5,"past a cylinder, longer steps",stream,variable hard spheres,19200000,86400,131,1,,nanbu-4,3.1,,0.0931994,1.82162,,,,3.20044,,,4,packed,1.39367e+06
+H100,C5,"past a cylinder, longer steps",stream,variable hard spheres,19200000,86400,131,1,,hdsmc-3-8,3.1,,0.140114,1.21168,,,,1.33699,,,4,packed,1.39932e+06
+H100,C5,"past a cylinder, longer steps",stream,variable hard spheres,19200000,86400,131,1,,bird-batches,6.2,,0.0921097,1,,,,1,,,4,"sift False, blind 8, gather False",2.81384e+06
+H100,C5,"past a cylinder, longer steps",stream,variable hard spheres,19200000,86400,131,1,,nanbu-8,6.2,,0.0658239,1.39933,,,,1.80124,,,4,packed,2.80352e+06
+H100,C5,"past a cylinder, longer steps",stream,variable hard spheres,19200000,86400,131,1,,hdsmc-3-15,6.2,,0.154066,0.597857,,,,0.498504,,,4,cells,2.81388e+06
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,bird-batches,1.55,,0.58188,1,,,,1,,,1,"sift False, blind 8, gather False",2.63487e+06
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,nanbu-2,1.55,,0.488278,1.1917,,,,2.49968,,,1,packed,2.62363e+06
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,hdsmc-2-3,1.55,,0.512437,1.13552,,,,1.81229,,,1,packed,2.63454e+06
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,hdsmc-3-4,1.55,,0.544785,1.06809,,,,1.30833,,,1,packed,2.63441e+06
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,bird-batches,6.2,,0.303242,1,,,,1,,,1,"sift True, blind 0, gather False",1.06419e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,nanbu-8,6.2,,0.184957,1.63952,,,,2.95251,,,1,packed,1.05936e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,hdsmc-2-12,6.2,,0.208493,1.45445,,,,2.1276,,,1,packed,1.06319e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,76800000,86400,526,1,,hdsmc-3-15,6.2,,0.236936,1.27985,,,,1.58834,,,1,packed,1.06312e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,bird-batches,1.55,,2.25432,1,,,,1,,,1,"sift False, blind 8, gather False",1.05399e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,nanbu-2,1.55,,1.91187,1.17912,,,,2.73913,,,1,packed,1.04963e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,hdsmc-2-3,1.55,,1.93932,1.16243,,,,2.38237,,,1,packed,1.05378e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,hdsmc-3-4,1.55,,1.97304,1.14257,,,,2.06255,,,1,packed,1.05378e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,bird-batches,6.2,,0.980116,1,,,,1,,,1,"sift True, blind 0, gather False",4.25641e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,nanbu-8,6.2,,0.704521,1.39118,,,,2.42309,,,1,packed,4.23716e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,hdsmc-2-12,6.2,,0.732947,1.33723,,,,2.10977,,,1,packed,4.25198e+07
+H100,C6,"past a cylinder, more particles",stream,variable hard spheres,307200000,86400,2102,1,,hdsmc-3-15,6.2,,0.764874,1.28141,,,,1.85179,,,1,packed,4.25189e+07
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,bird-cells,0.3,,0.191347,0.915573,1,,,0.915574,1,0.000541,1,,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,bird-batches,0.3,,0.175192,1,1.09221,,,1,1.09221,0.00124713,1,"sift True, blind 0, gather False",1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,nanbu,0.3,,0.0559594,3.13069,3.41938,,,3.13137,3.42012,0.0119504,1,slots,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-2,0.3,,0.0737205,2.37643,2.59557,,,2.37686,2.59603,9.80755e-05,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-3,0.3,,0.0786547,2.22735,2.43274,,,2.22742,2.43282,0.000153226,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,nanbu-16,0.3,,0.138907,1.26122,1.37752,,,1.26122,1.37752,9.6763e-05,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,10000,100000,1,,bird-cells,0.3,,0.2226,0.831552,1,,,0.831532,1,0.000251009,1,,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,10000,100000,1,,bird-batches,0.3,,0.185104,1,1.20257,,,1,1.2026,0.000259031,1,"sift True, blind 4, gather False",1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,10000,100000,1,,nanbu,0.3,,0.0688107,2.69004,3.23496,,,2.69069,3.23582,0.000286633,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,10000,100000,1,,hdsmc-2,0.3,,0.0838582,2.20734,2.65448,,,2.20752,2.65476,0.000399764,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,10000,100000,1,,hdsmc-3,0.3,,0.0884016,2.09389,2.51805,,,2.09393,2.51816,0.000599266,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,10000,100000,1,,nanbu-16,0.3,,0.151809,1.21932,1.46632,,,1.21944,1.4665,0.00125445,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,bird-batches,0.1,,1.26335,1,,,,,,,1,"sift True, blind 0, gather False",5.81669e+07
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,nanbu,0.1,,0.44399,2.84545,,,,,,,1,packed,5.81669e+07
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-2,0.1,,0.48958,2.58048,,,,,,,1,packed,5.81669e+07
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-3,0.1,,0.500356,2.52491,,,,,,,1,packed,5.81669e+07
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,bird-batches,0.3,,0.881115,1,,,,,,,1,"sift True, blind 0, gather False",1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,nanbu,0.3,,0.287654,3.06311,,,,,,,1,slots,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-2,0.3,,0.375271,2.34794,,,,,,,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-3,0.3,,0.401369,2.19527,,,,,,,1,packed,1.74501e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,bird-batches,0.4,,0.867465,1,,,,,,,1,"sift True, blind 0, gather False",2.32668e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,nanbu,0.4,,0.271932,3.19001,,,,,,,1,slots,2.32668e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-2,0.4,,0.353195,2.45605,,,,,,,1,packed,2.32668e+08
+H100,D2,"two gases adrift, no flight",adrift,argon and helium,1000000000,1000000,1000,1,,hdsmc-3,0.4,,0.383568,2.26157,,,,,,,1,packed,2.32668e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-batches,0.5,,0.411959,1,,,,,,,16,"sift True, blind 4, gather False",2.5e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.000488281,,0.234545,1.75642,,,,,,,16,,244141
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.00195312,,0.169816,2.42591,,,,,,,16,,976563
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.0078125,,0.148193,2.77988,,,,,,,16,,3.90625e+06
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.03125,,0.141754,2.90616,,,,,,,16,,1.5625e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.0625,,0.1407,2.92793,,,,,,,16,,3.125e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.125,,0.140043,2.94167,,,,,,,16,,6.25e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.25,,0.139936,2.94392,,,,,,,16,,1.25e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.5,,0.139799,2.9468,,,,,,,16,,2.5e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,1,,0.139731,2.94823,,,,,,,16,,5e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.0416667,,0.141847,2.90425,,,,,,,16,,2.08333e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.0833333,,0.140681,2.92831,,,,,,,16,,4.16667e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.166667,,0.139688,2.94913,,,,,,,16,,8.33333e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.333333,,0.138883,2.96624,,,,,,,16,,1.66667e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.666667,,0.13783,2.9889,,,,,,,16,,3.33333e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.03125,,0.142791,2.88506,,,,,,,16,,1.5625e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.0625,,0.141299,2.91552,,,,,,,16,,3.125e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.125,,0.140373,2.93476,,,,,,,16,,6.25e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.25,,0.139481,2.95353,,,,,,,16,,1.25e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.5,,0.1385,2.97443,,,,,,,16,,2.5e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-4,0.025,,0.143564,2.86951,,,,,,,16,,1.25e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-4,0.05,,0.141734,2.90657,,,,,,,16,,2.5e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-4,0.1,,0.14058,2.93043,,,,,,,16,,5e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-4,0.2,,0.139896,2.94475,,,,,,,16,,1e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-4,0.4,,0.138897,2.96593,,,,,,,16,,2e+08
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-5,0.0208333,,0.144569,2.84957,,,,,,,16,,1.04167e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-5,0.0416667,,0.142214,2.89676,,,,,,,16,,2.08333e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-5,0.0833333,,0.140988,2.92194,,,,,,,16,,4.16667e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-5,0.166667,,0.140047,2.94158,,,,,,,16,,8.33333e+07
+H100,D,"one cell, to two mean collision times",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-5,0.333333,,0.139234,2.95875,,,,,,,16,,1.66667e+08
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,100000000,1,100000000,1,,bird-batches,0.5,,0.0213895,1,,,,,,0.00132593,1,"sift True, blind 0, gather False",2.5e+07
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu,0.5,,0.00939205,2.2774,,,,,,0.000400809,1,,2.5e+07
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-2,0.5,,0.00941542,2.27175,,,,,,0.000547092,1,,2.5e+07
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,100000000,1,100000000,1,,hdsmc-3,0.5,,0.00943895,2.26609,,,,,,0.000531113,1,,2.5e+07
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-16,0.5,,0.00975427,2.19283,,,,,,0.000604903,1,,2.5e+07
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,100000000,1,100000000,1,,nanbu-160,0.5,,0.0129928,1.64626,,,,,,0.000676563,1,,2.5e+07
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,1000000000,1,1000000000,1,,bird-batches,0.5,,0.236969,1,,,,,,0.000341806,1,"sift True, blind 0, gather False",2.5e+08
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu,0.5,,0.100287,2.3629,,,,,,0.000170825,1,,2.5e+08
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-2,0.5,,0.100281,2.36306,,,,,,0.000174968,1,,2.5e+08
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,1000000000,1,1000000000,1,,hdsmc-3,0.5,,0.100299,2.36262,,,,,,0.000137833,1,,2.5e+08
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-16,0.5,,0.100631,2.35483,,,,,,2.10039e-05,1,,2.5e+08
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,1000000000,1,1000000000,1,,nanbu-160,0.5,,0.104075,2.2769,,,,,,0.000171078,1,,2.5e+08
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,400000,1,400000,10000,,bird-batches,0.5,,0.00621685,1,,,,,,0.00775243,1,"sift True, blind 0, gather False",100000
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,400000,1,400000,10000,,nanbu,0.5,,0.00180106,3.45177,,,,,,0.00519469,1,,100000
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,400000,1,400000,10000,,hdsmc-2,0.5,,0.00241879,2.57024,,,,,,0.00243075,1,,100000
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,400000,1,400000,10000,,hdsmc-3,0.5,,0.00243233,2.55592,,,,,,0.00284507,1,,100002
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,400000,1,400000,10000,,nanbu-16,0.5,,0.00961907,0.646305,,,,,,0.000676392,1,,100000
+B200,E,"one cell, on the second card",one cell,Maxwell molecules,400000,1,400000,10000,,nanbu-160,0.5,,0.0956132,0.0650208,,,,,,0.0001613,1,,100000
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000000,50,1,,bird-cells,0.3,,0.280321,1.3667,1,,,2.01138,1,0.000116134,1,,1.49985e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000000,50,1,,bird-batches,0.3,,0.383115,1,0.73169,,,1,0.49717,0.000430808,1,"sift True, blind 4, gather False",1.49985e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000000,50,1,,nanbu,0.3,,0.267654,1.43138,1.04733,,,2.29864,1.14282,0.000128292,1,packed,1.49985e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000000,50,1,,hdsmc-2,0.3,,0.270271,1.41752,1.03719,,,2.23032,1.10885,7.42421e-05,1,packed,1.49985e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000000,50,1,,hdsmc-3,0.3,,0.274685,1.39474,1.02052,,,2.12847,1.05821,2.72108e-05,1,packed,1.49938e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000000,50,1,,nanbu-16,0.3,,0.340378,1.12556,0.823559,,,1.26483,0.628834,0.000162546,1,cells,1.49985e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-cells,0.3,,0.340531,0.958404,1,,,0.915929,1,0.000288072,1,,1.49998e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-batches,0.3,,0.326367,1,1.0434,,,1,1.09179,0.000279432,1,"sift True, blind 4, gather False",1.49999e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu,0.3,,0.242609,1.34524,1.40362,,,2.20327,2.4055,0.000151008,1,packed,1.49999e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-2,0.3,,0.247858,1.31675,1.3739,,,2.04047,2.22776,9.62414e-05,1,packed,1.49998e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-3,0.3,,0.250856,1.30101,1.35748,,,1.96148,2.14152,0.000338236,1,packed,1.49998e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu-16,0.3,,0.280123,1.16508,1.21565,,,1.429,1.56016,8.00524e-05,1,cells,1.49998e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200000,5000,1,,bird-cells,0.3,,0.344057,0.971738,1,,,0.942865,1,0.000293153,1,,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200000,5000,1,,bird-batches,0.3,,0.334333,1,1.02908,,,1,1.0606,3.71421e-05,1,"sift True, blind 4, gather False",1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200000,5000,1,,nanbu,0.3,,0.253396,1.31941,1.35778,,,2.01773,2.14,9.3354e-05,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200000,5000,1,,hdsmc-2,0.3,,0.254528,1.31354,1.35174,,,1.98012,2.10011,0.000138544,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200000,5000,1,,hdsmc-3,0.3,,0.257532,1.29822,1.33598,,,1.90941,2.02512,9.01191e-05,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200000,5000,1,,nanbu-16,0.3,,0.284301,1.17598,1.21018,,,1.45085,1.53877,0.000247857,1,packed,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000,50000,1,,bird-cells,0.3,,0.286171,1.19426,1,,,1.50678,1,0.00036846,1,,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000,50000,1,,bird-batches,0.3,,0.341763,1,0.837337,,,1,0.663667,0.000165218,1,"sift True, blind 4, gather False",1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000,50000,1,,nanbu,0.3,,0.248356,1.3761,1.15226,,,2.31302,1.53507,0.000127125,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000,50000,1,,hdsmc-2,0.3,,0.258846,1.32034,1.10557,,,2.00634,1.33154,0.000312552,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000,50000,1,,hdsmc-3,0.3,,0.259759,1.31569,1.10168,,,1.985,1.31738,0.000197839,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,20000,50000,1,,nanbu-16,0.3,,0.282902,1.20806,1.01156,,,1.5541,1.0314,9.41869e-05,1,cells,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000,500000,1,,bird-cells,0.3,,1.15925,0.307098,1,,,0.176867,1,0.000151785,1,,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000,500000,1,,bird-batches,0.3,,0.356003,1,3.25629,,,1,5.65395,0.0002884,1,"sift True, blind 4, gather False",1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000,500000,1,,nanbu,0.3,,0.258788,1.37565,4.47952,,,2.30684,13.0428,0.00056608,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000,500000,1,,hdsmc-2,0.3,,0.270616,1.31553,4.28374,,,1.97801,11.1835,0.000100367,1,packed,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000,500000,1,,hdsmc-3,0.3,,0.270521,1.31599,4.28524,,,1.98135,11.2025,8.129e-05,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,2000,500000,1,,nanbu-16,0.3,,0.313004,1.13737,3.70362,,,1.33212,7.53172,5.9028e-05,1,slots,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200,5000000,1,,bird-cells,0.3,,4.85186,0.0872684,1,,,0.0520593,1,0.000186296,1,,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200,5000000,1,,bird-batches,0.3,,0.423414,1,11.4589,,,1,19.2089,0.00286217,1,"sift True, blind 0, gather True",1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200,5000000,1,,nanbu,0.3,,0.282925,1.49656,17.1489,,,2.38363,45.7869,0.000264863,1,packed,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200,5000000,1,,hdsmc-2,0.3,,0.286879,1.47593,16.9126,,,2.2851,43.8942,0.0001143,1,packed,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200,5000000,1,,hdsmc-3,0.3,,0.287757,1.47143,16.861,,,2.26733,43.5529,0.00027327,1,packed,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,1000000000,200,5000000,1,,nanbu-16,0.3,,0.305027,1.38812,15.9063,,,1.95078,37.4722,0.000226976,1,packed,1.5e+08
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000000,50,1,,bird-cells,0.3,,0.0286068,1.37316,1,,,2.00131,1,0.00131075,1,,1.49984e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000000,50,1,,bird-batches,0.3,,0.0392816,1,0.728249,,,1,0.499672,0.00185406,1,"sift False, blind 8, gather False",1.49986e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000000,50,1,,nanbu,0.3,,0.0269137,1.45954,1.06291,,,2.38454,1.19149,0.00144419,1,packed,1.49985e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000000,50,1,,hdsmc-2,0.3,,0.0272602,1.44098,1.0494,,,2.28277,1.14064,0.000273918,1,packed,1.49985e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000000,50,1,,hdsmc-3,0.3,,0.0278751,1.4092,1.02625,,,2.143,1.0708,0.000611847,1,packed,1.49938e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000000,50,1,,nanbu-16,0.3,,0.0343666,1.14302,0.832401,,,1.29941,0.649279,0.000356227,1,cells,1.49986e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200000,500,1,,bird-cells,0.3,,0.033605,0.994898,1,,,0.988184,1,0.00102164,1,,1.49998e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200000,500,1,,bird-batches,0.3,,0.0334335,1,1.00513,,,1,1.01196,0.00307532,1,"sift False, blind 8, gather False",1.49998e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200000,500,1,,nanbu,0.3,,0.0245255,1.36322,1.37021,,,2.24914,2.27604,0.000247962,1,packed,1.49998e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200000,500,1,,hdsmc-2,0.3,,0.0253599,1.31836,1.32512,,,2.00716,2.03115,0.000351404,1,packed,1.49998e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200000,500,1,,hdsmc-3,0.3,,0.0258382,1.29395,1.30059,,,1.8935,1.91614,0.000457345,1,packed,1.49998e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200000,500,1,,nanbu-16,0.3,,0.0286607,1.16653,1.17251,,,1.42137,1.43836,0.000581586,1,cells,1.49999e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,20000,5000,1,,bird-cells,0.3,,0.0293545,1.17514,1,,,1.431,1,0.000188613,1,,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,20000,5000,1,,bird-batches,0.3,,0.0344956,1,0.850962,,,1,0.69881,0.00043934,1,"sift False, blind 8, gather False",1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,20000,5000,1,,nanbu,0.3,,0.0256279,1.34602,1.14541,,,2.08962,1.46025,0.000214184,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,20000,5000,1,,hdsmc-2,0.3,,0.0259179,1.33096,1.1326,,,2.0134,1.40698,0.000204059,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,20000,5000,1,,hdsmc-3,0.3,,0.0263969,1.30681,1.11204,,,1.9068,1.33249,0.000944359,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,20000,5000,1,,nanbu-16,0.3,,0.0314381,1.09726,0.933723,,,1.21772,0.850958,0.000341637,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000,50000,1,,bird-cells,0.3,,0.0754726,0.468349,1,,,0.304157,1,0.000495722,1,,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000,50000,1,,bird-batches,0.3,,0.0353475,1,2.13516,,,1,3.28777,0.00235596,1,"sift False, blind 8, gather False",1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000,50000,1,,nanbu,0.3,,0.0251871,1.4034,2.99648,,,2.38078,7.82748,0.000328679,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000,50000,1,,hdsmc-2,0.3,,0.0263757,1.34015,2.86144,,,2.0456,6.72546,0.000490768,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000,50000,1,,hdsmc-3,0.3,,0.0267025,1.32375,2.82642,,,1.97029,6.47787,0.000442188,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,2000,50000,1,,nanbu-16,0.3,,0.0332908,1.06178,2.26707,,,1.13225,3.7226,4.89737e-05,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200,500000,1,,bird-cells,0.3,,0.48763,0.0755257,1,,,0.0391274,1,0.00030147,1,,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200,500000,1,,bird-batches,0.3,,0.0368286,1,13.2405,,,1,25.5575,0.0034373,1,"sift False, blind 8, gather False",1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200,500000,1,,nanbu,0.3,,0.0263042,1.4001,18.5381,,,2.37552,60.7123,0.000799577,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200,500000,1,,hdsmc-2,0.3,,0.0275825,1.33521,17.6789,,,2.01345,51.4589,0.000177348,1,packed,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200,500000,1,,hdsmc-3,0.3,,0.0277835,1.32555,17.551,,,1.97501,50.4764,0.000454596,1,slots,1.5e+07
+H100,F1,"a whole flow, by its size",shear,Maxwell molecules,100000000,200,500000,1,,nanbu-16,0.3,,0.0346055,1.06424,14.0911,,,1.13886,29.1066,0.00246214,1,slots,1.5e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-cells,0.1,,0.648808,0.391574,0.431147,,,0.847662,1,0.00015956,1,,4.99995e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-cells,0.5,,0.279732,0.908215,1,,,0.84665,0.998805,0.000157485,1,,2.49998e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-batches,0.1,,0.708772,0.358446,0.394671,,,0.624665,0.736926,0.00141315,1,"sift True, blind 4, gather False",4.99995e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-batches,0.5,,0.254056,1,1.10106,,,1,1.17972,0.000618053,1,"sift True, blind 4, gather False",2.49998e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu,0.1,,0.564379,0.450152,0.495645,,,1.72427,2.03415,0.00037919,1,packed,4.99995e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu,0.5,,0.181356,1.40087,1.54245,,,2.07611,2.44922,0.00100256,1,slots,2.49998e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-2,0.1,,0.57103,0.444909,0.489872,,,1.59393,1.88038,0.000184152,1,packed,4.99995e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-2,0.5,,0.181919,1.39653,1.53767,,,2.03099,2.39599,7.33287e-05,1,packed,2.49998e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-3,0.1,,0.57192,0.444217,0.48911,,,1.5792,1.86301,0.000899453,1,packed,4.99994e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-3,0.4,,0.210322,1.20794,1.33002,,,1.86323,2.19808,0.000138974,1,packed,1.99998e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu-16,0.1,,0.59524,0.426813,0.469947,,,1.25465,1.48013,4.5191e-05,1,cells,4.99995e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu-16,0.5,,0.218248,1.16407,1.28171,,,1.33926,1.57995,0.000112639,1,cells,2.49998e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,bird-cells,0.1,,1.4659,0.200053,0.742375,,,0.177302,0.998568,0.000291422,1,,5e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,bird-cells,0.5,,1.08824,0.269477,1,,,0.177556,1,0.00046724,1,,2.5e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,bird-batches,0.1,,0.741785,0.395339,1.46706,,,0.702983,3.95922,0.00327718,1,"sift True, blind 0, gather True",5e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,bird-batches,0.5,,0.293257,1,3.71089,,,1,5.63202,0.00197318,1,"sift True, blind 4, gather False",2.5e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,nanbu,0.1,,0.602878,0.486428,1.80508,,,1.64734,9.27783,0.00103719,1,packed,5e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,nanbu,0.5,,0.197384,1.48572,5.51334,,,2.33156,13.1314,0.000453819,1,slots,2.5e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,hdsmc-2,0.1,,0.611053,0.47992,1.78093,,,1.52636,8.59647,0.000378901,1,packed,5e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,hdsmc-2,0.5,,0.196771,1.49034,5.53051,,,2.28309,12.8584,0.000151538,1,slots,2.5e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,hdsmc-3,0.1,,0.611869,0.47928,1.77856,,,1.51752,8.5467,0.0011421,1,packed,5e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,hdsmc-3,0.4,,0.229974,1.27517,4.73204,,,1.97628,11.1305,0.000342543,1,slots,2e+08
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,nanbu-16,0.1,,0.641277,0.457301,1.697,,,1.2068,6.79672,0.00153202,1,packed,5e+07
+H100,F2,"a whole flow, by the size of a cell",shear,Maxwell molecules,1000000000,2000,500000,1,,nanbu-16,0.5,,0.245359,1.19521,4.43531,,,1.39037,7.83062,0.000826644,1,packed,2.5e+08
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,20000,500,1,,bird-cells,0.3,,0.00321006,1.24718,1,,,1.58799,1,0.000808563,1,,1.5e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,20000,500,1,,bird-batches,0.3,,0.00400351,1,0.80181,,,1,0.629728,0.0025311,1,"sift False, blind 8, gather False",1.49999e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,20000,500,1,,nanbu,0.3,,0.00281885,1.42027,1.13878,,,2.23009,1.40435,0.00105904,1,slots,1.49999e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,20000,500,1,,hdsmc-2,0.3,,0.00308891,1.29609,1.03922,,,1.74599,1.0995,0.00157476,1,slots,1.49999e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,20000,500,1,,hdsmc-3,0.3,,0.00331831,1.20649,0.967377,,,1.46625,0.923337,0.00355985,1,slots,1.49999e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,20000,500,1,,nanbu-16,0.3,,0.00403346,0.992576,0.795857,,,0.984771,0.620138,0.000494241,1,cells,1.5e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,200,50000,1,,bird-cells,0.3,,0.0492095,0.0847572,1,,,0.0478117,1,0.000967177,1,,1.5e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,200,50000,1,,bird-batches,0.3,,0.00417086,1,11.7984,,,1,20.9154,0.0017528,1,"sift False, blind 8, gather False",1.5e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,200,50000,1,,nanbu,0.3,,0.00286828,1.45413,17.1564,,,2.33754,48.8905,5.2819e-05,1,slots,1.5e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,200,50000,1,,hdsmc-2,0.3,,0.00311115,1.34062,15.8171,,,1.87394,39.1941,0.00235687,1,slots,1.5e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,200,50000,1,,hdsmc-3,0.3,,0.00326378,1.27792,15.0775,,,1.6606,34.732,0.00239811,1,slots,1.5e+06
+H100,F3,"a whole flow, small",shear,Maxwell molecules,10000000,200,50000,1,,nanbu-16,0.3,,0.0052337,0.796924,9.40244,,,0.679456,14.2111,0.00198545,1,slots,1.5e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,bird-cells,0.1,,64.9704,1.09215,1,,,,,,1,,4.99979e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,bird-batches,0.1,,70.9574,1,0.915626,,,,,,1,"sift True, blind 4, gather False",4.99979e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,nanbu,0.1,,56.7446,1.25047,1.14496,,,,,,1,packed,4.99979e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,hdsmc-2,0.1,,57.2409,1.23963,1.13503,,,,,,1,packed,4.99979e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,hdsmc-3,0.1,,57.4526,1.23506,1.13085,,,,,,1,packed,4.99979e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,nanbu-16,0.1,,59.5278,1.192,1.09143,,,,,,1,cells,4.99979e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,bird-cells,0.3,,33.8626,0.955359,1,,,,,,1,,1.49994e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,bird-batches,0.3,,32.3509,1,1.04673,,,,,,1,"sift True, blind 4, gather False",1.49994e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,nanbu,0.3,,24.139,1.34019,1.40281,,,,,,1,packed,1.49994e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,hdsmc-2,0.3,,24.5655,1.31693,1.37846,,,,,,1,packed,1.49994e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,hdsmc-3,0.3,,24.9617,1.29602,1.35658,,,,,,1,packed,1.49994e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,nanbu-16,0.3,,27.8216,1.1628,1.21713,,,,,,1,cells,1.49994e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,bird-cells,0.5,,27.9531,0.909024,1,,,,,,1,,2.4999e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,bird-batches,0.5,,25.41,1,1.10008,,,,,,1,"sift True, blind 4, gather False",2.4999e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,nanbu,0.5,,18.1375,1.40097,1.54118,,,,,,1,slots,2.4999e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,hdsmc-2,0.5,,18.1589,1.39932,1.53936,,,,,,1,packed,2.4999e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,hdsmc-3,0.4,,21.0898,1.20485,1.32543,,,,,,1,packed,1.99992e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999950000,1999900,500,1,,nanbu-16,0.5,,21.7843,1.16644,1.28318,,,,,,1,cells,2.4999e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,bird-batches,0.1,,75.5718,1,,,,,,,1,"sift True, blind 0, gather True",5.00007e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,nanbu,0.1,,60.6521,1.24599,,,,,,,1,packed,5.00007e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,hdsmc-2,0.1,,61.1271,1.23631,,,,,,,1,packed,5.00007e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,hdsmc-3,0.1,,61.1627,1.23559,,,,,,,1,packed,5.00007e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,nanbu-16,0.1,,64.2481,1.17625,,,,,,,1,packed,5.00007e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,bird-batches,0.3,,40.0859,1,,,,,,,1,"sift True, blind 4, gather False",1.50002e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,nanbu,0.3,,26.7522,1.49841,,,,,,,1,packed,1.50002e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,hdsmc-2,0.3,,27.4938,1.458,,,,,,,1,packed,1.50002e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,hdsmc-3,0.3,,27.6355,1.45052,,,,,,,1,packed,1.50002e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,nanbu-16,0.3,,30.383,1.31935,,,,,,,1,packed,1.50002e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,bird-batches,0.5,,32.1954,1,,,,,,,1,"sift True, blind 4, gather False",2.50003e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,nanbu,0.5,,20.5878,1.56381,,,,,,,1,packed,2.50004e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,hdsmc-2,0.5,,20.7556,1.55117,,,,,,,1,packed,2.50004e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,hdsmc-3,0.4,,23.8387,1.35055,,,,,,,1,packed,2.00003e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,999999700,350,2857142,1,,nanbu-16,0.5,,24.0087,1.34099,,,,,,,1,packed,2.50004e+08
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,bird-cells,0.1,,6.57062,1.10535,1,,,,,,1,,4.9963e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,bird-batches,0.1,,7.26283,1,0.904692,,,,,,1,"sift False, blind 8, gather False",4.99629e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,nanbu,0.1,,5.7914,1.25407,1.13455,,,,,,1,packed,4.99629e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,hdsmc-2,0.1,,5.92805,1.22516,1.1084,,,,,,1,packed,4.99629e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,hdsmc-3,0.1,,5.96914,1.21673,1.10076,,,,,,1,packed,4.99629e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,nanbu-16,0.1,,6.07345,1.19583,1.08186,,,,,,1,cells,4.99629e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,bird-cells,0.3,,3.35243,0.997749,1,,,,,,1,,1.49889e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,bird-batches,0.3,,3.34488,1,1.00226,,,,,,1,"sift False, blind 8, gather False",1.49889e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,nanbu,0.3,,2.44228,1.36957,1.37266,,,,,,1,packed,1.49889e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,hdsmc-2,0.3,,2.52711,1.3236,1.32659,,,,,,1,packed,1.49889e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,hdsmc-3,0.3,,2.56919,1.30192,1.30486,,,,,,1,packed,1.49889e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,nanbu-16,0.3,,2.85215,1.17276,1.17541,,,,,,1,cells,1.49889e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,bird-cells,0.5,,2.74138,0.990983,1,,,,,,1,,2.49815e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,bird-batches,0.5,,2.71666,1,1.0091,,,,,,1,"sift True, blind 4, gather False",2.49815e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,nanbu,0.5,,1.81578,1.49614,1.50976,,,,,,1,slots,2.49815e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,hdsmc-2,0.5,,1.84686,1.47096,1.48435,,,,,,1,packed,2.49815e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,hdsmc-3,0.4,,2.15976,1.25785,1.2693,,,,,,1,packed,1.99852e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99925000,199850,500,1,,nanbu-16,0.5,,2.24842,1.20825,1.21924,,,,,,1,cells,2.49815e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,bird-batches,0.1,,7.6978,1,,,,,,,1,"sift False, blind 8, gather False",5.00007e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,nanbu,0.1,,6.01322,1.28015,,,,,,,1,packed,5.00007e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,hdsmc-2,0.1,,6.12005,1.2578,,,,,,,1,packed,5.00007e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,hdsmc-3,0.1,,6.15924,1.2498,,,,,,,1,packed,5.00007e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,nanbu-16,0.1,,7.20667,1.06815,,,,,,,1,slots,5.00007e+06
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,bird-batches,0.3,,3.60487,1,,,,,,,1,"sift False, blind 8, gather False",1.50002e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,nanbu,0.3,,2.58275,1.39575,,,,,,,1,slots,1.50002e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,hdsmc-2,0.3,,2.66231,1.35404,,,,,,,1,slots,1.50002e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,hdsmc-3,0.3,,2.71742,1.32658,,,,,,,1,slots,1.50002e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,nanbu-16,0.3,,3.31036,1.08897,,,,,,,1,slots,1.50002e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,bird-batches,0.5,,3.07707,1,,,,,,,1,"sift True, blind 4, gather False",2.50003e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,nanbu,0.5,,2.00644,1.5336,,,,,,,1,slots,2.50003e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,hdsmc-2,0.5,,2.00985,1.53099,,,,,,,1,slots,2.50003e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,hdsmc-3,0.4,,2.34284,1.31339,,,,,,,1,slots,2.00003e+07
+H100,F4,"a wall set in motion, to its end",wall,Maxwell molecules,99999900,350,285714,1,,nanbu-16,0.5,,2.57096,1.19686,,,,,,,1,slots,2.50003e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,bird-batches,0.1,,11.4769,1,,,,,,,8,"sift False, blind 8, gather False",5.00004e+06
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu,0.1,,9.08867,1.26277,,,,,,,8,packed,5.00005e+06
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-2,0.1,,9.27547,1.23734,,,,,,,8,packed,5.00004e+06
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-3,0.1,,9.33222,1.22982,,,,,,,8,packed,5.00004e+06
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu-16,0.1,,10.8236,1.06036,,,,,,,8,packed,5.00005e+06
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,bird-batches,0.2,,6.66511,1,,,,,,,8,"sift False, blind 8, gather False",1.00001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu,0.2,,5.03541,1.32365,,,,,,,8,slots,1.00001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-2,0.2,,5.25221,1.26901,,,,,,,8,slots,1.00001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-3,0.2,,5.26921,1.26492,,,,,,,8,slots,1.00001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu-16,0.2,,6.44962,1.03341,,,,,,,8,slots,1.00001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,bird-batches,0.3,,5.30386,1,,,,,,,8,"sift True, blind 8, gather False",1.50001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu,0.3,,3.77471,1.40511,,,,,,,8,slots,1.50001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-2,0.3,,3.97508,1.33428,,,,,,,8,slots,1.50001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-3,0.3,,4.00133,1.32553,,,,,,,8,slots,1.50001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu-16,0.3,,4.99414,1.06202,,,,,,,8,slots,1.50001e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,bird-batches,0.4,,4.78338,1,,,,,,,8,"sift True, blind 4, gather False",2.00002e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu,0.4,,3.20185,1.49394,,,,,,,8,slots,2.00002e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-2,0.4,,3.27766,1.45939,,,,,,,8,slots,2.00002e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,hdsmc-3,0.4,,3.41615,1.40023,,,,,,,8,slots,2.00002e+07
+H100,F5,"a shear wave, to its end",wave,Maxwell molecules,100000000,500,200000,1,,nanbu-16,0.4,,4.25736,1.12356,,,,,,,8,slots,2.00002e+07
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,700000,1400,500,10000,,bird-cells,0.3,,0.0921495,0.109281,1,,,0.105822,1,0.00148112,1,,105001
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,700000,1400,500,10000,,bird-batches,0.3,,0.0100702,1,9.15073,,,1,9.44979,0.0125233,1,"sift True, blind 0, gather False",104999
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,700000,1400,500,10000,,nanbu,0.3,,0.00441999,2.27833,20.8483,,,2.35722,22.2752,0.000748745,1,packed,104999
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,700000,1400,500,10000,,hdsmc-2,0.3,,0.0046243,2.17767,19.9272,,,2.24925,21.255,0.00191687,1,packed,105000
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,700000,1400,500,10000,,hdsmc-3,0.3,,0.00573939,1.75457,16.0556,,,1.78604,16.8777,0.00177207,1,packed,104999
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,700000,1400,500,10000,,nanbu-16,0.3,,0.0185028,0.54425,4.98029,,,0.53431,5.04912,0.000243367,1,slots,104999
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,70000000,140000,500,10000,,bird-cells,0.3,,0.443641,0.735276,1,,,0.727689,1,0.000412359,1,,1.04999e+07
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,70000000,140000,500,10000,,bird-batches,0.3,,0.326198,1,1.36003,,,1,1.37421,0.00102963,1,"sift True, blind 0, gather True",1.04999e+07
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,70000000,140000,500,10000,,nanbu,0.3,,0.313493,1.04053,1.41515,,,1.04218,1.43218,0.000468398,1,packed,1.04999e+07
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,70000000,140000,500,10000,,hdsmc-2,0.3,,0.314716,1.03648,1.40965,,,1.03808,1.42654,0.000948325,1,packed,1.04999e+07
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,70000000,140000,500,10000,,hdsmc-3,0.3,,0.315707,1.03323,1.40523,,,1.03441,1.42151,0.000889572,1,packed,1.04999e+07
+H100,F6,"a whole flow, a costly made-up collision",shear,Maxwell molecules,70000000,140000,500,10000,,nanbu-16,0.3,,0.324587,1.00496,1.36678,,,1.00524,1.38142,0.000933082,1,packed,1.04999e+07
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-cells,0.3,,0.146978,1.18235,1,,,1.49749,1,0.000418422,1,,1.49998e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,2000000,500,1,,bird-batches,0.3,,0.17378,1,0.845773,,,1,0.667783,0.000692688,1,"sift True, blind 0, gather False",1.49999e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu,0.3,,0.150729,1.15293,0.975115,,,1.39381,0.930762,0.000220912,1,packed,1.49999e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-2,0.3,,0.153499,1.13212,0.957519,,,1.33571,0.891961,0.00057693,1,packed,1.49998e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-3,0.3,,0.154386,1.12562,0.952016,,,1.316,0.878801,6.01739e-05,1,packed,1.49998e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,2000000,500,1,,nanbu-16,0.3,,0.167097,1.03999,0.879597,,,1.08941,0.727488,0.000186406,1,cells,1.49999e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,200,5000000,1,,bird-cells,0.3,,4.53984,0.0418151,1,,,0.0201428,1,0.00017471,1,,1.5e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,200,5000000,1,,bird-batches,0.3,,0.189834,1,23.9148,,,1,49.6454,0.000367219,1,"sift True, blind 0, gather False",1.5e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,200,5000000,1,,nanbu,0.3,,0.138545,1.37019,32.7679,,,2.25781,112.09,0.000418843,1,slots,1.5e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,200,5000000,1,,hdsmc-2,0.3,,0.141395,1.34258,32.1076,,,2.1657,107.517,0.000438768,1,slots,1.5e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,200,5000000,1,,hdsmc-3,0.3,,0.142496,1.3322,31.8593,,,2.10598,104.552,0.000617058,1,slots,1.5e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,1000000000,200,5000000,1,,nanbu-16,0.3,,0.154575,1.2281,29.3698,,,1.64757,81.7945,0.000130695,1,slots,1.5e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,2000000000,4000000,500,1,,bird-cells,0.3,,0.293208,1.18209,1,,,1.49914,1,9.12681e-05,1,,2.99997e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,2000000000,4000000,500,1,,bird-batches,0.3,,0.346597,1,0.845961,,,1,0.66705,0.000105584,1,"sift True, blind 0, gather False",2.99997e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,2000000000,4000000,500,1,,nanbu,0.3,,0.302044,1.1475,0.970744,,,1.37901,0.919868,6.01785e-05,1,packed,2.99997e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,2000000000,4000000,500,1,,hdsmc-2,0.3,,0.307494,1.12717,0.953541,,,1.32298,0.882496,1.27311e-05,1,packed,2.99997e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,2000000000,4000000,500,1,,hdsmc-3,0.3,,0.309106,1.12129,0.948566,,,1.30507,0.870546,3.66363e-05,1,packed,2.99997e+08
+B200,F7,"a whole flow, on the second card",shear,Maxwell molecules,2000000000,4000000,500,1,,nanbu-16,0.3,,0.33325,1.04005,0.879842,,,1.09047,0.727402,6.50704e-05,1,cells,2.99997e+08
+H100,G,gases,shear,hard spheres,1000000000,2000000,500,1,,bird-cells,0.3,,0.248019,1.2492,1,,,1.9757,1,5.54245e-05,1,,1.49998e+08
+H100,G,gases,shear,hard spheres,1000000000,2000000,500,1,,bird-batches,0.3,,0.309826,1,0.800511,,,1,0.506149,0.000173023,1,"sift True, blind 0, gather False",1.49998e+08
+H100,G,gases,shear,hard spheres,1000000000,2000000,500,1,,nanbu,0.3,,0.249216,1.2432,0.995196,,,1.94549,0.984707,7.73919e-05,1,packed,1.49999e+08
+H100,G,gases,shear,hard spheres,1000000000,2000000,500,1,,hdsmc-2,0.3,,0.251422,1.23229,0.986463,,,1.8749,0.948979,1.16526e-05,1,packed,1.49998e+08
+H100,G,gases,shear,hard spheres,1000000000,2000000,500,1,,hdsmc-3,0.3,,0.252708,1.22602,0.981443,,,1.84377,0.933224,2.95448e-05,1,packed,1.49999e+08
+H100,G,gases,shear,hard spheres,1000000000,2000000,500,1,,nanbu-16,0.3,,0.26622,1.16379,0.931629,,,1.5367,0.777801,5.17285e-05,1,cells,1.49998e+08
+H100,G,gases,shear,hard spheres,1000000000,20000,50000,1,,bird-cells,0.3,,0.256901,1.22167,1,,,1.84163,1,0.000437807,1,,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,20000,50000,1,,bird-batches,0.3,,0.313849,1,0.818551,,,1,0.542997,0.00118521,1,"sift True, blind 0, gather False",1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,20000,50000,1,,nanbu,0.3,,0.223268,1.40571,1.15064,,,3.6465,1.98004,0.000415438,1,slots,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,20000,50000,1,,hdsmc-2,0.3,,0.228541,1.37327,1.12409,,,3.18139,1.72748,9.24115e-05,1,slots,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,20000,50000,1,,hdsmc-3,0.3,,0.229539,1.3673,1.11921,,,3.04992,1.6561,0.000268881,1,slots,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,20000,50000,1,,nanbu-16,0.3,,0.249662,1.25709,1.029,,,2.06312,1.12027,0.00056011,1,packed,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,200,5000000,1,,bird-cells,0.3,,4.81302,0.0769974,1,,,0.038516,1,0.00212577,1,,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,200,5000000,1,,bird-batches,0.3,,0.37059,1,12.9875,,,1,25.9632,0.000486741,1,"sift True, blind 0, gather True",1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,200,5000000,1,,nanbu,0.3,,0.24028,1.54232,20.0309,,,3.73887,97.0732,4.21111e-05,1,slots,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,200,5000000,1,,hdsmc-2,0.3,,0.242249,1.52979,19.8681,,,3.60743,93.6606,9.05475e-05,1,packed,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,200,5000000,1,,hdsmc-3,0.3,,0.242743,1.52668,19.8276,,,3.54629,92.0732,0.000320241,1,packed,1.5e+08
+H100,G,gases,shear,hard spheres,1000000000,200,5000000,1,,nanbu-16,0.3,,0.253113,1.46413,19.0153,,,2.94322,76.4156,0.00064276,1,packed,1.5e+08
+H100,G,gases,shear,variable hard spheres,1000000000,2000000,500,1,,bird-cells,0.3,,0.276447,1.15311,1,,,1.46121,1,0.000147641,1,,1.49998e+08
+H100,G,gases,shear,variable hard spheres,1000000000,2000000,500,1,,bird-batches,0.3,,0.318774,1,0.867221,,,1,0.684365,2.51158e-05,1,"sift True, blind 0, gather False",1.49999e+08
+H100,G,gases,shear,variable hard spheres,1000000000,2000000,500,1,,nanbu,0.3,,0.25181,1.26593,1.09784,,,1.98864,1.36096,3.17458e-05,1,packed,1.49999e+08
+H100,G,gases,shear,variable hard spheres,1000000000,2000000,500,1,,hdsmc-2,0.3,,0.255224,1.249,1.08316,,,1.89869,1.2994,0.00012785,1,packed,1.49998e+08
+H100,G,gases,shear,variable hard spheres,1000000000,2000000,500,1,,hdsmc-3,0.3,,0.256016,1.24513,1.07981,,,1.87474,1.28301,0.000575157,1,packed,1.49998e+08
+H100,G,gases,shear,variable hard spheres,1000000000,2000000,500,1,,nanbu-16,0.3,,0.277641,1.14815,0.9957,,,1.44283,0.98742,0.000655876,1,cells,1.49998e+08
+H100,G,gases,shear,variable hard spheres,1000000000,20000,50000,1,,bird-cells,0.3,,0.273534,1.22104,1,,,1.71815,1,0.00634748,1,,1.5e+08
+H100,G,gases,shear,variable hard spheres,1000000000,20000,50000,1,,bird-batches,0.3,,0.333996,1,0.818973,,,1,0.582022,0.000787142,1,"sift True, blind 0, gather False",1.5e+08
+H100,G,gases,shear,variable hard spheres,1000000000,20000,50000,1,,nanbu,0.3,,0.230258,1.45053,1.18794,,,3.55844,2.07109,3.23415e-05,1,slots,1.5e+08
+H100,G,gases,shear,variable hard spheres,1000000000,20000,50000,1,,hdsmc-2,0.3,,0.24094,1.38622,1.13528,,,2.80684,1.63364,0.00200104,1,packed,1.5e+08
+H100,G,gases,shear,variable hard spheres,1000000000,20000,50000,1,,hdsmc-3,0.3,,0.241917,1.38062,1.13069,,,2.75578,1.60393,0.000155073,1,packed,1.5e+08
+H100,G,gases,shear,variable hard spheres,1000000000,20000,50000,1,,nanbu-16,0.3,,0.267916,1.24665,1.02097,,,1.84236,1.07229,0.000104097,1,packed,1.5e+08
+H100,G,gases,shear,variable soft spheres,1000000000,2000000,500,1,,bird-cells,0.3,,0.283698,1.13832,1,,,1.39765,1,5.55502e-05,1,,1.49999e+08
+H100,G,gases,shear,variable soft spheres,1000000000,2000000,500,1,,bird-batches,0.3,,0.32294,1,0.878484,,,1,0.715489,0.000501666,1,"sift True, blind 0, gather False",1.49998e+08
+H100,G,gases,shear,variable soft spheres,1000000000,2000000,500,1,,nanbu,0.3,,0.258783,1.24792,1.09628,,,1.86497,1.33436,0.000347296,1,packed,1.49999e+08
+H100,G,gases,shear,variable soft spheres,1000000000,2000000,500,1,,hdsmc-2,0.3,,0.262045,1.23239,1.08263,,,1.78869,1.27979,0.000166998,1,packed,1.49998e+08
+H100,G,gases,shear,variable soft spheres,1000000000,2000000,500,1,,hdsmc-3,0.3,,0.262719,1.22922,1.07985,,,1.77182,1.26772,0.000118897,1,packed,1.49998e+08
+H100,G,gases,shear,variable soft spheres,1000000000,2000000,500,1,,nanbu-16,0.3,,0.284155,1.13649,0.998391,,,1.39014,0.994632,0.000826624,1,packed,1.49998e+08
+H100,G,gases,shear,variable soft spheres,1000000000,20000,50000,1,,bird-cells,0.3,,0.289409,1.17016,1,,,1.49086,1,3.31668e-05,1,,1.5e+08
+H100,G,gases,shear,variable soft spheres,1000000000,20000,50000,1,,bird-batches,0.3,,0.338656,1,0.854582,,,1,0.670752,0.000625696,1,"sift True, blind 0, gather False",1.5e+08
+H100,G,gases,shear,variable soft spheres,1000000000,20000,50000,1,,nanbu,0.3,,0.234808,1.44227,1.23254,,,3.31083,2.22075,0.000264076,1,slots,1.5e+08
+H100,G,gases,shear,variable soft spheres,1000000000,20000,50000,1,,hdsmc-2,0.3,,0.244717,1.38387,1.18263,,,2.70165,1.81214,0.000618419,1,packed,1.5e+08
+H100,G,gases,shear,variable soft spheres,1000000000,20000,50000,1,,hdsmc-3,0.3,,0.246487,1.37393,1.17414,,,2.62465,1.76049,0.000173311,1,slots,1.5e+08
+H100,G,gases,shear,variable soft spheres,1000000000,20000,50000,1,,nanbu-16,0.3,,0.273375,1.2388,1.05865,,,1.78068,1.19439,0.000167243,1,packed,1.5e+08
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,bird-batches,0.3,,26.2899,1,,,,,,,4,"sift False, blind 8, gather False",1.50002e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,nanbu,0.3,,17.9984,1.46068,,,,,,,4,slots,1.50002e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,hdsmc-2,0.3,,18.5402,1.418,,,,,,,4,slots,1.50002e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,hdsmc-3,0.3,,19.0398,1.38079,,,,,,,4,slots,1.50002e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,nanbu-16,0.3,,21.6755,1.21289,,,,,,,4,slots,1.50002e+07
+H100,G,gases,wave,variable hard spheres,100000000,500,200000,1,,bird-batches,0.3,,11.3955,1,,,,,,,2,"sift False, blind 8, gather False",1.50002e+07
+H100,G,gases,wave,variable hard spheres,100000000,500,200000,1,,nanbu,0.3,,7.77442,1.46577,,,,,,,2,packed,1.50002e+07
+H100,G,gases,wave,variable hard spheres,100000000,500,200000,1,,hdsmc-2,0.3,,8.20044,1.38962,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,variable hard spheres,100000000,500,200000,1,,hdsmc-3,0.3,,8.38039,1.35978,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,variable hard spheres,100000000,500,200000,1,,nanbu-16,0.3,,9.82091,1.16033,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,variable soft spheres,100000000,500,200000,1,,bird-batches,0.3,,10.4699,1,,,,,,,2,"sift False, blind 8, gather False",1.50002e+07
+H100,G,gases,wave,variable soft spheres,100000000,500,200000,1,,nanbu,0.3,,7.02365,1.49066,,,,,,,2,slots,1.50002e+07
+H100,G,gases,wave,variable soft spheres,100000000,500,200000,1,,hdsmc-2,0.3,,7.38339,1.41803,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,variable soft spheres,100000000,500,200000,1,,hdsmc-3,0.3,,7.59201,1.37906,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,variable soft spheres,100000000,500,200000,1,,nanbu-16,0.3,,8.99419,1.16407,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,soft Maxwell molecules,100000000,500,200000,1,,bird-batches,0.3,,5.6987,1,,,,,,,2,"sift False, blind 8, gather False",1.50001e+07
+H100,G,gases,wave,soft Maxwell molecules,100000000,500,200000,1,,nanbu,0.3,,4.0313,1.41361,,,,,,,2,slots,1.50001e+07
+H100,G,gases,wave,soft Maxwell molecules,100000000,500,200000,1,,hdsmc-2,0.3,,4.2672,1.33547,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,soft Maxwell molecules,100000000,500,200000,1,,hdsmc-3,0.3,,4.37648,1.30212,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,soft Maxwell molecules,100000000,500,200000,1,,nanbu-16,0.3,,5.38637,1.05799,,,,,,,2,packed,1.50001e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,bird-batches,0.5,,20.4689,1,,,,,,,2,"sift True, blind 0, gather False",2.50003e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,nanbu,0.5,,11.8329,1.72983,,,,,,,2,slots,2.50003e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,hdsmc-2,0.5,,12.017,1.70333,,,,,,,2,slots,2.50003e+07
+H100,G,gases,wave,hard spheres,100000000,500,200000,1,,nanbu-16,0.5,,14.76,1.38678,,,,,,,2,slots,2.50003e+07
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,bird-cells,0.3,,0.345163,1.00313,1,,,1.00701,1,0.00195358,1,,1.50106e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,bird-batches,0.3,,0.346243,1,0.996881,,,1,0.993039,0.00100119,1,"sift True, blind 4, gather False",1.50175e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,nanbu,0.3,,0.261242,1.32537,1.32124,,,2.20599,2.19063,0.00462079,1,packed,1.50137e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-2,0.3,,0.264894,1.3071,1.30302,,,2.09346,2.07889,0.00181305,1,packed,1.50135e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-3,0.3,,0.268728,1.28845,1.28443,,,1.9891,1.97525,0.00244089,1,packed,1.50135e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,nanbu-16,0.3,,0.299314,1.15679,1.15318,,,1.43307,1.42309,0.00248509,1,cells,1.50136e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,bird-batches,0.3,,207.794,1,,,,,,,1,"sift True, blind 4, gather False",1.50323e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,nanbu,0.3,,157.449,1.31975,,,,,,,1,packed,1.50328e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-2,0.3,,159.224,1.30504,,,,,,,1,packed,1.50323e+08
+H100,H,a heated gas,heat,Maxwell molecules,1000000000,2000000,500,1,,hdsmc-3,0.3,,161.599,1.28586,,,,,,,1,packed,1.50323e+08
+H100,H,a heated gas,heat,hard spheres,100000000,200000,500,1,,bird-batches,0.3,,152.721,1,,,,,,,1,"sift False, blind 8, gather False",1.50371e+07
+H100,H,a heated gas,heat,hard spheres,100000000,200000,500,1,,nanbu,0.3,,120.001,1.27267,,,,,,,1,packed,1.50373e+07
+H100,H,a heated gas,heat,hard spheres,100000000,200000,500,1,,hdsmc-2,0.3,,122.002,1.25179,,,,,,,1,packed,1.50371e+07
+H100,H,a heated gas,heat,hard spheres,100000000,200000,500,1,,hdsmc-3,0.3,,124.843,1.22331,,,,,,,1,packed,1.50371e+07
+H100,M,two gases left to mix,mix,argon and helium,1000000000,1250000,800,1,,bird-cells,0.3,,0.577051,1.01098,1,,,1.03643,1,7.98906e-05,1,,1.50174e+08
+H100,M,two gases left to mix,mix,argon and helium,1000000000,1250000,800,1,,bird-batches,0.3,,0.583385,1,0.989142,,,1,0.96485,0.000409617,1,"sift True, blind 0, gather False",1.50174e+08
+H100,M,two gases left to mix,mix,argon and helium,1000000000,1250000,800,1,,nanbu,0.3,,0.494926,1.17873,1.16593,,,2.42507,2.33983,8.15021e-05,1,packed,1.5016e+08
+H100,M,two gases left to mix,mix,argon and helium,1000000000,1250000,800,1,,hdsmc-2,0.3,,0.496832,1.17421,1.16146,,,2.31104,2.22981,0.000527529,1,packed,1.50175e+08
+H100,M,two gases left to mix,mix,argon and helium,1000000000,1250000,800,1,,hdsmc-3,0.3,,0.50237,1.16127,1.14866,,,2.15972,2.0838,0.000151805,1,packed,1.50174e+08
+H100,M,two gases left to mix,mix,argon and helium,1000000000,1250000,800,1,,nanbu-16,0.3,,0.547435,1.06567,1.0541,,,1.31309,1.26693,0.000319586,1,packed,1.50173e+08
+H100,M,two gases left to mix,mix,argon and helium,100000000,125000,800,1,,bird-batches,0.3,,340.067,1,,,,,,,1,"sift False, blind 8, gather False",1.50015e+07
+H100,M,two gases left to mix,mix,argon and helium,100000000,125000,800,1,,nanbu,0.3,,283.527,1.19942,,,,,,,1,packed,1.50014e+07
+H100,M,two gases left to mix,mix,argon and helium,100000000,125000,800,1,,hdsmc-2,0.3,,289.006,1.17668,,,,,,,1,packed,1.50015e+07
+H100,M,two gases left to mix,mix,argon and helium,100000000,125000,800,1,,hdsmc-3,0.3,,294.677,1.15404,,,,,,,1,packed,1.50015e+07
+H100,M,two gases left to mix,mix,argon and helium,100000000,125000,800,1,,bird-batches,0.5,,239.712,1,,,,,,,1,"sift False, blind 8, gather False",2.50026e+07
+H100,M,two gases left to mix,mix,argon and helium,100000000,125000,800,1,,nanbu,0.5,,182.714,1.31195,,,,,,,1,packed,2.50021e+07
+H100,M,two gases left to mix,mix,argon and helium,100000000,125000,800,1,,hdsmc-2,0.5,,183.907,1.30344,,,,,,,1,packed,2.50026e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000,200,500,1,,bird-cells,0.3,,0.391797,0.19348,1,,,0.169093,1,0.00571162,1,,15001.8
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000,200,500,1,,bird-batches,0.3,,0.0758046,1,5.16851,,,1,5.91389,0.0330743,1,"sift True, blind 8, gather False",15001.8
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000,200,500,1,,nanbu,0.3,,0.0343858,2.20454,11.3942,,,2.62987,15.5527,0.0216242,1,packed,15002.5
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000,200,500,1,,hdsmc-2,0.3,,0.0501075,1.51284,7.81913,,,1.64958,9.75541,0.0097574,1,slots,15000.6
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000,200,500,1,,hdsmc-3,0.3,,0.063641,1.19113,6.15635,,,1.20371,7.11861,0.0356439,1,packed,15000.5
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000,200,500,1,,nanbu-16,0.3,,0.220536,0.343729,1.77657,,,0.307771,1.82013,0.0234288,1,slots,15002.2
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,1000000,2000,500,1,,bird-cells,0.3,,0.412755,0.232393,1,,,0.218215,1,0.00952176,1,,150005
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,0.3,,0.0959213,1,4.30306,,,1,4.58263,0.00830803,1,"sift False, blind 8, gather False",150000
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,1000000,2000,500,1,,nanbu,0.3,,0.0407645,2.35306,10.1253,,,2.7381,12.5477,0.0200442,1,packed,149998
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-2,0.3,,0.0607063,1.58009,6.79921,,,1.69643,7.77412,0.0179764,1,slots,150001
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-3,0.3,,0.0718729,1.3346,5.74285,,,1.36646,6.26199,0.0433014,1,packed,150002
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,1000000,2000,500,1,,nanbu-16,0.3,,0.270849,0.354151,1.52393,,,0.334638,1.53352,0.00742407,1,slots,150001
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,10000000,20000,500,1,,bird-cells,0.3,,0.464706,0.77353,1,,,0.747076,1,0.00209629,1,,1.49998e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,0.3,,0.359465,1,1.29277,,,1,1.33855,0.00700867,1,"sift False, blind 8, gather False",1.49999e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,10000000,20000,500,1,,nanbu,0.3,,0.128242,2.80302,3.62367,,,3.7731,5.0505,0.0191494,1,tested,1.5e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2,0.3,,0.17444,2.06067,2.66399,,,2.44709,3.27555,0.296366,1,tested,1.5e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-3,0.3,,0.19204,1.87183,2.41985,,,2.1306,2.85192,0.0246124,1,tested,1.49998e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,10000000,20000,500,1,,nanbu-16,0.3,,0.486809,0.73841,0.954597,,,0.710521,0.951069,0.0118338,1,packed,1.49999e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000000,200000,500,1,,bird-cells,0.3,,1.71849,0.747208,1,,,0.666271,1,0.000998646,1,,1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000000,200000,500,1,,bird-batches,0.3,,1.28407,1,1.33831,,,1,1.50089,0.00220371,1,"sift True, blind 0, gather the tested",1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000000,200000,500,1,,nanbu,0.3,,0.991145,1.29554,1.73384,,,1.51016,2.26659,0.00192841,1,tested,1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000000,200000,500,1,,hdsmc-2,0.3,,1.02698,1.25033,1.67334,,,1.42202,2.1343,0.000638957,1,tested,1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000000,200000,500,1,,hdsmc-3,0.3,,1.0582,1.21345,1.62397,,,1.35203,2.02924,0.0137362,1,tested,1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path,100000000,200000,500,1,,nanbu-16,0.3,,1.48099,0.867038,1.16037,,,0.815252,1.2236,0.00409797,1,tested,1.49999e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000,200,500,1,,bird-cells,0.3,,1.44262,0.116357,1,,,0.109698,1,0.00183937,1,,15001
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000,200,500,1,,bird-batches,0.3,,0.16786,1,8.59421,,,1,9.11593,0.014119,1,"sift True, blind 8, gather False",15000.6
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000,200,500,1,,nanbu,0.3,,0.0613873,2.73444,23.5003,,,3.11816,28.425,0.0314981,1,slots,15000.2
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000,200,500,1,,hdsmc-2,0.3,,0.100284,1.67384,14.3853,,,1.76174,16.0599,0.0376583,1,packed,15001.4
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000,200,500,1,,hdsmc-3,0.3,,0.130681,1.2845,11.0392,,,1.30687,11.9134,0.00723824,1,slots,15000
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000,200,500,1,,nanbu-16,0.3,,0.515039,0.325917,2.801,,,0.311201,2.83689,0.0102743,1,slots,15001.5
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,1000000,2000,500,1,,bird-cells,0.3,,1.50595,0.169974,1,,,0.165793,1,0.00176253,1,,150002
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,1000000,2000,500,1,,bird-batches,0.3,,0.255973,1,5.88324,,,1,6.03162,0.00642867,1,"sift False, blind 8, gather False",150000
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,1000000,2000,500,1,,nanbu,0.3,,0.0795888,3.21619,18.9216,,,3.50654,21.1501,0.014763,1,tested,150003
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,1000000,2000,500,1,,hdsmc-2,0.3,,0.138571,1.84723,10.8677,,,1.91297,11.5383,0.0160217,1,tested,150000
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,1000000,2000,500,1,,hdsmc-3,0.3,,0.17184,1.4896,8.7637,,,1.51248,9.12267,0.0158944,1,packed,150003
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,1000000,2000,500,1,,nanbu-16,0.3,,0.67699,0.378104,2.22448,,,0.370843,2.23678,0.0148337,1,slots,150001
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,10000000,20000,500,1,,bird-cells,0.3,,1.5732,0.400725,1,,,0.382595,1,0.000771559,1,,1.5e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,10000000,20000,500,1,,bird-batches,0.3,,0.630419,1,2.49548,,,1,2.61373,0.00336551,1,"sift True, blind 0, gather the tested",1.5e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,10000000,20000,500,1,,nanbu,0.3,,0.243158,2.59263,6.46985,,,2.95805,7.73156,0.000721507,1,tested,1.50001e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,10000000,20000,500,1,,hdsmc-2,0.3,,0.320259,1.96847,4.91227,,,2.13432,5.57855,0.036153,1,tested,1.49999e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,10000000,20000,500,1,,hdsmc-3,0.3,,0.359555,1.75333,4.3754,,,1.86323,4.86999,0.0965643,1,tested,1.49999e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,10000000,20000,500,1,,nanbu-16,0.3,,1.13398,0.555935,1.38732,,,0.536742,1.4029,0.00366793,1,packed,1.5e+06
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000000,200000,500,1,,bird-cells,0.3,,5.24951,0.453172,1,,,0.40597,1,0.000571909,1,,1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000000,200000,500,1,,bird-batches,0.3,,2.37893,1,2.20667,,,1,2.46324,0.00315467,1,"sift True, blind 0, gather the tested",1.49999e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000000,200000,500,1,,nanbu,0.3,,1.92716,1.23442,2.72396,,,1.29927,3.2004,0.0160601,1,tested,1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000000,200000,500,1,,hdsmc-2,0.3,,1.9888,1.19617,2.63954,,,1.24824,3.07472,0.00875909,1,tested,1.49998e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000000,200000,500,1,,hdsmc-3,0.3,,2.04378,1.16399,2.56853,,,1.20584,2.97026,0.00348404,1,tested,1.49999e+07
+H100,P1,"argon, by the size of the gas",shear,atoms followed along their path by way,100000000,200000,500,1,,nanbu-16,0.3,,2.78773,0.853358,1.88308,,,0.82755,2.03845,0.00141008,1,tested,1.49998e+07
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200000,50,1,,bird-cells,0.3,,0.234276,1.47141,1,,,1.58464,1,0.00379845,1,,1.49983e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200000,50,1,,bird-batches,0.3,,0.344715,1,0.679621,,,1,0.63106,0.00178601,1,"sift True, blind 0, gather False",1.49984e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200000,50,1,,nanbu,0.3,,0.188364,1.83005,1.24374,,,2.07769,1.31115,0.00614701,1,packed,1.49983e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200000,50,1,,hdsmc-2,0.3,,0.180912,1.90543,1.29497,,,2.21237,1.39614,0.0115709,1,tested,1.4998e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200000,50,1,,hdsmc-3,0.3,,0.18956,1.81851,1.2359,,,2.05486,1.29674,0.0181849,1,tested,1.49937e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200000,50,1,,nanbu-16,0.3,,0.330733,1.04228,0.708353,,,1.05212,0.66395,0.00201928,1,cells,1.49987e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,2000,5000,1,,bird-batches,0.3,,0.356084,1,,,,1,,0.013788,1,"sift False, blind 8, gather False",1.49999e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,2000,5000,1,,nanbu,0.3,,0.142892,2.49198,,,,3.23112,,0.0132881,1,tested,1.49999e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,2000,5000,1,,hdsmc-2,0.3,,0.186532,1.90897,,,,2.23017,,0.0270969,1,tested,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,2000,5000,1,,hdsmc-3,0.3,,0.217281,1.63882,,,,1.81344,,0.157838,1,tested,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,2000,5000,1,,nanbu-16,0.3,,0.461849,0.770997,,,,0.740746,,0.00757481,1,packed,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,0.3,,0.314322,1,,,,1,,0.00608167,1,"sift True, blind 0, gather False",1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200,50000,1,,nanbu,0.3,,0.188356,1.66877,,,,1.91052,,0.00693236,1,packed,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-2,0.3,,0.20247,1.55244,,,,1.71166,,0.00395974,1,packed,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-3,0.3,,0.229199,1.37139,,,,1.47161,,0.0144061,1,slots,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,10000000,200,50000,1,,nanbu-16,0.3,,0.485836,0.646972,,,,0.611917,,0.0166299,1,slots,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,20000,50,1,,bird-cells,0.3,,0.0788348,1.18297,1,,,1.21418,1,0.00926539,1,,150014
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,20000,50,1,,bird-batches,0.3,,0.0932589,1,0.845333,,,1,0.823601,0.0271306,1,"sift True, blind 8, gather False",150013
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,20000,50,1,,nanbu,0.3,,0.0412899,2.25864,1.9093,,,2.59225,2.13498,0.0382807,1,packed,150008
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,20000,50,1,,hdsmc-2,0.3,,0.0597633,1.56047,1.31912,,,1.66567,1.37185,0.0209377,1,packed,150005
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,20000,50,1,,hdsmc-3,0.3,,0.0745967,1.25017,1.05681,,,1.26879,1.04498,0.0364313,1,packed,149949
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,20000,50,1,,nanbu-16,0.3,,0.0958262,0.973209,0.822686,,,0.964776,0.794591,0.0145345,1,cells,150003
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,200,5000,1,,bird-batches,0.3,,0.100578,1,,,,1,,0.0191225,1,"sift True, blind 8, gather False",149997
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,200,5000,1,,nanbu,0.3,,0.0387553,2.59521,,,,2.90452,,0.0270279,1,packed,149999
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,200,5000,1,,hdsmc-2,0.3,,0.0561441,1.79143,,,,1.88793,,0.0196024,1,slots,150000
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,200,5000,1,,hdsmc-3,0.3,,0.0719446,1.39799,,,,1.42587,,0.0124073,1,slots,149998
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path,1000000,200,5000,1,,nanbu-16,0.3,,0.280262,0.358872,,,,0.33551,,0.0156186,1,packed,149999
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200000,50,1,,bird-cells,0.3,,0.701773,0.731134,1,,,0.714412,1,0.00457283,1,,1.49982e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200000,50,1,,bird-batches,0.3,,0.51309,1,1.36774,,,1,1.39975,0.0103373,1,"sift True, blind 0, gather the tested",1.49983e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200000,50,1,,nanbu,0.3,,0.258001,1.98871,2.72004,,,2.20969,3.09302,0.0110349,1,tested,1.49986e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200000,50,1,,hdsmc-2,0.3,,0.30546,1.67973,2.29743,,,1.79221,2.50865,0.0108334,1,tested,1.4998e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200000,50,1,,hdsmc-3,0.3,,0.385755,1.33009,1.81922,,,1.38058,1.93247,0.00824005,1,tested,1.49932e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200000,50,1,,nanbu-16,0.3,,1.02836,0.49894,0.68242,,,0.476985,0.667662,0.00245838,1,cells,1.49983e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,2000,5000,1,,bird-batches,0.3,,0.641584,1,,,,1,,0.0150192,1,"sift True, blind 0, gather the tested",1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,2000,5000,1,,nanbu,0.3,,0.247731,2.58984,,,,2.95001,,0.0062866,1,tested,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,2000,5000,1,,hdsmc-2,0.3,,0.319734,2.00661,,,,2.18326,,0.0194982,1,tested,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,2000,5000,1,,hdsmc-3,0.3,,0.357075,1.79678,,,,1.91204,,0.0786685,1,tested,1.49999e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,2000,5000,1,,nanbu-16,0.3,,1.12895,0.568303,,,,0.549272,,0.00666809,1,packed,1.49999e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200,50000,1,,bird-batches,0.3,,0.656215,1,,,,1,,0.0283572,1,"sift True, blind 0, gather the tested",1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200,50000,1,,nanbu,0.3,,0.249364,2.63155,,,,3.01351,,0.226672,1,tested,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200,50000,1,,hdsmc-2,0.3,,0.319184,2.05591,,,,2.24482,,0.00829368,1,tested,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200,50000,1,,hdsmc-3,0.3,,0.376601,1.74247,,,,1.84727,,0.011164,1,tested,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,10000000,200,50000,1,,nanbu-16,0.3,,1.11286,0.589667,,,,0.570157,,0.0141256,1,slots,1.5e+06
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,20000,50,1,,bird-cells,0.3,,0.244222,0.995319,1,,,0.988108,1,0.00969291,1,,149991
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,20000,50,1,,bird-batches,0.3,,0.243078,1,1.0047,,,1,1.01204,0.0206026,1,"sift True, blind 8, gather False",149993
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,20000,50,1,,nanbu,0.3,,0.0902041,2.69476,2.70743,,,2.82451,2.85851,0.0185426,1,packed,149993
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,20000,50,1,,hdsmc-2,0.3,,0.128589,1.89036,1.89925,,,1.93019,1.95342,0.0153085,1,packed,150002
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,20000,50,1,,hdsmc-3,0.3,,0.175852,1.38229,1.38879,,,1.40067,1.41753,0.0114746,1,packed,149946
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,20000,50,1,,nanbu-16,0.3,,0.309548,0.785268,0.788962,,,0.778365,0.787733,0.00612116,1,cells,149991
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,200,5000,1,,bird-batches,0.3,,0.25303,1,,,,1,,0.0246408,1,"sift False, blind 8, gather False",149997
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,200,5000,1,,nanbu,0.3,,0.0807456,3.13367,,,,3.39816,,0.0162146,1,tested,149998
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,200,5000,1,,hdsmc-2,0.3,,0.135193,1.87162,,,,1.9468,,0.034144,1,slots,149998
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,200,5000,1,,hdsmc-3,0.3,,0.177846,1.42275,,,,1.44145,,0.0140379,1,tested,149998
+H100,P2,"argon, by the size of a cell",shear,atoms followed along their path by way,1000000,200,5000,1,,nanbu-16,0.3,,0.681993,0.371017,,,,0.363507,,0.00234885,1,packed,149999
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,0.6,,0.0773898,0.795915,,,,0.834531,,0.0330993,1,"sift False, blind 8, gather False",300003
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,1.2,,0.0707361,0.870782,,,,0.887203,,0.00126809,1,"sift False, blind 8, gather False",600001
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,2.4,,0.0714935,0.861557,,,,0.869475,,0.0108448,1,"sift True, blind 0, gather the tested",1.20002e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,4.8,,0.0615957,1,,,,1,,0.00739733,1,"sift True, blind 0, gather the tested",2.4e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,9.6,,0.064008,0.962312,,,,0.958011,,0.00145409,1,"sift True, blind 0, gather the tested",4.80003e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,nanbu,0.5,,0.0282672,2.17905,,,,2.56177,,0.0116936,1,packed,250007
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-2,0.5,,0.0409342,1.50475,,,,1.70706,,0.0076728,1,packed,250005
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-3,0.4,,0.0586403,1.0504,,,,1.14949,,0.0087776,1,packed,199999
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,0.6,,0.217883,0.769542,,,,0.845458,,0.00986919,1,"sift True, blind 0, gather the tested",2.99997e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,1.2,,0.225402,0.74387,,,,0.771218,,0.00861198,1,"sift True, blind 0, gather the tested",5.99995e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,2.4,,0.187245,0.895458,,,,0.908762,,0.0137366,1,"sift True, blind 0, gather the tested",1.19999e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,4.8,,0.16767,1,,,,1,,0.00441348,1,"sift True, blind 0, gather the tested",2.39998e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,9.6,,0.240347,0.697616,,,,0.690434,,0.00379555,1,"sift True, blind 0, gather the tested",4.79996e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,nanbu,0.5,,0.10407,1.61113,,,,2.17477,,0.00480892,1,tested,2.49998e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2,0.5,,0.118417,1.41593,,,,1.81036,,0.00569662,1,tested,2.50001e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-3,0.4,,0.177571,0.944244,,,,1.15696,,0.00720557,1,tested,2e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,0.6,,0.293121,0.614977,,,,0.627391,,0.0315707,1,"sift True, blind 0, gather the tested",3e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,1.2,,0.180263,1,,,,1,,0.0508357,1,"sift True, blind 0, gather the tested",6e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,2.4,,0.202859,0.88861,,,,0.858251,,0.00387603,1,"sift True, blind 0, gather the tested",1.2e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,4.8,,0.201795,0.893295,,,,0.849978,,0.013258,1,"sift True, blind 0, gather the tested",2.4e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,9.6,,0.249242,0.723244,,,,0.682512,,0.00406164,1,"sift True, blind 0, gather the tested",4.8e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,nanbu,0.5,,0.15658,1.15125,,,,1.31847,,0.00298433,1,slots,2.50001e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-2,0.5,,0.121355,1.48542,,,,1.81639,,0.0111428,1,tested,2.5e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-3,0.4,,0.151191,1.19229,,,,1.45013,,0.00523207,1,tested,2e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,bird-batches,0.6,,0.227442,0.499951,,,,0.50922,,0.00909582,1,"sift True, blind 8, gather False",300005
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,bird-batches,1.2,,0.162059,0.701657,,,,0.709503,,0.00628659,1,"sift True, blind 0, gather the tested",600020
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,bird-batches,2.4,,0.134414,0.845969,,,,0.851467,,0.0299547,1,"sift True, blind 0, gather the tested",1.2e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,bird-batches,4.8,,0.113925,0.99811,,,,0.999832,,0.000959925,1,"sift True, blind 0, gather the tested",2.39996e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,bird-batches,9.6,,0.11371,1,,,,1,,0.000556843,1,"sift True, blind 0, gather the tested",4.79999e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,nanbu,0.5,,0.0495579,2.29448,,,,2.52174,,0.0172396,1,tested,250004
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,hdsmc-2,0.5,,0.0889891,1.27779,,,,1.35624,,0.0201556,1,tested,250001
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,1000000,2000,500,1,,hdsmc-3,0.4,,0.14497,0.78437,,,,0.815716,,0.134576,1,tested,200004
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,bird-batches,0.6,,0.483511,0.62539,,,,0.646696,,0.0153958,1,"sift True, blind 0, gather the tested",2.99997e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,bird-batches,1.2,,0.377029,0.802015,,,,0.812167,,0.00609033,1,"sift True, blind 0, gather the tested",6e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,bird-batches,2.4,,0.302383,1,,,,1,,0.00672846,1,"sift True, blind 0, gather the tested",1.19999e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,bird-batches,4.8,,0.325317,0.929502,,,,0.92084,,0.0184317,1,"sift True, blind 0, gather the tested",2.39998e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,bird-batches,9.6,,0.367455,0.82291,,,,0.811375,,0.00117537,1,"sift True, blind 0, gather the tested",4.79996e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,nanbu,0.5,,0.204604,1.47789,,,,1.6764,,0.00233598,1,tested,2.49996e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,hdsmc-2,0.5,,0.494408,0.611605,,,,0.638688,,0.00186637,1,packed,2.49997e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,20000,500,1,,hdsmc-3,0.4,,0.31956,0.946248,,,,1.04453,,0.0174478,1,tested,1.99999e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,bird-batches,0.6,,0.426938,0.745997,,,,0.781076,,0.00908693,1,"sift True, blind 0, gather the tested",3e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,bird-batches,1.2,,0.390136,0.816367,,,,0.833621,,0.00827474,1,"sift True, blind 0, gather the tested",6e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,bird-batches,2.4,,0.339433,0.938314,,,,0.946167,,0.00777391,1,"sift True, blind 0, gather the tested",1.2e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,bird-batches,4.8,,0.318495,1,,,,1,,0.00315222,1,"sift True, blind 0, gather the tested",2.4e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,bird-batches,9.6,,0.392413,0.811631,,,,0.807462,,0.00106918,1,"sift True, blind 0, gather the tested",4.8e+07
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,nanbu,0.5,,0.203451,1.56546,,,,1.80147,,0.001232,1,tested,2.5e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,hdsmc-2,0.5,,0.227615,1.39927,,,,1.57846,,0.00346184,1,tested,2.5e+06
+H100,P3,"argon, by the length of a step",shear,atoms followed along their path by way,10000000,200,50000,1,,hdsmc-3,0.4,,0.317338,1.00365,,,,1.11899,,0.01438,1,tested,2e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,1000000,2000,500,1,0.0025,bird-cells,0.3,,1.53964,0.208086,1,,,0.203684,1,0.00453764,1,,150002
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,1000000,2000,500,1,0.0025,bird-batches,0.3,,0.320377,1,4.80571,,,1,4.90957,0.0156992,1,"sift True, blind 4, gather False",150007
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,1000000,2000,500,1,0.0025,nanbu,0.3,,0.119766,2.67502,12.8554,,,2.83643,13.9256,0.0443453,1,packed,150003
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,1000000,2000,500,1,0.0025,hdsmc-2,0.3,,0.172161,1.86091,8.94299,,,1.91012,9.37784,0.0104755,1,packed,150004
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,1000000,2000,500,1,0.0025,hdsmc-3,0.3,,0.228066,1.40476,6.75085,,,1.41412,6.94271,0.0165408,1,packed,150004
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,1000000,2000,500,1,0.0025,nanbu-16,0.3,,0.900391,0.355819,1.70997,,,0.349503,1.71591,0.0154091,1,slots,150001
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,20000,500,1,0.0025,bird-cells,0.3,,1.64148,0.400872,1,,,0.384319,1,0.000949382,1,,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,20000,500,1,0.0025,bird-batches,0.3,,0.658025,1,2.49456,,,1,2.60201,0.0148951,1,"sift True, blind 0, gather the tested",1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,20000,500,1,0.0025,nanbu,0.3,,0.305686,2.15262,5.36983,,,2.38723,6.21158,0.136152,1,tested,1.49999e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,20000,500,1,0.0025,hdsmc-2,0.3,,0.392278,1.67745,4.18449,,,1.7657,4.59435,0.0245469,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,20000,500,1,0.0025,hdsmc-3,0.3,,0.493332,1.33384,3.32734,,,1.37376,3.57453,0.0359593,1,tested,1.49999e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,20000,500,1,0.0025,nanbu-16,0.3,,1.54897,0.424814,1.05972,,,0.407779,1.06104,0.00295737,1,packed,1.49999e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,200,50000,1,0.0025,bird-batches,0.3,,0.769752,1,,,,1,,0.00425097,1,"sift True, blind 0, gather the tested",1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,200,50000,1,0.0025,nanbu,0.3,,0.2896,2.65798,,,,2.96693,,0.0134255,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,200,50000,1,0.0025,hdsmc-2,0.3,,0.398605,1.93112,,,,2.05885,,0.0216207,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,200,50000,1,0.0025,hdsmc-3,0.3,,0.453224,1.69839,,,,1.77334,,0.010635,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path,10000000,200,50000,1,0.0025,nanbu-16,0.3,,1.53671,0.50091,,,,0.485067,,0.00541629,1,slots,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,1000000,2000,500,1,0.0025,bird-cells,0.3,,5.79513,0.154388,1,,,0.153149,1,0.00225022,1,,149999
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,1000000,2000,500,1,0.0025,bird-batches,0.3,,0.894698,1,6.47719,,,1,6.52957,0.012615,1,"sift True, blind 0, gather False",150000
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,1000000,2000,500,1,0.0025,nanbu,0.3,,0.245113,3.65015,23.6427,,,3.75523,24.52,0.00900477,1,tested,150000
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,1000000,2000,500,1,0.0025,hdsmc-2,0.3,,0.46143,1.93897,12.5591,,,1.95451,12.7621,0.0169929,1,packed,150006
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,1000000,2000,500,1,0.0025,hdsmc-3,0.3,,0.585045,1.52928,9.90544,,,1.53474,10.0212,0.0101956,1,tested,150001
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,1000000,2000,500,1,0.0025,nanbu-16,0.3,,2.49902,0.358019,2.31896,,,0.355625,2.32208,0.00569691,1,packed,150007
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,20000,500,1,0.0025,bird-cells,0.3,,5.98754,0.278012,1,,,0.27298,1,0.00359931,1,,1.49999e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,20000,500,1,0.0025,bird-batches,0.3,,1.66461,1,3.59696,,,1,3.66327,0.00762384,1,"sift True, blind 0, gather the tested",1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,20000,500,1,0.0025,nanbu,0.3,,0.735963,2.26181,8.13565,,,2.34376,8.58584,0.00396612,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,20000,500,1,0.0025,hdsmc-2,0.3,,0.928952,1.79192,6.44548,,,1.83521,6.72287,0.00377423,1,tested,1.49999e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,20000,500,1,0.0025,hdsmc-3,0.3,,1.11239,1.49643,5.3826,,,1.51667,5.55597,0.016209,1,tested,1.49999e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,20000,500,1,0.0025,nanbu-16,0.3,,3.74118,0.444942,1.60044,,,0.437944,1.60431,0.0034608,1,tested,1.49999e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,200,50000,1,0.0025,bird-batches,0.3,,1.70515,1,,,,1,,0.0198201,1,"sift True, blind 0, gather the tested",1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,200,50000,1,0.0025,nanbu,0.3,,0.738458,2.30907,,,,2.3975,,0.00133245,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,200,50000,1,0.0025,hdsmc-2,0.3,,0.94596,1.80256,,,,1.84823,,0.00643606,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,200,50000,1,0.0025,hdsmc-3,0.3,,1.13199,1.50633,,,,1.52789,,0.00400405,1,tested,1.5e+06
+H100,P4,"argon, paths in finer strides",shear,atoms followed along their path by way,10000000,200,50000,1,0.0025,nanbu-16,0.3,,3.53028,0.483007,,,,0.475566,,0.00585484,1,tested,1.5e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,bird-batches,0.3,,160.837,1,,,,,,,2,"sift True, blind 0, gather the tested",7.50008e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,nanbu,0.3,,103.322,1.55666,,,,,,,1,tested,7.50008e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-2,0.3,,109.284,1.47174,,,,,,,1,tested,7.50008e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-3,0.3,,115.201,1.39614,,,,,,,2,tested,7.50008e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,nanbu-16,0.3,,195.356,0.823304,,,,,,,1,tested,7.50008e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path by way,50000000,500,100000,1,,bird-batches,0.3,,293.835,1,,,,,,,1,"sift True, blind 0, gather the tested",7.50008e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path by way,50000000,500,100000,1,,hdsmc-3,0.3,,229.74,1.27899,,,,,,,1,tested,7.50008e+06
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,bird-batches,1.2,,110.826,1,,,,,,,1,"sift True, blind 0, gather the tested",3.00003e+07
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,bird-batches,2.4,,116.771,0.949089,,,,,,,1,"sift True, blind 0, gather the tested",6.00006e+07
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,bird-batches,4.8,,149.441,0.741602,,,,,,,1,"sift True, blind 0, gather the tested",1.20001e+08
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,bird-batches,9.6,,232.642,0.476379,,,,,,,1,"sift True, blind 0, gather the tested",2.40002e+08
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,nanbu,0.5,,82.5269,1.34291,,,,,,,1,tested,1.25001e+07
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-2,0.5,,85.8588,1.29079,,,,,,,1,tested,1.25001e+07
+H100,P5,"argon, a shear wave to its end",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-3,0.4,,99.0895,1.11844,,,,,,,1,tested,1.00001e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,bird-cells,2.4,,0.482389,0.171486,1,0.0122351,0,0.16884,1,0.00268894,5,,1.19999e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,1.2,,0.0906868,0.907833,5.33714,0.040855,0.152306,0.919888,5.48702,0.0230274,5,"sift False, blind 8, gather False",599996
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,2.4,,0.0863144,0.954181,5.64147,0.0258918,0.273543,0.95336,5.71988,0.0139563,5,"sift True, blind 0, gather False",1.19999e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,bird-batches,4.8,,0.0839181,0.987774,5.89597,0.00533947,0.476416,0.978619,5.92656,0.00580313,5,"sift True, blind 0, gather False",2.4e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,nanbu-3,2.4,no,0.0194859,4.225,24.9539,0.126702,1.11362,4.45613,26.6751,0.00923281,5,unwaited 1.2,1.19999e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,nanbu-3,2.4,yes,0.0223087,3.6939,21.8814,0.0754608,1.20087,3.86168,23.1891,0.0101397,5,tested,1.19998e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-2-5,2.4,no,0.035555,2.32658,13.8542,0.0234703,1.01732,2.3759,14.3483,0.00770755,5,unwaited 1,1.19999e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-2-5,2.4,yes,0.0455343,1.81244,10.5989,0.112729,0.107175,1.83364,10.8804,0.00995796,5,packed,1.19999e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-3-6,2.4,no,0.0501112,1.65575,9.88882,0.0198462,0.825998,1.67221,10.1311,0.00757025,5,unwaited 0.6,1.19998e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,1000000,2000,500,1,,hdsmc-3-6,2.4,yes,0.0679695,1.2144,7.101,0.0762633,0.0794193,1.21659,7.22096,0.00616641,5,packed,1.19998e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,bird-cells,2.4,,0.495772,0.387943,1,0.0132295,0,0.382446,1,0.00165218,5,,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,1.2,,0.22133,0.872023,2.26363,0.01448,0.116414,0.895908,2.36119,0.0320429,5,"sift True, blind 0, gather the tested",5.99994e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,2.4,,0.193082,0.996534,2.58166,0.00215289,0.0945268,1,2.62921,0.0134533,5,"sift True, blind 0, gather the tested",1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,bird-batches,4.8,,0.197106,0.974923,2.52109,0.0116004,0.0594634,0.963815,2.52885,0.00589266,5,"sift True, blind 0, gather the tested",2.39997e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,nanbu,0.5,no,0.11459,1.67721,4.32997,0.0409514,0.0586036,2.15762,5.65265,0.00584348,5,unwaited 1,2.49997e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,nanbu,0.5,yes,0.115886,1.65799,4.28216,0.0339912,0.0629485,2.12539,5.57143,0.0244829,5,tested,2.49997e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2,0.5,no,0.135501,1.418,3.66429,0.0241982,0.068856,1.7365,4.55475,0.00912743,5,tested,2.49997e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2,0.5,yes,0.13711,1.40132,3.62023,0.0261709,0.0605875,1.71109,4.48647,0.0246623,5,tested,2.49998e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-3,0.4,no,0.171112,1.12312,2.90477,0.0124769,0.0720157,1.37416,3.60826,0.00767457,5,unwaited 1,1.99998e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-3,0.4,yes,0.188104,1.02206,2.64529,0.00658135,0.0793178,1.2229,3.21415,0.0257204,5,tested,1.99997e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,nanbu-3,2.4,no,0.0820638,2.34151,6.04638,0.0515905,0.0833063,2.44771,6.41263,0.00330704,5,tested,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,nanbu-3,2.4,yes,0.0830259,2.31494,5.97672,0.0559,0.0861907,2.42036,6.3396,0.00430318,5,tested,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,nanbu-6,2.4,no,0.0892917,2.15176,5.5586,0.0410452,0.0902296,2.23544,5.8593,0.0039166,5,unwaited 1.2,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,nanbu-6,2.4,yes,0.0972403,1.97615,5.10394,0.0415621,0.0805831,2.04229,5.35185,0.0121655,5,tested,1.19998e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2-5,2.4,no,0.0978365,1.96393,5.07673,0.0282761,0.106309,2.02867,5.32123,0.00492346,5,unwaited 1.2,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2-5,2.4,yes,0.115549,1.66292,4.29619,0.0312681,0.0750264,1.70254,4.46293,0.0214647,5,tested,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2-6,2.4,no,0.101243,1.89809,4.90721,0.0268541,0.11022,1.95639,5.13235,0.0036802,5,unwaited 1.2,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-2-6,2.4,yes,0.125068,1.53631,3.97034,0.0252997,0.0768497,1.56654,4.10778,0.00827832,5,tested,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-3-6,2.4,no,0.110934,1.7327,4.48313,0.0142824,0.123815,1.77764,4.6674,0.00293314,5,unwaited 1,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,20000,500,1,,hdsmc-3-6,2.4,yes,0.155953,1.23259,3.1894,0.00968236,0.0899479,1.24556,3.27057,0.0161511,5,tested,1.19999e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,bird-cells,2.4,,1.52464,0.656631,1,0.00857558,0,0.60983,1,0.00077117,5,,1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,bird-batches,1.2,,1.00119,1,1.52397,0,0.0199201,1,1.64113,0.00460331,5,"sift True, blind 0, gather the tested",5.99994e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,bird-batches,2.4,,1.02644,0.975235,1.48575,0.00659312,0.011,0.920645,1.5103,0.00365064,5,"sift True, blind 0, gather the tested",1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,bird-batches,4.8,,1.27483,0.785223,1.19603,0.00790578,0.00404649,0.719713,1.1804,0.00108675,5,"sift True, blind 0, gather the tested",2.39997e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,nanbu-3,2.4,no,0.685944,1.45941,2.22297,0.0149325,0.0108003,1.41333,2.31808,0.000599798,5,unwaited 1.2,1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,nanbu-3,2.4,yes,0.70776,1.41495,2.15575,0.0158619,0.0278463,1.36711,2.2429,0.000541015,5,tested,1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,hdsmc-2-5,2.4,no,0.716696,1.39682,2.12791,0.011966,0.0161701,1.34822,2.21163,0.00103878,5,unwaited 1.2,1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,hdsmc-2-5,2.4,yes,0.750257,1.33502,2.03418,0.0157749,0.0310641,1.28429,2.10726,0.00236619,5,tested,1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,hdsmc-3-6,2.4,no,0.723915,1.3831,2.10739,0.0108807,0.0245773,1.33386,2.18852,0.000548194,5,unwaited 1,1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,100000000,200000,500,1,,hdsmc-3-6,2.4,yes,0.78912,1.26923,1.93398,0.0143017,0.029375,1.21668,1.99637,0.00120222,5,tested,1.19999e+08
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,bird-cells,2.4,,0.196846,0.966295,1,0.0337513,0,0.975743,1,0.0053433,5,,1.19989e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,bird-batches,1.2,,0.218574,0.873351,0.910379,0.0150901,0.0475325,0.901191,0.931839,0.0148278,5,"sift True, blind 0, gather the tested",5.99941e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,bird-batches,2.4,,0.192921,0.987002,1.02728,0.00689863,0.0423275,0.994433,1.02622,0.0249408,5,"sift True, blind 0, gather the tested",1.19987e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,bird-batches,4.8,,0.192789,0.985802,1.02401,0.0090707,0.0273515,0.979053,1.00788,0.0113959,5,"sift True, blind 0, gather the tested",2.39975e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,nanbu-3,2.4,no,0.0868308,2.189,2.26754,0.0619836,0.0164526,2.2883,2.34813,0.00252903,5,unwaited 1.2,1.19754e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,nanbu-3,2.4,yes,0.0890901,2.13392,2.21109,0.0588902,0.028428,2.22795,2.28702,0.0236983,5,tested,1.19754e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,hdsmc-2-5,2.4,no,0.103414,1.8373,1.9062,0.0325505,0.0349795,1.8998,1.95318,0.00494426,5,unwaited 1.2,1.20015e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,hdsmc-2-5,2.4,yes,0.122073,1.55678,1.61348,0.038817,0.0185304,1.59648,1.63931,0.0259873,5,tested,1.20017e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,hdsmc-3-6,2.4,no,0.115153,1.65058,1.71419,0.0201217,0.04444,1.69706,1.74681,0.00261627,5,unwaited 1.2,1.20261e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200000,50,1,,hdsmc-3-6,2.4,yes,0.171402,1.12104,1.16028,0.0646629,0.0573561,1.13484,1.16317,0.0124388,5,tested,1.20259e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,1.2,,0.22977,0.879605,,0.00986271,,0.901588,,0.0173306,5,"sift True, blind 0, gather the tested",6e+06
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,2.4,,0.202,0.998698,,0.00130213,,1,,0.00838094,5,"sift True, blind 0, gather the tested",1.2e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,bird-batches,4.8,,0.209366,0.962027,,0.0172339,,0.948946,,0.0625049,5,"sift True, blind 0, gather the tested",2.4e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,nanbu-3,2.4,no,0.0766066,2.6304,,0.0707485,,2.76405,,0.00683081,5,tested,1.2e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,nanbu-3,2.4,yes,0.0763099,2.6406,,0.0710162,,2.77962,,0.0260293,5,tested,1.2e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-2-5,2.4,no,0.0927304,2.17203,,0.0447701,,2.24983,,0.00747079,5,unwaited 1.2,1.2e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-2-5,2.4,yes,0.122717,1.69975,,0.130064,,1.73876,,0.0179283,5,tested,1.2e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-3-6,2.4,no,0.103404,1.94857,,0.0219105,,2.00481,,0.00265254,5,unwaited 1.2,1.2e+07
+H100,P6,"argon, a step in parts and rounds that do not wait",shear,atoms followed along their path,10000000,200,50000,1,,hdsmc-3-6,2.4,yes,0.150864,1.33604,,0.0117082,,1.35039,,0.00602289,5,tested,1.2e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,bird-batches,1.2,,132.689,1,,,,,,,1,"sift True, blind 0, gather the tested",3.00003e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,bird-batches,2.4,,133.826,0.991499,,,,,,,1,"sift True, blind 0, gather the tested",6.00006e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-2,0.5,,95.9378,1.38307,,,,,,,1,tested,1.25001e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-3,0.4,,111.053,1.19483,,,,,,,1,unwaited 1,1.00001e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,nanbu-3,2.4,,67.0647,1.97852,,,,,,,1,tested,6.00007e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,nanbu-6,2.4,,70.1408,1.89175,,,,,,,1,tested,6.00006e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-2-5,2.4,,74.3845,1.78382,,,,,,,1,tested,6.00006e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-2-6,2.4,,75.7526,1.75161,,,,,,,1,unwaited 1.2,6.00006e+07
+H100,P7,"argon, a shear wave to its end, a step in parts",wave,atoms followed along their path,50000000,500,100000,1,,hdsmc-3-6,2.4,,76.7846,1.72806,,,,,,,1,unwaited 1.2,6.00006e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,1000000,2000,500,1,,bird-cells,2.4,,0.522398,0.167962,1,0.00956634,0,0.166683,1,0.00199618,4,,1.19999e+06
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,1000000,2000,500,1,,bird-batches,1.2,,0.0950921,0.920365,5.51265,0.0239655,0.193532,0.93917,5.66606,0.0186617,4,"sift False, blind 8, gather False",599985
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,1000000,2000,500,1,,bird-batches,2.4,,0.0911434,0.960457,5.75334,0.0260208,0.210665,0.966133,5.83082,0.0159895,4,"sift True, blind 4, gather False",1.19999e+06
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,1000000,2000,500,1,,bird-batches,4.8,,0.0880377,0.996838,6.00172,0.00316175,0.39163,0.994674,6.03375,0.00379874,4,"sift True, blind 4, gather False",2.39999e+06
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,1000000,2000,500,1,,nanbu-3,2.4,,0.0257787,3.39565,20.2959,0.125767,0.469016,3.56384,21.4494,0.0148465,4,unwaited 1.2,1.19999e+06
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,1000000,2000,500,1,,hdsmc-2-5,2.4,,0.0401463,2.18439,13.1394,0.014995,0.788294,2.23996,13.5692,0.00764515,4,unwaited 1.2,1.19997e+06
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,1000000,2000,500,1,,hdsmc-3-6,2.4,,0.0585116,1.50162,9.05153,0.0117974,0.651934,1.52313,9.24871,0.00680318,4,unwaited 0.6,1.19999e+06
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,10000000,20000,500,1,,bird-cells,2.4,,0.537391,0.447094,1,0.0118126,0,0.443276,1,0.00204804,4,,1.19999e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,10000000,20000,500,1,,bird-batches,1.2,,0.270609,0.888895,1.99434,0.00946071,0.0778945,0.90878,2.05725,0.0131081,4,"sift True, blind 0, gather the tested",5.99992e+06
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,10000000,20000,500,1,,bird-batches,2.4,,0.241399,0.995463,2.23174,0.00343262,0.0662323,0.999025,2.25957,0.011286,4,"sift True, blind 0, gather the tested",1.19999e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,10000000,20000,500,1,,bird-batches,4.8,,0.242485,0.990396,2.21858,0.00811985,0.0428803,0.982954,2.22115,0.00543855,4,"sift True, blind 0, gather the tested",2.39998e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,10000000,20000,500,1,,nanbu-3,2.4,,0.126224,1.90306,4.25772,0.0443033,0.0200374,1.95018,4.40091,0.0160928,4,tested,1.19998e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,10000000,20000,500,1,,hdsmc-2-5,2.4,,0.145997,1.64482,3.6823,0.025427,0.0428042,1.6749,3.78228,0.00172119,4,unwaited 1.2,1.19999e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,10000000,20000,500,1,,hdsmc-3-6,2.4,,0.162473,1.47808,3.31069,0.0140667,0.0597274,1.49947,3.38799,0.00211162,4,unwaited 1.2,1.19998e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,100000000,200000,500,1,,bird-cells,2.4,,1.93895,0.750954,1,0.00547961,0,0.718851,1,0.000603801,4,,1.19999e+08
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,100000000,200000,500,1,,bird-batches,1.2,,1.45604,1,1.33185,0,0.00985036,1,1.39137,0.00186018,4,"sift True, blind 0, gather the tested",5.99993e+07
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,100000000,200000,500,1,,bird-batches,2.4,,1.48298,0.981805,1.30756,0.00232045,0.00693872,0.947011,1.31756,0.00216807,4,"sift True, blind 0, gather the tested",1.19999e+08
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,100000000,200000,500,1,,bird-batches,4.8,,1.71575,0.848604,1.13011,0.00375285,0.00379146,0.803735,1.11817,0.00113445,4,"sift True, blind 0, gather the tested",2.39997e+08
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,100000000,200000,500,1,,nanbu-3,2.4,,1.11643,1.3042,1.73675,0.00871378,0.00123344,1.27164,1.76902,0.000287496,4,unwaited 1.2,1.19999e+08
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,100000000,200000,500,1,,hdsmc-2-5,2.4,,1.15102,1.26498,1.68456,0.00693425,0.0031845,1.23178,1.71363,0.00105513,4,unwaited 1.2,1.19999e+08
+H100,P8,"argon by its own force, a step in parts",shear,argon by its own force,100000000,200000,500,1,,hdsmc-3-6,2.4,,1.16675,1.24791,1.66188,0.00515833,0.00539671,1.21453,1.68968,0.000647587,4,unwaited 1.2,1.19999e+08
+B200,R,vortices,vortices,variable hard spheres,999734400,23803200,42,1,,bird-cells,0.3,,0.194775,1.59959,1,,,5.07377,1,0.00050085,1,,1.50109e+08
+B200,R,vortices,vortices,variable hard spheres,999734400,23803200,42,1,,bird-batches,0.3,,0.311559,1,0.625162,,,1,0.197092,0.000451747,1,"sift True, blind 0, gather False",1.5013e+08
+B200,R,vortices,vortices,variable hard spheres,999734400,23803200,42,1,,nanbu,0.3,,0.265122,1.17515,0.73466,,,1.46807,0.289344,0.000302306,1,packed,1.50118e+08
+B200,R,vortices,vortices,variable hard spheres,999734400,23803200,42,1,,hdsmc-2,0.3,,0.267618,1.16419,0.727809,,,1.43157,0.28215,0.000447923,1,packed,1.50118e+08
+B200,R,vortices,vortices,variable hard spheres,999734400,23803200,42,1,,hdsmc-3,0.3,,0.268991,1.15825,0.724092,,,1.41821,0.279518,3.23893e-05,1,packed,1.50051e+08
+B200,R,vortices,vortices,variable hard spheres,999734400,23803200,42,1,,nanbu-16,0.3,,0.329868,0.944495,0.590462,,,0.887672,0.174953,0.000417766,1,packed,1.50128e+08
+B200,R,vortices,vortices,variable hard spheres,999993600,14400,69444,1,,bird-cells,0.3,,0.285028,0.855858,1,,,0.648301,1,0.00424061,1,,1.50105e+08
+B200,R,vortices,vortices,variable hard spheres,999993600,14400,69444,1,,bird-batches,0.3,,0.243943,1,1.16842,,,1,1.54249,0.000219197,1,"sift True, blind 0, gather False",1.50126e+08
+B200,R,vortices,vortices,variable hard spheres,999993600,14400,69444,1,,nanbu,0.3,,0.210034,1.16145,1.35706,,,1.80493,2.7841,0.000436378,1,slots,1.50114e+08
+B200,R,vortices,vortices,variable hard spheres,999993600,14400,69444,1,,hdsmc-2,0.3,,0.210631,1.15816,1.35321,,,1.77111,2.73193,0.000302916,1,slots,1.50114e+08
+B200,R,vortices,vortices,variable hard spheres,999993600,14400,69444,1,,hdsmc-3,0.3,,0.211484,1.15349,1.34775,,,1.7428,2.68826,0.000447115,1,slots,1.50114e+08
+B200,R,vortices,vortices,variable hard spheres,999993600,14400,69444,1,,nanbu-16,0.3,,0.218295,1.11749,1.3057,,,1.50713,2.32474,0.000283848,1,slots,1.50115e+08
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,bird-cells,0.3,,182.18,,1,,,,,,1,,1.81835e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,nanbu,0.3,,196.664,,0.926352,,,,,,1,packed,1.81835e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-2,0.3,,201.753,,0.902986,,,,,,1,cells,1.81836e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-3,0.3,,211.006,,0.86339,,,,,,1,cells,1.81836e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,bird-cells,0.3,,185.639,,1,,,,,,1,,1.82279e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,nanbu,0.3,,201.665,,0.920531,,,,,,1,packed,1.82265e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-2,0.3,,206.174,,0.900398,,,,,,1,cells,1.82283e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-3,0.3,,217.532,,0.853388,,,,,,1,cells,1.82281e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,bird-cells,0.3,,187.562,,1,,,,,,1,,1.82581e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,nanbu,0.3,,203.632,,0.921083,,,,,,1,packed,1.82563e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-2,0.3,,211.503,,0.886807,,,,,,1,cells,1.82588e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-3,0.3,,221.734,,0.845887,,,,,,1,cells,1.82588e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,bird-cells,0.3,,189.966,,1,,,,,,1,,1.82943e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,nanbu,0.3,,204.417,,0.929306,,,,,,1,packed,1.82917e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-2,0.3,,215.204,,0.882726,,,,,,1,cells,1.82953e+06
+H100,R,vortices,vortices,variable hard spheres,12096000,288000,42,1,,hdsmc-3,0.3,,226.206,,0.839791,,,,,,1,cells,1.82953e+06
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,bird-cells,0.3,,0.611191,1.01909,1,,,1.10068,1,0.000169039,1,,1.16796e+08
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,bird-batches,0.3,,0.622856,1,0.981272,,,1,0.908533,0.000296841,1,"sift True, blind 4, gather False",1.16797e+08
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,nanbu,0.3,,0.543197,1.14665,1.12517,,,2.50664,2.27737,0.00053781,1,packed,1.16796e+08
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,hdsmc-2,0.3,,0.549943,1.13258,1.11137,,,2.27871,2.07029,0.000394537,1,packed,1.16797e+08
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,hdsmc-3,0.3,,0.551592,1.1292,1.10805,,,2.19678,1.99585,0.000323556,1,packed,1.16796e+08
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,nanbu-16,0.3,,0.593416,1.04961,1.02995,,,1.29223,1.17403,0.000430036,1,packed,1.16797e+08
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,bird-batches,0.3,,759.967,1,,,,,,,1,"sift True, blind 0, gather False",1.18598e+08
+H100,S,a mixture spun up,spin,argon and helium,1000000000,500000,2000,1,,hdsmc-3,0.3,,673.762,1.12795,,,,,,,1,packed,1.18598e+08
+H100,S,a mixture spun up,spin,argon and helium,100000000,50000,2000,1,,bird-batches,0.3,,77.2719,1,,,,,,,1,"sift False, blind 8, gather False",1.18597e+07
+H100,S,a mixture spun up,spin,argon and helium,100000000,50000,2000,1,,nanbu,0.3,,67.3468,1.14737,,,,,,,1,packed,1.18582e+07
+H100,S,a mixture spun up,spin,argon and helium,100000000,50000,2000,1,,hdsmc-2,0.3,,67.9078,1.13789,,,,,,,1,packed,1.18598e+07
+H100,S,a mixture spun up,spin,argon and helium,100000000,50000,2000,1,,hdsmc-3,0.3,,69.0921,1.11839,,,,,,,1,packed,1.18597e+07
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,bird-cells,0.3,,0.308451,1.16531,1,,,1.58386,1,0.000592751,1,,1.50296e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,bird-batches,0.3,,0.359441,1,0.858141,,,1,0.631368,0.000657354,1,"sift True, blind 0, gather False",1.50296e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,nanbu,0.3,,0.295757,1.21533,1.04292,,,1.86479,1.17737,0.000157206,1,packed,1.50296e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,hdsmc-2,0.3,,0.297505,1.20819,1.03679,,,1.82746,1.1538,8.7383e-05,1,packed,1.50296e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,hdsmc-3,0.3,,0.297589,1.20784,1.0365,,,1.81804,1.14785,1.81295e-05,1,packed,1.50296e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,nanbu-16,0.3,,0.313641,1.14603,0.983453,,,1.49952,0.946746,0.000134149,1,packed,1.50296e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,200,5000000,1,,bird-cells,0.3,,7.68531,0.0559879,1,,,0.0269988,1,0.000972374,1,,1.50297e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,200,5000000,1,,bird-batches,0.3,,0.430285,1,17.861,,,1,37.0387,0.000160327,1,"sift True, blind 0, gather True",1.50298e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,200,5000000,1,,nanbu,0.3,,0.295496,1.45614,26.0082,,,3.032,112.301,0.000485601,1,packed,1.50298e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,200,5000000,1,,hdsmc-2,0.3,,0.296666,1.4504,25.9056,,,2.96898,109.967,5.117e-05,1,packed,1.50298e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,200,5000000,1,,hdsmc-3,0.3,,0.297588,1.44591,25.8254,,,2.92833,108.462,6.78565e-05,1,packed,1.50298e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,200,5000000,1,,nanbu-16,0.3,,0.309496,1.39027,24.8317,,,2.4966,92.4709,0.000204271,1,packed,1.50298e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,bird-batches,0.3,,345.295,1,,,,,,,1,"sift True, blind 0, gather False",1.50303e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,nanbu,0.3,,287.883,1.19943,,,,,,,1,packed,1.50303e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,hdsmc-2,0.3,,288.512,1.19681,,,,,,,1,packed,1.50303e+08
+H100,T,between two cylinders,torque,variable hard spheres,1000000000,2000000,500,1,,hdsmc-3,0.3,,289.99,1.19071,,,,,,,1,packed,1.50303e+08
+H100,T,between two cylinders,torque,variable hard spheres,100000000,200000,500,1,,bird-batches,0.3,,57.562,1,,,,,,,4,"sift False, blind 8, gather False",1.50115e+07
+H100,T,between two cylinders,torque,variable hard spheres,100000000,200000,500,1,,nanbu,0.3,,45.6865,1.25993,,,,,,,4,packed,1.50115e+07
+H100,T,between two cylinders,torque,variable hard spheres,100000000,200000,500,1,,hdsmc-2,0.3,,46.0779,1.24923,,,,,,,4,packed,1.50115e+07
+H100,T,between two cylinders,torque,variable hard spheres,100000000,200000,500,1,,hdsmc-3,0.3,,47.2092,1.2193,,,,,,,4,packed,1.50115e+07

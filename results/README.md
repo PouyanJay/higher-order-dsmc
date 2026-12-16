@@ -18,6 +18,7 @@ The same commands give the same files on every machine, whatever the number of i
 
 | File | Test | What was run |
 |---|---|---|
+| `test-3.json` | 3 | The relaxation known for all time, followed to the time 9 in one cell at the steps 0.1, 0.3 and 0.5, in 160 runs of a million particles: the fourth moment of the speed and the share of the fast particles, with what each method is to give for the first |
 | `test-4-tail-nanbu-0.5.json`, `-0.3`, `-0.1` | 4, the tail | One step of Nanbu's scheme, in 600, 4000 and 100 000 runs of 50 000 particles: as many as it takes to see its error in the fast particles above the scatter |
 | `test-4-tail-hdsmc-2-0.5.json` | 4, the tail | The same for the second order at its step of 0.5, in 40 000 runs |
 | `test-5-maxwell-molecules.json` | 5 | The viscosity of Maxwell molecules, in a sheared gas and by a shear wave, for each method at the steps 0.1, 0.3 and 0.5, and at a very short step |
@@ -48,7 +49,7 @@ The same commands give the same files on every machine, whatever the number of i
 
 With hard spheres a step of the same collision fraction is 3.7 times shorter than with Maxwell molecules (build-plan.md, Section 11, item 3), so the methods are run at 0.3 and 0.5 there, and 0.1 is the very short step.
 
-The tests of one cell and the beam through a slab are run in the reader's browser, and need no file here; `test-7.json` and `test-8.json` are longer runs of two of them.
+The tests of one cell and the beam through a slab are run in the reader's browser, and need no file here; `test-3.json`, `test-7.json` and `test-8.json` are longer runs of three of them.
 
 Tests 16 and 17 are beyond the article (build-plan.md, Section 10, step 9). Each makes the runs of an earlier test again, by the code of that test, and its files are laid out as those of that test are; `like_test` among the parameters says which. Test 19 is the last of them (step 11): in its file the `x` of a curve is the time for which a pair is kept, `exact` is what the plasma leaves, a number made by runs that has an error of its own among the parameters, and the lines are how far the gas that a scheme of pairs makes is under the plasma in the rate at the start ([../charged-particles.md](../charged-particles.md)). Test 18 is beyond the article too (step 10): it checks the bounds that [../error-bound.md](../error-bound.md) proves. In its files `off` is what was measured less the exact answer, `predicted` is what the scheme gives, and the notes say at which steps the error of the particles stands clear of their scatter and with which slope.
 
@@ -118,5 +119,28 @@ The same folder holds the experiment of step 16 (build-plan.md, Section 7): the 
 | `path-parts-tables.txt` | The tables of both, as `python3 gpu/path_analysis.py` prints them for the first four files and for the last three |
 
 These files have the 71 checks of that experiment as they came out on the card.
+
+The same folder holds what was run for the paper (the folder `paper`): the shock wave, made by `shock_matrix.py`; the orders 2 and 3 made of steps of Nanbu's scheme as the stages of a Runge-Kutta method, beside H-DSMC; and a picture of the vortices.
+
+| File | What was run |
+|---|---|
+| `shock-H100-2e+07-0.json` to `-2` | Blocks W1 and W2: shock waves of 20 million particles in two gases of variable hard spheres, at Mach numbers from 1.55 to 9 and at the steps 0.1 to 1.6, with the profile of each wave, its thickness and its asymmetry |
+| `shock-argon-H100-2e+07-0.json` to `-5` | Block W3: the same in argon whose collisions are followed along their path |
+| `shock-own-H100-2e+07-0.json` to `-4`, `shock-own-H100-1e+08.json` | Block W6: the same in argon with its own force, as quantum mechanics gives it (`argon_force.py`), in the place of that of Lennard-Jones, at fifteen Mach numbers for the third order and nine for the others; and the velocities along the wave at Mach 8 with a hundred million particles |
+| `shock-pictures-H100-1e+08-0.json`, `-1` | Block W4: the distribution of the velocities along the wave, with a hundred million particles |
+| `beside-H100-K.json` | Block K of `experiment.py`: a billion particles in one cell taken to two mean collision times by both at the orders 2 and 3, at two steps to twenty-four, eight times each, with the fourth moment of the speed |
+| `beside-H100-L.json` | Block L: a step of both timed beside Bird's scheme in batches, with a million particles to a billion |
+| `stages-H100-2e+07.json` | Block W5: both in shock waves of the model gas and of argon |
+| `path-again-2-H100-1e+06.json`, `-1e+07`, `-1e+08`, and the same for `-3`, `-4` and `-5` | Blocks P6 and P8 four times more, each round with its own seed on a card of its own: the timings of argon followed along its path, with the force of Lennard-Jones (P6, for the error of those of step 16) and with argon's own (P8) |
+| `vortex-H100-1e+07.json`, `vortex-2-H100-1e+07.json`, `vortex-3-` | Block V of `second_matrix.py`: the field of the vortices of Test 11 in one copy of 12 million particles, above the critical speed and between the critical speed of the gas and that of Nanbu's scheme, with three seeds |
+| `stream-H100-2e+07-0.json` to `-3`, `-3e+08`, `-4e+07`, `-5e+06`, `-6e+07`, `-8e+07` | The matrix of `stream_matrix.py`: argon at Mach 10 past a cylinder, at three densities, in finer and coarser cells, at longer steps and with up to 307 million places for particles: the drag, the heat, and the pressure, the friction and the heat along the wall |
+| `stream-pictures.npz` | The density, the velocity, the temperature and the Mach number in every cell of eight of those runs, the mean of their seeds, as `stream_pictures.py` took them out of the files above |
+| `stream-settle-H100-6e+07.json` | The cylinder at the highest density by Bird's scheme, settled for 146 and for 480 units of time, where the runs above settled for 240: the pressure behind the cylinder is still rising, and the drag at 240 is 0.08% too high |
+| `sparta-H100-speed.json` | The sheared gas in SPARTA, the DSMC code of Sandia: 10 and 100 million particles in cells of 50 to 50 000, with two ways to list the particles of a cell and three intervals between putting them in order |
+| `sparta-H100-beside-1.json`, `-2`, `-3` | The same gas in SPARTA (four settings, the list "flat" among them) and in our code (under `ours`), in turn on one card, on three cards: the numbers of the paper |
+| `sparta-H100-cylinder-4e7.json`, `-2e7`, `sparta-laptop-cylinder.json` | The flow past the cylinder in SPARTA: the highest density on the card with two numbers of particles, the two lower ones on a laptop |
+| `sparta-H100-cells-0.05.json`, `-0.01` | The same in cells under half a mean free path wide |
+| `sparta-H100-trial.json`, `-options` | Short runs for the choice of the options. The flows had not settled: they are timings only |
+| `path-lengths.json` | How many steps the paths of 400 000 colliding pairs of argon take, made on a laptop by `path_lengths.py` |
 
 Every file has the card, the versions, the 92 checks as they came out on that card before its runs, and then its runs. A run has its contestant and its gas; the seconds of each of its three sets of timed steps (`sets`) and the least of them for one step (`seconds_per_step`); the time the host took to lay a step out, which is not in those (`host_seconds_per_step`); the parts of a step; for Bird's scheme in batches the way that was the fastest and the number of batches; and after each of its first steps the stress and the heat flux that were left, beside what the scheme is to leave by Eq. (34), what its own layout leaves, and what the Boltzmann equation leaves. `timed_on_a_part` marks the runs of Bird's scheme with one thread to a cell that would have taken more than 15 seconds a step: a part of a step was timed and scaled to the whole.

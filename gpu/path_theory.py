@@ -1,6 +1,7 @@
 """What the theory says of a gas whose collisions are followed along their
 path: atoms that pull and push each other by the force of Lennard-Jones,
-cut off at a reach and raised to end at nothing there (kernels.h).
+cut off at a reach and raised to end at nothing there (kernels.h), or by
+the force of a table (argon_force.py), where one is given.
 
 Nothing here follows a path. The angle by which a pair is turned is taken
 from the integral that gives it for a force that depends on the distance
@@ -36,7 +37,7 @@ def points_of_gauss(n):
     return tuple(out)
 
 
-def angle_of_a_pair(impact, energy, reach, points=64, looks=400):
+def angle_of_a_pair(impact, energy, reach, points=64, looks=400, force=None):
     """The angle by which a pair is turned, from the integral: above
     nothing where the push wins, below where the pull does, and below
     minus pi where the two circle each other before they part.
@@ -49,15 +50,19 @@ def angle_of_a_pair(impact, energy, reach, points=64, looks=400):
     if impact >= reach:
         return 0.0
     shift = 4.0 * (reach**-12 - reach**-6)
+    of_the_force = force.energy if force else None
 
     def left(u):
+        if of_the_force:
+            return 1.0 - impact * impact * u * u - of_the_force(1.0 / (u * u)) / energy
         u6 = u**6
         return 1.0 - impact * impact * u * u - (4.0 * (u6 * u6 - u6) - shift) / energy
 
     start = 1.0 / reach
     # Where the two are nearest: the first place from the reach inwards at
     # which nothing is left of the motion along the line between them.
-    far = max(2.0, 1.0 / impact if impact > 0.0 else 2.0)
+    least = 2.45 if force else 2.0
+    far = max(least, 1.0 / impact if impact > 0.0 else least)
     low, high = start, None
     for i in range(1, looks + 1):
         u = start + (far - start) * i / looks
@@ -83,22 +88,22 @@ def angle_of_a_pair(impact, energy, reach, points=64, looks=400):
             # farther out, which the looks stepped over: look closer.
             if looks > 200000:
                 raise ValueError("no place found at which this pair turns back")
-            return angle_of_a_pair(impact, energy, reach, points, 8 * looks)
+            return angle_of_a_pair(impact, energy, reach, points, 8 * looks, force)
         swept += weight * 2.0 * span * t * impact / math.sqrt(still)
     return math.pi - 2.0 * (math.asin(impact / reach) + swept)
 
 
-def share_turned(energy, reach, of, across=96):
+def share_turned(energy, reach, of, across=96, force=None):
     """The mean of `of(angle)` over the pairs of one energy that meet:
     every place in the circle of the reach is as likely."""
     total = 0.0
     for beta, weight in points_of_gauss(across):
-        total += weight * 2.0 * beta * of(angle_of_a_pair(beta * reach, energy, reach))
+        total += weight * 2.0 * beta * of(angle_of_a_pair(beta * reach, energy, reach, force=force))
     return total
 
 
 @lru_cache(maxsize=None)
-def integrals_of_the_gas(well, reach, speeds=128, across=192):
+def integrals_of_the_gas(well, reach, speeds=128, across=192, force=None):
     """The two integrals of the theory for a gas at the temperature `well`
     depths of the well: of exp(-g^2) g^7 and of exp(-g^2) g^9 times the
     mean of the square of the sine of the angle, over the speeds g of a
@@ -107,14 +112,14 @@ def integrals_of_the_gas(well, reach, speeds=128, across=192):
     top = 6.0
     for point, weight in points_of_gauss(speeds):
         g = top * point
-        mean = share_turned(well * g * g, reach, lambda angle: math.sin(angle) ** 2, across)
+        mean = share_turned(well * g * g, reach, lambda angle: math.sin(angle) ** 2, across, force)
         common = top * weight * math.exp(-g * g) * g**7 * mean
         second += common
         third += common * g * g
     return second, third
 
 
-def collision_integral(well, reach):
+def collision_integral(well, reach, force=None):
     """The collision integral of the viscosity as the tables give it:
     over that of hard spheres of the diameter of the atom."""
-    return 0.5 * reach * reach * integrals_of_the_gas(well, reach, 64, 96)[0]
+    return 0.5 * reach * reach * integrals_of_the_gas(well, reach, 64, 96, force)[0]

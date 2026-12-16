@@ -44,6 +44,7 @@ EVERY = (
     ("bird-cells", None), ("bird-batches", (True, 0, False)), ("nanbu", "slots"), ("nanbu", "cells"),
     ("nanbu-16", "slots"), ("nanbu-16", "cells"), ("hdsmc-2", "slots"), ("hdsmc-2", "cells"),
     ("hdsmc-3", "slots"), ("hdsmc-3", "cells"), ("nanbu-16", "packed"), ("hdsmc-3", "packed"),
+    ("stages-2", "slots"), ("stages-2", "cells"), ("stages-3", "packed"), ("stages-3", "cells"),
 )
 
 
@@ -120,6 +121,25 @@ def _looked_through(one, order, n, made):
     return faults
 
 
+def _stages_looked_through(one, order, n, made, sample):
+    """The same for the stages of Runge and Kutta: every pair of a round
+    lies in the part of the cell that the round is of, and no particle is
+    in two of them."""
+    rng = random.Random(n * 31 + sample + made[0])
+    keys = [rng.getrandbits(32) for _ in range(24)]
+    places = [one.place_in_the_order(i, n, keys) for i in range(n)]
+    part = set(places[: made[2]])
+    about = set(places[: 4 * made[2]])
+    faults = 0
+    for number, pairs, of in ((1, made[0], part), (2, made[1], part), (3, made[3], about)):
+        seen = set()
+        for s in range(pairs):
+            for particle in one.members(order, number, s, made, n, keys):
+                faults += particle not in of or particle in seen
+                seen.add(particle)
+    return faults
+
+
 def check_the_plans(one, report):
     """`one` is a laptop backend of any size: the plan and the places are
     asked of it one cell at a time."""
@@ -127,9 +147,9 @@ def check_the_plans(one, report):
     faults = cases = 0
     worst = (0.0, "")
     lost_in = []
-    for name in ("bird-cells", "nanbu", "hdsmc-2", "hdsmc-3"):
+    for name in ("bird-cells", "nanbu", "hdsmc-2", "hdsmc-3", "stages-2", "stages-3"):
         order, _ = what_it_is(name)
-        limit = 1.0 if order == 0 else 2.0 / (order + 1)
+        limit = 1.0 if order == 0 else flow.longest_part(order)
         for n in (2, 3, 4, 5, 7, 8, 12, 20, 33, 50, 100, 500, 3000):
             for part in (0.1, 0.5, 1.0 / 1.2, 1.0):
                 zeta = limit * part
@@ -138,8 +158,13 @@ def check_the_plans(one, report):
                 kept = [random.Random(n * 1000 + int(part * 100)).random() for _ in range(4)] + [0.0] * 3
                 sums = [0, 0, 0, 0]
                 of_these = steps if n <= 500 else 40
-                for _ in range(of_these):
+                for step in range(of_these):
                     made, kept = one.plan_of_one(n, cell.numbers, kept)
+                    if order > flow.STAGES:
+                        if step < 60:
+                            faults += _stages_looked_through(one, order, n, made, step)
+                        sums = [a + b for a, b in zip(sums, made)]
+                        continue
                     if order:
                         faults += _looked_through(one, order, n, made)
                     sums[0] += made[0]
@@ -285,7 +310,7 @@ def check_what_is_kept(make, report):
 
 def check_the_same_gas(
     make, report, gaps=None, ways=WAYS_OF_THE_BATCHES, by=("packed", "cells"),
-    names=("nanbu", "nanbu-16", "hdsmc-2", "hdsmc-3"),
+    names=("nanbu", "nanbu-16", "hdsmc-2", "hdsmc-3", "stages-2", "stages-3"),
 ):
     gaps = gaps or [flow.sheared_gas(copies, per_cell, 0.3) for copies, per_cell in ((60, 40), (2, 3000))]
     for gap in gaps:

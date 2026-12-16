@@ -190,11 +190,27 @@ class Layout:
                 "the share of a group is %g, which is negative: the step is too long for the order %d"
                 % (lowest, order)
             )
+        targets = collisions_per_round(particles, shares)
+        # The kinds of pair of each round, as (the lower group, the higher
+        # group, the pairs): the round k takes a particle of the group j
+        # with one of the group k - 1 - j.
+        kinds = [
+            [(low, k - 1 - low, (1.0 if low == k - 1 - low else 2.0) / k * targets[k - 1]) for low in range((k - 1) // 2 + 1)]
+            for k in range(1, order + 1)
+        ]
+        self._set_up(order, zeta, particles, seed, shares, kinds)
+
+    def _set_up(self, order, zeta, particles, seed, shares, kinds):
         self.order = order
         self.zeta = zeta
         self.particles = particles
         self.shares = shares
-        self.targets = collisions_per_round(particles, shares)
+        self.kinds = kinds
+        # Whether two kinds of pair of the last round take from one group,
+        # so that what the first takes is to be out of the way of the second.
+        self.shared_at_the_last = len({g for low, high, _ in kinds[-1] for g in {low, high}}) < sum(
+            len({low, high}) for low, high, _ in kinds[-1]
+        )
         self._owed = {}
         self._random = random.Random(seed)
         self.leaves_of_no_step = (1.0,) * len(RATES)
@@ -216,21 +232,19 @@ class Layout:
         for k in range(1, self.order + 1):
             last = k == self.order
             runs = []
-            for low in range((k - 1) // 2 + 1):
-                high = k - 1 - low
+            for low, high, target in self.kinds[k - 1]:
                 same = low == high
                 family = max(_largest_family(groups[low]), _largest_family(groups[high]))
-                share = (1.0 if same else 2.0) / k
-                key = (k, low)
+                key = (k, low, high)
                 if key not in self._owed:
                     # A cell begins owed a random part of what it makes at a
                     # time, so that its first step is right on average too.
                     self._owed[key] = self._random.random() * (1 if last else family)
-                self._owed[key] += share * self.targets[k - 1]
+                self._owed[key] += target
                 wanted = int(math.floor(self._owed[key]))
 
                 made = 0
-                if last and not same:
+                if last and not same and not self.shared_at_the_last:
                     # Nothing comes after the last round, and no family is
                     # in two groups, so any place of the one group goes
                     # with any place of the other. Each run of a group
@@ -283,6 +297,58 @@ class Layout:
             rounds.append(runs)
         self.leaves = tuple(1.0 - x / self.particles for x in lost)
         return rounds
+
+
+class Stages(Layout):
+    """The orders 2 and 3 made of plain steps of Nanbu's scheme on parts of
+    the gas: the scheme that a reader who knows the methods of Runge and
+    Kutta would try first, to be held against H-DSMC.
+
+    A step of Nanbu's scheme is a step of Euler's method, and a method of
+    Runge and Kutta whose stages are means of such steps can be made of
+    particles, a mean being a part of the gas that takes the step and a
+    part that does not. For the order 2, Heun's method, half of the gas is
+    set aside, and the other half makes two steps one after the other. For
+    the order 3, that of Shu and Osher, a third is set aside; of the rest a
+    quarter makes two steps; and then all of the rest makes one. A part
+    takes a step as long as that of the whole, so the longest is 1, where
+    H-DSMC of the order m stops at 2 / (m + 1).
+
+    It is as many rounds as the order, with as many pairs in all as H-DSMC
+    makes, and it is laid out as H-DSMC is, so that the two cost the same
+    but for how many pairs each round has. The group of a particle is here
+    the last round that it was in, and the pairs of a round are drawn from
+    all of its part, so they are of every kind that its part holds. Two
+    that have met are kept apart, as in H-DSMC."""
+
+    def __init__(self, order, zeta, particles, seed):
+        if order not in (2, 3):
+            raise ValueError("stages are laid out for the orders 2 and 3")
+        if zeta > 1.0 + 1e-12:
+            raise ValueError("a step of %g is too long for the steps of Nanbu's scheme that it is made of" % zeta)
+        n = float(particles)
+
+        def drawn_from(shares, pairs):
+            """`pairs` pairs out of a part whose groups have the shares."""
+            return [
+                (low, high, (1.0 if low == high else 2.0) * shares[low] * shares[high] * pairs)
+                for low in range(len(shares)) for high in range(low, len(shares))
+            ]
+
+        if order == 2:
+            kinds = [[(0, 0, 0.25 * zeta * n)], drawn_from((1.0 - zeta, zeta), 0.25 * zeta * n)]
+            shares = [0.0, 0.5 * zeta * (1.0 - zeta), 0.5 * zeta]
+        else:
+            twice = (0.25 * zeta * (1.0 - zeta), 0.25 * zeta)
+            part = (1.0 - sum(twice),) + twice
+            kinds = [
+                [(0, 0, zeta * n / 12.0)], drawn_from((1.0 - zeta, zeta), zeta * n / 12.0),
+                drawn_from(part, zeta * n / 3.0),
+            ]
+            left = 2.0 / 3.0 * (1.0 - zeta)
+            shares = [0.0, left * twice[0], left * twice[1], 2.0 / 3.0 * zeta]
+        shares[0] = 1.0 - sum(shares)
+        self._set_up(order, zeta, particles, seed, shares, kinds)
 
 
 def looked_through(rounds, particles):

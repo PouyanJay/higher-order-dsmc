@@ -9,6 +9,7 @@ experiment rests on is checked here, on whichever backend is given:
   * every contestant keeps the momentum and the energy of the gas;
   * Bird's scheme in batches leaves the very gas of Bird's scheme with its
     pairs one after another, to the last bit, however the batches are made;
+  * the collision that is written out for speed is that of any gas;
   * the dial of the cost of a collision does not change the collision;
   * Bird's scheme leaves of the stress and of the heat flux what the
     Boltzmann equation leaves (and in small cells what Bird's scheme is
@@ -25,7 +26,7 @@ import math
 import sys
 
 from backends import bits_for
-from layout import RATES, Layout, left_by_a_step, looked_through
+from layout import RATES, Layout, Stages, left_by_a_step, looked_through
 from schemes import WAYS_OF_THE_BATCHES, contestant
 
 # Philox 4x32 with ten rounds: counter, key, and what it is to give, from
@@ -67,10 +68,10 @@ def check_the_layout(report):
     sums = 0.0
     cases = 0
     off = {"small": 0.0, "large": 0.0}
-    for order in range(1, 6):
+    for kind, order in [(Layout, order) for order in range(1, 6)] + [(Stages, 2), (Stages, 3)]:
         for zeta in (2.0 / (order + 1), 1.0 / (order + 1), 0.3 if order < 5 else 0.25, 0.1, 0.037):
             for particles in (100, 1000, 20000, 10**6, 10**9):
-                layout = Layout(order, zeta, particles, 7)
+                layout = kind(order, zeta, particles, 7)
                 steps = 2000 if particles <= 1000 else 300
                 looked_at = 0 if particles > 20000 else (40 if particles == 20000 else 200)
                 left = [0] * (order + 1)
@@ -86,7 +87,9 @@ def check_the_layout(report):
                 if looked_at:
                     worst = max(worst, max(abs(l / looked_at - particles * a) for l, a in zip(left, layout.shares)))
                 gap = max(abs(m / left_by_a_step(order, zeta, rate) - 1.0) for m, rate in zip(mean, RATES))
-                size = "small" if particles <= 1000 else "large"
+                # The stages have up to six kinds of pair in a round, each made
+                # in whole families, so they are off by more in a cell of 20 000.
+                size = "small" if particles <= (20000 if kind is Stages else 1000) else "large"
                 off[size] = max(off[size], gap)
                 cases += 1
     report.check(faults == 0, "layout: no pair of particles that had met, in %d cases (faults %d)" % (cases, faults))
@@ -94,11 +97,11 @@ def check_the_layout(report):
     report.check(sums < 1e-11, "layout: what it says a step leaves is what its places leave (%.1e apart)" % sums)
     report.check(
         off["large"] < 1e-5,
-        "layout: over many steps, cells of 20 000 and more leave what Eq. (34) says, to %.1e of it" % off["large"],
+        "layout: over many steps, cells of 20 000 and more (of the stages, a million and more) leave what Eq. (34) says, to %.1e of it" % off["large"],
     )
     report.check(
         off["small"] < 2e-4,
-        "layout: over many steps, cells of 100 and of 1000 leave what Eq. (34) says, to %.1e of it" % off["small"],
+        "layout: over many steps, smaller cells leave what Eq. (34) says, to %.1e of it" % off["small"],
     )
 
 
@@ -201,7 +204,7 @@ def check_bird_in_batches(backend, report):
 
 def check_what_is_kept(backend, report):
     total = backend.particles
-    for name in ("bird-cells", "bird-batches", "nanbu", "nanbu-16", "hdsmc-2", "hdsmc-3", "hdsmc-4", "hdsmc-5"):
+    for name in ("bird-cells", "bird-batches", "nanbu", "nanbu-16", "hdsmc-2", "hdsmc-3", "hdsmc-4", "hdsmc-5", "stages-2", "stages-3"):
         zeta = 0.3
         for cells, cost in ((1, 1), (total // 100, 1), (1, 5)):
             per_cell = total // cells
@@ -219,6 +222,27 @@ def check_what_is_kept(backend, report):
                 drift < 1e-11 and energy < 1e-11 and moved,
                 "%s keeps momentum (%.1e) and energy (%.1e), %d cells, cost %d" % (name, drift, energy, cells, cost),
             )
+
+
+def check_the_collision(report, pairs=100000):
+    """The collision written out for the gas of this experiment is the one
+    that is handed the numbers of its gas, to the last digit (this is of
+    the arithmetic alone, and is asked of the laptop's kernels)."""
+    from backends import Cpu
+
+    cpu = Cpu(2 * pairs)
+    for cost in (1, 7):
+        left = []
+        for in_a_gas in (0, 1):
+            cpu.start(41)
+            before = bytes(cpu.velocities)
+            cpu.lib.k_collide(cpu.velocities, cpu._u64(pairs), in_a_gas, cpu._u32(41), cpu._u32(0), cost)
+            left.append(bytes(cpu.velocities))
+        report.check(
+            left[0] == left[1] and left[0] != before,
+            "the collision written out for one gas and the collision of any gas leave the same digits (%d pairs, %d turn%s)"
+            % (pairs, cost, "" if cost == 1 else "s"),
+        )
 
 
 def check_the_cost(backend, report):
@@ -254,6 +278,9 @@ def check_what_a_step_leaves(backend, report, steps=1, seeds=4):
         ("hdsmc-3", 0.5, 1),
         ("hdsmc-4", 0.4, 1),
         ("hdsmc-5", 1.0 / 3.0, 1),
+        ("stages-2", 1.0, 1),
+        ("stages-3", 1.0, 1),
+        ("stages-3", 0.5, total // 1000),
         ("bird-cells", 0.5, total // 100),
         ("nanbu", 0.5, total // 100),
         ("hdsmc-2", 0.5, total // 100),
@@ -316,6 +343,7 @@ def all_checks(make_backend, particles, say=print, seeds=4):
     """Every check. `make_backend(particles)` gives a backend."""
     report = Report(say)
     check_the_layout(report)
+    check_the_collision(report)
     small = make_backend(200000)
     check_the_random_numbers(small, report)
     check_the_order(small, report)

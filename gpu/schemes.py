@@ -14,7 +14,7 @@ by `prepare`, so that the time of a step is the time of its kernels. What
 import time
 
 from backends import splitmix
-from layout import Layout, Owed
+from layout import Layout, Owed, Stages
 
 NAMES = (
     "bird-cells",
@@ -26,6 +26,8 @@ NAMES = (
     "hdsmc-3",
     "hdsmc-4",
     "hdsmc-5",
+    "stages-2",
+    "stages-3",
 )
 
 # The ways of making Bird's batches, as (sift, blind, gather); see `Gpu`.
@@ -87,13 +89,14 @@ class Rounds:
     """H-DSMC of the order `order`: the rounds of a step one after another,
     the pairs of a round all at once. Order 1 is Nanbu's scheme. With
     `substeps`, a step is that many shorter steps, which is how a scheme of
-    the first order is made more accurate.
+    the first order is made more accurate. `layout` is how a step is laid
+    out: as H-DSMC, or as the stages of Runge and Kutta (layout.py).
 
     Every cell takes the same layout of a step, each with an order of its
     own of its particles.
     """
 
-    def __init__(self, backend, cells, per_cell, zeta, cost, seed, order, substeps=1):
+    def __init__(self, backend, cells, per_cell, zeta, cost, seed, order, substeps=1, layout=Layout):
         self.backend = backend
         self.cells = cells
         self.per_cell = per_cell
@@ -101,7 +104,7 @@ class Rounds:
         self.seed = seed
         self.order = order
         self.substeps = substeps
-        self.layout = Layout(order, zeta / substeps, per_cell, seed)
+        self.layout = layout(order, zeta / substeps, per_cell, seed)
         self.plan = []
         # What each step leaves of the stress and of the heat flux of a gas
         # of independent particles, by its own layout.
@@ -150,4 +153,6 @@ def contestant(name, backend, cells, per_cell, zeta, cost, seed, batches=(True, 
         return Rounds(backend, cells, per_cell, zeta, cost, seed, 1, substeps=int(name[6:]))
     if name.startswith("hdsmc-"):
         return Rounds(backend, cells, per_cell, zeta, cost, seed, int(name[6:]))
+    if name.startswith("stages-"):
+        return Rounds(backend, cells, per_cell, zeta, cost, seed, int(name[7:]), layout=Stages)
     raise ValueError("no contestant is called " + name)

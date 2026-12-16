@@ -3,6 +3,7 @@
     modal run gpu/modal_app.py --what checks --card L4
     modal run gpu/modal_app.py --what runs --card H100 --blocks A,B,C,D
     modal run gpu/modal_app.py --what runs --card B200 --blocks E
+    modal run gpu/modal_app.py --what runs --card H100 --blocks K,L --seeds-of-d 8 --tag beside
 
 Every call first makes the checks of checks.py on the card it was given,
 and makes no run if one of them fails. The runs of a call are shared out
@@ -200,7 +201,7 @@ def main(
         if most_particles:
             runs = [run for run in runs if run["particles"] <= most_particles]
         jobs = {
-            key: dict(common, label="%s-%s" % (name, key), runs=of_the_job, seeds=list(range(1, seeds_of_d + 1)) if key == "D" else [1])
+            key: dict(common, label="%s-%s" % (name, key), runs=of_the_job, seeds=list(range(1, seeds_of_d + 1)) if key in ("D", "K") else [1])
             for key, of_the_job in shared_out(runs).items()
         }
     print("%d jobs on %s: %s" % (len(jobs), card, ", ".join("%s (%d runs)" % (k, len(j["runs"])) for k, j in jobs.items())))

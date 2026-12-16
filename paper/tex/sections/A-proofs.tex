@@ -1,0 +1,75 @@
+\section{Proofs for a fixed time}
+\label{app:proofs}
+
+This appendix proves \cref{thm:fixed-time,thm:maxwell}, and shows that the constant of \cref{thm:one-step} is the best one. The notation is that of \cref{sec:method,sec:order}.
+
+\subsection{Why the constant cannot be smaller}
+
+The numbers $b_n$ are the derivatives at $s=0$ of $y(s)=1/(2\e^{-s}-1)$, which solves $y'=y^2+y$ with $y(0)=1$. From $n=1$ on they are twice the ordered Bell numbers 1, 3, 13, 75, 541. They grow so that $B_m\approx1.4427^{m+2}$.
+
+\Cref{lem:derivatives,thm:one-step} use only the three properties of $G$. So they hold as well if the distributions are replaced by sequences $(g_0,g_1,\dots)$ with the norm $\sum_j\abs{g_j}$, and $G$ by the operation that sends the unit sequences $i$ and $j$ to the unit sequence $i+j+1$. From the unit sequence 0 the groups are the unit sequences, the solution is $(w_0(s),w_1(s),\dots)$, and the error of one step is
+\begin{equation}
+  E_m(\cf)=\sum_{j=0}^m\,\bigl|w_j(\cf)-\share mj(\cf)\bigr|+(1-\e^{-\cf})^{m+1}.
+  \label{eq:worst}
+\end{equation}
+Its first term in $\cf$ is $B_m\cf^{m+1}$, so no smaller constant holds for everything that has the three properties. For any gas the error of a step is at most $E_m(\cf)$, since the groups have the norm one and the error is $\sum_j(w_j-\share mj)f_j$, with $\share mj=0$ for $j>m$. At the longest step of the orders 1 to 5, $E_m$ is 1.53, 0.73, 0.24, 0.060 and 0.012, where the largest that the norm of a difference can be is 2.
+
+\subsection{A fixed time, for every gas with a bound}
+
+\begin{lemma}
+  \label[lemma]{lem:apart}
+  For two distributions $f$, $g$ and $\cf\le2/(m+1)$,
+  \begin{equation*}
+    \norm{S_m(\cf)f-S_m(\cf)g}\le e_m\norm{f-g},\qquad e_m=\sum_{k=0}^m\frac{\cf^k}{k!}\le\e^\cf .
+  \end{equation*}
+\end{lemma}
+\begin{proof}
+  First, $\norm{f_j-g_j}\le(j+1)\norm{f-g}$ for the groups of the two. It holds for $j=0$. If it holds up to $j$, then
+  \begin{equation*}
+    f_{j+1}-g_{j+1}=\frac1{j+1}\sum_{l=0}^j\bigl[\gain{f_l-g_l}{f_{j-l}}+\gain{g_l}{f_{j-l}-g_{j-l}}\bigr]
+  \end{equation*}
+  has by \cref{lem:derivatives}(a) a norm of at most $\frac1{j+1}\sum_l[(l+1)+(j-l+1)]\norm{f-g}=(j+2)\norm{f-g}$. Up to the longest step the shares are nonnegative, so the left hand side of the lemma is at most $\sum_j\share mj(j+1)\norm{f-g}$. Finally $\sum_j(j+1)w_j(\cf)=\e^\cf$, so $\sum_j(j+1)\share mj(\cf)$ is the series of $\e^\cf$ cut after $\cf^m$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:fixed-time}]
+  Let $\epsilon_i=\norm{f^i-f(i\cf)}$. A step from $f^{i-1}$ and a step from $f((i-1)\cf)$ differ by at most $e_m\epsilon_{i-1}$, and the second differs from $f(i\cf)$ by at most $B_m\cf^{m+1}$. So $\epsilon_i\le e_m\epsilon_{i-1}+B_m\cf^{m+1}$, and with $\epsilon_0=0$ and $1+\cf\le e_m\le\e^\cf$
+  \begin{equation*}
+    \epsilon_n\le B_m\cf^{m+1}\,\frac{e_m^n-1}{e_m-1}\le B_m\cf^{m+1}\,\frac{\e^T-1}\cf .\qedhere
+  \end{equation*}
+\end{proof}
+
+\subsection{A fixed time, for Maxwell molecules}
+
+For Maxwell molecules the gain has a closed form in Fourier space~\cite{bobylev1975}:
+\begin{equation}
+  \widehat{\gain gh}(\bm\xi)=\frac12\int\beta\biggl(\frac{\bm\xi\cdot\bm\sigma}{\abs{\bm\xi}}\biggr)\bigl[\hat g(\bm\xi_+)\hat h(\bm\xi_-)+\hat h(\bm\xi_+)\hat g(\bm\xi_-)\bigr]\,\dd\bm\sigma,\qquad
+  \bm\xi_\pm=\frac{\bm\xi\pm\abs{\bm\xi}\bm\sigma}2,
+  \label{eq:fourier}
+\end{equation}
+with $\beta\ge0$, $\int\beta\,\dd\bm\sigma=1$ and $\abs{\bm\xi_+}^2+\abs{\bm\xi_-}^2=\abs{\bm\xi}^2$. The distance $d$ of \cref{thm:maxwell} is finite for two distributions of one mean velocity and finite energies. It holds the second moments: the pressure tensors of the two differ by at most $2d(f,g)$ along any direction.
+
+\begin{lemma}
+  \label[lemma]{lem:maxwell}
+  For distributions with one mean velocity, $d\bigl(\gain{f_1}{f_2},\gain{g_1}{g_2}\bigr)\le\max\{d(f_1,g_1),\,d(f_2,g_2)\}$.
+\end{lemma}
+\begin{proof}
+  Let $D$ be the right hand side. The transform of a distribution is at most one in size, so for either order of the two arguments
+  \begin{equation*}
+    \bigl|\hat f_1(\bm\xi_+)\,\hat f_2(\bm\xi_-)-\hat g_1(\bm\xi_+)\,\hat g_2(\bm\xi_-)\bigr|\le D\,\abs{\bm\xi_+}^2+D\,\abs{\bm\xi_-}^2=D\,\abs{\bm\xi}^2 ,
+  \end{equation*}
+  and $\beta$ integrates to one.
+\end{proof}
+
+Group by group it follows that $d(f_j,g_j)\le d(f,g)$. The shares are nonnegative and add up to one, and so do Wild's weights. So neither a step nor the solution moves two gases apart:
+\begin{equation}
+  d\bigl(S_m(\cf)f,S_m(\cf)g\bigr)\le d(f,g)\quad\text{for}\quad\cf\le\frac2{m+1},\qquad d\bigl(f(s),g(s)\bigr)\le d(f,g)\quad\text{for all }s.
+  \label{eq:not-apart}
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:maxwell}]
+  Collisions leave the gas in equilibrium as it is, $\gain MM=M$, so every group of $M$ is $M$, and $d(f_j,M)\le d(f,M)$. One step from $f$ is off by $\sum_j(\share mj-w_j)f_j$, with $\share mj=0$ for $j>m$. The factors add up to nothing, so $M$ can be taken from every $f_j$:
+  \begin{equation*}
+    d\bigl(S_m(\cf)f,f(\cf)\bigr)\le\sum_{j}\,\bigl|\share mj-w_j\bigr|\,d(f_j,M)\le E_m(\cf)\,d(f,M).
+  \end{equation*}
+  By \cref{eq:not-apart} the errors of $n$ steps add up and do not grow, and $d(f(s),M)\le d(f^0,M)$. So $d(f^n,f(T))\le n\,E_m(\cf)\,d(f^0,M)$. Finally $E_m(\cf)\le B_m\cf^{m+1}$, because \cref{thm:one-step} holds for the sequences of \cref{eq:worst} too.
+\end{proof}

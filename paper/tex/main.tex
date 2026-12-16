@@ -1,0 +1,51 @@
+% The paper. Build it with: latexmk -pdf main.tex
+% The tables are written by ../tables.py, the references by ../references.py
+% and the figures by ../figure_*.py, all from the result files.
+\documentclass[3p,a4paper,nopreprintline]{elsarticle}
+\input{preamble}
+
+\hypersetup{pdftitle={Accurate collisions from independent pairs},pdfauthor={Pouyan Jahangiri}}
+\biboptions{sort&compress}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Accurate collisions from independent pairs: high-order direct simulation Monte Carlo on graphics processors}
+
+\author{Pouyan Jahangiri}
+\address{\placeholder{affiliation and address of the author; any further authors}}
+
+\begin{abstract}
+\input{sections/00-abstract}
+\end{abstract}
+
+\begin{keyword}
+Direct simulation Monte Carlo \sep Boltzmann equation \sep rarefied gas \sep time step error \sep collision scheme \sep graphics processor \sep shock wave
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01-introduction}
+\input{sections/02-two-ways}
+\input{sections/03-method}
+\input{sections/04-computation}
+\input{sections/05-order}
+\input{sections/06-coefficients}
+\input{sections/07-flows}
+\input{sections/08-shock}
+\input{sections/09-speed}
+\input{sections/10-accuracy-and-time}
+\input{sections/11-relatives}
+\input{sections/12-limits}
+\input{sections/13-conclusion}
+\input{sections/14-end}
+
+\appendix
+\input{sections/A-proofs}
+\input{sections/B-mixtures}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,83 @@
+\section{How it is computed}
+\label{sec:computation}
+
+\emph{What does a graphics processor gain from independent pairs?} Such a machine runs many thousands of threads at once. It is fast when they all do the same work on different data, and slow when they wait for each other. This section lays a step out for it. Three ideas do the work: the rounds are laid out beforehand, a long step is made in parts, and no round waits for the slowest collision of the one before. We take them to be a part of H-DSMC, and all the speeds below are those of the method computed in this way.
+
+\subsection{Rounds without sorting and without locks}
+
+A particle joins the group of its round whether or not its collision changes it. So which places of a cell a round takes does not depend on any velocity, and a whole step can be laid out before its first collision.
+
+The particles of a cell lie side by side in memory. They are put in a random order by a function of their place: a Feistel network~\cite{luby1988} keyed by the number of the cell and of the step, which sends each place to another one, one to one. Nothing is sorted and nothing is stored. In this order the step is a list of runs of places: those that the round 1 pairs, those that the round 2 takes from the group 1 and from the group 0, and so on. The thread of a pair works out the two places of its pair from the number of the pair, reads the two velocities, collides them and writes them back. No other thread of the round touches them, so there are no locks.
+
+The particles that have met in a step, the families of \cref{sec:method}, lie together in this layout, and a round pairs the members of one family with those of another. The random numbers come from a generator that is a function of a counter~\cite{salmon2011}: the number of the step, the cell and the pair give them, and no thread keeps a state. Everything is in double precision.
+
+\subsection{A whole step of a flow}
+
+A step of a flow has four stages. The particles fly and meet the walls. They are put side by side cell by cell, by counting. Each cell is given its plan: \cref{eq:counts} is turned into whole numbers of pairs for the particles that the cell holds at this step, with the collision fraction of the cell. Then the rounds are made, for all the cells together. A round can hand its pairs to the threads in three ways: one thread to each pair, with as many threads for every cell as the fullest one needs; the same with the idle threads taken out; or one thread to a cell. The three leave the same gas to the last bit. The fastest one on a given gas is found by trial and used.
+
+\subsection{A long step in parts}
+
+By \cref{eq:longest} a step of the order 3 is at most half a mean time between meetings long. The flight often allows more. So one step of the flow is made with several collision steps in it. With a collision fraction of 2.4, for example, the order 3 makes six parts of 0.4, the order 2 five of 0.48 and Nanbu's scheme three of 0.8. The particles fly once and are sorted once for all the parts. Several collision steps in one flight are a known device~\cite{ren2014,daultryball2026}. It suits H-DSMC because each part keeps its order, and because a part costs no more than its collisions.
+
+\subsection{Rounds that do not wait}
+
+Some collisions are costly. If the force between two atoms is given and not the angle by which they turn each other, the path of the pair has to be followed in small steps from where the force begins to where it ends. \Cref{fig:waiting} shows this for two atoms of argon. A path takes 377 steps on average, but the longest of 400\,000 took 4428. If a round has to wait until its longest path is done, nearly all of its threads stand idle for most of the time. The same problem is known from trajectory calculations of nitrogen, where threads that finish are given new pairs but the step still waits for its last one~\cite{normanthesis2013}, and from neutron transport, where histories are given a budget of collisions and those that are not done go on in the next batch~\cite{hamilton2018}. Neutrons do not meet each other. Our particles do, and their collisions have to keep their order.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{waiting}
+  \caption{Why rounds should not wait. (a) The path of one atom of argon as the other sees it, at one energy and for many distances at which the two would pass. (b) How many steps the paths of 400\,000 colliding pairs take. (c), (d) Six rounds of 24 pairs, worked out from path lengths drawn from (b): once each round waits for its longest path, and once a path that is not done after 500 steps is gone on with beside the pairs of the next round.}
+  \label{fig:waiting}
+\end{figure}
+
+Each path is given a budget of steps, between 300 and 600. A pair that is not done when its budget is spent is \emph{carried}: how far it has come is written down, and it goes on beside the pairs of the rounds that follow. A later pair that holds one of its particles must wait, and only such a pair. Two counters for each particle see to this (\cref{alg:carry}). One counts the turns that have been asked of the particle, the other those that have been served. A pair takes a number from the first counter of each of its particles, and it is its turn when both second counters show these numbers.
+
+\begin{algorithm}[t]
+  \caption{Rounds that do not wait. Every particle $i$ has two counters, $\mathit{asked}_i=\mathit{served}_i=0$ at the start of a step. $W$ is the list of the carried pairs.}
+  \label{alg:carry}
+  \small
+  \begin{algorithmic}[1]
+    \For{each round, through all the parts of the step}
+      \For{each pair $(i,j)$ of the round that collides} \Comment{all of them at once}
+        \State $(t_i,t_j)\gets(\mathit{asked}_i,\mathit{asked}_j)$; add one to $\mathit{asked}_i$ and to $\mathit{asked}_j$
+        \State put the pair, with $t_i$ and $t_j$, on the list $W$
+      \EndFor
+      \For{each pair of $W$} \Comment{all of them at once}
+        \If{$\mathit{served}_i=t_i$ and $\mathit{served}_j=t_j$}
+          \State follow the path of the pair for at most its budget of steps
+          \If{the path is at its end}
+            \State write the two new velocities; add one to $\mathit{served}_i$ and to $\mathit{served}_j$; take the pair off $W$
+          \EndIf
+        \EndIf
+      \EndFor
+    \EndFor
+    \State repeat the second loop until $W$ is empty \Comment{before the particles fly}
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}[The gas is the same]
+  \label[proposition]{prop:same-gas}
+  Rounds that do not wait leave every particle with the same velocity, bit for bit, as rounds that wait, for any budget. They always come to an end.
+\end{proposition}
+\begin{proof}
+  What a pair does to its two particles is a function of their velocities and of the random numbers of the pair, which its place in the step settles. So the gas is settled by the order of the pairs of each particle. A round has each particle in one pair at most, so the numbers $t_i$ follow the order of the rounds, and a pair is followed only when all the earlier pairs of both its particles are done. By induction over the pairs of the step, in the order of their rounds, each pair reads the velocities that it would have read if every round had waited. As for the end: among the pairs of $W$, one of the earliest round has no earlier pair in front of it, so it is followed, and its path is finite.
+\end{proof}
+
+It takes one more thing for this to hold on a real machine. A compiler may round a product and a sum together or apart, and not alike in every place where a function is used. The collision is therefore compiled once and called from everywhere.
+
+\subsection{Bird's scheme, in two ways}
+
+Every speed in this paper is given over that of Bird's scheme on the same card, for the same gas. We run Bird's scheme in two ways.
+
+\begin{description}
+  \item[One thread to a cell.] The pairs of a cell are made one after another by one thread, and the cells are made at once. This is how most codes for graphics processors work~\cite{plimpton2019,su2012,lo2014,zabelok2015}. It is fast with many small cells.
+  \item[In batches.] All the pairs of the step are drawn first. Each pair that is not yet made then writes its number to its two particles, and a particle keeps the lowest. The pairs whose two particles both kept their number are made at once. This is repeated until no pair is left. The result is that of Bird's scheme made one pair after another, to the last bit. Making dependent work in such batches is a general technique~\cite{blelloch2012}, and a public code has used it for Bird's scheme since November 2026~\cite{vleo2026}. We try up to six ways of going about it on every gas and keep the fastest.
+\end{description}
+
+The second way is the stricter rival. It shares out the pairs of a cell as H-DSMC does, and it has no error of the time step. But the number of its batches is not known beforehand and grows with the step, and the last batches hold only a few pairs each. With costly collisions Bird's scheme in batches is run at three lengths of the step, and the fastest is kept. Only the pairs that do collide are given to threads that follow a path, in every scheme alike.
+
+\subsection{What was checked before every run}
+
+No run was made on a card until a list of checks had passed on it: from 62 to 206 of them, by the kind of the run. They include the following. The generator of the random numbers gives its known answers. No round pairs a particle twice, or pairs two of one family, which is gone through place by place in cells of 2 to 3000 particles. Every scheme keeps the momentum and the energy to 15 digits. Bird's scheme in batches leaves the gas of one thread to a cell bit for bit. Rounds that wait and rounds that do not leave the same gas bit for bit, also with a budget so small that most pairs are carried. With a billion particles, one step of each scheme leaves of the stress and the heat flux what \cref{sec:order} says, within a scatter of $6\times10^{-5}$.
+
+\emph{Independent pairs let the machine lay out a whole step beforehand, share it out to one thread a pair, and go on without waiting for the slowest. What this is worth is measured in \cref{sec:speed}. First comes the question of whether the gas is right.}

@@ -1,0 +1,66 @@
+\section{Two ways to make the collisions}
+\label{sec:two-ways}
+
+\emph{What does each of the two classical schemes give up?}
+
+\subsection{The equation of the collision step}
+
+Let $f(\pos,\vel,t)$ be the distribution of the velocities $\vel$ of the molecules of a gas, with $\int f\,\dd\vel=1$ at every place, and let $n$ be their number density. A particle simulation divides a time step $\Delta t$ into a flight, in which the particles move and meet the walls, and a collision step, in which the particles of one cell collide as if they were all at one place. The collision step solves the space-homogeneous Boltzmann equation
+\begin{equation}
+  \frac{\partial f}{\partial t}=n\iint c_r\,\sigma(c_r,\chi)\,\bigl[f(\vel')f(\vel'_*)-f(\vel)f(\vel_*)\bigr]\,\dd\dir\,\dd\vel_* ,
+  \label{eq:boltzmann}
+\end{equation}
+where $c_r=\abs{\vel-\vel_*}$ is the relative speed of a pair, $\sigma$ its differential cross section, $\chi$ the angle by which the collision turns the relative velocity, and $\vel'$, $\vel'_*$ the velocities that a collision with the direction $\dir$ turns into $\vel$, $\vel_*$. Write $\sigma_T(c_r)=\int\sigma\,\dd\dir$ for the total cross section.
+
+Pairs collide at rates that differ with their relative speed. It is usual to count them all at one rate and to turn some of them down~\cite{koura1986,ivanov1988}. Let $\Lambda$ be a bound, $\sigma_T c_r\le\Lambda$ for every pair of the cell, held constant during the step. Every particle then meets others at the rate $n\Lambda$. A pair that has met collides with the probability $\sigma_Tc_r/\Lambda$. Otherwise both keep their velocities, which is called a dummy collision. For two distributions $g$ and $h$, let
+\begin{equation}
+  \begin{split}
+  \gain{g}{h}(\vel)={}&\frac12\iint\frac{c_r\,\sigma}{\Lambda}\,\bigl[g(\vel')h(\vel'_*)+h(\vel')g(\vel'_*)\bigr]\,\dd\dir\,\dd\vel_*\\
+  &+\frac12\int\biggl(1-\frac{\sigma_T c_r}{\Lambda}\biggr)\bigl[g(\vel)h(\vel_*)+h(\vel)g(\vel_*)\bigr]\,\dd\vel_* .
+  \end{split}
+  \label{eq:gain}
+\end{equation}
+In words, $\gain{g}{h}$ is the gas that comes out when particles of $g$ meet particles of $h$, dummy collisions included. Three of its properties carry everything that follows:
+\begin{enumerate}[label=(\roman*)]
+  \item it is linear in each of its arguments, and $\gain{g}{h}=\gain{h}{g}$;
+  \item it is nonnegative where $g$ and $h$ are;
+  \item $\int\gain{g}{h}\,\dd\vel=\int g\,\dd\vel\int h\,\dd\vel$, since a meeting neither makes nor loses a particle.
+\end{enumerate}
+So $\gain{g}{h}$ is a distribution whenever $g$ and $h$ are. Putting $g=h=f$ into \cref{eq:gain} gives $n\Lambda[\gain{f}{f}-f]$ for the right hand side of \cref{eq:boltzmann}. With the time $s=n\Lambda t$, counted in mean times between two meetings of a particle, the collision step is
+\begin{equation}
+  \frac{\dd f}{\dd s}=\gain{f}{f}-f .
+  \label{eq:collision}
+\end{equation}
+
+One number sets the collision step. It is the mean number of meetings that a particle has in one step, and we call it the \emph{collision fraction}:
+\begin{equation}
+  \cf=n\Lambda\,\Delta t .
+  \label{eq:zeta}
+\end{equation}
+For Maxwell molecules $\sigma_Tc_r$ is a constant, every meeting is a collision, and $\cf$ is the time step in mean collision times.
+
+\subsection{Bird's scheme}
+
+Bird's scheme~\cite{bird1963,bird1994}, with its pairs counted without a time counter~\cite{bird1989}, picks $N\cf/2$ pairs one after another among the $N$ particles of a cell. A particle can be picked again, and it then has the velocity that its last collision gave it. If the number of the pairs is drawn from a Poisson distribution, this is the collision process of $N$ particles itself, whatever the length of the step. The collision step then has no error of the time step~\cite{garcia2000,roohi2026}. Wagner proved that the scheme converges as $N$ grows~\cite{wagner1992}.
+
+What it gives up is independence. The third pair of a step may hold a particle of the first, and it must then wait for it. At $\cf=0.3$ a quarter of the pairs of a step hold a particle of an earlier one. A machine that makes all the pairs at once would use velocities that are out of date.
+
+\subsection{Nanbu's scheme}
+
+Nanbu's scheme~\cite{nanbu1980}, in the form with pairs of Babovsky~\cite{babovsky1986}, takes \cref{eq:collision} one step forward by Euler's rule,
+\begin{equation}
+  f^{n+1}=(1-\cf)\,f^n+\cf\,\gain{f^n}{f^n}.
+  \label{eq:nanbu}
+\end{equation}
+Both shares are nonnegative up to $\cf=1$, and they say how to sample the new gas: $N\cf/2$ pairs are drawn among the particles so that no particle is in two, and they collide. All of them can be made at once, in any order.
+
+What it gives up is accuracy. No particle collides twice in a step. At $\cf=0.5$ a Maxwell molecule should come through the step untouched with the probability $\e^{-0.5}=0.607$, and 9.0\% of the molecules should collide two times or more. In Nanbu's scheme 0.5 of them are untouched and none collides twice. Its error in a step is of the order $\cf^2$ and at a fixed time of the order $\cf$. Its convergence is proved~\cite{babovsky1989}, and so is its rate~\cite{borghi2026}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{idea}
+  \caption{The idea of the method. Every line is a particle, every upright bar a collision, and time runs to the right. In Bird's scheme a pair waits for the earlier pairs of its two particles. In Nanbu's scheme no particle is in two pairs. H-DSMC makes the collisions in rounds: no particle is in two pairs of a round, and one that has collided can collide again in the next.}
+  \label{fig:idea}
+\end{figure}
+
+\Cref{fig:idea} puts the two beside the method of this paper. \emph{Bird's scheme gives up independent pairs, and Nanbu's gives up the second collision.} The next section asks whether either has to be given up.

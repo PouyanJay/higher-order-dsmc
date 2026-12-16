@@ -1,0 +1,172 @@
+% The supplement of the paper. Build it with: latexmk -pdf supplement.tex
+\documentclass[3p,a4paper,nopreprintline]{elsarticle}
+\input{preamble}
+\hypersetup{pdftitle={Supplement: accurate collisions from independent pairs},pdfauthor={Pouyan Jahangiri}}
+\biboptions{sort&compress}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplement to: Accurate collisions from independent pairs: high-order direct simulation Monte Carlo on graphics processors}
+\author{Pouyan Jahangiri}
+\begin{abstract}
+This supplement has what a reader needs to run the tests again: how the step is made in small cells, how each flow is set up, how the paths of argon are followed, which ways of computing were tried, and a list of every run. The notation is that of the paper.
+\end{abstract}
+\end{frontmatter}
+
+\section{Small cells}
+\label{sec:small}
+
+The numbers of pairs in the paper take every round to draw on the groups below it as it does on average. In one step of one cell the draws are not the average. Where a group holds few particles, or is to be left empty, as the group $m-1$ is at the longest step, a round then asks for particles that are not there, or leaves some that should be gone. The step does four things about it. With many particles in every group none of them changes the step.
+
+\begin{enumerate}
+  \item \emph{The draws are made before the collisions}, from the last round down. A round then makes what its group is to be left with and what the rounds above it will in fact take. Twice the number of its pairs is the two together.
+  \item \emph{What a group is owed is carried to the next step.} A group holds a whole number of particles and $N\share mk$ is not whole. The difference is kept with the cell and made up at its next step. A cell begins owed a random part of a collision, so that its first step is right on average too.
+  \item \emph{An odd number is made even.} A collision puts two particles into its group, so a group that is asked for an odd number is left with one at the least. In the right part of the cases the round above makes one collision more or one fewer, by turns, so that the group can be left empty.
+  \item \emph{Particles that have met are kept apart.} The partner of a particle is drawn among those of its group that have not met it in this step, nor met a particle that it has met.
+\end{enumerate}
+
+\paragraph{What they are worth} Without them one step of the order 3 at its longest, $\cf=1/2$, was off by $3\times10^{-4}$ of the stress in 1000 particles, by $2\times10^{-3}$ in 50 and by $9\times10^{-3}$ in 20, where the step itself has an error of $1.6\times10^{-4}$. The order 2 at $\cf=0.1$ in 10 particles lost 5.5\% of its collisions. With them one step is right to the scatter of the measurement, $6\times10^{-5}$, in a cell at its first step as in one that has run for long, if the cell is large enough for the order.
+
+\paragraph{How small a cell may be} Where the upper groups hold less than a particle between them, the step cannot be made as it is meant. It then pairs particles that have met, leaves an odd number odd, or leaves a collision out, and it counts every such case. \Cref{tab:small} has what was counted and what it did. At the longest step nothing is counted from 4 particles for the order 2, 8 for the order 3, 36 for the order 4, about 275 for the order 5 and about 1500 for the order 6. Inside the longest step it takes a few more: 12 for the order 3 at half of it. A run passes if no more than one in a thousand of its collisions is counted, and with it every collision made in a cell that held so many particles that the step was longer than the longest of the order. All runs of the paper pass but one kind: the timings of argon in cells of 50 particles with the step in parts. There 57 in a thousand collisions of the order 3 and 6 of the order 2 were made in cells over the longest step. These runs say how fast the step is. No result on the gas is taken from them.
+
+\begin{table}[htbp]
+  \centering
+  \caption{What a cell that is too small for its order does, at the longest step of the order: the cases counted in a thousand collisions, and how far the stress that one step leaves is off. Maxwell molecules; the scatter is $6\times10^{-5}$.}
+  \label{tab:small}
+  \small
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    Order & Particles & Counted in a thousand & One step is off by\\
+    \midrule
+    2 & 3 & 500 to 1000 & 0.1\\
+    2 & 4 and more & none & not seen\\
+    3 & 7 & 4 & $6\times10^{-4}$\\
+    3 & 8 and more & none & not seen\\
+    4 & 8 to 10 & 11 to 24 & $2\times10^{-4}$ to $1\times10^{-3}$\\
+    4 & 20 & 2 & at most $1\times10^{-4}$\\
+    4 & 30 & 0.5 & at most $1\times10^{-4}$\\
+    4 & 36 and more & none & not seen\\
+    5 & 100 & 0.07 & at most $1\times10^{-4}$\\
+    6 & 300 & 0.009 & not seen\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{On a graphics processor} The same plan is made for each cell by one thread before the rounds begin. Three things differ. What a cell is owed is held to four collisions at the most. The order 3 takes the collisions of its second round in whole families of two. And a contestant is run at a step only if the longest step of its order is 1.2 times that step or more, so that the denser cells have room. That is why the order 3, whose longest step is 0.5, is run at 0.4 where the others are run at 0.5.
+
+\section{The flows, as they were run}
+\label{sec:setups}
+
+\paragraph{Units} The number density and the temperature of the gas are one at the start, and so is $\sqrt{RT}$, which we call the thermal speed. The cross sections are set so that a molecule collides once in a unit of time on average in Maxwell molecules, hard spheres and variable hard spheres. The mean free path is then $\sqrt{8/\pi}=1.596$ units of length.
+
+\paragraph{The collision fraction of a cell} The particles of a cell come and go. A cell of $N$ particles, where the mean is $\bar N$, makes its step with the collision fraction of the flow times $(N-1)/\bar N$, so that the number of its pairs is right on average. In the vortices, whose cells hold 42 particles and whose runs are long, $N$ is the mean of the cell over its last 200 steps.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The tests that were run on processors of a laptop. Particles of one run, and runs for each method and step. Maxwell molecules unless another gas is named.}
+  \label{tab:laptop}
+  \footnotesize
+  \begin{tabular}{@{}p{0.23\linewidth}rrp{0.52\linewidth}@{}}
+    \toprule
+    Test & Particles & Runs & Set-up\\
+    \midrule
+    Order of the step & 100\,000 & 4000 & One cell, hotter along one axis than across it, to the time 2\\
+    The same, high orders & 4 million & 1250 & As above\\
+    Exact relaxation & 1 million & 160 & One cell, the exact solution at $K=3/5$, to the time 9\\
+    Beside the time relaxed method & 1 million & 32 & The same gas, to the time 5\\
+    Viscosity, sheared gas & 100\,000 & 8 & 200 cells between walls 40 apart that slide at $\pm0.3$; 4000 units of time after 600 to settle. Also with hard spheres\\
+    Viscosity, shear wave & 250\,000 & 64 & Between periodic ends 100 apart\\
+    Conduction & 400\,000 & 8 & 200 cells between walls 40 apart at the temperatures 1.1 and 0.9; 1300 units after 600. Hard spheres with 200\,000\\
+    Drift of argon and helium & 200\,000 & 96 & One cell, equal parts, for 5 units of time\\
+    Beam through a slab & 20\,000 & 64 & 8 cells between walls 16 apart; a tenth of what one wall sends out is a beam at 4 thermal speeds\\
+    Torque between cylinders & 100\,000 & 8 & Variable hard spheres, $\mu\propto T^{0.77}$; radii 204.0 and 255.0; 200 shells; the inner cylinder at 0.44 to 1.54 thermal speeds; 1600 units after 400\\
+    Wall set in motion & 175\,000 & 64 & 350 cells over 70; the wall slides at 0.5 from the time 0 to 100. Also with hard spheres\\
+    Vortices & 600\,000 & 2 & Variable hard spheres, $\mu\propto T^{0.77}$; radii 407.9 and 509.9; 120 shells and 120 layers; mirrors one gap apart; the inner cylinder at 1.5 to 2.3 thermal speeds; 20\,000 units\\
+    Mixture spun up & 200\,000 & 16 & Argon and helium, equal parts; a cylinder of the radius 50, wall at one thermal speed; 800 units\\
+    The same, fast & 200\,000 & 8 & Radius 20, wall at 3.635 thermal speeds; 160 shells; 160 units\\
+    Argon and helium left to mix & 160\,000 & 16 & A tube 400 long between mirrors, a half of it each gas; 4800 units\\
+    Collisions side by side & 4 million & 5 & One cell on 1 to 10 processors; also 400\,000 and 10 million\\
+    Charged particles & 250\,000 & 100 & One cell, temperatures 1.4 along one axis and 0.8 across it, to the time 1\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:laptop} has the tests that were run on a laptop. They give the coefficients of the gas and all the flows of the formula's test but the largest ones. Where no exact answer is known, Bird's scheme at $\cf=0.05$, a very short step, is what the others are held against (0.1 for the vortices).
+
+\paragraph{The shock wave} The stream comes at the mirror with the velocity $u_1-u_2$ and the temperature and the density one, where $u_1=\Ma\sqrt{5/3}$ is the speed of the gas into the wave in the frame of the wave and $u_2=u_1\rho_1/\rho_2$ its speed out of it. The wave then travels back at the speed $u_2$. The far end of the stream runs into empty space, and the gap is long enough that the hole it leaves never meets the wave. Many copies of the flow are run side by side to fill the card. The middle of the wave is found from the cells, copy by copy together, and the gas is added up about it. The collision fraction that is quoted is that behind the wave, by the bound of the rate, which is set for a relative speed of 8 thermal speeds of the gas behind the wave. The two model gases are variable hard spheres with $\mu\propto T^{0.81}$, which is the usual exponent of argon~\cite{bird1994}, and with $\mu\propto T^{0.72}$, the one that fits the measured waves.
+
+\paragraph{The cylinder} The gas is followed in the upper half plane, out to a circle that crosses the axis 7.0, 2.9 and 2.0 radii before the centre of the cylinder, and 8.0, 5.7 and 5.2 behind it, at the labels 0.25, 0.05 and 0.01. The cells are 180, 360 and 720 along the cylinder and 160, 240 and 600 across, and the last cell of a column is $\e^{2.5}$, $\e^{3.2}$ and $\e^{4}$ times as thick as the first. New particles come in at the circle as the stream brings them. In units of the radius and of the thermal speed of the stream a step is 0.01 or longer. A run settles for 60 units of time (30 at the lowest density) and is added up over 100, in ten stretches whose scatter gives the errors. The sum over the published curves of pressure and friction was taken to hold them against the published drag.
+
+\section{Argon along its paths}
+\label{sec:argon}
+
+Two atoms in the plane of their meeting are one particle of half the mass in a central force. A pair meets if the atoms would pass within 2.5 diameters, and the force is cut off there. The pairs are counted as those of hard spheres of that width, with one bound for all cells and steps. About 28 pairs in a hundred collide. The distance at which the two would pass is drawn, the path is followed by the velocity Verlet scheme with steps of 0.01 diameters at the fastest that the pair can be, and the relative velocity is turned by the angle of the path.
+
+\paragraph{The force of Lennard-Jones} The force of Lennard-Jones has the depth of its well at $T/2.5$ for argon at 300\,K. A path has 378 steps in the mean. Its angle is off by $10^{-4}$ at the worst. The viscosity of the gas is worked out from the angles by quadrature, in the second approximation of Chapman and Enskog~\cite{chapman1970}; with the force cut at six diameters the collision integral agrees with the table of Hirschfelder, Curtiss and Bird~\cite{hirschfelder1954} to four parts in ten thousand.
+
+\paragraph{The force of argon} The force of argon is that of Jäger and others~\cite{jager2009}, with a well of 143.12\,K at 0.3762\,nm. Its formula is too long for the inner loop of a path. The kernels take a table of it, made of 512 cubic pieces in the square of the distance. The energy of the table is that of the formula to a part in a million. The viscosity it gives is within 0.13\% of a recent reference~\cite{sotiriadou2025} from 300 to 8000\,K.
+
+\section{Ways of computing that were tried}
+\label{sec:ways}
+
+\paragraph{The rounds of H-DSMC} The rounds of H-DSMC are made with one thread to a pair over all cells at once, each cell with as many threads as the cell of the most pairs; or with no thread left without a pair, each finding its cell among the pairs counted up; or with one thread to a cell that makes all its rounds. The first suits large cells, the second small cells and costly collisions.
+
+\paragraph{Bird's scheme in batches} Bird's scheme in batches is tried in six ways. The pairs still to make are sifted out after each batch or not. The first four or eight batches are made without a look at what is left. The pairs of a batch are gathered side by side before they are made or not. Gathering pays where a collision is costly.
+
+\paragraph{Pairs that collide} Whether a pair collides is settled by its own random numbers and the speed of its particles. With a costly collision the pairs of a round or of a batch are asked first, those that collide are put side by side, and a thread is started for each of them alone. Every scheme is given this way.
+
+\paragraph{Budgets} Budgets of 300 to 600 steps of a path were tried for the rounds that do not wait, and the fastest is kept. The carried pairs are kept in two lists: a round goes on with those of one, and writes into the other those that it carries on and the new ones. The processor asks the card for its counts once in a round. As first built, with three questions in a round and the carried pairs scattered among those made already, not waiting was no faster than waiting.
+
+\section{Charged particles}
+\label{sec:charged}
+
+The schemes of plasma physics keep a pair together for a time $\varepsilon$ and turn it once, by an angle drawn for the many small ones of that time. This makes a gas whose pairs all collide at the rate $1/\varepsilon$, and every scheme of the paper can make its collisions. \Cref{tab:charged} has one cell whose temperatures differ along and across an axis, for the two usual ways to draw the angle. The plasma leaves $0.4111\pm0.0004$ of the difference at the time 1. H-DSMC leaves what Bird's scheme leaves: of 40 numbers none differs by more than 2.2 errors. Both are a little further from the plasma than the usual scheme, in which every particle is in one pair in each step. Its error has the sign opposite to that of the gas, and hides a part of it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{What is left of the difference of the temperatures of charged particles at the time 1, against the time $\varepsilon$ for which a pair is kept. The plasma leaves $0.4111\pm0.0004$. The error of each number is 0.0005 to 0.0007.}
+  \label{tab:charged}
+  \small
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Angle & Method & $\varepsilon=1/10$ & $1/20$ & $1/40$ & $1/80$ & $1/160$\\
+    \midrule
+    Takizuka, Abe~\cite{takizuka1977} & Every particle in one pair & 0.5042 & 0.4694 & 0.4471 & 0.4316 & 0.4237\\
+    & Bird & 0.5164 & 0.4766 & 0.4506 & 0.4345 & 0.4239\\
+    & H-DSMC, order 2 & 0.5169 & 0.4765 & 0.4498 & 0.4339 & 0.4239\\
+    & H-DSMC, order 3 & 0.5161 & 0.4760 & 0.4508 & 0.4340 & 0.4244\\
+    \addlinespace
+    Nanbu~\cite{nanbu1997} & Every particle in one pair & 0.4732 & 0.4483 & 0.4337 & 0.4236 & 0.4179\\
+    & Bird & 0.4869 & 0.4561 & 0.4368 & 0.4253 & 0.4202\\
+    & H-DSMC, order 2 & 0.4872 & 0.4555 & 0.4368 & 0.4247 & 0.4192\\
+    & H-DSMC, order 3 & 0.4884 & 0.4559 & 0.4357 & 0.4254 & 0.4194\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Every run on a graphics processor}
+\label{sec:runs}
+
+\Cref{tab:campaign} has all the runs whose results are kept. A run is one scheme on one gas at one step, with one seed. The cards were an NVIDIA H100 with 80\,GB and, for a few runs of one billion and two billion particles, a B200. Each result file names the card and its driver. The figures and the tables of the paper are made from these files by scripts, and no number in a table of the paper was typed by hand but those of \cref{tab:small,tab:laptop,tab:charged}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The runs on graphics processors.}
+  \label{tab:campaign}
+  \small
+  \begin{tabular}{@{}lcr@{}}
+    \toprule
+    What is run & Particles & Runs\\
+    \midrule
+    \rows{campaign}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

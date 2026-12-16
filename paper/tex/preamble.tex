@@ -1,0 +1,67 @@
+% What the paper and its supplement share.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% Latin Modern, the outline form of Computer Modern: text and mathematics of
+% one family. To try another, change this line only, for instance to
+% \usepackage{newtxtext,newtxmath} for Times (and take amssymb out below).
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\geometry{a4paper,left=19mm,right=19mm,top=21mm,bottom=24mm}
+\usepackage[section]{placeins}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{algorithm,algpseudocode}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\definecolor{ink}{HTML}{1F4FBF}
+\definecolor{open}{HTML}{C2410C}
+
+\graphicspath{{../figures/}}
+% Figures stay near their text: they may take most of a page.
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% What only the author can fill in. Remove every one before submission.
+\newcommand{\placeholder}[1]{\textcolor{open}{[#1]}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+% The rows of a table, out of a file that ../tables.py has written. The
+% usual \input would end the row before a rule.
+\makeatletter
+\newcommand{\rows}[1]{\@@input tables/#1.tex }
+\makeatother
+
+% Notation.
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vel}{\bm{v}}
+\newcommand{\pos}{\bm{x}}
+\newcommand{\dir}{\bm{\Omega}}
+\newcommand{\cf}{\zeta}                            % the collision fraction
+\newcommand{\gain}[2]{G(#1,#2)}                    % the gas that comes out of collisions
+\newcommand{\share}[2]{a^{(#1)}_{#2}}              % the share of a group at an order
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\mean}[1]{\langle#1\rangle}
+\newcommand{\Kn}{\mathrm{Kn}}
+\newcommand{\Ma}{\mathrm{Ma}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\renewcommand{\arraystretch}{1.08}

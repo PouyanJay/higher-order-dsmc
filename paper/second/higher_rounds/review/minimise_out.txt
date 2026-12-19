@@ -1,0 +1,99 @@
+minimise.py:97: RuntimeWarning: overflow encountered in scalar divide
+  rho = 1.0 / sy
+minimise.py:98: RuntimeWarning: invalid value encountered in multiply
+  V = np.eye(n) - rho * np.outer(sv, yv)
+minimise.py:99: RuntimeWarning: invalid value encountered in multiply
+  H = V @ H @ V.T + rho * np.outer(sv, sv)
+minimise.py:27: RuntimeWarning: invalid value encountered in divide
+  b = eps + (1 - s * eps) * e / e.sum(axis=1, keepdims=True)
+minimise.py:31: RuntimeWarning: invalid value encountered in divide
+  A = A / (rows + 1e-30) * (np.sin(gam) ** 2)[:, :, None]
+minimise.py:97: RuntimeWarning: overflow encountered in scalar divide
+  rho = 1.0 / sy
+minimise.py:98: RuntimeWarning: invalid value encountered in multiply
+  V = np.eye(n) - rho * np.outer(sv, yv)
+minimise.py:99: RuntimeWarning: invalid value encountered in multiply
+  H = V @ H @ V.T + rho * np.outer(sv, sv)
+minimise.py:27: RuntimeWarning: invalid value encountered in divide
+  b = eps + (1 - s * eps) * e / e.sum(axis=1, keepdims=True)
+minimise.py:31: RuntimeWarning: invalid value encountered in divide
+  A = A / (rows + 1e-30) * (np.sin(gam) ** 2)[:, :, None]
+minimise.py:97: RuntimeWarning: overflow encountered in scalar divide
+  rho = 1.0 / sy
+minimise.py:98: RuntimeWarning: invalid value encountered in multiply
+  V = np.eye(n) - rho * np.outer(sv, yv)
+minimise.py:99: RuntimeWarning: invalid value encountered in multiply
+  H = V @ H @ V.T + rho * np.outer(sv, sv)
+minimise.py:27: RuntimeWarning: invalid value encountered in divide
+  b = eps + (1 - s * eps) * e / e.sum(axis=1, keepdims=True)
+minimise.py:31: RuntimeWarning: invalid value encountered in divide
+  A = A / (rows + 1e-30) * (np.sin(gam) ** 2)[:, :, None]
+minimise.py:97: RuntimeWarning: overflow encountered in scalar divide
+  rho = 1.0 / sy
+minimise.py:98: RuntimeWarning: invalid value encountered in multiply
+  V = np.eye(n) - rho * np.outer(sv, yv)
+minimise.py:99: RuntimeWarning: invalid value encountered in multiply
+  H = V @ H @ V.T + rho * np.outer(sv, sv)
+minimise.py:27: RuntimeWarning: invalid value encountered in divide
+  b = eps + (1 - s * eps) * e / e.sum(axis=1, keepdims=True)
+minimise.py:31: RuntimeWarning: invalid value encountered in divide
+  A = A / (rows + 1e-30) * (np.sin(gam) ** 2)[:, :, None]
+FREE variant (no bound on A), b_i >= 1e-2: smallest N after scaling to b.(Ac) = 1/6
+  s = 3: min N = 4.277e-41 over 10 starts (median 1.769e-37, max 3.700e-36); max A = 4.400e+18, min b = 1.147e-02
+  s = 4: min N = 6.768e-27 over 10 starts (median 2.057e-21, max 3.734e-12); max A = 1.161e+03, min b = 1.000e-02
+  s = 5: min N = 9.388e-23 over 10 starts (median 2.689e-21, max 1.063e-14); max A = 2.138e+02, min b = 1.000e-02
+  s = 6: min N = 2.421e-24 over 10 starts (median 9.244e-22, max 6.815e-15); max A = 2.609e+02, min b = 1.000e-02
+  s = 7: min N = 5.520e-22 over 10 starts (median 5.334e-21, max 8.350e-14); max A = 7.939e+01, min b = 1.000e-02
+  s = 8: min N = 9.894e-23 over 10 starts (median 5.746e-21, max 5.974e-09); max A = 8.686e+01, min b = 1.000e-02
+  detail of the best s = 4 run:
+      scaled: b.(Ac) = 0.166666666667, max A = 1.161e+03, smallest A entry above 1e-12 = 5.678e-08, max c = 1611.102435
+      stage  kind   b_i        c_i        (Ac)_i     d_i         (Ad)_i      b_i (Ad)_i^2
+        1    Z    1.000e-02  0.000e+00  0.000e+00  +0.000e+00  +0.000e+00  0.000e+00
+        2    S1   1.000e-02  9.372e-05  0.000e+00  +8.783e-09  +0.000e+00  0.000e+00
+        3    --   1.000e-02  1.117e-04  7.940e-09  -3.409e-09  +7.441e-13  5.537e-27
+        4    --   9.700e-01  1.611e+03  1.718e-01  +2.596e+06  +3.564e-14  1.232e-27
+      first stage in neither set: 3, b = 1.000e-02 (eps = 0.01), (Ad) = 7.441e-13, share of N = 0.818
+
+BOUNDED variant (scaled method has all c_i <= 1): smallest N, and N / eps
+  s = 3, eps = 0.05: min N = 1.0584e-03, N/eps = 2.1169e-02, (median over 14 starts 1.06e-03); max c = 1.000000, max A = 1.0000, min b = 5.000e-02
+  s = 3, eps = 0.01: min N = 8.1982e-04, N/eps = 8.1982e-02, (median over 14 starts 8.20e-04); max c = 1.000000, max A = 1.0000, min b = 1.000e-02
+  s = 3, eps = 0.001: min N = 7.7625e-04, N/eps = 7.7625e-01, (median over 14 starts 7.76e-04); max c = 1.000000, max A = 1.0000, min b = 1.000e-03
+  s = 3, eps = 0.0001: min N = 7.7207e-04, N/eps = 7.7207e+00, (median over 14 starts 7.72e-04); max c = 1.000000, max A = 1.0000, min b = 1.000e-04
+  s = 4, eps = 0.05: min N = 1.7151e-07, N/eps = 3.4302e-06, (median over 14 starts 1.72e-07); max c = 1.000000, max A = 1.0000, min b = 5.000e-02
+  s = 4, eps = 0.01: min N = 1.5996e-08, N/eps = 1.5996e-06, (median over 14 starts 1.60e-08); max c = 1.000000, max A = 1.0000, min b = 1.000e-02
+  s = 4, eps = 0.001: min N = 1.3633e-09, N/eps = 1.3633e-06, (median over 14 starts 3.88e-04); max c = 1.000000, max A = 1.0000, min b = 1.000e-03
+  s = 4, eps = 0.0001: min N = 1.3419e-10, N/eps = 1.3419e-06, (median over 14 starts 3.86e-04); max c = 1.000000, max A = 1.0000, min b = 1.000e-04
+  s = 5, eps = 0.05: min N = 3.5874e-09, N/eps = 7.1749e-08, (median over 14 starts 3.59e-09); max c = 1.000000, max A = 1.0000, min b = 5.000e-02
+  s = 5, eps = 0.01: min N = 2.5041e-10, N/eps = 2.5041e-08, (median over 14 starts 1.60e-08); max c = 1.000000, max A = 1.0000, min b = 1.000e-02
+  s = 5, eps = 0.001: min N = 2.0201e-11, N/eps = 2.0201e-08, (median over 14 starts 1.79e-10); max c = 1.000000, max A = 1.0000, min b = 1.000e-03
+  s = 5, eps = 0.0001: min N = 1.9779e-12, N/eps = 1.9779e-08, (median over 14 starts 4.70e-12); max c = 1.000000, max A = 1.0000, min b = 1.000e-04
+  s = 6, eps = 0.05: min N = 8.1624e-11, N/eps = 1.6325e-09, (median over 14 starts 1.83e-09); max c = 1.000000, max A = 1.0000, min b = 5.000e-02
+  s = 6, eps = 0.01: min N = 4.1559e-12, N/eps = 4.1559e-10, (median over 14 starts 1.27e-10); max c = 1.000000, max A = 1.0000, min b = 1.000e-02
+  s = 6, eps = 0.001: min N = 3.1875e-13, N/eps = 3.1875e-10, (median over 14 starts 1.13e-11); max c = 1.000000, max A = 1.0000, min b = 1.000e-03
+  s = 6, eps = 0.0001: min N = 3.0966e-14, N/eps = 3.0966e-10, (median over 14 starts 3.33e-13); max c = 0.999999, max A = 1.0000, min b = 1.000e-04
+  s = 8, eps = 0.05: min N = 4.7278e-14, N/eps = 9.4556e-13, (median over 14 starts 1.92e-12); max c = 0.999947, max A = 0.9999, min b = 5.000e-02
+  s = 8, eps = 0.01: min N = 1.2829e-15, N/eps = 1.2829e-13, (median over 14 starts 1.76e-13); max c = 1.000000, max A = 0.9999, min b = 1.000e-02
+  s = 8, eps = 0.001: min N = 6.9571e-15, N/eps = 6.9571e-12, (median over 14 starts 3.69e-13); max c = 0.999720, max A = 0.9997, min b = 1.000e-03
+  s = 8, eps = 0.0001: min N = 5.1794e-16, N/eps = 5.1794e-12, (median over 14 starts 4.01e-14); max c = 0.999998, max A = 1.0000, min b = 1.000e-04
+  detail of the best s = 4, eps = 1e-3 run:
+      scaled: b.(Ac) = 0.166666666667, max A = 1.000e+00, smallest A entry above 1e-12 = 8.358e-02, max c = 1.000000
+      stage  kind   b_i        c_i        (Ac)_i     d_i         (Ad)_i      b_i (Ad)_i^2
+        1    Z    1.000e-03  0.000e+00  0.000e+00  +0.000e+00  +0.000e+00  0.000e+00
+        2    S1   1.000e-03  8.358e-02  0.000e+00  +6.985e-03  +0.000e+00  0.000e+00
+        3    --   1.000e-03  1.672e-01  1.397e-02  +9.786e-08  +1.168e-03  1.363e-09
+        4    --   9.970e-01  1.000e+00  1.672e-01  +6.657e-01  +9.786e-08  9.549e-15
+      first stage in neither set: 3, b = 1.000e-03 (eps = 0.001), (Ad) = 1.168e-03, share of N = 1.000
+  detail of the best s = 8, eps = 1e-3 run:
+      scaled: b.(Ac) = 0.166666666667, max A = 9.997e-01, smallest A entry above 1e-12 = 7.882e-10, max c = 0.999720
+      stage  kind   b_i        c_i        (Ac)_i     d_i         (Ad)_i      b_i (Ad)_i^2
+        1    Z    1.000e-03  0.000e+00  0.000e+00  +0.000e+00  +0.000e+00  0.000e+00
+        2    S1   1.000e-03  1.076e-02  0.000e+00  +1.157e-04  +0.000e+00  0.000e+00
+        3    --   1.000e-03  2.214e-02  2.381e-04  +1.392e-05  +2.561e-06  6.560e-15
+        4    --   1.000e-03  4.431e-02  9.811e-04  +1.440e-06  +6.168e-07  3.804e-16
+        5    --   1.000e-03  8.855e-02  3.924e-03  -6.872e-06  +1.275e-07  1.626e-17
+        6    --   1.000e-03  1.679e-01  1.409e-02  -8.652e-12  +1.723e-08  2.969e-19
+        7    --   1.000e-03  2.980e-01  1.549e-02  +5.781e-02  -4.091e-09  1.674e-20
+        8    --   9.930e-01  9.997e-01  1.678e-01  +6.638e-01  +1.270e-10  1.601e-20
+      first stage in neither set: 3, b = 1.000e-03 (eps = 0.001), (Ad) = 2.561e-06, share of N = 0.943
+
+wall time 6.5 s

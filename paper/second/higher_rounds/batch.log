@@ -1,0 +1,37 @@
+order 7, quadratic, 8 rounds of 1+1+1+1+1+1+1+1 stages (8 in all), 47 conditions, 36 free; step 0.050: 60 starts, least residual 1.02e-01, median 2.49e+02, FOUND: False
+order 6, quadratic, 7 rounds of 1+1+1+1+1+1+1 stages (7 in all), 24 conditions, 28 free; step 0.050: 100 starts, least residual 9.06e-03, median 6.20e+00, FOUND: False
+order 6, quadratic, 9 rounds of 1+1+1+1+1+1+1+1+1 stages (9 in all), 24 conditions, 45 free; step 0.050: 2 starts, least residual 5.03e-15, median 4.12e-03, FOUND: True
+order 6, quadratic, 8 rounds of 1+1+1+1+1+1+1+1 stages (8 in all), 24 conditions, 36 free; step 0.050: 73 starts, least residual 7.11e-15, median 3.71e+01, FOUND: True
+order 7, quadratic, 9 rounds of 1+1+1+1+1+1+1+1+1 stages (9 in all), 47 conditions, 45 free; step 0.050: 60 starts, least residual 1.02e-02, median 1.54e+02, FOUND: False
+order 6, quadratic, 6 rounds of 1+2+1+1+1+1 stages (7 in all), 24 conditions, 27 free; step 0.050: 100 starts, least residual 2.92e-02, median 9.10e+01, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+2+1+1+1 stages (7 in all), 24 conditions, 27 free; step 0.050: 100 starts, least residual 2.80e-02, median 1.27e+01, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+1+2+1+1 stages (7 in all), 24 conditions, 27 free; step 0.050: 100 starts, least residual 2.45e-02, median 3.29e+00, FOUND: False
+order 7, quadratic, 10 rounds of 1+1+1+1+1+1+1+1+1+1 stages (10 in all), 47 conditions, 55 free; step 0.050: 60 starts, least residual 2.71e-03, median 3.62e+01, FOUND: False
+order 7, quadratic, 11 rounds of 1+1+1+1+1+1+1+1+1+1+1 stages (11 in all), 47 conditions, 66 free; step 0.050: 60 starts, least residual 1.56e-03, median 2.55e+02, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+1+1+2+1 stages (7 in all), 24 conditions, 27 free; step 0.050: 100 starts, least residual 2.79e-02, median 2.93e+01, FOUND: False
+order 6, quadratic, 6 rounds of 1+3+1+1+1+1 stages (8 in all), 24 conditions, 33 free; step 0.050: 100 starts, least residual 2.82e-02, median 1.28e+02, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+3+1+1+1 stages (8 in all), 24 conditions, 33 free; step 0.050: 100 starts, least residual 2.80e-02, median 8.27e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+1+3+1+1 stages (8 in all), 24 conditions, 33 free; step 0.050: 100 starts, least residual 2.38e-02, median 7.14e+00, FOUND: False
+order 7, quadratic, 7 rounds of 1+2+2+2+2+2+2 stages (13 in all), 47 conditions, 85 free; step 0.050: 60 starts, least residual 1.52e-04, median 1.32e+03, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+1+1+3+1 stages (8 in all), 24 conditions, 33 free; step 0.050: 100 starts, least residual 2.22e-02, median 5.74e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+1+1+1+3 stages (8 in all), 24 conditions, 33 free; step 0.050: 100 starts, least residual 2.81e-02, median 3.25e+01, FOUND: False
+order 6, quadratic, 6 rounds of 1+2+2+1+1+1 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 1.76e-02, median 3.74e+01, FOUND: False
+order 6, quadratic, 6 rounds of 1+2+1+2+1+1 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 1.78e-02, median 4.55e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+2+1+1+1+2 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 2.65e-02, median 8.16e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+2+1+1+2+1 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 1.05e-02, median 3.45e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+2+2+1+1 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 4.11e-03, median 3.92e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+2+1+2+1 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 6.60e-03, median 3.21e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+2+1+1+2 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 2.52e-02, median 3.15e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+1+2+2+1 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 3.68e-03, median 4.09e+00, FOUND: False
+order 6, quadratic, 6 rounds of 1+1+1+2+1+2 stages (8 in all), 24 conditions, 34 free; step 0.050: 100 starts, least residual 1.33e-02, median 3.19e+00, FOUND: False
+order 5, quadratic, 5 rounds of 1+2+2+2+2 stages (9 in all), 13 conditions, 41 free; longest step found 0.7528
+order 5, quadratic, 5 rounds of 1+1+1+2+1 stages (6 in all), 13 conditions, 20 free; longest step found 0.1963
+order 5, quadratic, 5 rounds of 1+1+1+1+2 stages (6 in all), 13 conditions, 20 free; longest step found 0.1806
+order 4, quadratic, 4 rounds of 1+2+2+2 stages (7 in all), 7 conditions, 25 free; longest step found 0.8555
+order 6, quadratic, 6 rounds of 1+1+1+2+2+2 stages (9 in all), 24 conditions, 42 free; longest step found 0.4946
+order 5, quadratic, 5 rounds of 1+3+3+3+3 stages (13 in all), 13 conditions, 79 free; longest step found 0.7799
+order 6, quadratic, 6 rounds of 1+2+2+2+2+2 stages (11 in all), 24 conditions, 61 free; longest step found 0.6764
+order 6, quadratic, 6 rounds of 1+3+3+3+3+3 stages (16 in all), 24 conditions, 121 free; longest step found 0.7202
+order 7, quadratic, 7 rounds of 1+3+3+3+3+3+3 stages (19 in all), 47 conditions, 172 free; step 0.050: 60 starts, least residual 5.81e-05, median 3.10e+03, FOUND: False
+order 7, quadratic, 7 rounds of 1+4+4+4+4+4+4 stages (25 in all), 47 conditions, 289 free; step 0.050: 60 starts, least residual 2.92e-05, median 3.38e+03, FOUND: False
+done

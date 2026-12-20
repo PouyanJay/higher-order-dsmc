@@ -1,0 +1,67 @@
+\section{Is it as accurate as its order?}
+\label{sec:order}
+
+\emph{Does a step of the order $m$ have an error of the order $m+1$, and how large is it?} This can be proved, with the constant. The particles then show it.
+
+\subsection{What can be proved}
+
+For two distributions $f$ and $g$ let $\norm{f-g}=\int\abs{f-g}\,\dd\vel$. Half of it bounds the error of the share of the particles in any set of velocities. Define the numbers
+\begin{equation}
+  b_0=1,\qquad b_{n+1}=b_n+\sum_{k=0}^{n}\binom nk\,b_k\,b_{n-k},\qquad B_m=\frac{b_{m+1}}{(m+1)!} .
+  \label{eq:bell}
+\end{equation}
+The $b_n$ are 1, 2, 6, 26, 150, 1082, 9366 and so on, and the first five $B_m$ are
+\begin{equation*}
+  B_1=3,\qquad B_2=\frac{13}3,\qquad B_3=\frac{25}4,\qquad B_4=\frac{541}{60},\qquad B_5=\frac{1561}{120}.
+\end{equation*}
+The $B_m$ are the constants of the bounds that follow. \ref{app:proofs} states each of them in full and proves it, and the idea of each proof stands here. The $b_n$ bound the derivatives of the solution: along every solution of \cref{eq:collision} that starts from a distribution, $\norm{\dd^nf/\dd\stime^n}\le b_n$ at all times (\cref{lem:derivatives}). The rule of \cref{eq:bell} is what \cref{eq:collision} gives when it is differentiated $n$ times, by the three properties of $G$ in \cref{sec:two-ways}. A step is a Taylor series cut after $\cf^m$, by \cref{eq:taylor}. So its error is the remainder of the series, which holds the next derivative.
+
+Let $f(\stime)$ solve \cref{eq:collision} from the distribution $f$. For every order $m$ and every $\cf\ge0$
+\begin{equation}
+  \norm{S_m(\cf)f-f(\cf)}\le B_m\,\cf^{m+1}.
+  \label{eq:one-step}
+\end{equation}
+Now let $\cf\le2/(m+1)$, let $\stime_n=n\cf$, and let $f^n$ be the gas after $n$ steps of the order $m$ from the same distribution, $f^0=f$. Then
+\begin{equation}
+  \norm{f^n-f(\stime_n)}\le B_m\,(\e^{\stime_n}-1)\,\cf^m .
+  \label{eq:fixed-time}
+\end{equation}
+These are \cref{thm:one-step,thm:fixed-time}. So one step is off by the order $m+1$ and a fixed time by the order $m$, for every gas whose collision rate has a bound, and from any start. By the three properties of $G$ alone the constant $B_m$ cannot be made smaller (\ref{app:proofs}). Over a fixed time the errors of the steps add up, and each later step can make an error grow by a factor of at most $\e^\cf$. Over $n$ steps this gives the factor $\e^{\stime_n}-1$ of \cref{eq:fixed-time}, which is the price of assuming nothing. For Maxwell molecules it goes away. Let $d(f,g)$ be the distance of Gabetta, Toscani and Wennberg~\cite{gabetta1995}, which compares the Fourier transforms of two gases and bounds the difference of their pressure tensors, and let $M$ be the gas in equilibrium that has the mean velocity and the energy of $f^0$. Under the conditions of \cref{eq:fixed-time}
+\begin{equation}
+  d(f^n,f(\stime_n))\le B_m\,\stime_n\,\cf^m\,d(f^0,M).
+  \label{eq:maxwell}
+\end{equation}
+This is \cref{thm:maxwell}, which has the formula of $d$. In this distance the bound grows with the time and not with its exponential. The reason is that in this distance neither a step nor the solution moves two gases apart, so the errors of the steps add up and do not grow. And the error is in proportion to how far from equilibrium the gas began, because a step makes no error in a gas in equilibrium, and elsewhere its error is at most a multiple of the distance from there.
+
+A flow feels the collisions through a few quantities: the stress, the heat flux, the share of a beam that has not yet collided. In Maxwell molecules each of them relaxes at one rate, and for them the step is simple. Let $q$ be linear in the distribution, with $\dd q/\dd\stime=-\lambda q$ along every solution of \cref{eq:collision}. One step of the order $m$ leaves of it the share
+\begin{equation}
+  r_m(x)=\sum_{k=0}^m\frac{(-x)^k}{k!},\qquad x=\lambda\cf,
+  \label{eq:share-left}
+\end{equation}
+where the equation leaves $\e^{-x}$. For $x\le1$ the two differ by at most $x^{m+1}/(m+1)!$ (\cref{prop:rate}). The reason is short. The step is the Taylor series of the gas cut after $\cf^m$, by \cref{eq:taylor}, and $q$ is linear in the gas. So the step leaves of $q$ the Taylor series of $q(0)\,\e^{-\lambda\stime}$, cut after the same power. The rate $\lambda$ of Maxwell molecules that scatter evenly is 1 for a beam that has not collided, $\frac12$ for the stress, and $\frac13$ for the heat flux and for the fourth moment of the speed. The stress shows how the groups do it. Such a collision keeps the velocity of the centre of mass and gives the relative velocity a new direction, each as likely, so it passes on a quarter of the stress of each partner. For the stress $A$ this reads $A(\gain gh)=\frac14[A(g)+A(h)]$, and by \cref{eq:groups} the group $j$ holds $A(f_j)=\binom{2j}j4^{-j}A(f)$. Added up with the shares of \cref{eq:step} this gives $r_m(\cf/2)$.
+
+All of this is for the gas $S_m(\cf)f$ of \cref{eq:taylor}. A step of particles has that gas as its mean. Let the $N$ particles of a cell be drawn independently from $f$, and let a step be made as \cref{alg:step} says, with no two particles of one family in a pair and with $N\share mj$ particles in the group $j$ on average. Then the mean of the gas after the step, over the draws, is $S_m(\cf)f$ exactly, for any $N$ (\cref{prop:unbiased}). The idea is to follow a particle back through its meetings. One that ends in the group $k$ goes back to $k+1$ different particles of the start, which are independent draws from $f$. So it has the distribution $f_k$ of \cref{eq:groups}, and the mean of the gas is the sum of \cref{eq:step}.
+
+\paragraph{What is not proved} After a step the particles of a cell are no longer independent. That many steps of $N$ particles stay within a constant over $N$ of the scheme is seen in every run and is not proved here. For Nanbu's scheme it is known~\cite{babovsky1989,borghi2026}. The bounds are for the collision step. Taking flight and collisions in turn has an error of its own, whatever the collision step~\cite{bogomolov1988,ohwada1998,hokazono2003}. We do not claim that a whole step of a flow is of the order $m$.
+
+\subsection{What the particles show}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{order}
+  \caption{The order of the method. Lines are the theory and points the particles, each order up to its longest step. (a) The error of the share of the particles that one step leaves untouched. (b) The error of the stress after two mean collision times. A point is drawn wherever the error that the theory gives is over twice the scatter of the mean of the runs, whatever was measured there.}
+  \label{fig:order}
+\end{figure}
+
+\Cref{fig:order} sets the particles against the theory. They are Maxwell molecules that start hotter along one axis than across it, in 4000 runs of 100\,000 particles and 1250 runs of 4 million. The exact answer is known. All 240 numbers that were measured lie within 3.2 of their errors of what the theory gives. At the time 2 the error of the stress falls with the slope $1.144\pm0.001$ at the order 1, $2.17\pm0.02$ at the order 2 and $2.9\pm0.4$ at the order 3, where the scheme itself has 1.143, 2.19 and 3.17 over the same steps. The slopes are not yet whole numbers because the longest step of an order is not a short one. From the order 4 on the error of the stress is smaller than the scatter of these runs. The share of the particles that a step leaves untouched shows the order 4 as well. For the order 5 even that error is below the scatter.
+With a billion particles in one cell the scatter falls to 0.004\%. After two mean collision times the stress is then off by 14.0\% with Nanbu's scheme at $\cf=0.5$, by 2.4\% with the order 2 at its longest step, $\cf=2/3$, and by 0.075\% with the order 3 at its longest, $\cf=1/2$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{relaxation}
+  \caption{A relaxation far from equilibrium that is known for all time, in Maxwell molecules. (a) The exact gas: how many molecules have each speed, over how many have it in equilibrium, with the values on the lines. (b) The share of the fast molecules, those beyond 3.5 thermal speeds, exact as a line and measured after steps of half a mean collision time. (c) The error of the fourth moment of the speed. (d) The same, ten times enlarged. Lines are what each order is to give.}
+  \label{fig:relaxation}
+\end{figure}
+
+\Cref{fig:relaxation} takes a gas far from equilibrium, in which no molecule is at rest at the start. Its whole relaxation is known in closed form~\cite{bobylev1976,krook1976}. A million particles in each of 160 gases relax in steps of $\cf=0.5$. In Nanbu's scheme the gas runs ahead: its fast molecules appear too soon. The order 2 is off by a seventeenth of that, the other way, and the order 3 and Bird's scheme are on the exact line within the scatter.
+The step, then, has the order that it is built for. The constant is known, and the particles lie on the theory at every order that their scatter lets us see.

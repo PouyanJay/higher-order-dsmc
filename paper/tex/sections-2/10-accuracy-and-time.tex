@@ -1,0 +1,20 @@
+\section{And at the same accuracy?}
+\label{sec:accuracy-time}
+
+\emph{Nanbu's scheme has independent pairs too, and fewer rounds. Why not take it with a shorter step?} \Cref{fig:accuracy-time} sets the error against the time.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{accuracy-time}
+  \caption{The error against the time of the card. (a) A billion particles in one cell, taken to two mean collision times. (b) A collision that costs ten thousand turns of a loop, 400\,000 particles, the same time of the gas; the error is that of the theory. (c) A shear wave in 50 million atoms of argon whose paths are followed, taken to its end.}
+  \label{fig:accuracy-time}
+\end{figure}
+
+\paragraph{A cheap collision, one large cell} With a billion particles every scheme of independent pairs needs 0.28\,s for two mean collision times, and Bird's scheme 0.82\,s. The order 3 is then below the scatter of the runs, at 3.0 times the speed of Bird's scheme. Nanbu's scheme comes to an error of $1.3\times10^{-4}$ as well, in 4096 steps that take 0.47\,s. The order 3 comes to $1.1\times10^{-4}$ in 8 steps and 0.28\,s. So here Nanbu's scheme takes only 1.7 times as long for the same error, because a short step costs little more than its collisions when a single cell fills the card.
+
+\paragraph{A costly collision} When each round has to wait for a costly collision, the number of the rounds is what counts. For a collision of ten thousand turns, 400\,000 particles and two mean collision times, the order 3 makes 4 steps, which are 12 rounds. To be as accurate, Nanbu's scheme needs 640. The order 3 is 39 times as fast as Nanbu's scheme at the same error, and about three times as fast as Bird's scheme.
+
+\paragraph{Argon} A shear wave in 50 million atoms, followed to its end, measures the viscosity that the gas of a scheme has. The order 3 in six parts takes 77\,s and leaves the viscosity within 0.2\% of the theory. Bird's scheme takes 133\,s on the same card, and 111\,s in the fastest of all its runs. Nanbu's scheme is the fastest here: 67\,s in three parts, with a gas that is 1.1\% less viscous than it should be, and 70\,s in six, with one that is 0.5\% less. As in the shock wave, its error is small because most meetings of these atoms change little.
+
+\paragraph{How long a step may be} The step that a given error allows follows from the share of \cref{eq:share-left}. To keep the error of the stress after a step of a mean collision time, made in $k$ equal steps, under 1\%, Nanbu's scheme needs $k=13$ and the order 2 needs 2. For 0.1\% they need 126 and 5. For 0.01\% Nanbu's scheme needs 1251, and the order 4 needs 3.
+Against Bird's scheme, in short, it is the independence of the pairs that pays, and against Nanbu's the small number of the rounds. That is worth 1.7 times with a cheap collision in a very large cell, and 39 times with a costly one. In argon, where most meetings are glancing, Nanbu's scheme is fast and nearly right.

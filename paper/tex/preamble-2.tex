@@ -1,0 +1,163 @@
+% The preamble of the second version of the paper and of its supplement.
+%
+% The letters are Linux Libertine, with mathematics cut to match it, and
+% Linux Biolinum in the headings, the figures and the captions.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[type1=true]{libertine}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage[libertine]{newtxmath}
+% The sum sign of newtxmath is that of Times, which is tall, narrow and heavy
+% beside these letters. The one here is the sum sign of Computer Modern made
+% its own mirror image: the half under the middle is the half over it, turned
+% over. It is nearly as wide as it is high. It is a font of its own, symsum,
+% which paper/second/sum_sign.py writes from Latin Modern Math, with one size
+% for the text and one for an equation on a line of its own. The number in
+% the brackets is how large it is set beside the letters.
+\pdfmapline{+symsum SymSum-Regular <symsum.enc <symsum.pfb}
+\DeclareFontFamily{U}{symsum}{}
+\DeclareFontShape{U}{symsum}{m}{n}{<-> s*[0.964] symsum}{}
+\DeclareSymbolFont{sumsign}{U}{symsum}{m}{n}
+\DeclareMathSymbol{\sumop}{\mathop}{sumsign}{0}
+\usepackage{bm}
+\geometry{a4paper,left=19mm,right=19mm,top=23mm,bottom=23mm,headsep=7mm,footskip=10mm}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{algorithm,algpseudocode}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+% Figure, Table, Equation and Section are always written out.
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+
+\definecolor{ink}{HTML}{2E3A9C}     % links, the blue of the figures
+\definecolor{ground}{HTML}{EFEFF7}  % the ground of the plots, a little lighter
+\definecolor{quiet}{HTML}{77778C}   % what is not there
+\definecolor{open}{HTML}{C2410C}
+
+\graphicspath{{../figures-2/}}
+\urlstyle{same}
+\DeclareUrlCommand\path{\urlstyle{same}}
+
+% ---- the page ----
+% No line of a paragraph stands alone at the head or the foot of a page, and
+% all pages end at the same height.
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\AtBeginDocument{\flushbottom}
+% No paragraph is indented, and a little space sets one off from the next.
+\AtBeginDocument{%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{5.5pt plus 1.5pt minus 0.5pt}%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}}
+\AtBeginDocument{\setlength{\bibsep}{2.5pt plus 1pt}\renewcommand{\bibfont}{\small}}
+\setlist{itemsep=2pt,topsep=2pt,leftmargin=*}
+
+% Figures and tables go to the head of a page, and text fills the rest.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.88}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\floatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 3pt minus 2pt}
+
+\makeatletter
+% A page of figures alone begins at its head.
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{15pt plus 1fil}
+
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {16\p@ \@plus 4\p@ \@minus 3\p@}{4\p@}%
+  {\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {11\p@ \@plus 3\p@ \@minus 2\p@}{2\p@}%
+  {\normalfont\normalsize\sffamily\bfseries}}
+\renewcommand\elsparagraph{\@startsection{paragraph}{4}{\z@}%
+  {5.5\p@ \@plus 1.5\p@ \@minus .5\p@}{-.6em}%
+  {\normalfont\normalsize\sffamily\bfseries}}
+
+% The names of the author and of the paper at the head of a page.
+\newcommand{\shorttitle}{Accurate collisions from independent pairs}
+\fancypagestyle{paper}{\fancyhf{}%
+  \fancyhead[L]{\footnotesize\sffamily\color{quiet}P. Jahangiri}%
+  \fancyhead[R]{\footnotesize\sffamily\color{quiet}\shorttitle}%
+  \fancyfoot[C]{\footnotesize\sffamily\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\AtBeginDocument{\pagestyle{paper}\hypersetup{allcolors=ink}}
+
+% Captions in the letters of the figures, with the number in bold.
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip{\footnotesize\sffamily
+  \sbox\@tempboxa{\textbf{#1.} #2}%
+  \ifdim\wd\@tempboxa>\hsize \textbf{#1.} #2\par
+  \else\global\@minipagefalse\hb@xt@\hsize{\box\@tempboxa\hfil}\fi}%
+  \vskip\belowcaptionskip}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\fs@ruled}{\def\@fs@cfont{\sffamily\bfseries}\let\@fs@capt\floatc@ruled
+  \def\@fs@pre{\hrule height.8pt depth0pt \kern3pt}%
+  \def\@fs@post{\kern3pt\hrule\relax}%
+  \def\@fs@mid{\kern3pt\hrule\kern3pt}%
+  \let\@fs@iftopcapt\iftrue}
+\renewcommand{\floatc@ruled}[2]{{\footnotesize\sffamily{\@fs@cfont #1.} #2\par}}
+\floatstyle{ruled}\restylefloat{algorithm}
+
+% The caption of a table stands over it.
+\let\paper@table\table
+\renewcommand{\table}[1][t]{\paper@table[#1]\setlength{\abovecaptionskip}{0pt}\setlength{\belowcaptionskip}{5pt}}
+
+% The rows of a table, out of a file that ../second/tables.py has written.
+% The usual \input would end the row before a rule.
+\newcommand{\rows}[1]{\@@input tables-2/#1.tex }
+\makeatother
+
+% What only the author can fill in. Remove every one before submission.
+\newcommand{\placeholder}[1]{\textcolor{open}{[#1]}}
+% What stands in a table where there is no number.
+\newcommand{\nothing}[1]{\textcolor{quiet}{\footnotesize #1}}
+
+% A statement and its proof stand apart from the text by one little space.
+\newtheoremstyle{paper}{8pt plus 2pt minus 1pt}{4pt plus 1pt}{\itshape}{0pt}{\sffamily\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0pt\partopsep0pt\trivlist\item[\hskip\labelsep\itshape#1\@addpunct{.}]\ignorespaces}%
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+% Notation.
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vel}{\bm{v}}
+\newcommand{\pos}{\bm{x}}
+\newcommand{\dir}{\bm{\Omega}}
+\newcommand{\cf}{\zeta}                            % the collision fraction
+\newcommand{\Kn}{\mathrm{Kn}}                     % the Knudsen number
+\newcommand{\stime}{\tau}                         % the time, counted in mean times between two meetings
+\newcommand{\tcoll}{t_c}                          % the mean time between two meetings of a particle
+\newcommand{\trelax}{t_q}                         % the time in which a flux relaxes
+\newcommand{\gain}[2]{G(#1,#2)}                    % the gas that comes out of collisions
+\newcommand{\share}[2]{a^{(#1)}_{#2}}              % the share of a group at an order
+\newcommand{\euler}{\mathcal{N}}                   % a step of Nanbu's scheme
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\Ma}{\mathrm{Ma}}
+\newcommand{\e}{\mathrm{e}}
+\renewcommand{\arraystretch}{1.1}

@@ -1,0 +1,55 @@
+% The second version of the paper: its own figures (../figures-2), its own
+% page and its own copy of the words (sections-2) and the tables (tables-2).
+% The numbers are those of main.tex. Build it with: latexmk -pdf main-2.tex
+% The figures are drawn by ../second/make.sh, from the result files.
+\documentclass[3p,11pt,a4paper,nopreprintline]{elsarticle}
+\input{preamble-2}
+
+\hypersetup{pdftitle={Accurate collisions from independent pairs},pdfauthor={Pouyan Jahangiri}}
+\biboptions{sort&compress}
+
+\begin{document}
+
+\begin{frontmatter}
+
+% Only the title is bold. The name of the author and the address under it
+% are in the same letters at their plain weight.
+\title{\sffamily{\bfseries Accurate collisions from independent pairs:\\ high-order direct simulation Monte Carlo on GPUs}}
+
+\author{Pouyan Jahangiri}
+\address{\placeholder{affiliation and address of the author; any further authors}}
+
+\begin{abstract}
+\input{sections-2/00-abstract}
+\end{abstract}
+
+\begin{keyword}
+Direct simulation Monte Carlo \sep Boltzmann equation \sep rarefied gas \sep time step error \sep collision scheme \sep GPU \sep shock wave
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections-2/nomenclature}
+\input{sections-2/01-introduction}
+\input{sections-2/02-two-ways}
+\input{sections-2/03-method}
+\input{sections-2/04-computation}
+\input{sections-2/05-order}
+\input{sections-2/06-coefficients}
+\input{sections-2/07-flows}
+\input{sections-2/08-shock}
+\input{sections-2/09-speed}
+\input{sections-2/10-accuracy-and-time}
+\input{sections-2/11-relatives}
+\input{sections-2/12-limits}
+\input{sections-2/13-conclusion}
+\input{sections-2/14-end}
+
+\appendix
+\input{sections-2/A-proofs}
+\input{sections-2/B-mixtures}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references,references-2}
+
+\end{document}

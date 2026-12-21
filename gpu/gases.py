@@ -26,6 +26,8 @@ hard spheres, which is not known to be so.
 
 import math
 
+import argon_force
+import molecule_force
 from path_theory import integrals_of_the_gas
 
 FASTEST = 8.0
@@ -134,21 +136,27 @@ class AtomsFollowed:
     temperature that the viscosity goes as, near the gas at rest.
 
     `by_way` takes the paths in steps of one length of way and not of
-    time: the same gas, to what a stride leaves of the angles."""
+    time: the same gas, to what a stride leaves of the angles.
+
+    `force` is another force than that of Lennard-Jones, as a table
+    (argon_force.py); its paths are taken in steps of time."""
 
     kinds = 1
     name = "atoms followed along their path"
     power = 1.0
     softness = 1.0
 
-    def __init__(self, well=WELL_OF_ARGON, reach=REACH, stride=STRIDE, by_way=False):
+    def __init__(self, well=WELL_OF_ARGON, reach=REACH, stride=STRIDE, by_way=False, force=None):
+        if by_way and force:
+            raise ValueError("the paths of a force from a table are taken in steps of time")
         self.well = well
         self.reach = reach
         self.stride = stride
         self.by_way = by_way
         if by_way:
             self.name = "atoms followed along their path by way"
-        second, third = integrals_of_the_gas(well, reach)
+        self.force = force
+        second, third = integrals_of_the_gas(well, reach, force=force)
         self.meetings = 2.0 / second
         self.factor = self.meetings * math.gamma(1.5) / (2.0 * math.gamma(2.0))
         ratio = third / (4.0 * second)
@@ -159,8 +167,8 @@ class AtomsFollowed:
         self.time_of_the_heat_flux = self.conduction / 2.5
         self.prandtl = 2.5 * self.viscosity / self.conduction
         by = 0.05
-        warmer = integrals_of_the_gas(well * math.exp(by), reach, 64, 96)[0]
-        colder = integrals_of_the_gas(well * math.exp(-by), reach, 64, 96)[0]
+        warmer = integrals_of_the_gas(well * math.exp(by), reach, 64, 96, force)[0]
+        colder = integrals_of_the_gas(well * math.exp(-by), reach, 64, 96, force)[0]
         self.omega = 0.5 - math.log(warmer / colder) / (2.0 * by)
 
     def rate(self, speed):
@@ -173,7 +181,7 @@ class AtomsFollowed:
         return [
             1.0, self.power, FASTEST * math.sqrt(hottest), self.softness, 1.0, 1.0, 1.0, 1.0, 1.0,
             1.0, self.well, self.reach, self.stride, 1.0 if self.by_way else 0.0,
-        ]
+        ] + (self.force.numbers() if self.force else [0.0])
 
 
 def atoms_followed(stride=STRIDE, by_way=False):
@@ -186,6 +194,136 @@ def atoms_followed_by_way(stride=STRIDE):
     return AtomsFollowed(stride=stride, by_way=True)
 
 
+# Argon at 300 kelvin by its own force: the temperature over the depth of
+# the well that quantum mechanics gives.
+KELVIN = 300.0
+
+
+def argon(stride=STRIDE, kelvin=KELVIN, reach=REACH):
+    """Argon by the force that quantum mechanics gives between two of its
+    atoms (argon_force.py), every collision followed along its path."""
+    gas = AtomsFollowed(kelvin / argon_force.DEPTH, reach, stride, force=argon_force.table(reach))
+    gas.name = "argon by its own force"
+    return gas
+
+
+# Molecules that turn: how far the force between two of them reaches, in
+# angstrom, the share of that at which it begins to fade, and the most the
+# centres move in one step of a path.
+REACH_OF_MOLECULES = 12.0
+FADES_FROM = 0.8
+STRIDE_OF_MOLECULES = 0.03
+# The speeds of sound of a gas of atoms and of one of rods that turn come
+# from these: the heat that the gas takes at one pressure over the heat
+# that it takes in one volume.
+HEAT_RATIO_OF_ATOMS = 5.0 / 3.0
+HEAT_RATIO_OF_RODS = 7.0 / 5.0
+
+
+class MoleculesFollowed:
+    """A gas of molecules that turn (kernels.h, molecule_force.py): stiff
+    rods, whose every collision is followed along its path, with the two
+    rods turning as they pass.
+
+    The gas at rest is at `kelvin`. The force is cut off at `reach`
+    angstrom between the centres, and fades to nothing from the share
+    `fades_from` of that. `stride` is the most that the centres move in
+    one step of a path, in angstrom.
+
+    Two molecules meet when they would pass within the reach of each
+    other, as the atoms that are followed do (`AtomsFollowed`). The unit
+    of time is taken from the viscosity that the paper of the force
+    calculated for it at `kelvin`: it is the one in which hard spheres of
+    that viscosity collide once, so a molecule meets another `meetings`
+    times in it. With that, the viscosity of the gas at rest is 1.25 in
+    these units if the paths give the viscosity of the paper, which is a
+    thing to measure and not to take as given. A molecule that has no
+    table of its viscosity is given a `diameter` in angstrom in its place.
+
+    The gas has five ways to hold energy, three of its flight and two of
+    its turning, so its heats are in the ratio 7 to 5."""
+
+    kinds = 1
+    power = 1.0
+    softness = 1.0
+    by_way = False
+    force = None
+    turns = True
+    heat_ratio = HEAT_RATIO_OF_RODS
+
+    def __init__(
+        self, molecule, kelvin=300.0, reach=REACH_OF_MOLECULES, stride=STRIDE_OF_MOLECULES,
+        fades_from=FADES_FROM, diameter=None,
+    ):
+        self.molecule = molecule
+        self.name = "%s at %g kelvin, every collision followed" % (molecule.name, kelvin)
+        self.kelvin = kelvin
+        # The temperature of the gas at rest in the unit of the energies of
+        # the force, which is the kelvin.
+        self.well = kelvin
+        self.reach = reach
+        self.stride = stride
+        self.fades_from = fades_from * reach
+        # Past the table of the paper the unit of time is from the table
+        # carried on, and the gas says so by its name: its viscosity is
+        # then held against no number of the paper.
+        self.past_the_table = diameter is None and not molecule.in_the_table(kelvin)
+        if self.past_the_table:
+            self.name += ", its unit of time from the table of its viscosity carried on"
+        self.diameter = diameter if diameter is not None else molecule.diameter(kelvin, carried_on=True)
+        self.meetings = (reach / self.diameter) ** 2
+        self.factor = self.meetings * math.gamma(1.5) / (2.0 * math.gamma(2.0))
+        # What the viscosity is if the paths give that of the paper.
+        self.viscosity = 1.25
+        self.time_of_the_stress = self.viscosity
+        # For the small corrections of a shear wave alone (flow.py): the
+        # heat that the gas conducts by the rule of Eucken, which gives
+        # rods a Prandtl number of 14 over 19, and the power of the
+        # temperature that the viscosity goes as, from the table of the
+        # paper where the molecule has one. A molecule with no table is
+        # given the power of air, which is a guess.
+        self.prandtl = 4.0 * self.heat_ratio / (9.0 * self.heat_ratio - 5.0)
+        self.time_of_the_heat_flux = self.viscosity / self.prandtl
+        self.conduction = self.heat_ratio / (self.heat_ratio - 1.0) * self.viscosity / self.prandtl
+        self.omega = EXPONENT_OF_AIR
+        if molecule.viscosities:
+            # Near an end of the table and past it, from the table carried
+            # on, as the unit of time is.
+            low, high = kelvin / 1.05, kelvin * 1.05
+            self.omega = math.log(molecule.viscosity(high, True) / molecule.viscosity(low, True)) / math.log(high / low)
+
+    def rate(self, speed):
+        return self.factor * speed
+
+    def bound(self, hottest=1.0):
+        return self.rate(FASTEST * math.sqrt(hottest))
+
+    def numbers(self, hottest=1.0):
+        return [
+            1.0, self.power, FASTEST * math.sqrt(hottest), self.softness, 1.0, 1.0, 1.0, 1.0, 1.0,
+            1.0, self.well, self.reach, self.stride, 0.0,
+        ] + self.molecule.numbers(self.reach, self.fades_from)
+
+
+def nitrogen(kelvin=300.0, **more):
+    """Nitrogen by the force that quantum mechanics gives two of its
+    molecules (molecule_force.py), every collision followed."""
+    return MoleculesFollowed(molecule_force.nitrogen(), kelvin, **more)
+
+
+def carbon_dioxide(kelvin=300.0, **more):
+    """Carbon dioxide by the force that quantum mechanics gives two of its
+    molecules (molecule_force.py), every collision followed."""
+    return MoleculesFollowed(molecule_force.carbon_dioxide(), kelvin, **more)
+
+
+def made_up_rotors(kelvin=300.0, **more):
+    """A gas of the made-up rotor of molecule_force.py: for checking the
+    machinery, and no gas of nature."""
+    more.setdefault("diameter", molecule_force.DIAMETER_OF_THE_MADE_UP_ROTOR)
+    return MoleculesFollowed(molecule_force.a_made_up_rotor(), kelvin, **more)
+
+
 GASES = {
     "maxwell": maxwell_molecules,
     "hard": hard_spheres,
@@ -194,6 +332,10 @@ GASES = {
     "soft-maxwell": soft_maxwell_molecules,
     "followed": atoms_followed,
     "followed-by-way": atoms_followed_by_way,
+    "argon": argon,
+    "nitrogen": nitrogen,
+    "carbon-dioxide": carbon_dioxide,
+    "made-up-rotors": made_up_rotors,
 }
 
 

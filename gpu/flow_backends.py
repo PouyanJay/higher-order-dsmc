@@ -14,17 +14,27 @@ The gas is `copies` copies of the flow, each of so many cells
 import ctypes
 import math
 
-from backends import Cpu, Gpu
+from backends import Cpu, Gpu, _library
 
 KEPT = 8
 MOMENTS = 11
-GAS = 14
+GAS = 15
+# Where the table of a force begins, if a gas has one.
+FORCE = 14
 EVERY_PAIR = 0xFFFFFFFF
 # A carried pair as the kernels write it down (flow_kernels.h), in words
 # of eight bytes.
 WORDS_OF_A_CARRIED = 11
+# The same for two molecules that turn, whose path has more to it, and the
+# numbers of one of their particles: its velocity and its turning.
+WORDS_OF_TWO_MOLECULES_CARRIED = 23
+MOLECULES = "HDSMC_MOLECULES"
+CHECKS_OF_MOLECULES = ("flow_pull_of_molecules", "flow_paths_of_molecules", "flow_pairs_of_molecules")
 # Where the numbers of a flow lie (flow_kernels.h).
-FROM, WIDTH, ACROSS, HEIGHT, ALONG, PER_COPY, TIME_STEP, KINDS = 1, 3, 4, 5, 6, 8, 9, 20
+SHAPE, FROM, WIDTH, ACROSS, HEIGHT, ALONG, PER_COPY, TIME_STEP, KINDS = 0, 1, 3, 4, 5, 6, 8, 9, 20
+# The shape that is a stream past a cylinder, the sums of a cell that is
+# looked into and those of a column of its wall.
+PAST_A_CYLINDER, LOOKED, SURFACE = 2, 8, 5
 MAXWELL_MOLECULES = [1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
 
 
@@ -32,6 +42,12 @@ def as_the_kernels_take_it(numbers):
     """The numbers of a gas, with nothing for those it does not give: a
     gas whose collisions are not followed along their path has no well."""
     return list(numbers) + [0.0] * (GAS - len(numbers))
+
+
+def of_molecules(model):
+    """Whether the gas is of molecules that turn: its force is then given
+    as the sites of a molecule, their number under nothing (kernels.h)."""
+    return model[FORCE] < 0.0
 
 
 def shapes_of_the_rings(layers, shells, modes):
@@ -54,6 +70,22 @@ class FlowCpu(Cpu):
 
     def __init__(self, particles):
         super().__init__(particles)
+        self._defined = ()
+        self.words_of_a_carried = WORDS_OF_A_CARRIED
+        self._results()
+        self.x = (ctypes.c_double * particles)()
+        self._x = (ctypes.c_double * particles)()
+        self._v = (ctypes.c_double * (self.width * particles))()
+        self.z = self._z = self.kinds = self._kinds = None
+        self._carried = self._turns = None
+        self._left = 0
+        self.carried_at_the_most = self.carried_in_all = 0
+        self._forces = {}
+        self.set_gas(MAXWELL_MOLECULES)
+
+    def _results(self):
+        """What the functions of the library give back."""
+        self.lib.k_make.restype = ctypes.c_uint64
         self.lib.k_flow_most.restype = ctypes.c_uint32
         self.lib.k_flow_before.restype = ctypes.c_uint64
         self.lib.k_flow_kept.restype = ctypes.c_double
@@ -61,23 +93,28 @@ class FlowCpu(Cpu):
         self.lib.k_flow_make.restype = ctypes.c_uint64
         self.lib.k_flow_changed.restype = ctypes.c_uint64
         self.lib.k_flow_folded.restype = ctypes.c_double
-        self.x = (ctypes.c_double * particles)()
-        self._x = (ctypes.c_double * particles)()
-        self._v = (ctypes.c_double * (3 * particles))()
-        self.z = self._z = self.kinds = self._kinds = None
-        self._carried = self._turns = None
-        self._left = 0
-        self.carried_at_the_most = self.carried_in_all = 0
-        self.set_gas(MAXWELL_MOLECULES)
 
     def set_gas(self, numbers):
-        """The gas, as the kernels are given it (kernels.h)."""
+        """The gas, as the kernels are given it (kernels.h). For molecules
+        that turn the kernels are compiled another way: a particle then
+        has six numbers, and the gas that was there is gone."""
         self.model = as_the_kernels_take_it(numbers)
         self._gases = {}
+        defined = (MOLECULES,) if of_molecules(self.model) else ()
+        if defined != self._defined:
+            self._defined = defined
+            self.lib = ctypes.CDLL(_library(self.SOURCE, defined))
+            self._results()
+            self.width = 6 if defined else 3
+            self.words_of_a_carried = WORDS_OF_TWO_MOLECULES_CARRIED if defined else WORDS_OF_A_CARRIED
+            self.velocities = (ctypes.c_double * (self.width * self.particles))()
+            self._v = (ctypes.c_double * (self.width * self.particles))()
+            self._carried = self._turns = None
+            self._left = 0
 
     def _gas(self, cost):
         if cost not in self._gases:
-            self._gases[cost] = (ctypes.c_double * GAS)(*([float(cost)] + self.model[1:]))
+            self._gases[cost] = (ctypes.c_double * len(self.model))(*([float(cost)] + self.model[1:]))
         return self._gases[cost]
 
     def set_flow(self, numbers, cells):
@@ -87,7 +124,9 @@ class FlowCpu(Cpu):
         self.cells = cells
         self.count = (ctypes.c_uint32 * (cells + 1))()
         self.starts = (ctypes.c_uint32 * (cells + 1))()
-        self.next = (ctypes.c_uint32 * cells)()
+        # One more for the store of a stream, which lies after the cells.
+        self.next = (ctypes.c_uint32 * (cells + 1))()
+        self.forget_the_stream()
         self.kept = (ctypes.c_double * (KEPT * cells))()
         self.made = (ctypes.c_uint32 * (4 * cells))()
         self.before = (ctypes.c_uint32 * (cells + 1))()
@@ -119,12 +158,12 @@ class FlowCpu(Cpu):
         self.lib.k_flow_move(
             self.x, self.z, self.kinds, self.velocities, self._u64(self.particles),
             self._u64(self.cells), self.flow, ctypes.c_double(time_step), self._u32(step),
-            self._u32(self.k0), self._u32(self.k1), self.count,
+            self._u32(self.k0), self._u32(self.k1), self.count, self.starts, self.of_the_wall,
         )
         if clock:
             clock("move")
         self.lib.k_flow_starts(self.count, self._u64(self.cells), self.starts)
-        ctypes.memmove(self.next, self.starts, 4 * self.cells)
+        ctypes.memmove(self.next, self.starts, 4 * (self.cells + 1))
         self.lib.k_flow_scatter(
             self.x, self.z, self.kinds, self.velocities, self._u64(self.particles), self.flow,
             self.next, self._x, self._z, self._kinds, self._v,
@@ -139,6 +178,25 @@ class FlowCpu(Cpu):
     def sent(self):
         """The particles that a wall sent as a beam in the last flight."""
         return int(self.count[self.cells])
+
+    def inside(self):
+        """The particles of a stream that are not in its store."""
+        return int(self.starts[self.cells])
+
+    def forget_the_stream(self):
+        """Begins again to add up what a stream gives the wall of its
+        cylinder and what its cells hold."""
+        self.of_the_wall = (ctypes.c_double * (SURFACE * int(self.flow[ALONG])))()
+        self.looked = (ctypes.c_double * (LOOKED * self.cells))() if self.flow[SHAPE] == PAST_A_CYLINDER else None
+
+    def look_into_the_cells(self):
+        self.lib.k_flow_look(self.velocities, self.starts, self._u64(self.cells), self.looked)
+
+    def of_the_stream(self):
+        """What has been added up: the rows of the wall, column by column,
+        and those of the cells."""
+        rows = lambda table, wide: [list(table[i : i + wide]) for i in range(0, len(table), wide)]
+        return rows(self.of_the_wall, SURFACE), rows(self.looked, LOOKED)
 
     def set_scheme(self, numbers):
         self.scheme = (ctypes.c_double * len(numbers))(*numbers)
@@ -212,12 +270,12 @@ class FlowCpu(Cpu):
             self._counts = (ctypes.c_uint32 * 3)()
             self._before = [0, 0, 0]
             self._left = 0
-            self._carried = (ctypes.c_uint64 * WORDS_OF_A_CARRIED)()
+            self._carried = (ctypes.c_uint64 * self.words_of_a_carried)()
             self._next = None
             self._room = [1, 0]
         if room > self._room[1]:
             self._room[1] = room + room // 4 + 256
-            self._next = (ctypes.c_uint64 * (WORDS_OF_A_CARRIED * self._room[1]))()
+            self._next = (ctypes.c_uint64 * (self.words_of_a_carried * self._room[1]))()
 
     def round_unwaited(self, order, number, total, key, part, step, cost, budget):
         """A round whose pairs are given `budget` steps for their paths:
@@ -301,13 +359,16 @@ class FlowCpu(Cpu):
             self._gas(1),
         )
 
-    def path(self, impact, energy, reach, stride, by_way=False):
+    def path(self, impact, energy, reach, stride, by_way=False, force=None):
         """One collision followed along its path: the cosine and the sine
         of the angle it turns by, and its steps."""
         out = (ctypes.c_double * 3)()
+        if force not in self._forces:
+            numbers = force.numbers() if force else [0.0]
+            self._forces[force] = (ctypes.c_double * len(numbers))(*numbers)
         self.lib.k_flow_path(
             ctypes.c_double(impact), ctypes.c_double(energy), ctypes.c_double(reach),
-            ctypes.c_double(stride), ctypes.c_int(1 if by_way else 0), out,
+            ctypes.c_double(stride), ctypes.c_int(1 if by_way else 0), self._forces[force], out,
         )
         return out[0], out[1], int(out[2])
 
@@ -360,6 +421,17 @@ class FlowCpu(Cpu):
         looked at often."""
         return [row[moment] for row in self.sums()]
 
+    def velocities_by_place(self, start, width, across, lowest, step, bins, component=0):
+        """How many particles there are, over all the copies, by their
+        place in `across` columns and by a component of their velocity in
+        `bins` bins (flow_kernels.h), column by column."""
+        table = (ctypes.c_uint32 * (across * bins))()
+        how = (ctypes.c_double * 5)(start, width, lowest, step, float(component))
+        self.lib.k_flow_velocities(
+            self.x, self.velocities, self._u64(self.particles), how, self._u32(across), self._u32(bins), table
+        )
+        return [list(table[c * bins : (c + 1) * bins]) for c in range(across)]
+
     def look_at_the_cells(self):
         """Adds the velocity along the radius and the particles of every
         cell to what has been added since `forget_the_cells`."""
@@ -409,7 +481,7 @@ class FlowCpu(Cpu):
 
     def changed_since(self, copy):
         """The particles whose velocity is not what it was."""
-        before = (ctypes.c_double * (3 * self.particles)).from_buffer_copy(copy[0])
+        before = (ctypes.c_double * (self.width * self.particles)).from_buffer_copy(copy[0])
         return int(self.lib.k_flow_changed(self.velocities, before, self._u64(self.particles)))
 
     def put_back(self, copy):
@@ -439,15 +511,67 @@ class FlowCpu(Cpu):
         """Where the particle is and how it moves, for the checks."""
         return (
             self.x[i], self.z[i] if self.z is not None else 0.0,
-            [self.velocities[3 * i + a] for a in range(3)],
+            [self.velocities[self.width * i + a] for a in range(3)],
         )
 
     def put_one_particle(self, i, x, z, velocity):
+        """`velocity` may have the turning of a molecule after it."""
         self.x[i] = x
         if self.z is not None:
             self.z[i] = z
-        for a in range(3):
-            self.velocities[3 * i + a] = velocity[a]
+        for a in range(len(velocity)):
+            self.velocities[self.width * i + a] = velocity[a]
+
+    # For molecules that turn (kernels.h), and the checks of them.
+    def numbers_of_the_particles(self):
+        """The six numbers of every particle, as rows."""
+        w = self.width
+        return [list(self.velocities[w * i : w * i + w]) for i in range(self.particles)]
+
+    def put_the_particles(self, rows):
+        flat = [x for row in rows for x in row]
+        ctypes.memmove(self.velocities, (ctypes.c_double * len(flat))(*flat), 8 * len(flat))
+
+    def warm_the_turning(self, factor):
+        """Every turning made longer by a factor: its temperature goes as
+        the square of it."""
+        for i in range(self.particles):
+            for a in (3, 4, 5):
+                self.velocities[6 * i + a] *= factor
+
+    def pull_of_molecules(self, places):
+        """For each (centre of the first as the second sees it, axis, axis):
+        the energy, the push on the first, and the two sums that the twists
+        are made of."""
+        flat = [x for row in places for x in row]
+        out = (ctypes.c_double * (10 * len(places)))()
+        self.lib.k_flow_pull_of_molecules(
+            (ctypes.c_double * len(flat))(*flat), self._u64(len(places)), self._gas(1), out
+        )
+        return [list(out[10 * i : 10 * i + 10]) for i in range(len(places))]
+
+    def paths_of_molecules(self, states, energies, budget=-1):
+        """Paths from where they are given, each with the energy that its
+        steps are taken from: where they end, and their steps (under
+        nothing for one that is not at its end)."""
+        flat = (ctypes.c_double * (18 * len(states)))(*[x for row in states for x in row])
+        steps = (ctypes.c_int * len(states))()
+        self.lib.k_flow_paths_of_molecules(
+            flat, (ctypes.c_double * len(energies))(*energies), self._u64(len(states)), self._gas(1),
+            ctypes.c_int(budget), steps,
+        )
+        return [list(flat[18 * i : 18 * i + 18]) for i in range(len(states))], list(steps)
+
+    def pairs_of_molecules(self, pairs):
+        """The particles 2p and 2p + 1 as the pair p, each put to the test
+        and made if it passes: the steps of each path, nothing for a pair
+        that was turned down."""
+        steps = (ctypes.c_int * pairs)()
+        self.lib.k_flow_pairs_of_molecules(
+            self.velocities, self.kinds, self._u64(pairs), self._u32(self.k0), self._u32(self.k1),
+            self._gas(1), steps,
+        )
+        return list(steps)
 
     # For the checks: one cell on its own.
     def plan_of_one(self, n, scheme, kept):
@@ -470,6 +594,19 @@ class FlowCpu(Cpu):
         )
         return out[0], out[1]
 
+    def members(self, order, number, s, made, n, keys):
+        """The two particles of a pair, and not their places only."""
+        out = (ctypes.c_uint64 * 2)()
+        self.lib.k_flow_members(
+            ctypes.c_int(order), ctypes.c_int(number), self._u64(s), (ctypes.c_uint32 * 4)(*made),
+            self._u64(n), (ctypes.c_uint32 * len(keys))(*keys), out,
+        )
+        return out[0], out[1]
+
+    def place_in_the_order(self, place, n, keys):
+        self.lib.k_flow_order.restype = ctypes.c_uint64
+        return self.lib.k_flow_order(self._u64(place), self._u64(n), (ctypes.c_uint32 * len(keys))(*keys))
+
     def folded(self, z, height, ends, along):
         speed = ctypes.c_double(along)
         at = self.lib.k_flow_folded(
@@ -486,15 +623,17 @@ class FlowGpu(Gpu):
         "flow_plan", "flow_round", "flow_round_packed", "flow_cells", "flow_pairs_of_bird",
         "flow_cells_of_bird", "flow_make", "flow_marked", "flow_turned_down", "flow_round_tested",
         "flow_round_of_the_passed", "flow_round_asked", "flow_round_unwaited",
-        "flow_carried", "flow_let_go",
+        "flow_carried", "flow_let_go", "flow_velocities", "flow_look",
     )
+    MORE_KERNELS = {MOLECULES: CHECKS_OF_MOLECULES}
 
     def __init__(self, particles):
         super().__init__(particles)
         cp = self.cp
+        self.words_of_a_carried = WORDS_OF_A_CARRIED
         self.x = cp.empty(particles, dtype=cp.float64)
         self._x = cp.empty(particles, dtype=cp.float64)
-        self._v = cp.empty(3 * particles, dtype=cp.float64)
+        self._v = cp.empty(self.width * particles, dtype=cp.float64)
         self._no_heights = cp.zeros(1, dtype=cp.float64)
         self._no_kinds = cp.zeros(1, dtype=cp.uint8)
         self.z = self._z = self._no_heights
@@ -503,11 +642,34 @@ class FlowGpu(Gpu):
         self._carried = self._turns = None
         self._left = 0
         self.carried_at_the_most = self.carried_in_all = 0
+        self._stream = False
         self.set_gas(MAXWELL_MOLECULES)
+
+    def _build(self):
+        """The force of a table, molecules that turn and the stream past a
+        cylinder have kernels of their own (kernels.h, flow_kernels.h).
+        A particle of molecules that turn has six numbers and not three:
+        where the gas changes from the one to the other, the gas that was
+        there is gone."""
+        molecules = of_molecules(self.model)
+        names = (("HDSMC_TABLE",) if self.model[FORCE] > 0.0 else ()) + ((MOLECULES,) if molecules else ())
+        self.build(*(names + (("HDSMC_STREAM",) if self._stream else ())))
+        width = 6 if molecules else 3
+        if width != self.width:
+            cp = self.cp
+            self.width = width
+            self.words_of_a_carried = WORDS_OF_TWO_MOLECULES_CARRIED if molecules else WORDS_OF_A_CARRIED
+            self.velocities = self._v = None
+            self._carried = self._next = self._turns = None
+            self._left = 0
+            cp.get_default_memory_pool().free_all_blocks()
+            self.velocities = cp.empty(width * self.particles, dtype=cp.float64)
+            self._v = cp.empty(width * self.particles, dtype=cp.float64)
 
     def set_gas(self, numbers):
         """The gas, as the kernels are given it (kernels.h)."""
         self.model = as_the_kernels_take_it(numbers)
+        self._build()
         self._gases = {}
 
     def _gas(self, cost):
@@ -526,12 +688,17 @@ class FlowGpu(Gpu):
         self.kinds = self._kinds = self._no_kinds
         cp.get_default_memory_pool().free_all_blocks()
         self.flow = cp.asarray(self.np.array(numbers, dtype=self.np.float64))
+        self._stream = numbers[SHAPE] == PAST_A_CYLINDER
+        self._build()
         self.time_step = numbers[TIME_STEP]
         self.rows = int(numbers[ACROSS]) * int(numbers[ALONG]) * int(numbers[KINDS])
         self.cells = cells
+        self.columns = int(numbers[ALONG])
+        self.forget_the_stream()
         self.count = cp.zeros(cells + 1, dtype=cp.uint32)
         self.starts = cp.zeros(cells + 1, dtype=cp.uint32)
-        self.next = cp.zeros(cells, dtype=cp.uint32)
+        # One more for the store of a stream, which lies after the cells.
+        self.next = cp.zeros(cells + 1, dtype=cp.uint32)
         self.kept = cp.zeros(KEPT * cells, dtype=cp.float64)
         self.made = cp.zeros(4 * cells, dtype=cp.uint32)
         self.before = cp.zeros(cells + 1, dtype=cp.uint32)
@@ -564,12 +731,12 @@ class FlowGpu(Gpu):
         self._launch(
             "flow_move", self.particles, self.x, self.z, self.kinds, self.velocities,
             u64(self.particles), u64(self.cells), self.flow, f64(time_step), u32(step),
-            u32(self.k0), u32(self.k1), self.count,
+            u32(self.k0), u32(self.k1), self.count, self.starts, self.of_the_wall,
         )
         if clock:
             clock("move")
         cp.cumsum(self.count[:-1], dtype=cp.uint32, out=self.starts[1:])
-        self.next[...] = self.starts[:-1]
+        self.next[...] = self.starts
         self._launch(
             "flow_scatter", self.particles, self.x, self.z, self.kinds, self.velocities,
             u64(self.particles), self.flow, self.next, self._x, self._z, self._kinds, self._v,
@@ -584,6 +751,26 @@ class FlowGpu(Gpu):
     def sent(self):
         """The particles that a wall sent as a beam in the last flight."""
         return int(self.count[self.cells])
+
+    def inside(self):
+        """The particles of a stream that are not in its store."""
+        return int(self.starts[self.cells])
+
+    def forget_the_stream(self):
+        """Begins again to add up what a stream gives the wall of its
+        cylinder and what its cells hold."""
+        cp = self.cp
+        self.of_the_wall = cp.zeros(SURFACE * self.columns, dtype=cp.float64)
+        self.looked = cp.zeros(LOOKED * self.cells, dtype=cp.float64) if self._stream else None
+
+    def look_into_the_cells(self):
+        self._launch("flow_look", self.cells, self.velocities, self.starts, self.np.uint64(self.cells), self.looked)
+
+    def of_the_stream(self):
+        """What has been added up: the rows of the wall, column by column,
+        and those of the cells."""
+        rows = lambda table, wide: self.cp.asnumpy(table).reshape(-1, wide).tolist()
+        return rows(self.of_the_wall, SURFACE), rows(self.looked, LOOKED)
 
     def set_scheme(self, numbers):
         self.scheme = self.cp.asarray(self.np.array(numbers, dtype=self.np.float64))
@@ -671,13 +858,13 @@ class FlowGpu(Gpu):
             self._counts = cp.zeros(3, dtype=cp.uint32)
             self._before = [0, 0, 0]
             self._left = 0
-            self._carried = cp.empty(WORDS_OF_A_CARRIED, dtype=cp.uint64)
+            self._carried = cp.empty(self.words_of_a_carried, dtype=cp.uint64)
             self._next = None
             self._room = [1, 0]
         if room > self._room[1]:
             self._next = None
             self._room[1] = room + room // 4 + 4096
-            self._next = cp.empty(WORDS_OF_A_CARRIED * self._room[1], dtype=cp.uint64)
+            self._next = cp.empty(self.words_of_a_carried * self._room[1], dtype=cp.uint64)
 
     def round_unwaited(self, order, number, total, key, part, step, cost, budget):
         """A round whose pairs are given `budget` steps for their paths:
@@ -823,6 +1010,19 @@ class FlowGpu(Gpu):
         )
         return self.cp.asnumpy(table[moment::MOMENTS]).tolist()
 
+    def velocities_by_place(self, start, width, across, lowest, step, bins, component=0):
+        """How many particles there are, over all the copies, by their
+        place in `across` columns and by a component of their velocity in
+        `bins` bins (flow_kernels.h), column by column."""
+        u32, u64 = self.np.uint32, self.np.uint64
+        table = self.cp.zeros(across * bins, dtype=self.cp.uint32)
+        how = self.cp.asarray(self.np.array([start, width, lowest, step, float(component)], dtype=self.np.float64))
+        self._launch(
+            "flow_velocities", self.particles, self.x, self.velocities, u64(self.particles), how, u32(across),
+            u32(bins), table,
+        )
+        return self.cp.asnumpy(table).reshape(across, bins).tolist()
+
     def look_at_the_cells(self):
         """Adds the velocity along the radius and the particles of every
         cell to what has been added since `forget_the_cells`."""
@@ -868,7 +1068,7 @@ class FlowGpu(Gpu):
 
     def changed_since(self, copy):
         """The particles whose velocity is not what it was."""
-        differ = (self.velocities != copy[0]).reshape(-1, 3).any(axis=1)
+        differ = (self.velocities != copy[0]).reshape(-1, self.width).any(axis=1)
         return int(differ.sum())
 
     def put_back(self, copy):
@@ -899,15 +1099,68 @@ class FlowGpu(Gpu):
         """Where the particle is and how it moves, for the checks."""
         return (
             float(self.x[i]), float(self.z[i]) if self.z.size > 1 else 0.0,
-            [float(self.velocities[3 * i + a]) for a in range(3)],
+            [float(self.velocities[self.width * i + a]) for a in range(3)],
         )
 
     def put_one_particle(self, i, x, z, velocity):
+        """`velocity` may have the turning of a molecule after it."""
         self.x[i] = x
         if self.z.size > 1:
             self.z[i] = z
-        for a in range(3):
-            self.velocities[3 * i + a] = velocity[a]
+        for a in range(len(velocity)):
+            self.velocities[self.width * i + a] = velocity[a]
+
+    # For molecules that turn (kernels.h), and the checks of them.
+    def numbers_of_the_particles(self):
+        """The six numbers of every particle, as rows."""
+        return self.cp.asnumpy(self.velocities).reshape(-1, self.width)
+
+    def put_the_particles(self, rows):
+        flat = self.np.ascontiguousarray(rows, dtype=self.np.float64).reshape(-1)
+        self.velocities[: flat.size] = self.cp.asarray(flat)
+
+    def warm_the_turning(self, factor):
+        """Every turning made longer by a factor: its temperature goes as
+        the square of it."""
+        self.velocities.reshape(-1, 6)[:, 3:] *= factor
+
+    def pull_of_molecules(self, places):
+        """For each (centre of the first as the second sees it, axis, axis):
+        the energy, the push on the first, and the two sums that the twists
+        are made of."""
+        cp, np = self.cp, self.np
+        flat = cp.asarray(np.ascontiguousarray(places, dtype=np.float64).reshape(-1))
+        count = flat.size // 9
+        out = cp.zeros(10 * count, dtype=cp.float64)
+        self._launch("flow_pull_of_molecules", count, flat, np.uint64(count), self._gas(1), out)
+        return cp.asnumpy(out).reshape(-1, 10)
+
+    def paths_of_molecules(self, states, energies, budget=-1):
+        """Paths from where they are given, each with the energy that its
+        steps are taken from: where they end, and their steps (under
+        nothing for one that is not at its end)."""
+        cp, np = self.cp, self.np
+        flat = cp.asarray(np.ascontiguousarray(states, dtype=np.float64).reshape(-1))
+        count = flat.size // 18
+        given = cp.asarray(np.ascontiguousarray(energies, dtype=np.float64))
+        steps = cp.zeros(count, dtype=cp.int32)
+        self._launch(
+            "flow_paths_of_molecules", count, flat, given, np.uint64(count), self._gas(1),
+            np.int32(budget), steps,
+        )
+        return cp.asnumpy(flat).reshape(-1, 18), cp.asnumpy(steps)
+
+    def pairs_of_molecules(self, pairs):
+        """The particles 2p and 2p + 1 as the pair p, each put to the test
+        and made if it passes: the steps of each path, nothing for a pair
+        that was turned down."""
+        cp, np = self.cp, self.np
+        steps = cp.zeros(pairs, dtype=cp.int32)
+        self._launch(
+            "flow_pairs_of_molecules", pairs, self.velocities, self.kinds, np.uint64(pairs),
+            np.uint32(self.k0), np.uint32(self.k1), self._gas(1), steps,
+        )
+        return cp.asnumpy(steps)
 
     def cells_looked_at(self):
         return self.cp.asnumpy(self.of_the_cells).tolist(), self.cp.asnumpy(self.held).tolist()

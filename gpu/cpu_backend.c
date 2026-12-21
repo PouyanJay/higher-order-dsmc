@@ -11,9 +11,9 @@ void k_start(double *velocities, u64 particles, u32 k0, u32 k1) {
 
 void k_shift(double *velocities, u64 particles, double x, double y, double z) {
     for (u64 t = 0; t < particles; t++) {
-        velocities[3 * t] -= x;
-        velocities[3 * t + 1] -= y;
-        velocities[3 * t + 2] -= z;
+        velocities[OF_A_PARTICLE * t] -= x;
+        velocities[OF_A_PARTICLE * t + 1] -= y;
+        velocities[OF_A_PARTICLE * t + 2] -= z;
     }
 }
 
@@ -99,4 +99,16 @@ void k_order(u64 particles, u32 bits, u64 key, u64 *out) {
 
 void k_orders(u64 samples, u64 particles, u32 bits, u64 p0, u64 p1, u64 p2, int how, u64 *out) {
     for (u64 t = 0; t < samples; t++) out[t] = places_of_an_order(t, particles, bits, p0, p1, p2, how);
+}
+
+/* The particles 2p and 2p + 1 collide for every p, by the collision that
+ * is written out for one gas or by the one that is handed its gas. */
+void k_collide(double *velocities, u64 pairs, int in_a_gas, u32 k0, u32 k1, int cost) {
+    const double gas[GAS] = {(double)cost, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+    for (u64 p = 0; p < pairs; p++) {
+        if (in_a_gas)
+            collide_in_a_gas(velocities, 0, 2 * p, 2 * p + 1, (u32)p, 0, 7, 0, k0, k1, gas);
+        else
+            collide(velocities, 2 * p, 2 * p + 1, (u32)p, 0, 7, 0, k0, k1, cost);
+    }
 }

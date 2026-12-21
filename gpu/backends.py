@@ -72,14 +72,18 @@ class Backend:
 # ---------------------------------------------------------------- laptop
 
 
-def _library(source="cpu_backend.c"):
+def _library(source="cpu_backend.c", defined=()):
     """Builds the library of one of the C files of this folder, with the
-    first system kit that the linker takes."""
-    out = os.path.join(tempfile.gettempdir(), "libhdsmc_%s_%d.so" % (source[:-2], os.getuid()))
+    first system kit that the linker takes. `defined` are the names that
+    the kernels are compiled with (kernels.h): each set of them is a
+    library of its own."""
+    tag = "".join("_" + name.lower() for name in defined)
+    out = os.path.join(tempfile.gettempdir(), "libhdsmc_%s%s_%d.so" % (source[:-2], tag, os.getuid()))
     read = [os.path.join(HERE, name) for name in os.listdir(HERE) if name.endswith((".c", ".h"))]
     if os.path.exists(out) and all(os.path.getmtime(out) > os.path.getmtime(s) for s in read):
         return out
-    base = ["cc", "-O2", "-shared", "-fPIC", "-o", out, os.path.join(HERE, source), "-lm"]
+    base = ["cc", "-O2", "-shared", "-fPIC"] + ["-D" + name for name in defined]
+    base += ["-o", out, os.path.join(HERE, source), "-lm"]
     attempts = [base]
     kits = "/Library/Developer/CommandLineTools/SDKs"
     if os.path.isdir(kits):
@@ -97,11 +101,14 @@ class Cpu(Backend):
     name = "cpu"
     SOURCE = "cpu_backend.c"
 
+    # The numbers of a particle (kernels.h): three, its velocity.
+    width = 3
+
     def __init__(self, particles):
         self.particles = particles
         self.lib = ctypes.CDLL(_library(self.SOURCE))
         self.lib.k_make.restype = ctypes.c_uint64
-        self.velocities = (ctypes.c_double * (3 * particles))()
+        self.velocities = (ctypes.c_double * (self.width * particles))()
         self._bird = None
 
     @staticmethod
@@ -288,6 +295,10 @@ class Gpu(Backend):
         "start", "shift", "sums", "round", "cells_of_bird", "pairs_of_bird", "claim", "make",
         "mark", "marked", "philox", "order", "orders",
     )
+    # The kernels that are there only where a name is defined.
+    MORE_KERNELS = {}
+    # The numbers of a particle (kernels.h): three, its velocity.
+    width = 3
 
     def __init__(self, particles):
         import cupy
@@ -296,15 +307,24 @@ class Gpu(Backend):
         self.cp = cupy
         self.np = numpy
         self.particles = particles
-        source = "#define HDSMC_CUDA 1\n"
-        for name in self.SOURCES:
-            with open(os.path.join(HERE, name)) as f:
-                source += f.read()
-        self.module = cupy.RawModule(code=source, options=("--std=c++14",))
-        self.k = {name: self.module.get_function("k_" + name) for name in self.KERNELS}
-        self.velocities = cupy.empty(3 * particles, dtype=cupy.float64)
+        self._built = {}
+        self.build()
+        self.velocities = cupy.empty(self.width * particles, dtype=cupy.float64)
         self._bird = None
         self._nothing = cupy.zeros(1, dtype=cupy.int64)
+
+    def build(self, *defined):
+        """The kernels, compiled with those names defined, or as they were
+        compiled before."""
+        if defined not in self._built:
+            source = "".join("#define %s 1\n" % name for name in ("HDSMC_CUDA",) + defined)
+            for name in self.SOURCES:
+                with open(os.path.join(HERE, name)) as f:
+                    source += f.read()
+            module = self.cp.RawModule(code=source, options=("--std=c++14",))
+            names = self.KERNELS + tuple(k for name in defined for k in self.MORE_KERNELS.get(name, ()))
+            self._built[defined] = {name: module.get_function("k_" + name) for name in names}
+        self.k = self._built[defined]
 
     def _launch(self, name, threads, *args):
         grid = (int(threads) + self.BLOCK - 1) // self.BLOCK

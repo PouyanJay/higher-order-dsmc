@@ -1,0 +1,27 @@
+{
+ "running": {
+  "nitrogen": [],
+  "carbon-dioxide": []
+ },
+ "spent": "About 206 dollars of H100 for all the jobs. Nothing is running now.",
+ "cells": {},
+ "notes": [
+  "M6 at Mach 6.1 is done. The path over the thickness of the wave is 0.353 with Bird and 0.360 with the order 3, where one run is good to about 0.004; Alsmeyer measured 0.349, with bars from 0.333 to 0.357. The order 3 is 2.40 times as fast on the same card. Behind the wave our density comes up a little more slowly than his, with both schemes.",
+  "M6 at Mach 2.0 is done. The path over the thickness of the wave is 0.225 with Bird and 0.235 with the order 3, where one run is good to about 0.008; Alsmeyer measured 0.215 (first read as 0.216), with bars from 0.203 to 0.223. The order 3 is 2.51 times as fast on the same card.",
+  "M5 is done for nitrogen. The viscosity over the known one: Bird 1.000 and the order 3 1.014 at 300 kelvin, 0.998 and 1.012 at 1000, where one run is good to about 0.01. The order 3 is 2.68 and 2.66 times as fast on the same card.",
+  "M12 is done: at 6000 kelvin, with 10 million molecules, the order 3 is 2.06 times as fast as Bird at his fastest step. One timing, on one card.",
+  "M10 with cells of 50 is done: with 10 million molecules of nitrogen the order 3 is 2.30 times as fast as Bird at the fastest of his three steps (Bird's long step was timed again at his best, on another card of the same kind).",
+  "M10 with cells of 50 000 is done: the order 3 is 2.28 times as fast as Bird at the fastest of his three steps, with 10 million molecules of nitrogen, on two cards of the same kind. So the size of the cells makes no difference.",
+  "M9 in nitrogen is done: the order 3 is 2.48 times as fast as Bird at the fastest of his three steps with a million molecules, and 2.27 times with 10 million, each on one card.",
+  "M9 in carbon dioxide is done, 10 million molecules: the order 3 is 2.45 times as fast as Bird at the fastest of his three steps, on two cards of the same kind.",
+  "M11 is done, 10 million molecules: the step in parts alone is 0.82 times as fast as Bird, not waiting alone 1.24 times, and the two together 2.25 times.",
+  "Every done run is a single run with one seed. It is a first look, not yet a number for the paper.",
+  "M5 was cut to 300 and 1000 kelvin, with Bird and the order 3 of H-DSMC (10 runs dropped, 8 left in the two gases), and made smaller: a million molecules in a wave of 50 mean free paths.",
+  "M6 was made small: a million molecules at Mach 2.0 and 6.1 with Bird and the order 3, 4 runs instead of 54. Both waves are in Alsmeyer's paper of 1976, which measured them in nitrogen. The wave travels 30 mean free paths, not the 45 of argon, to save a third of the time.",
+  "M9 to M12 were made small: Bird and the order 3 only, once each, 27 runs instead of 344. Nitrogen with 1 and 10 million molecules, carbon dioxide with 10 million in M9 alone. By estimate 6 to 20 hours of card, 25 to 85 dollars.",
+  "Dropped for their cost: M7 (Mach 8 in nitrogen, for the pictures, 2 runs) and M8 (the shock wave in carbon dioxide, 12 runs).",
+  "M1 to M4 are complete for both gases. For carbon dioxide, Bird and both orders of H-DSMC shared a card at every temperature, but for one run (M4 at 300 kelvin, order 3), which had a card of its own.",
+  "Carbon dioxide at 300 kelvin: 8 pairs of a million go round each other past the most steps allowed and are let go as they are (nitrogen: none). The gas keeps its energy, and the rule is the same for every scheme.",
+  "Dropped on 20 December 2026: Bird's scheme with one thread to a cell (46 runs), and M3 with ten million molecules (it is run with one million)."
+ ]
+}

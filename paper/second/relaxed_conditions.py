@@ -2,7 +2,7 @@
 
     uv run python second/relaxed_conditions.py
 
-Section 11.1 of the paper says that they meet two of the three and not the
+Section 12.1 of the second version of the paper says that they meet two of the three and not the
 third. This checks it with exact fractions, for the orders 1 to 8.
 
 The time relaxed methods write a step as a sum of the terms of Wild's sum and

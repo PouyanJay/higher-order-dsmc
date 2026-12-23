@@ -72,8 +72,11 @@ FIELDS = (
 # Files with a figure of their own: the shock wave, the other scheme beside
 # H-DSMC, the picture of the vortices, and the lengths of argon's paths. And
 # the runs of SPARTA, with those of ours beside them, which have a table.
+# And the molecules that turn, which paper/second/molecules.py reads with
+# rules of its own (some timings left out by name, the cards kept apart).
 APART = (
     "flow-first", "shock-", "stream-dense-trial", "stream-settle", "stages-", "beside-", "vortex-", "path-lengths", "sparta-",
+    "molecules-",
 )
 
 

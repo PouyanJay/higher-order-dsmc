@@ -95,15 +95,15 @@ def timings():
             if run["contestant"] == "bird-batches":
                 if run["zeta"] in bird:
                     raise ValueError("Bird's scheme timed twice at %g" % run["zeta"])
-                bird[run["zeta"]] = (per_unit(run), name)
-        fastest, card = min(bird.values())
+                bird[run["zeta"]] = (per_unit(run), name, run["seconds_of_the_collisions"] / run["seconds_per_step"])
+        fastest, card, share = min(bird.values())
         third = [(per_unit(run), name) for name, run in here if run["contestant"] == "hdsmc-3-6"]
         beside_it = [t for t, name in third if name == card]
         mine = beside_it[0] if beside_it else max(t for t, _ in third)
         rows.append({
             "gas": gas, "kelvin": kelvin, "particles": particles, "per_cell": per_cell,
             "bird": [bird[z][0] for z in (1.2, 2.4, 4.8)], "fastest": fastest, "third": mine, "thirds": [t for t, _ in third],
-            "times": fastest / mine, "one_card": bool(beside_it),
+            "times": fastest / mine, "one_card": bool(beside_it), "share": share,
         })
     return rows
 

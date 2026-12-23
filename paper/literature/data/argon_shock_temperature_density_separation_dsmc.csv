@@ -1,0 +1,12 @@
+# Distance between the midpoint of the temperature profile and the midpoint of the density profile, DSMC with viscosity exponent 0.72.
+# Lumpkin and Chapman as re-plotted in arXiv:2106.16092 Fig. 7(b). Recovered from the vector drawing, grade V. Simulation, not experiment.
+# lambda1 = (16/5) mu1/(rho1 sqrt(2 pi R T1)).
+mach,separation_over_lambda1
+1.5,1.483
+2,1.531
+3,1.784
+4,2.061
+5,2.291
+6,2.522
+7,2.753
+8,2.915

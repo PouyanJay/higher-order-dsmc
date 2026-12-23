@@ -20,11 +20,17 @@ set -eu
 cd "$(dirname "$0")/.."
 cargo build --release -p hdsmc-tests
 run=target/release/hdsmc-tests
-asked=" ${*:-4 5 6 7 8 9 10 11 12 13 15 16 17 18 19} "
+asked=" ${*:-3 4 5 6 7 8 9 10 11 12 13 15 16 17 18 19} "
 
 wanted() {
     case "$asked" in *" $1 "*) return 0 ;; *) return 1 ;; esac
 }
+
+# The relaxation known for all time, with more runs and particles than a
+# page has time for. Eight minutes on a laptop.
+if wanted 3; then
+    $run 3 --particles 1000000 --runs 160 --out results/test-3.json
+fi
 
 # The tail of Test 4: the fast particles that one step adds, in as many
 # runs as it takes to see the error of the method above its scatter.

@@ -34,6 +34,15 @@ typedef unsigned long long u64;
     } while (0)
 #endif
 
+/* The numbers of a particle: its velocity, and for a molecule that turns
+ * its turning after it (below). The kernels are compiled for the one or
+ * for the other, as they are for the force of a table. */
+#ifdef HDSMC_MOLECULES
+#define OF_A_PARTICLE 6
+#else
+#define OF_A_PARTICLE 3
+#endif
+
 /* No pair holds this particle. */
 #define UNCLAIMED 0xFFFFFFFFu
 
@@ -184,8 +193,14 @@ DEV u64 places_of_an_order(u64 sample, u64 particles, u32 bits, u64 p0, u64 p1, 
  * reaches and STRIDE the most an atom moves in one step of its path,
  * both in diameters of the atom, and PACE whether the steps of a path
  * are of one length of time (0) or of one length of way (1).
+ *
+ * FORCE is where the force between two atoms begins: nothing for that of
+ * Lennard-Jones, and else a table (argon_force.py), which makes the
+ * numbers of the gas as many more as it has. Under nothing, it is the
+ * sites of a molecule that turns (molecule_force.py), for which the
+ * kernels are compiled another way (below).
  */
-#define GAS 14
+#define GAS 15
 #define COST 0
 #define POWER 1
 #define FASTEST 2
@@ -197,6 +212,7 @@ DEV u64 places_of_an_order(u64 sample, u64 particles, u32 bits, u64 p0, u64 p1, 
 #define REACH 11
 #define STRIDE 12
 #define PACE 13
+#define FORCE 14
 #define FOR_THE_TEST 0x54455354u
 
 /* ---- A collision followed along its path. ----
@@ -256,14 +272,42 @@ typedef struct {
     int n, begun;
 } PATH;
 
-DEV void start_of_a_path(double impact, double energy, double reach, PATH *path) {
+/* Whether the force of a gas is a table. On a graphics processor the
+ * kernels are compiled for the one or for the other (flow_backends.py):
+ * the code of the table, left in and never used, made every round of the
+ * force of Lennard-Jones 2% slower. */
+#if !defined(HDSMC_CUDA)
+#define FROM_A_TABLE(force) ((force)[0] > 0.0)
+#elif defined(HDSMC_TABLE)
+#define FROM_A_TABLE(force) 1
+#else
+#define FROM_A_TABLE(force) 0
+#endif
+
+/* The force of a table: how many pieces it has, the square of the distance
+ * at which the first begins, one over how much of the square a piece
+ * covers, and then for each piece the four numbers of a cubic, which is
+ * the force over the distance. Two atoms nearer than the first piece are
+ * given what it begins with. */
+DEV double pull_of_the_table(const double *force, double r2) {
+    double place = (r2 - force[1]) * force[2];
+    if (place < 0.0) place = 0.0;
+    int piece = (int)place, last = (int)force[0] - 1;
+    if (piece > last) piece = last;
+    double t = place - piece;
+    const double *row = force + 3 + 4 * piece;
+    return row[0] + t * (row[1] + t * (row[2] + t * row[3]));
+}
+
+DEV void start_of_a_path(double impact, double energy, double reach, const double *force,
+                         PATH *path) {
     double edge = reach * reach;
     path->x = -sqrt(edge - impact * impact);
     path->y = impact;
     path->vx = sqrt(2.0 * energy);
     path->vy = 0.0;
     double i2 = 1.0 / edge, i6 = i2 * i2 * i2;
-    double pull = 24.0 * (2.0 * i6 * i6 - i6) * i2;
+    double pull = FROM_A_TABLE(force) ? pull_of_the_table(force, edge) : 24.0 * (2.0 * i6 * i6 - i6) * i2;
     path->ax = pull * path->x;
     path->ay = pull * path->y;
     path->n = 0;
@@ -329,11 +373,54 @@ DEV int follow_a_path(PATH *path, double energy, double reach, double stride, in
     return ended || n >= most;
 }
 
+/* The same for the force of a table, in steps of time alone. It is a loop
+ * of its own, so that the force of Lennard-Jones costs what it did. */
+DEV int follow_a_path_by_table(PATH *path, double energy, double reach, double stride,
+                               const double *force, int budget) {
+    double edge = reach * reach;
+    double x = path->x, y = path->y, vx = path->vx, vy = path->vy;
+    double ax = path->ax, ay = path->ay;
+    double dt = stride / sqrt(2.0 * (energy + 1.0));
+    int most = (int)(MOST_STEPS_OF_A_PATH * 2.0 * reach / stride);
+    int n = path->n;
+    int until = budget < 0 || most - n < budget ? most : n + budget;
+    int ended = 0;
+    while (n < until) {
+        n++;
+        vx += 0.5 * dt * ax;
+        vy += 0.5 * dt * ay;
+        x += dt * vx;
+        y += dt * vy;
+        double r2 = x * x + y * y;
+        if (r2 >= edge) {
+            ended = 1;
+            break;
+        }
+        double pull = pull_of_the_table(force, r2);
+        ax = pull * x;
+        ay = pull * y;
+        vx += 0.5 * dt * ax;
+        vy += 0.5 * dt * ay;
+    }
+    path->x = x;
+    path->y = y;
+    path->vx = vx;
+    path->vy = vy;
+    path->ax = ax;
+    path->ay = ay;
+    path->n = n;
+    return ended || n >= most;
+}
+
 DEV void turned_along_a_path(double impact, double energy, double reach, double stride,
-                             int by_way, double *cosine, double *sine, int *steps) {
+                             int by_way, const double *force, double *cosine, double *sine,
+                             int *steps) {
     PATH path;
-    start_of_a_path(impact, energy, reach, &path);
-    follow_a_path(&path, energy, reach, stride, by_way, -1);
+    start_of_a_path(impact, energy, reach, force, &path);
+    if (FROM_A_TABLE(force))
+        follow_a_path_by_table(&path, energy, reach, stride, force, -1);
+    else
+        follow_a_path(&path, energy, reach, stride, by_way, -1);
     double speed = sqrt(path.vx * path.vx + path.vy * path.vy);
     *cosine = path.vx / speed;
     *sine = path.vy / speed;
@@ -345,8 +432,8 @@ DEV void turned_along_a_path(double impact, double energy, double reach, double 
  * of the two. */
 DEV double chance_of_a_pair(const double *velocities, const unsigned char *kinds, u64 first,
                             u64 second, const double *gas, double *share) {
-    const double *v = velocities + 3 * first;
-    const double *w = velocities + 3 * second;
+    const double *v = velocities + OF_A_PARTICLE * first;
+    const double *w = velocities + OF_A_PARTICLE * second;
     double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
     double speed = sqrt(gx * gx + gy * gy + gz * gz);
     double chance = 1.0;
@@ -381,6 +468,417 @@ DEV int passes_the_test(const double *velocities, const unsigned char *kinds, u6
     return 1;
 }
 
+#ifdef HDSMC_MOLECULES
+/* ---- Two molecules that turn, followed along their path. ----
+ *
+ * A molecule here is a stiff rod (molecule_force.py): it has a place, the
+ * direction of its axis and a turning, and its atoms keep their distances.
+ * A particle of such a gas has six numbers. The three after its velocity
+ * are its turning: the vector about which the axis turns, of such a length
+ * that half its square is the energy of the turning, as half the square of
+ * the velocity is the energy of the flight. The axis is at right angles to
+ * it. Where on its round the axis is, a particle does not keep: between
+ * two collisions a molecule turns many times, so at the start of a
+ * collision the axis is put anywhere on its round, every place as likely.
+ *
+ * The force is that of sites on the axes. Each site of the one molecule
+ * acts on each site of the other, by an energy of the distance R of the
+ * two,
+ *
+ *     A exp(-alpha R) - f6(b R) C6 / R^6 - f8(b R) C8 / R^8 + q / R,
+ *
+ * with f_n(x) = 1 - exp(-x) (1 + x + ... + x^n / n!). The energies are in
+ * kelvin and the lengths in angstrom. WELL is then the temperature of the
+ * gas at rest in kelvin, and REACH and STRIDE are in angstrom.
+ *
+ * The energy of two molecules is the sum over the pairs of sites. Between
+ * two distances of the centres it is faded to nothing, with no jump in it
+ * or in the force, so that two molecules farther apart than REACH do not
+ * feel each other and the energy that a pair comes in with is the energy
+ * it leaves with.
+ *
+ * The numbers of the molecule begin at FORCE: under nothing its sites,
+ * the kinds of site, how hard it is to turn over the reduced mass of two
+ * molecules, the depth of the deepest well, the square of the distance
+ * that the fading begins at, and one over what the square grows by until
+ * REACH. Then the place of each site on the axis, the kind of each site,
+ * and for each two kinds the six numbers A, alpha, b, C6, C8 and q.
+ *
+ * The path is that of the one centre as the other sees it, with the mass
+ * of the two counted as one, and of the two axes. A step is a half push,
+ * a flight, and a half push: the push changes the velocity and the two
+ * turnings by the force and by its twist on each rod, and in the flight
+ * the centre moves straight and each axis turns about its turning, as a
+ * rod left alone does. Run backwards, such a step undoes itself, and the
+ * turning of the whole pair about its centre is kept to the last digit
+ * (molecule_checks.py). The energy is kept to the square of the step, so
+ * what a pair leaves with is set to the energy it came in with: the
+ * velocity and the two turnings are all stretched by one number, which is
+ * one to within the error of the path.
+ */
+#define MOST_SITES 8
+#define FOR_THE_PHASES 0x50484153u
+#define FOR_THE_AXIS_OF_THE_FIRST 0x41584931u
+#define FOR_THE_AXIS_OF_THE_SECOND 0x41584932u
+
+#define SITES 0
+#define KINDS_OF_SITE 1
+#define INERTIA 2
+#define DEEPEST 3
+#define FADES_FROM 4
+#define FADES_OVER 5
+#define OF_THE_SITES 6
+#define OF_A_PAIR_OF_SITES 6
+
+/* The path of two molecules, which can be left part-way and gone on with:
+ * where the one centre is as the other sees it and how it moves, the two
+ * axes, how fast each turns and about what, the steps taken so far, and
+ * whether it has been begun. The force is not kept: it is the same when
+ * it is worked out again from where the two are. */
+typedef struct {
+    double r[3], v[3], a[3], b[3], wa[3], wb[3];
+    int n, begun;
+} PATH_OF_TWO;
+
+/* f_n(x). Under one, the difference would lose its digits, so the terms
+ * of the series after x^n / n! are added up instead: `last` is that term
+ * and `sum` the terms up to it. */
+DEV double damped(double x, double ex, double sum, double last, int n) {
+    if (x >= 1.0) return 1.0 - ex * sum;
+    double term = last, rest = 0.0;
+    for (int k = n + 1; k <= n + 18; k++) {
+        term *= x / k;
+        rest += term;
+    }
+    return ex * rest;
+}
+
+/* The energy of two sites at the square of their distance, and what
+ * pulls them: minus the slope of the energy over the distance. */
+DEV double of_two_sites(const double *c, double r2, double *pull) {
+    if (r2 < 1e-8) r2 = 1e-8;
+    double i2 = 1.0 / r2, r = sqrt(r2), i1 = r * i2;
+    double energy = 0.0, slope = 0.0;
+    if (c[0] != 0.0) {
+        double e = c[0] * exp(-c[1] * r);
+        energy = e;
+        slope = -c[1] * e;
+    }
+    if (c[3] != 0.0 || c[4] != 0.0) {
+        double x = c[2] * r, ex = exp(-x);
+        double x2 = x * x, x6 = x2 * x2 * x2;
+        double last = x6 * (1.0 / 720.0);
+        double sum = 1.0 + x * (1.0 + x * (0.5 + x * (1.0 / 6.0 + x * (1.0 / 24.0 + x * (1.0 / 120.0 + x * (1.0 / 720.0))))));
+        double i6 = i2 * i2 * i2;
+        if (c[3] != 0.0) {
+            double f = damped(x, ex, sum, last, 6);
+            double far = c[3] * i6;
+            energy -= f * far;
+            slope -= (c[2] * ex * last - 6.0 * f * i1) * far;
+        }
+        if (c[4] != 0.0) {
+            double seventh = x6 * x * (1.0 / 5040.0);
+            last = x6 * x2 * (1.0 / 40320.0);
+            sum += seventh + last;
+            double f = damped(x, ex, sum, last, 8);
+            double far = c[4] * i6 * i2;
+            energy -= f * far;
+            slope -= (c[2] * ex * last - 8.0 * f * i1) * far;
+        }
+    }
+    if (c[5] != 0.0) {
+        double q = c[5] * i1;
+        energy += q;
+        slope -= q * i1;
+    }
+    *pull = -slope * i1;
+    return energy;
+}
+
+/* The energy of two molecules: `r` is the centre of the first as the
+ * second sees it, `a` and `b` are their axes, and `edge` the square of
+ * the reach. `f` is what pushes the first, and `ga` and `gb` are, for
+ * each molecule, the sum over its sites of what pushes a site times where
+ * on the axis the site is: the twist on a rod is its axis crossed with
+ * that. */
+DEV double pull_of_two_molecules(const double *m, const double *r, const double *a,
+                                 const double *b, double edge, double *f, double *ga, double *gb) {
+    for (int k = 0; k < 3; k++) f[k] = ga[k] = gb[k] = 0.0;
+    double apart = r[0] * r[0] + r[1] * r[1] + r[2] * r[2];
+    if (apart >= edge) return 0.0;
+    int sites = (int)(-m[SITES]), kinds = (int)m[KINDS_OF_SITE];
+    const double *at = m + OF_THE_SITES, *kind = at + sites, *rows = kind + sites;
+    double energy = 0.0;
+    for (int i = 0; i < sites; i++) {
+        double d = at[i];
+        double px = r[0] + d * a[0], py = r[1] + d * a[1], pz = r[2] + d * a[2];
+        const double *row = rows + OF_A_PAIR_OF_SITES * kinds * (int)kind[i];
+        double sx = 0.0, sy = 0.0, sz = 0.0;
+        for (int j = 0; j < sites; j++) {
+            double e = at[j];
+            double x = px - e * b[0], y = py - e * b[1], z = pz - e * b[2];
+            double pull;
+            energy += of_two_sites(row + OF_A_PAIR_OF_SITES * (int)kind[j], x * x + y * y + z * z, &pull);
+            x *= pull;
+            y *= pull;
+            z *= pull;
+            sx += x;
+            sy += y;
+            sz += z;
+            gb[0] -= e * x;
+            gb[1] -= e * y;
+            gb[2] -= e * z;
+        }
+        f[0] += sx;
+        f[1] += sy;
+        f[2] += sz;
+        ga[0] += d * sx;
+        ga[1] += d * sy;
+        ga[2] += d * sz;
+    }
+    /* Faded to nothing at the reach: by a share that is one where the
+     * fading begins and nothing at the reach, and level at both. */
+    double u = (apart - m[FADES_FROM]) * m[FADES_OVER];
+    if (u > 0.0) {
+        double left = 1.0 - u * u * u * (10.0 - u * (15.0 - 6.0 * u));
+        double slope = -60.0 * u * u * (1.0 - u) * (1.0 - u) * m[FADES_OVER];
+        for (int k = 0; k < 3; k++) {
+            f[k] = left * f[k] - energy * slope * r[k];
+            ga[k] *= left;
+            gb[k] *= left;
+        }
+        energy *= left;
+    }
+    return energy;
+}
+
+/* An axis turned about its turning for a time, as a rod left alone
+ * turns. The two are at right angles. */
+DEV void turned_about(double *a, const double *w, double dt) {
+    double square = w[0] * w[0] + w[1] * w[1] + w[2] * w[2];
+    if (square == 0.0) return;
+    double size = sqrt(square);
+    double c = cos(size * dt), s = sin(size * dt) / size;
+    double x = w[1] * a[2] - w[2] * a[1], y = w[2] * a[0] - w[0] * a[2], z = w[0] * a[1] - w[1] * a[0];
+    a[0] = c * a[0] + s * x;
+    a[1] = c * a[1] + s * y;
+    a[2] = c * a[2] + s * z;
+}
+
+/* Goes on with the path of two molecules for `budget` steps at the most,
+ * or to its end with a budget under nothing. Returns whether it is at its
+ * end: the two are `reach` apart again, or have gone round each other for
+ * as many steps as a path may take. `energy` is what the pair came in
+ * with, which the length of a step is taken from: no part of the pair
+ * then moves by more than `stride` in a step for the flight of the
+ * centres.
+ *
+ * One copy of it is compiled, and the force is worked out in one place of
+ * it, for the reason given at `followed_for_a_while`: a pair that is left
+ * part-way is to end with the same bits as one that is not. So the second
+ * half of a push is given at the top of the loop, after the force of the
+ * place that the flight led to, and a path that is gone on with begins
+ * with that force again and with no push owed. */
+ONE_COPY int follow_two_molecules(PATH_OF_TWO *path, double energy, const double *gas, int budget) {
+    const double *m = gas + FORCE;
+    double reach = gas[REACH], edge = reach * reach, stride = gas[STRIDE];
+    double lighter = 1.0 / m[INERTIA];
+    double dt = stride / sqrt(2.0 * (energy + m[DEEPEST]));
+    double half = 0.5 * dt;
+    int most = (int)(MOST_STEPS_OF_A_PATH * 2.0 * reach / stride);
+    int n = path->n;
+    int until = budget < 0 || most - n < budget ? most : n + budget;
+    int ended = 0, owed = 0;
+    double r[3], v[3], a[3], b[3], wa[3], wb[3];
+    for (int k = 0; k < 3; k++) {
+        r[k] = path->r[k];
+        v[k] = path->v[k];
+        a[k] = path->a[k];
+        b[k] = path->b[k];
+        wa[k] = path->wa[k];
+        wb[k] = path->wb[k];
+    }
+    for (;;) {
+        double f[3], ga[3], gb[3], ta[3], tb[3];
+        pull_of_two_molecules(m, r, a, b, edge, f, ga, gb);
+        ta[0] = (a[1] * ga[2] - a[2] * ga[1]) * lighter;
+        ta[1] = (a[2] * ga[0] - a[0] * ga[2]) * lighter;
+        ta[2] = (a[0] * ga[1] - a[1] * ga[0]) * lighter;
+        tb[0] = (b[1] * gb[2] - b[2] * gb[1]) * lighter;
+        tb[1] = (b[2] * gb[0] - b[0] * gb[2]) * lighter;
+        tb[2] = (b[0] * gb[1] - b[1] * gb[0]) * lighter;
+        if (owed)
+            for (int k = 0; k < 3; k++) {
+                v[k] += half * f[k];
+                wa[k] += half * ta[k];
+                wb[k] += half * tb[k];
+            }
+        if (n >= until) break;
+        n++;
+        for (int k = 0; k < 3; k++) {
+            v[k] += half * f[k];
+            wa[k] += half * ta[k];
+            wb[k] += half * tb[k];
+            r[k] += dt * v[k];
+        }
+        turned_about(a, wa, dt);
+        turned_about(b, wb, dt);
+        /* Past the reach there is no force, so no second half of the
+         * push. */
+        if (r[0] * r[0] + r[1] * r[1] + r[2] * r[2] >= edge) {
+            ended = 1;
+            break;
+        }
+        owed = 1;
+    }
+    for (int k = 0; k < 3; k++) {
+        path->r[k] = r[k];
+        path->v[k] = v[k];
+        path->a[k] = a[k];
+        path->b[k] = b[k];
+        path->wa[k] = wa[k];
+        path->wb[k] = wb[k];
+    }
+    path->n = n;
+    return ended || n >= most;
+}
+
+/* Two directions at right angles to a direction and to each other. */
+DEV void beside(const double *g, double *one, double *other) {
+    double x = fabs(g[0]), y = fabs(g[1]), z = fabs(g[2]);
+    double h[3] = {0.0, 0.0, 0.0};
+    if (x <= y && x <= z)
+        h[0] = 1.0;
+    else if (y <= z)
+        h[1] = 1.0;
+    else
+        h[2] = 1.0;
+    one[0] = g[1] * h[2] - g[2] * h[1];
+    one[1] = g[2] * h[0] - g[0] * h[2];
+    one[2] = g[0] * h[1] - g[1] * h[0];
+    double size = sqrt(one[0] * one[0] + one[1] * one[1] + one[2] * one[2]);
+    one[0] /= size;
+    one[1] /= size;
+    one[2] /= size;
+    other[0] = g[1] * one[2] - g[2] * one[1];
+    other[1] = g[2] * one[0] - g[0] * one[2];
+    other[2] = g[0] * one[1] - g[1] * one[0];
+}
+
+/* The axis of a molecule at the start of a collision: anywhere on the
+ * round at right angles to its turning, by `phase`. A molecule that does
+ * not turn at all has no round, and its axis points anywhere, every
+ * direction as likely, by a counter of its own. */
+DEV void axis_at_the_start(const double *w, double phase, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0,
+                           u32 k1, double *axis) {
+    double square = w[0] * w[0] + w[1] * w[1] + w[2] * w[2];
+    if (square == 0.0) {
+        u32 q[4];
+        philox(c0, c1, c2, c3, k0, k1, q);
+        double cosine = 2.0 * uniform(q[0], q[1]) - 1.0;
+        double sine = sqrt(1.0 - cosine * cosine);
+        double angle = 6.283185307179586 * uniform(q[2], q[3]);
+        axis[0] = cosine;
+        axis[1] = sine * cos(angle);
+        axis[2] = sine * sin(angle);
+        return;
+    }
+    double size = sqrt(square);
+    double unit[3] = {w[0] / size, w[1] / size, w[2] / size};
+    double one[3], other[3];
+    beside(unit, one, other);
+    double c = cos(6.283185307179586 * phase), s = sin(6.283185307179586 * phase);
+    for (int k = 0; k < 3; k++) axis[k] = c * one[k] + s * other[k];
+}
+
+/* Two molecules as they come within reach of each other. Every place in
+ * the circle of the reach is as likely. `g` is the velocity of the first
+ * as the second sees it, `v` and `w` are the six numbers of the two. */
+DEV void start_of_two_molecules(const double *v, const double *w, const double *g, double speed,
+                                const double *gas, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1,
+                                PATH_OF_TWO *path) {
+    const double *m = gas + FORCE;
+    u32 r[4], q[4];
+    philox(c0, c1, c2, c3, k0, k1, r);
+    philox(c0, c1, c2 ^ FOR_THE_PHASES, c3, k0, k1, q);
+    double reach = gas[REACH];
+    double impact = reach * sqrt(uniform(r[0], r[1]));
+    double angle = 6.283185307179586 * uniform(r[2], r[3]);
+    double c = cos(angle), s = sin(angle);
+    double unit[3] = {g[0] / speed, g[1] / speed, g[2] / speed};
+    double one[3], other[3];
+    beside(unit, one, other);
+    double back = sqrt(reach * reach - impact * impact);
+    /* The energy of the flight of the two towards each other is a quarter
+     * of the square of their speed, and that of a turning half its
+     * square, both in units of the temperature of the gas at rest. */
+    double faster = sqrt(0.5 * gas[WELL]), turns = sqrt(gas[WELL] / m[INERTIA]);
+    for (int k = 0; k < 3; k++) {
+        path->r[k] = impact * (c * one[k] + s * other[k]) - back * unit[k];
+        path->v[k] = faster * g[k];
+        path->wa[k] = turns * v[3 + k];
+        path->wb[k] = turns * w[3 + k];
+    }
+    axis_at_the_start(path->wa, uniform(q[0], q[1]), c0, c1, c2 ^ FOR_THE_AXIS_OF_THE_FIRST, c3, k0, k1, path->a);
+    axis_at_the_start(path->wb, uniform(q[2], q[3]), c0, c1, c2 ^ FOR_THE_AXIS_OF_THE_SECOND, c3, k0, k1, path->b);
+    path->n = 0;
+    path->begun = 1;
+}
+
+/* The collision of two molecules that turn, with `budget` steps for the
+ * path at the most; `collide_for_a_while` says what comes back. One copy
+ * of it is compiled, as of `followed_for_a_while`. */
+ONE_COPY int molecules_for_a_while(double *velocities, const unsigned char *kinds, u64 first,
+                                   u64 second, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1,
+                                   const double *gas, PATH_OF_TWO *path, int budget) {
+    double *v = velocities + OF_A_PARTICLE * first;
+    double *w = velocities + OF_A_PARTICLE * second;
+    double g[3] = {v[0] - w[0], v[1] - w[1], v[2] - w[2]};
+    double speed = sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]);
+
+    double share;
+    double chance = chance_of_a_pair(velocities, kinds, first, second, gas, &share);
+    if (chance < 1.0) {
+        u32 q[4];
+        philox(c0, c1, c2 ^ FOR_THE_TEST, c3, k0, k1, q);
+        if (uniform(q[0], q[1]) >= chance) return 1;
+    }
+    if (speed == 0.0) return 1;
+
+    const double *m = gas + FORCE;
+    double well = gas[WELL], inertia = m[INERTIA];
+    /* What the pair comes in with, in kelvin: its flight and its two
+     * turnings. */
+    double energy = well * (0.25 * speed * speed + 0.5 * (v[3] * v[3] + v[4] * v[4] + v[5] * v[5]) +
+                            0.5 * (w[3] * w[3] + w[4] * w[4] + w[5] * w[5]));
+    if (!path->begun) start_of_two_molecules(v, w, g, speed, gas, c0, c1, c2, c3, k0, k1, path);
+    if (!follow_two_molecules(path, energy, gas, budget)) return 0;
+
+    /* What it leaves with is set to what it came in with. */
+    const double *pv = path->v, *wa = path->wa, *wb = path->wb;
+    double left = 0.5 * (pv[0] * pv[0] + pv[1] * pv[1] + pv[2] * pv[2]) +
+                  0.5 * inertia * (wa[0] * wa[0] + wa[1] * wa[1] + wa[2] * wa[2] + wb[0] * wb[0] + wb[1] * wb[1] + wb[2] * wb[2]);
+    if (!(left > 0.0)) return 1;
+    double stretched = sqrt(energy / left);
+    double slower = stretched * sqrt(2.0 / well), turns = stretched * sqrt(inertia / well);
+    double mx = 0.5 * (v[0] + w[0]), my = 0.5 * (v[1] + w[1]), mz = 0.5 * (v[2] + w[2]);
+    double hx = slower * pv[0], hy = slower * pv[1], hz = slower * pv[2];
+    v[0] = mx + 0.5 * hx;
+    v[1] = my + 0.5 * hy;
+    v[2] = mz + 0.5 * hz;
+    w[0] = mx - 0.5 * hx;
+    w[1] = my - 0.5 * hy;
+    w[2] = mz - 0.5 * hz;
+    for (int k = 0; k < 3; k++) {
+        v[3 + k] = turns * wa[k];
+        w[3 + k] = turns * wb[k];
+    }
+    return 1;
+}
+#define PATH_OF_A_PAIR PATH_OF_TWO
+#else
+#define PATH_OF_A_PAIR PATH
+
 /* The collision of two atoms that are followed along their path, with
  * `budget` steps for the path at the most; `collide_for_a_while` says
  * what comes back.
@@ -394,8 +892,8 @@ DEV int passes_the_test(const double *velocities, const unsigned char *kinds, u6
 ONE_COPY int followed_for_a_while(double *velocities, const unsigned char *kinds, u64 first,
                                   u64 second, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1,
                                   const double *gas, PATH *path, int budget) {
-    double *v = velocities + 3 * first;
-    double *w = velocities + 3 * second;
+    double *v = velocities + OF_A_PARTICLE * first;
+    double *w = velocities + OF_A_PARTICLE * second;
     double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
     double speed = sqrt(gx * gx + gy * gy + gz * gz);
 
@@ -414,9 +912,14 @@ ONE_COPY int followed_for_a_while(double *velocities, const unsigned char *kinds
      * energy is that of the two towards each other, in units of the
      * depth of the well. */
     double energy = 0.25 * gas[WELL] * speed * speed;
+    const double *force = gas + FORCE;
     if (!path->begun)
-        start_of_a_path(gas[REACH] * sqrt(uniform(r[0], r[1])), energy, gas[REACH], path);
-    if (!follow_a_path(path, energy, gas[REACH], gas[STRIDE], gas[PACE] != 0.0, budget)) return 0;
+        start_of_a_path(gas[REACH] * sqrt(uniform(r[0], r[1])), energy, gas[REACH], force, path);
+    if (FROM_A_TABLE(force)) {
+        if (!follow_a_path_by_table(path, energy, gas[REACH], gas[STRIDE], force, budget)) return 0;
+    } else if (!follow_a_path(path, energy, gas[REACH], gas[STRIDE], gas[PACE] != 0.0, budget)) {
+        return 0;
+    }
     double left = sqrt(path->vx * path->vx + path->vy * path->vy);
     double cosine = path->vx / left, sine = path->vy / left;
 
@@ -447,6 +950,7 @@ ONE_COPY int followed_for_a_while(double *velocities, const unsigned char *kinds
     w[2] = mz - other * hz;
     return 1;
 }
+#endif
 
 /* A collision, with `budget` steps for its path at the most, or all it
  * needs with a budget under nothing. Returns whether the pair is done
@@ -457,12 +961,19 @@ ONE_COPY int followed_for_a_while(double *velocities, const unsigned char *kinds
  * pass again. */
 DEV int collide_for_a_while(double *velocities, const unsigned char *kinds, u64 first, u64 second,
                             u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1, const double *gas,
-                            PATH *path, int budget) {
+                            PATH_OF_A_PAIR *path, int budget) {
+#ifdef HDSMC_MOLECULES
+    /* A gas with a well is one of molecules that turn. */
+    if (gas[WELL] > 0.0)
+        return molecules_for_a_while(velocities, kinds, first, second, c0, c1, c2, c3, k0, k1, gas,
+                                     path, budget);
+#else
     if (gas[WELL] > 0.0 && gas[COST] <= 1.0)
         return followed_for_a_while(velocities, kinds, first, second, c0, c1, c2, c3, k0, k1, gas,
                                     path, budget);
-    double *v = velocities + 3 * first;
-    double *w = velocities + 3 * second;
+#endif
+    double *v = velocities + OF_A_PARTICLE * first;
+    double *w = velocities + OF_A_PARTICLE * second;
     double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
     double speed = sqrt(gx * gx + gy * gy + gz * gz);
     int cost = (int)gas[COST];
@@ -491,18 +1002,27 @@ DEV int collide_for_a_while(double *velocities, const unsigned char *kinds, u64 
         /* Turned by an angle from where it points now. */
         double cosine, sine;
         if (well > 0.0) {
+#ifndef HDSMC_MOLECULES
             /* Every place in the circle of the reach is as likely, and
              * the energy is that of the two towards each other, in units
              * of the depth of the well. */
             if (speed == 0.0) return 1;
             double energy = 0.25 * well * speed * speed;
+            const double *force = gas + FORCE;
             if (!path->begun)
-                start_of_a_path(gas[REACH] * sqrt(uniform(r[0], r[1])), energy, gas[REACH], path);
-            if (!follow_a_path(path, energy, gas[REACH], gas[STRIDE], gas[PACE] != 0.0, budget))
+                start_of_a_path(gas[REACH] * sqrt(uniform(r[0], r[1])), energy, gas[REACH], force, path);
+            if (FROM_A_TABLE(force)) {
+                if (!follow_a_path_by_table(path, energy, gas[REACH], gas[STRIDE], force, budget))
+                    return 0;
+            } else if (!follow_a_path(path, energy, gas[REACH], gas[STRIDE], gas[PACE] != 0.0, budget)) {
                 return 0;
+            }
             double left = sqrt(path->vx * path->vx + path->vy * path->vy);
             cosine = path->vx / left;
             sine = path->vy / left;
+#else
+            return 1;
+#endif
         } else {
             cosine = 2.0 * pow(uniform(r[0], r[1]), 1.0 / softness) - 1.0;
             sine = sqrt(1.0 - cosine * cosine);
@@ -572,17 +1092,66 @@ DEV int collide_for_a_while(double *velocities, const unsigned char *kinds, u64 
 
 DEV void collide_in_a_gas(double *velocities, const unsigned char *kinds, u64 first, u64 second,
                           u32 c0, u32 c1, u32 c2, u32 c3, u32 k0, u32 k1, const double *gas) {
-    PATH path;
+    PATH_OF_A_PAIR path;
     path.begun = 0;
     collide_for_a_while(velocities, kinds, first, second, c0, c1, c2, c3, k0, k1, gas, &path, -1);
 }
 
 /* The collision of the first experiment: Maxwell molecules of one kind,
- * whose direction is drawn evenly. */
+ * whose direction is drawn evenly. It is what collide_in_a_gas makes of
+ * that gas, to the last digit (checks.py), and is written out again for
+ * its speed: handed the numbers of the gas, the compiler for the card
+ * leaves in each pair what other gases need, and a step of H-DSMC in one
+ * cell of a billion particles then takes 80 ms and not 69. Bird's scheme,
+ * whose time goes into sorting out its batches, takes the same either way. */
 DEV void collide(double *velocities, u64 first, u64 second, u32 c0, u32 c1, u32 c2, u32 c3, u32 k0,
                  u32 k1, int cost) {
-    double gas[GAS] = {(double)cost, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
-    collide_in_a_gas(velocities, 0, first, second, c0, c1, c2, c3, k0, k1, gas);
+    double *v = velocities + OF_A_PARTICLE * first;
+    double *w = velocities + OF_A_PARTICLE * second;
+    double gx = v[0] - w[0], gy = v[1] - w[1], gz = v[2] - w[2];
+    double mx = 0.5 * (v[0] + w[0]), my = 0.5 * (v[1] + w[1]), mz = 0.5 * (v[2] + w[2]);
+    double speed = sqrt(gx * gx + gy * gy + gz * gz);
+
+    u32 r[4];
+    philox(c0, c1, c2, c3, k0, k1, r);
+    double cosine = 2.0 * uniform(r[0], r[1]) - 1.0;
+    double sine = sqrt(1.0 - cosine * cosine);
+    double angle = 6.283185307179586 * uniform(r[2], r[3]);
+    double nx = cosine, ny = sine * cos(angle), nz = sine * sin(angle);
+
+    double hx = speed * nx, hy = speed * ny, hz = speed * nz;
+    if (cost > 1 && speed > 0.0) {
+        /* The axis of the turn, at right angles to both directions. */
+        double ax = gy * nz - gz * ny, ay = gz * nx - gx * nz, az = gx * ny - gy * nx;
+        double across = sqrt(ax * ax + ay * ay + az * az);
+        double along = gx * nx + gy * ny + gz * nz;
+        if (across > 1e-12 * speed) {
+            ax /= across;
+            ay /= across;
+            az /= across;
+            double turn = atan2(across, along) / cost;
+            double c = cos(turn), s = sin(turn);
+            double x = gx, y = gy, z = gz;
+            for (int i = 0; i < cost; i++) {
+                double tx = ay * z - az * y, ty = az * x - ax * z, tz = ax * y - ay * x;
+                x = x * c + tx * s;
+                y = y * c + ty * s;
+                z = z * c + tz * s;
+            }
+            /* The small turns leave the length off by rounding: put it back. */
+            double scale = speed / sqrt(x * x + y * y + z * z);
+            hx = x * scale;
+            hy = y * scale;
+            hz = z * scale;
+        }
+    }
+
+    v[0] = mx + 0.5 * hx;
+    v[1] = my + 0.5 * hy;
+    v[2] = mz + 0.5 * hz;
+    w[0] = mx - 0.5 * hx;
+    w[1] = my - 0.5 * hy;
+    w[2] = mz - 0.5 * hz;
 }
 
 /* ---- The start: two streams against each other, one colder. ----
@@ -604,7 +1173,7 @@ DEV void start_of(double *velocities, u64 particle, u32 k0, u32 k1) {
     double u3 = 1.0 - uniform(q[0], q[1]), u4 = uniform(q[2], q[3] >> 1);
     double radius = sqrt(-2.0 * log(u1));
     double other = sqrt(-2.0 * log(u3));
-    double *v = velocities + 3 * particle;
+    double *v = velocities + OF_A_PARTICLE * particle;
     v[0] = sign + width * radius * cos(6.283185307179586 * u2);
     v[1] = width * radius * sin(6.283185307179586 * u2);
     v[2] = width * other * cos(6.283185307179586 * u4);
@@ -727,7 +1296,7 @@ DEV void collision_of_bird(double *velocities, u64 pair, const u32 *first, const
 DEV void sums_of_a_stretch(const double *velocities, u64 from, u64 to, double *out) {
     double s0 = 0, s1 = 0, s2 = 0, s3 = 0, s4 = 0, s5 = 0, s6 = 0, s7 = 0, s8 = 0;
     for (u64 i = from; i < to; i++) {
-        const double *v = velocities + 3 * i;
+        const double *v = velocities + OF_A_PARTICLE * i;
         double xx = v[0] * v[0], rest = v[1] * v[1] + v[2] * v[2];
         s0 += v[0];
         s1 += v[1];

@@ -14,9 +14,9 @@ __global__ void k_start(double *velocities, u64 particles, u32 k0, u32 k1) {
 __global__ void k_shift(double *velocities, u64 particles, double x, double y, double z) {
     u64 t = THREAD;
     if (t < particles) {
-        velocities[3 * t] -= x;
-        velocities[3 * t + 1] -= y;
-        velocities[3 * t + 2] -= z;
+        velocities[OF_A_PARTICLE * t] -= x;
+        velocities[OF_A_PARTICLE * t + 1] -= y;
+        velocities[OF_A_PARTICLE * t + 2] -= z;
     }
 }
 

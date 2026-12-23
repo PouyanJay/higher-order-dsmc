@@ -1,0 +1,183 @@
+\section{The method}
+\label{sec:method}
+
+\emph{How can a particle collide twice in a step if its pairs are to be independent?} By making the second collision in a second round, and by working out beforehand how many particles each round needs. This section derives those numbers for any order, from \cref{eq:collision} and the three properties of $G$ alone.
+
+\subsection{Groups of particles by their collisions}
+
+Let $f$ be the gas that a step finds. Set $f_0=f$ and
+\begin{equation}
+  f_{j+1}=\frac{1}{j+1}\sum_{l=0}^{j}\gain{f_l}{f_{j-l}},\qquad j=0,1,2,\dots
+  \label{eq:groups}
+\end{equation}
+so that $f_1=\gain{f_0}{f_0}$, $f_2=\gain{f_1}{f_0}$ and $f_3=\tfrac13\,[\,2\,\gain{f_2}{f_0}+\gain{f_1}{f_1}]$. We call $f_j$ the \emph{group} $j$. Every group is a distribution, since it is a mean of $j$ distributions. A particle of the group $j$ has $j$ meetings behind it: its own, and those that its partners had before it met them. \Cref{fig:groups}(a) draws these histories as trees. \Cref{eq:groups} says how such a particle is made: draw $l$ from $0,1,\dots,j-1$, each as likely, and let a particle of the group $l$ meet one of the group $j-1-l$. These are the terms of Wild's sum~\cite{wild1951,mckean1966}.
+
+\begin{proposition}[The ladder]
+  \label[proposition]{prop:ladder}
+  Let $f(s)$ solve \cref{eq:collision}, and let the groups be made from $f(s)$ at every $s$. Then
+  \begin{equation}
+    \frac{\dd f_j}{\dd s}=(j+1)\,(f_{j+1}-f_j),\qquad j=0,1,2,\dots
+    \label{eq:ladder}
+  \end{equation}
+\end{proposition}
+\begin{proof}
+  For $j=0$ it is \cref{eq:collision}. Let it hold for the groups $0$ to $j-1$. Both arguments of $G$ in $f_j=\frac1j\sum_{l=0}^{j-1}\gain{f_l}{f_{j-1-l}}$ change with $s$. By the symmetry of $G$ the two parts of the derivative are equal in sum, so
+  \begin{align*}
+    \frac{\dd f_j}{\dd s}&=\frac2j\sum_{l=0}^{j-1}(l+1)\,\gain{f_{l+1}-f_l}{f_{j-1-l}}\\
+    &=\frac2j\,\biggl[\,\sum_{l=0}^{j}l\,\gain{f_l}{f_{j-l}}-\sum_{l=0}^{j-1}(l+1)\,\gain{f_l}{f_{j-1-l}}\biggr].
+  \end{align*}
+  In the first sum the terms $l$ and $j-l$ are the same collision, and their weights add up to $j$. In the second the terms $l$ and $j-1-l$ are the same, and their weights add up to $j+1$. Each sum is then half of that weight times the plain sum, and by \cref{eq:groups} the plain sums are $(j+1)f_{j+1}$ and $jf_j$. So
+  \begin{equation*}
+    \frac{\dd f_j}{\dd s}=\frac2j\,\biggl[\frac j2\,(j+1)\,f_{j+1}-\frac{j+1}2\,j\,f_j\biggr]=(j+1)\,(f_{j+1}-f_j).\qedhere
+  \end{equation*}
+\end{proof}
+
+The ladder has a plain reading. A particle of the group $j$ goes back to $j+1$ particles of the gas $f$. Each of them meets others at the rate one. When one does, the history has one more meeting, and the particle moves up to the group $j+1$.
+
+\subsection{The shares of the groups}
+
+A step of the order $m$ follows the solution of \cref{eq:collision} by its Taylor polynomial,
+\begin{equation}
+  S_m(\cf)f=\sum_{k=0}^{m}\frac{\cf^k}{k!}\,\frac{\dd^kf}{\dd s^k}\bigg|_{s=0}.
+  \label{eq:taylor}
+\end{equation}
+
+\begin{proposition}[The step in groups]
+  \label[proposition]{prop:shares}
+  For every order $m$,
+  \begin{equation}
+    S_m(\cf)f=\sum_{j=0}^{m}\share{m}{j}(\cf)\,f_j,\qquad
+    \share{m}{j}(\cf)=\sum_{k=j}^{m}c_{kj}\,\frac{\cf^k}{k!},
+    \label{eq:step}
+  \end{equation}
+  with
+  \begin{equation}
+    c_{kj}=(-1)^k\sum_{i=0}^{j}(-1)^i\binom ji(i+1)^k=(-1)^{k-j}\,j!\,S(k+1,j+1),
+    \label{eq:factors}
+  \end{equation}
+  where $S(k+1,j+1)$ is a Stirling number of the second kind. The shares add up to one for every $m$ and $\cf$.
+\end{proposition}
+\begin{proof}
+  Differentiate $f=f_0$ by \cref{eq:ladder} again and again. The $k$th derivative is $\sum_jc_{kj}f_j$, with $c_{00}=1$ and
+  \begin{equation}
+    c_{k+1,j}=j\,c_{k,j-1}-(j+1)\,c_{kj},
+    \label{eq:recursion}
+  \end{equation}
+  since the group $j$ gains $j$ times the share of the group below it and loses $j+1$ times its own. Put the sum of \cref{eq:factors} into the right hand side. With $j\binom{j-1}i=(j-i)\binom ji$ the factor of $(-1)^{k+i}\binom ji(i+1)^k$ is $(j-i)-(j+1)=-(i+1)$, which makes the sum that of $c_{k+1,j}$. The second form is the usual one of the Stirling numbers. They vanish for $j>k$, so the $k$th derivative goes no further up than the group $k$, and \cref{eq:taylor} becomes \cref{eq:step}. What one group loses in \cref{eq:recursion} the next one gains, so $\sum_jc_{kj}=0$ for $k\ge1$, and only $c_{00}=1$ is left in the sum of the shares.
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \caption{The shares $\share{m}{j}(\cf)$ of the groups at the orders 1 to 5. The order 1 is Nanbu's scheme.}
+  \label{tab:shares}
+  \small
+  \renewcommand{\arraystretch}{1.32}
+  \begin{tabular}{@{}ccl@{}}
+    \toprule
+    Order $m$ & Group $j$ & Share $\share{m}{j}(\cf)$\\
+    \midrule
+    \rows{probabilities}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:shares} writes the shares out, and \cref{fig:groups}(c) draws them. The share of the particles that a step leaves untouched, $\share{m}{0}$, is the series of $\e^{-\cf}$ cut after $\cf^m$. The share of the last group is $\share{m}{m}=\cf^m$. As the order grows the shares tend to
+\begin{equation}
+  w_j(\cf)=\e^{-\cf}\,(1-\e^{-\cf})^j,
+  \label{eq:wild}
+\end{equation}
+which follows from the first form of \cref{eq:factors} by adding up over $k$. With these weights the sum over all the groups is the exact solution of \cref{eq:collision}, Wild's sum. So the shares of the order $m$ are the Taylor polynomials of Wild's weights. The time relaxed methods~\cite{gabetta1997,pareschi2001,trazzi2009} keep the weights $w_j$ up to $j=m$ and give what is left over to a gas in equilibrium. Here nothing is left over, and no particle is drawn from equilibrium.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{groups}
+  \caption{The groups. (a) The meetings behind a particle of the groups 0 to 3: a grey circle is a particle as the step found it. (b) Where the particles of a cell go in the three rounds of a step of the order 3 at its longest, $\cf=1/2$. There the group 2 ends empty. (c) The shares of \cref{eq:step} against the length of the step, for five orders, each up to its longest step.}
+  \label{fig:groups}
+\end{figure}
+
+\subsection{The longest step}
+
+\Cref{eq:step} can be sampled only where no share is negative. From \cref{eq:recursion}, $c_{mm}=m!$ and $c_{m,m-1}=-m!\,(m+1)/2$, so
+\begin{equation}
+  \share{m}{m-1}(\cf)=\cf^{m-1}\biggl(1-\frac{m+1}2\,\cf\biggr).
+  \label{eq:last-but-one}
+\end{equation}
+It turns negative at $\cf=2/(m+1)$. The other shares are nonnegative up to there. We have checked this with exact fractions for the orders 1 to 24, by the signs of the Bernstein form of each share. The longest step of the order $m$ is therefore
+\begin{equation}
+  \cf\le\frac{2}{m+1},
+  \label{eq:longest}
+\end{equation}
+which is 1, 2/3, 1/2, 2/5 and 1/3 for the orders 1 to 5. The higher the order, the shorter its longest step. \Cref{sec:computation} makes long steps of the flow from several steps of the method.
+
+\subsection{Rounds of separate pairs}
+
+A step in a cell of $N$ particles is made in $m$ rounds. The round $k$ makes the group $k$. Each of its $N_k$ pairs takes one particle out of a group $l$ and one out of the group $k-1-l$, with $l$ drawn evenly from $0$ to $k-1$, and puts both into the group $k$. A pair that is turned down keeps its velocities and joins the group $k$ all the same, because $G$ counts dummy collisions. No particle is in two pairs of a round, so the pairs of a round are independent.
+
+A pair of the round $l$ takes $2/l$ particles out of any one group below it, on average. The group $k$ is to be left with $N\share mk$ particles after the rounds above it have taken theirs. This sets the numbers of the pairs from the last round down:
+\begin{equation}
+  N_m=\frac N2\,\share mm,\qquad
+  N_k=\frac12\,\biggl(N\share mk+\sum_{l=k+1}^{m}\frac2l\,N_l\biggr),\qquad k=m-1,\dots,1.
+  \label{eq:counts}
+\end{equation}
+For the second order $N_2=N\cf^2/2$ and $N_1=N(\cf-\cf^2)/2$. \Cref{tab:rounds} has the numbers at the longest step of each order.
+
+\begin{table}[t]
+  \centering
+  \caption{The pairs of each round at the longest step of an order, over the number of particles of the cell, and their sum.}
+  \label{tab:rounds}
+  \small
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    Order & Longest step & Round 1 & Round 2 & Round 3 & Round 4 & Round 5 & Sum\\
+    \midrule
+    \rows{rounds}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{proposition}[Every order makes the same number of collisions]
+  \label[proposition]{prop:same-work}
+  $\sum_{k=1}^{m}N_k=N\cf/2$ for every order $m$.
+\end{proposition}
+\begin{proof}
+  Write $D_k=2N_k/N$, so that $D_k=\share mk+\sum_{l>k}D_l/l$. Let $H_k=1+\frac12+\dots+\frac1k$, multiply by $H_k$ and add up over $k$:
+  \begin{equation*}
+    \sum_{k}H_kD_k=\sum_kH_k\share mk+\sum_l\frac{D_l}l\sum_{k<l}H_k .
+  \end{equation*}
+  Since $\sum_{k<l}H_k=l\,(H_l-1)$, the last sum is $\sum_l(H_l-1)D_l$, and what remains is $\sum_kD_k=\sum_kH_k\share mk$. Now $\share mk$ is the series of $w_k$ cut after $\cf^m$, and $w_k$ begins with $\cf^k$, so the right hand side is the series of $\sum_{k\ge1}H_kw_k$ cut after $\cf^m$. With $q=1-\e^{-\cf}$,
+  \begin{equation*}
+    \sum_{k\ge1}H_kw_k=(1-q)\sum_{k\ge1}H_kq^k=-\ln(1-q)=\cf ,
+  \end{equation*}
+  and $\cf$ cut after $\cf^m$ is $\cf$.
+\end{proof}
+
+The proof has a meaning. A particle of the group $k$ has met others $H_k$ times itself, on average, and the other meetings of its history are those of its partners. The order does not change how often the particles of a cell meet. It changes who meets whom. So the work of a step is the same for every order, and what a high order costs is only the number of its rounds.
+
+\begin{algorithm}[t]
+  \caption{One step of the order $m$ in a cell of $N$ particles}
+  \label{alg:step}
+  \small
+  \begin{algorithmic}[1]
+    \State $\cf\gets n\Lambda\Delta t$; stop if $\cf>2/(m+1)$
+    \State work out $N_m,\dots,N_1$ from \cref{eq:counts}, made whole numbers that are right on average
+    \State put every particle into the group 0
+    \For{$k=1$ to $m$} \Comment{the rounds, one after another}
+      \For{each of the $N_k$ pairs} \Comment{all of them at once}
+        \State draw $l$ evenly from $0,\dots,k-1$
+        \State take a particle $i$ out of the group $l$ and a particle $j$ out of the group $k-1-l$
+        \State with the probability $\sigma_Tc_r/\Lambda$, collide $i$ and $j$
+        \State put $i$ and $j$ into the group $k$, whether they collided or not
+      \EndFor
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:step} is the whole step. Every collision is that of a real pair, so the mass, the momentum and the energy of a cell are kept exactly. The order 1 is Nanbu's scheme in Babovsky's form. The groups last one step: the next one finds all the particles in the group 0.
+
+Two partners of $\gain{f_l}{f_{k-1-l}}$ are to be independent of each other. Two particles that have met in the same step are not, and neither are two that have both met a third. The step therefore keeps the particles that have met in it apart from each other. We call such particles a \emph{family}. In a cell of many particles this matters little. In a small one it does, and so does the fact that the numbers of \cref{eq:counts} are not whole. The supplement says how both are dealt with.
+
+\subsection{Several gases}
+
+\Cref{prop:ladder} rests on one rate at which every particle meets others. In a mixture the gases have different rates, and the particles of a step would no longer sort by the number of their meetings alone. The rates can be made equal: the gas that meets others most often sets the rate, and each other gas is given dummy collisions among its own particles to make up the difference. The mixture is then one gas of particles that carry a name besides their velocity, and all of this section holds for it as it stands. \ref{app:mixtures} has the derivation.
+
+\emph{A particle can collide as often as the order allows, if its collisions are made in as many rounds. The pairs of a round are independent, the numbers of the pairs are known beforehand for any order, and no order collides more than another.}

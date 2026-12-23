@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecule test matrix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root {
+  /* Layout: totals first, then one row for each block with a thin bar for each gas, then the notes. */
+  --bg: #ffffff;
+  --panel: #f2f4f1;
+  --ink: #191c19;
+  --ink-2: #5d635d;
+  --line: #e0e4df;
+  --idle: #c6ccc5;
+  --done: #0a9a22;
+  --running: #f0a400;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161816;
+    --panel: #212421;
+    --ink: #eceeeb;
+    --ink-2: #9ba19b;
+    --line: #2d312d;
+    --idle: #464b46;
+    --done: #17b530;
+    --running: #f5b21a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161816;
+  --panel: #212421;
+  --ink: #eceeeb;
+  --ink-2: #9ba19b;
+  --line: #2d312d;
+  --idle: #464b46;
+  --done: #17b530;
+  --running: #f5b21a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+h1 { font-size: 22px; font-weight: 500; margin: 0; text-wrap: balance; }
+.as-of { color: var(--ink-2); font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border-radius: 8px; padding: 14px 16px; }
+.tile .label { color: var(--ink-2); font-size: 13px; display: flex; align-items: center; gap: 7px; }
+.tile .value { font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.dot { width: 14px; height: 8px; border-radius: 2px; flex: none; }
+.dot.done { background: var(--done); }
+.dot.running { background: var(--running); }
+.dot.left { background: var(--idle); }
+.spent { color: var(--ink-2); font-size: 13px; margin: -8px 0 0; }
+.matrix { display: grid; grid-template-columns: 48px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+.head { font-weight: 500; padding: 6px 0 8px; }
+.head small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
+.stage { grid-column: 1 / -1; color: var(--ink-2); font-size: 12px; padding: 16px 0 6px; }
+.cell { padding: 9px 0; border-top: 1px solid var(--line); min-width: 0; }
+.id { font-family: var(--font-mono); font-weight: 500; }
+.gas { display: none; color: var(--ink-2); font-size: 12px; margin-bottom: 4px; }
+.bar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; }
+.bar span { min-width: 6px; flex-basis: 0; }
+.bar .done { background: var(--done); }
+.bar .running { background: var(--running); }
+.bar .left { background: var(--idle); }
+.count { color: var(--ink-2); font-size: 12px; margin-top: 5px; font-variant-numeric: tabular-nums; }
+.none { color: var(--ink-2); font-size: 12px; padding-top: 2px; }
+.notes { margin: 0; padding: 0 0 0 18px; color: var(--ink-2); font-size: 13px; max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+h2 { font-size: 14px; font-weight: 500; margin: 0 0 8px; }
+@media (max-width: 600px) {
+  .matrix { grid-template-columns: 44px minmax(0, 1fr); }
+  .head { display: none; }
+  .gas { display: block; }
+  .cell.of-gas { grid-column: 2; border-top: 0; padding-top: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Molecule test matrix</h1>
+    <div class="as-of" id="as-of"></div>
+  </header>
+  <section class="tiles" aria-label="Totals">
+    <div class="tile"><div class="label">Runs in all</div><div class="value" id="t-runs"></div></div>
+    <div class="tile"><div class="label"><span class="dot done"></span>Done</div><div class="value" id="t-done"></div></div>
+    <div class="tile"><div class="label"><span class="dot running"></span>Running</div><div class="value" id="t-running"></div></div>
+    <div class="tile"><div class="label"><span class="dot left"></span>Not started</div><div class="value" id="t-left"></div></div>
+  </section>
+  <p class="spent" id="spent"></p>
+  <section class="matrix" id="matrix" aria-label="The matrix, block by block"></section>
+  <section>
+    <h2>To keep in mind</h2>
+    <ul class="notes" id="notes"></ul>
+  </section>
+</main>
+<script>
+const NAMES = ["done", "running", "not started"];
+const KEYS = ["done", "running", "left"];
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function cellOf(gas, c) {
+  const box = el("div", "cell of-gas");
+  box.appendChild(el("div", "gas", gas.name));
+  if (!c) {
+    box.appendChild(el("div", "none", "no runs for this gas"));
+    return box;
+  }
+  const parts = [];
+  const bar = el("div", "bar");
+  KEYS.forEach((key, i) => {
+    if (c[key] > 0) {
+      const part = el("span", key);
+      part.style.flexGrow = c[key];
+      bar.appendChild(part);
+      parts.push(c[key] + " " + NAMES[i]);
+    }
+  });
+  bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", parts.join(", "));
+  box.appendChild(bar);
+  box.appendChild(el("div", "count", parts.join(", ")));
+  if (c.note) box.appendChild(el("div", "count", c.note));
+  return box;
+}
+
+function render(s) {
+  document.getElementById("as-of").textContent = "as of " + s.as_of;
+  document.getElementById("t-runs").textContent = s.runs;
+  document.getElementById("t-done").textContent = s.done;
+  document.getElementById("t-running").textContent = s.running;
+  document.getElementById("t-left").textContent = s.left;
+  document.getElementById("spent").textContent = s.spent;
+  const m = document.getElementById("matrix");
+  m.appendChild(el("div", "head"));
+  m.appendChild(el("div", "head"));
+  s.gases.forEach(gas => {
+    const h = el("div", "head", gas.name + ", " + gas.runs + " runs");
+    if (gas.note) h.appendChild(el("small", "", gas.note));
+    m.appendChild(h);
+  });
+  s.stages.forEach(stage => {
+    m.appendChild(el("div", "stage", stage.name));
+    stage.blocks.forEach(row => {
+      m.appendChild(el("div", "cell id", row.id));
+      m.appendChild(el("div", "cell", row.asks));
+      s.gases.forEach(gas => m.appendChild(cellOf(gas, row.cells[gas.key])));
+    });
+  });
+  const notes = document.getElementById("notes");
+  s.notes.forEach(note => notes.appendChild(el("li", "", note)));
+}
+
+fetch("status.json")
+  .then(answer => answer.json())
+  .then(render)
+  .catch(() => { document.getElementById("spent").textContent = "The file with the state of the runs did not load. Reload the page."; });
+</script>
+</body>
+</html>

@@ -13,9 +13,15 @@ each turn one dial:
   D, accuracy: one cell of a billion particles taken to the same time by
                the orders 1 to 5, each at five lengths of step, by Nanbu's
                scheme at four shorter steps, and by Bird's scheme;
-  E, card:     three gases of A and C on a second graphics processor.
+  E, card:     three gases of A and C on a second graphics processor;
+  K, stages:   the orders 2 and 3 of H-DSMC beside the same orders made of
+               Nanbu's steps by the stages of Runge and Kutta (layout.py):
+               one cell of a billion particles taken to the same time at
+               the same steps, and the stages at the longer steps that
+               they alone take;
+  L, stages:   the same four timed as in A, with Bird's scheme.
 
-A run of the blocks A, B, C and E starts the gas, takes two steps that are
+A run of the blocks A, B, C, E and L starts the gas, takes two steps that are
 not timed, and then times three sets of twenty steps, each step on its own,
 the graphics processor waited for at the end of each. A step that is slow
 is timed fewer times, so that a run stays within its budget. After each of
@@ -74,6 +80,18 @@ def matrix():
     for particles, cost in ((10**8, 1), (10**9, 1), (4 * 10**5, 10**4)):
         for name in SEVEN[1:]:
             add("E", name, particles, 1, 0.5, cost)
+    for order, longer in ((2, (2,)), (3, (2, 3))):
+        steps_of_both = [(order + 1) * 2**halvings for halvings in range(4 if order == 2 else 3)]
+        for steps in longer:
+            add("K", "stages-%d" % order, 10**9, 1, THE_TIME / steps, 1, steps=steps)
+        for steps in steps_of_both:
+            for kind in ("hdsmc", "stages"):
+                add("K", "%s-%d" % (kind, order), 10**9, 1, THE_TIME / steps, 1, steps=steps)
+    add("K", "bird-batches", 10**9, 1, 0.5, 1, steps=4)
+    for particles in (10**6, 10**7, 10**8, 10**9):
+        for zeta in (0.3, 0.5):
+            for name in ("bird-batches", "hdsmc-2", "stages-2", "hdsmc-3", "stages-3"):
+                add("L", name, particles, 1, zeta, 1)
     for number, run in enumerate(runs):
         run["id"] = "%s-%03d" % (run["block"], number)
     return runs
@@ -89,7 +107,8 @@ def expected(name, zeta, steps):
         parts = int(name[6:])
         scheme = tuple(left_by_a_step(1, zeta / parts, rate) ** (parts * steps) for rate in (0.5, 1.0 / 3.0))
     else:
-        order = 1 if name == "nanbu" else int(name[6:])
+        # The stages of an order leave of these what H-DSMC of it leaves.
+        order = 1 if name == "nanbu" else int(name.split("-")[1])
         scheme = tuple(left_by_a_step(order, zeta, rate) ** steps for rate in (0.5, 1.0 / 3.0))
     return scheme, exact
 
@@ -264,6 +283,10 @@ def _against(name, zeta, steps, start, now, contestant_of_the_run=None):
         "scatter_of_the_stress": now["scatter_of_the_anisotropy"] / abs(start["anisotropy"]),
         "scatter_of_the_heat_flux": now["scatter_of_the_heat_flux"] / abs(start["heat_flux"]),
         "energy_kept": now["energy"] / start["energy"] - 1.0,
+        # What the fourth moment began as and is, for what a scheme does
+        # far from equilibrium, where the stress acts on it twice over.
+        "fourth_moment": now["fourth_moment"],
+        "at_the_start": [start["energy"], start["anisotropy"], start["fourth_moment"]],
     }
 
 

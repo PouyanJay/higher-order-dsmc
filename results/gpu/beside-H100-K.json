@@ -1,0 +1,6644 @@
+{
+ "label": "beside-H100-K",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+ "cupy": "13.6.0",
+ "cuda": 12090,
+ "checks": [
+  "ok    layout: no pair of particles that had met, in 175 cases (faults 0)",
+  "ok    layout: every group within 0.231 of a particle of its share, on average",
+  "ok    layout: what it says a step leaves is what its places leave (2.2e-16 apart)",
+  "ok    layout: over many steps, cells of 20 000 and more (of the stages, a million and more) leave what Eq. (34) says, to 3.5e-06 of it",
+  "ok    layout: over many steps, smaller cells leave what Eq. (34) says, to 1.9e-04 of it",
+  "ok    the collision written out for one gas and the collision of any gas leave the same digits (100000 pairs, 1 turn)",
+  "ok    the collision written out for one gas and the collision of any gas leave the same digits (100000 pairs, 7 turns)",
+  "ok    random numbers: known answer 6627e8d5 e169c58d bc57ac4c 9b00dbd8",
+  "ok    random numbers: known answer 408f276d 41c83b0e a20bc7c6 6d5451fd",
+  "ok    random numbers: known answer d16cfe09 94fdcceb 5001e420 24126ea1",
+  "ok    order: one to one for 2 particles",
+  "ok    order: one to one for 3 particles",
+  "ok    order: one to one for 5 particles",
+  "ok    order: one to one for 16 particles",
+  "ok    order: one to one for 100 particles",
+  "ok    order: one to one for 1000 particles",
+  "ok    order: one to one for 65536 particles",
+  "ok    order: one to one for 1000003 particles",
+  "ok    order: places (0, 1, 2) of 5 particles hold each three as often (+0.4 deviations of chi-square, 60 kinds)",
+  "ok    order: places (0, 1, 2) of 16 particles hold each three as often (-0.2 deviations of chi-square, 3360 kinds)",
+  "ok    order: places (3, 17, 4) of 30 particles hold each three as often (-0.9 deviations of chi-square, 24360 kinds)",
+  "ok    order: places (0, 1, 2) of 100 particles hold each three as often (-0.6 deviations of chi-square, 970200 kinds)",
+  "ok    order: places (3, 50) of 100 particles hold each pair as often (+1.1 deviations of chi-square, 9900 kinds)",
+  "ok    order: places (0, 1) of 1000 particles hold each pair as often (-0.0 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (7, 600) of 1000 particles hold each pair as often (+0.1 deviations of chi-square, 999000 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 65536 particles hold each pair of lowest bits as often (+2.1 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 524288) of 1000000 particles hold each pair of sixty-fourths of the cell as often (+0.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of sixty-fourths of the cell as often (-1.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 100000000 particles hold each pair of lowest bits as often (+1.4 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (0, 1) of 1000000000 particles hold each pair of sixty-fourths of the cell as often (-0.5 deviations of chi-square, 4096 kinds)",
+  "ok    order: places (5, 32768) of 1000000000 particles hold each pair of lowest bits as often (+0.6 deviations of chi-square, 4096 kinds)",
+  "ok    order: the neighbouring places of one order of 2000000 hold each pair of sixty-fourths as often (+0.8 deviations)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (1 cells, cost 3, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (2000 cells, cost 1, sift False, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather True; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 0, gather False; 7 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 4, gather False; 4 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift True, blind 8, gather False; 1 batches)",
+  "ok    Bird in batches: the same bits as one pair after another (200 cells, cost 2, sift False, blind 8, gather False; 1 batches)",
+  "ok    bird-cells keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-cells keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    bird-batches keeps momentum (2.2e-17) and energy (8.9e-16), 1 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.7e-17) and energy (5.8e-15), 2000 cells, cost 1",
+  "ok    bird-batches keeps momentum (2.4e-17) and energy (8.9e-16), 1 cells, cost 5",
+  "ok    nanbu keeps momentum (2.4e-17) and energy (8.4e-15), 1 cells, cost 1",
+  "ok    nanbu keeps momentum (9.1e-18) and energy (3.3e-15), 2000 cells, cost 1",
+  "ok    nanbu keeps momentum (3.1e-17) and energy (8.4e-15), 1 cells, cost 5",
+  "ok    nanbu-16 keeps momentum (1.0e-17) and energy (3.8e-15), 1 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (2.0e-17) and energy (2.2e-15), 2000 cells, cost 1",
+  "ok    nanbu-16 keeps momentum (8.0e-18) and energy (3.6e-15), 1 cells, cost 5",
+  "ok    hdsmc-2 keeps momentum (8.9e-18) and energy (7.5e-15), 1 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (2.3e-17) and energy (1.1e-15), 2000 cells, cost 1",
+  "ok    hdsmc-2 keeps momentum (1.1e-17) and energy (7.5e-15), 1 cells, cost 5",
+  "ok    hdsmc-3 keeps momentum (2.2e-17) and energy (2.2e-15), 1 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.5e-17) and energy (1.0e-14), 2000 cells, cost 1",
+  "ok    hdsmc-3 keeps momentum (1.6e-17) and energy (2.2e-15), 1 cells, cost 5",
+  "ok    hdsmc-4 keeps momentum (6.7e-18) and energy (9.3e-15), 1 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (3.5e-17) and energy (5.3e-15), 2000 cells, cost 1",
+  "ok    hdsmc-4 keeps momentum (7.5e-18) and energy (9.3e-15), 1 cells, cost 5",
+  "ok    hdsmc-5 keeps momentum (1.3e-17) and energy (1.8e-15), 1 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (2.7e-17) and energy (3.6e-15), 2000 cells, cost 1",
+  "ok    hdsmc-5 keeps momentum (1.6e-17) and energy (1.8e-15), 1 cells, cost 5",
+  "ok    stages-2 keeps momentum (9.8e-18) and energy (4.4e-16), 1 cells, cost 1",
+  "ok    stages-2 keeps momentum (1.9e-17) and energy (7.8e-15), 2000 cells, cost 1",
+  "ok    stages-2 keeps momentum (9.2e-18) and energy (4.4e-16), 1 cells, cost 5",
+  "ok    stages-3 keeps momentum (9.1e-18) and energy (4.2e-15), 1 cells, cost 1",
+  "ok    stages-3 keeps momentum (1.7e-17) and energy (4.9e-15), 2000 cells, cost 1",
+  "ok    stages-3 keeps momentum (8.4e-18) and energy (4.2e-15), 1 cells, cost 5",
+  "ok    cost: a collision in small turns is the same collision (moments differ by 2.2e-16)",
+  "ok    bird-batches, zeta 0.500, 1 cells: stress left 0.778840 against 0.778801 (+0.0 scatters of 8.6e-04), heat flux 0.846431 against 0.846482 (-0.0)",
+  "ok    nanbu, zeta 0.500, 1 cells: stress left 0.750127 against 0.750000 (+0.1 scatters of 8.6e-04), heat flux 0.833666 against 0.833333 (+0.2)",
+  "ok    nanbu-16, zeta 0.500, 1 cells: stress left 0.776683 against 0.777265 (-0.7 scatters of 8.6e-04), heat flux 0.846094 against 0.845742 (+0.2)",
+  "ok    hdsmc-2, zeta 0.500, 1 cells: stress left 0.781590 against 0.781250 (+0.4 scatters of 8.6e-04), heat flux 0.847534 against 0.847222 (+0.2)",
+  "ok    hdsmc-3, zeta 0.500, 1 cells: stress left 0.779069 against 0.778646 (+0.5 scatters of 8.6e-04), heat flux 0.846924 against 0.846451 (+0.3)",
+  "ok    hdsmc-4, zeta 0.400, 1 cells: stress left 0.819124 against 0.818734 (+0.5 scatters of 8.6e-04), heat flux 0.875495 against 0.875174 (+0.2)",
+  "ok    hdsmc-5, zeta 0.333, 1 cells: stress left 0.846849 against 0.846482 (+0.4 scatters of 8.7e-04), heat flux 0.895709 against 0.894840 (+0.5)",
+  "ok    stages-2, zeta 1.000, 1 cells: stress left 0.625226 against 0.625000 (+0.3 scatters of 8.4e-04), heat flux 0.722907 against 0.722222 (+0.5)",
+  "ok    stages-3, zeta 1.000, 1 cells: stress left 0.604002 against 0.604167 (-0.2 scatters of 8.4e-04), heat flux 0.716289 against 0.716050 (+0.2)",
+  "ok    stages-3, zeta 0.500, 10000 cells: stress left 0.778468 against 0.779062 (-0.7 scatters of 8.6e-04), heat flux 0.846408 against 0.846648 (-0.2)",
+  "ok    bird-cells, zeta 0.500, 100000 cells: stress left 0.778272 against 0.778081 (+0.2 scatters of 8.6e-04), heat flux 0.846050 against 0.846482 (-0.3)",
+  "ok    nanbu, zeta 0.500, 100000 cells: stress left 0.749914 against 0.750000 (-0.1 scatters of 8.6e-04), heat flux 0.833381 against 0.833333 (+0.0)",
+  "ok    hdsmc-2, zeta 0.500, 100000 cells: stress left 0.786288 against 0.786250 (+0.0 scatters of 8.6e-04), heat flux 0.850515 against 0.850556 (-0.0)",
+  "ok    hdsmc-3, zeta 0.500, 100000 cells: stress left 0.782402 against 0.782500 (-0.1 scatters of 8.6e-04), heat flux 0.849155 against 0.849259 (-0.1)",
+  "ok    hdsmc-3, zeta 0.500, 10000 cells: stress left 0.779780 against 0.780500 (-0.8 scatters of 8.6e-04), heat flux 0.848120 against 0.847815 (+0.2)"
+ ],
+ "runs": [
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.39060426628590783,
+     "heat_flux_left": 0.521611523944631,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.089667957100742e-05,
+     "scatter_of_the_heat_flux": 0.00013944827402398742,
+     "energy_kept": -1.3322676295501878e-14,
+     "fourth_moment": 28.162680010818598,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13820696999999882,
+   "seconds_to_the_time": 0.27615370799999894,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.0002533539999998169,
+   "seconds_of_the_run": 0.3776702410000006,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.39052656794667034,
+     "heat_flux_left": 0.5215507689713208,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.089410757701551e-05,
+     "scatter_of_the_heat_flux": 0.00013943806050544262,
+     "energy_kept": 5.773159728050814e-15,
+     "fourth_moment": 28.163129075271403,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13809522599999724,
+   "seconds_to_the_time": 0.2760891929999971,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.00019387799999748268,
+   "seconds_of_the_run": 0.3678232130000012,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.3907300776238785,
+     "heat_flux_left": 0.5216295324476015,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.089610339009556e-05,
+     "scatter_of_the_heat_flux": 0.00013942602847897163,
+     "energy_kept": -9.103828801926284e-15,
+     "fourth_moment": 28.161978153339604,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13804495799999472,
+   "seconds_to_the_time": 0.27583084599999097,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.00018811049999811758,
+   "seconds_of_the_run": 0.3673770209999958,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.3906243634996278,
+     "heat_flux_left": 0.5215935594319621,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.090516820354819e-05,
+     "scatter_of_the_heat_flux": 0.00013943962031831648,
+     "energy_kept": -8.659739592076221e-15,
+     "fourth_moment": 28.159554274707858,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13809496400000398,
+   "seconds_to_the_time": 0.27610154799999975,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.00018806500000323467,
+   "seconds_of_the_run": 0.36696433099999126,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.3906616347339114,
+     "heat_flux_left": 0.5216142367706469,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.090616023313447e-05,
+     "scatter_of_the_heat_flux": 0.0001394682546241173,
+     "energy_kept": -3.9968028886505635e-15,
+     "fourth_moment": 28.164392085823785,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13793190399999844,
+   "seconds_to_the_time": 0.27580589599998007,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.00017282199999613113,
+   "seconds_of_the_run": 0.3673474320000025,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.39069675405378196,
+     "heat_flux_left": 0.5216245812112448,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.089275143372911e-05,
+     "scatter_of_the_heat_flux": 0.0001394523814705354,
+     "energy_kept": 1.1102230246251565e-14,
+     "fourth_moment": 28.164925072753128,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13811100099999862,
+   "seconds_to_the_time": 0.2760051420000025,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.00016487999999981184,
+   "seconds_of_the_run": 0.3683076650000032,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.39074254409233006,
+     "heat_flux_left": 0.521594573996369,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.090077440988373e-05,
+     "scatter_of_the_heat_flux": 0.0001394579877807257,
+     "energy_kept": 8.43769498715119e-15,
+     "fourth_moment": 28.16023654213498,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.1380842909999842,
+   "seconds_to_the_time": 0.27596563999998125,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.00017514450000533088,
+   "seconds_of_the_run": 0.36828871000000163,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-195",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.39048465504088364,
+     "heat_flux_left": 0.5216770220096718,
+     "scheme_leaves": [
+      0.390625,
+      0.521604938271605
+     ],
+     "its_layout_leaves": [
+      0.390625,
+      0.5216049382716049
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.090160315417593e-05,
+     "scatter_of_the_heat_flux": 0.00013944468671974331,
+     "energy_kept": -1.3988810110276972e-14,
+     "fourth_moment": 28.161824488413316,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.1378129480000041,
+   "seconds_to_the_time": 0.2755764860000056,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.00018458599998893988,
+   "seconds_of_the_run": 0.37796331500001656,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.37670126688647265,
+     "heat_flux_left": 0.5167278951132958,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.066621088246441e-05,
+     "scatter_of_the_heat_flux": 0.0001389223633165907,
+     "energy_kept": -5.551115123125783e-15,
+     "fourth_moment": 28.15166537741053,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09182572899999997,
+   "seconds_to_the_time": 0.27542969499999614,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00015025099999969407,
+   "seconds_of_the_run": 0.35505305200000237,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3765570474510782,
+     "heat_flux_left": 0.5167155255556403,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.3767146771624657,
+      0.5167553873045645
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.066017084892561e-05,
+     "scatter_of_the_heat_flux": 0.00013892019716224118,
+     "energy_kept": 5.773159728050814e-15,
+     "fourth_moment": 28.15278432279678,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09178506699999645,
+   "seconds_to_the_time": 0.27521697699999237,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00014137999999993175,
+   "seconds_of_the_run": 0.3555761730000029,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3767829569649246,
+     "heat_flux_left": 0.5168222800029075,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.066678733089417e-05,
+     "scatter_of_the_heat_flux": 0.0001389198966113465,
+     "energy_kept": -4.884981308350689e-15,
+     "fourth_moment": 28.153120264640627,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09173777099999825,
+   "seconds_to_the_time": 0.27518422299999656,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.000114839333335226,
+   "seconds_of_the_run": 0.3540252309999943,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3766982468783141,
+     "heat_flux_left": 0.5167303101873534,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.067110991782774e-05,
+     "scatter_of_the_heat_flux": 0.0001389111059160713,
+     "energy_kept": -2.1094237467877974e-15,
+     "fourth_moment": 28.148248486179217,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09166552500001046,
+   "seconds_to_the_time": 0.2750656920000125,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00011753733333345433,
+   "seconds_of_the_run": 0.3541998789999923,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3766796881007219,
+     "heat_flux_left": 0.5167910678503035,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.066685139248809e-05,
+     "scatter_of_the_heat_flux": 0.00013893108905535073,
+     "energy_kept": -2.886579864025407e-15,
+     "fourth_moment": 28.15257761176778,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09175858000000403,
+   "seconds_to_the_time": 0.2752238960000284,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.000170977333330787,
+   "seconds_of_the_run": 0.35503556199998343,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.37682192814433063,
+     "heat_flux_left": 0.5168169931535422,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.3767146771624657,
+      0.5167553873045645
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.06538099679319e-05,
+     "scatter_of_the_heat_flux": 0.00013891628317698294,
+     "energy_kept": 1.4876988529977098e-14,
+     "fourth_moment": 28.153224342463,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09165196300000389,
+   "seconds_to_the_time": 0.27493190300000947,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00010816400000142797,
+   "seconds_of_the_run": 0.3535198200000025,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3767526091674542,
+     "heat_flux_left": 0.5168481296858769,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.06653269207353e-05,
+     "scatter_of_the_heat_flux": 0.00013891991023762758,
+     "energy_kept": 2.4424906541753444e-15,
+     "fourth_moment": 28.14871532145134,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09172117999997909,
+   "seconds_to_the_time": 0.2751142829999935,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.0001173179999985526,
+   "seconds_of_the_run": 0.35404554099997654,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-196",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.37652927787451596,
+     "heat_flux_left": 0.5167094117168844,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.066039887341412e-05,
+     "scatter_of_the_heat_flux": 0.00013890912032270205,
+     "energy_kept": -1.2434497875801753e-14,
+     "fourth_moment": 28.150617438577605,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09172432099998673,
+   "seconds_to_the_time": 0.2753261880000082,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00010740400000486261,
+   "seconds_of_the_run": 0.35404365299999085,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3766850691361185,
+     "heat_flux_left": 0.5167419442372052,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467755366944,
+      0.5167553876623181
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.068825070975292e-05,
+     "scatter_of_the_heat_flux": 0.00013887791889408732,
+     "energy_kept": -9.769962616701378e-15,
+     "fourth_moment": 28.142202127672807,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09154330400000177,
+   "seconds_to_the_time": 0.27463278900000176,
+   "collisions_per_step": 333333334,
+   "host_seconds_per_step": 0.00020109800000038072,
+   "seconds_of_the_run": 0.3552318899999989,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3768439215260528,
+     "heat_flux_left": 0.5167718224804718,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467755366944,
+      0.5167553876623181
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.068535063806424e-05,
+     "scatter_of_the_heat_flux": 0.00013886258079971958,
+     "energy_kept": 2.4424906541753444e-15,
+     "fourth_moment": 28.14103021215288,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09155595800000071,
+   "seconds_to_the_time": 0.27459086399999677,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00013692133333383558,
+   "seconds_of_the_run": 0.35390108800000064,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.37678003347071237,
+     "heat_flux_left": 0.5167272005919825,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467755366944,
+      0.5167553876623181
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.067955800861846e-05,
+     "scatter_of_the_heat_flux": 0.00013884063004997426,
+     "energy_kept": -1.7763568394002505e-15,
+     "fourth_moment": 28.140203108848027,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0916078040000059,
+   "seconds_to_the_time": 0.27485581300000206,
+   "collisions_per_step": 333333334,
+   "host_seconds_per_step": 0.000138505000000085,
+   "seconds_of_the_run": 0.3534988730000066,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3767182182092576,
+     "heat_flux_left": 0.5167306633727974,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.06843520671941e-05,
+     "scatter_of_the_heat_flux": 0.0001388507209963782,
+     "energy_kept": -6.106226635438361e-15,
+     "fourth_moment": 28.137063937992995,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09144734499999174,
+   "seconds_to_the_time": 0.27449796099998025,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00012771033333554746,
+   "seconds_of_the_run": 0.3536356569999981,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.37674928273933367,
+     "heat_flux_left": 0.5167823715705678,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.3767146769016632,
+      0.5167553870183614
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.068728020420357e-05,
+     "scatter_of_the_heat_flux": 0.00013886804612951416,
+     "energy_kept": -1.1102230246251565e-15,
+     "fourth_moment": 28.140456635137774,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09146120299999438,
+   "seconds_to_the_time": 0.27442161999999826,
+   "collisions_per_step": 333333335,
+   "host_seconds_per_step": 0.0001553696666671082,
+   "seconds_of_the_run": 0.3535447809999823,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3768626876399467,
+     "heat_flux_left": 0.5167836567797658,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467755366944,
+      0.5167553876623181
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.06754622451022e-05,
+     "scatter_of_the_heat_flux": 0.00013885784382673138,
+     "energy_kept": 3.9968028886505635e-15,
+     "fourth_moment": 28.142008366149128,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09156220799999915,
+   "seconds_to_the_time": 0.27473800600000686,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00016172433333849767,
+   "seconds_of_the_run": 0.35455483199999094,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3767626740079651,
+     "heat_flux_left": 0.5168272307057898,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467807527437,
+      0.5167553880916226
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.068199506919654e-05,
+     "scatter_of_the_heat_flux": 0.00013885545820670344,
+     "energy_kept": -6.661338147750939e-16,
+     "fourth_moment": 28.137724810232488,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09144269099999747,
+   "seconds_to_the_time": 0.27435487500002864,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00012302699999130104,
+   "seconds_of_the_run": 0.3530155599999887,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-197",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3766945432821576,
+     "heat_flux_left": 0.5167787728597448,
+     "scheme_leaves": [
+      0.37671467764060357,
+      0.5167553877100186
+     ],
+     "its_layout_leaves": [
+      0.37671467755366944,
+      0.5167553876623181
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.069026758776205e-05,
+     "scatter_of_the_heat_flux": 0.00013886541530835935,
+     "energy_kept": -1.9539925233402755e-14,
+     "fourth_moment": 28.1408277137756,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.09152343700000642,
+   "seconds_to_the_time": 0.274581387000012,
+   "collisions_per_step": 333333334,
+   "host_seconds_per_step": 0.00014860966666674358,
+   "seconds_of_the_run": 0.3544322129999955,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.36988608353429214,
+     "heat_flux_left": 0.5142840121928645,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458193392236,
+      0.5141832514224423
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057446207750708e-05,
+     "scatter_of_the_heat_flux": 0.00013859439653321742,
+     "energy_kept": -6.8833827526759706e-15,
+     "fourth_moment": 28.13186160879094,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.046301941999999485,
+   "seconds_to_the_time": 0.2778011939999985,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 8.942800000018754e-05,
+   "seconds_of_the_run": 0.35749110799999784,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3696349379419318,
+     "heat_flux_left": 0.5141207067154968,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458149741986,
+      0.5141832510394645
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.056524578859835e-05,
+     "scatter_of_the_heat_flux": 0.00013855520643616848,
+     "energy_kept": 3.552713678800501e-15,
+     "fourth_moment": 28.13040262282313,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04619744800000092,
+   "seconds_to_the_time": 0.27708128100000096,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 7.770266666658661e-05,
+   "seconds_of_the_run": 0.35593270900000107,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3697963703320632,
+     "heat_flux_left": 0.5141773963939151,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.3698145822612992,
+      0.5141832517415905
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057037556298961e-05,
+     "scatter_of_the_heat_flux": 0.00013856081253108257,
+     "energy_kept": 1.199040866595169e-14,
+     "fourth_moment": 28.13155177841435,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04620574899999497,
+   "seconds_to_the_time": 0.27719235299997536,
+   "collisions_per_step": 166666666,
+   "host_seconds_per_step": 7.191766666873416e-05,
+   "seconds_of_the_run": 0.3560471880000051,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3698011852458176,
+     "heat_flux_left": 0.5141873599824801,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458226129915,
+      0.5141832517415905
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057757134136242e-05,
+     "scatter_of_the_heat_flux": 0.0001385571286879936,
+     "energy_kept": -2.220446049250313e-15,
+     "fourth_moment": 28.127017764522428,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04621634899999094,
+   "seconds_to_the_time": 0.27713637199997265,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 8.112383333506538e-05,
+   "seconds_of_the_run": 0.3567840170000096,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.36984046580729024,
+     "heat_flux_left": 0.514217087001211,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.3698145814974199,
+      0.5141832510394644
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05731588828944e-05,
+     "scatter_of_the_heat_flux": 0.00013858196388364115,
+     "energy_kept": -5.551115123125783e-15,
+     "fourth_moment": 28.131323846361973,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04623998599998913,
+   "seconds_to_the_time": 0.2773046249999709,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 7.008716666708399e-05,
+   "seconds_of_the_run": 0.35604366900000173,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3698087385255166,
+     "heat_flux_left": 0.514078549871231,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458149741986,
+      0.5141832510394644
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055995372419407e-05,
+     "scatter_of_the_heat_flux": 0.0001385564816631322,
+     "energy_kept": 1.2434497875801753e-14,
+     "fourth_moment": 28.131513850909755,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04622812799999565,
+   "seconds_to_the_time": 0.2773300689999587,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 8.14290000003363e-05,
+   "seconds_of_the_run": 0.3570180090000008,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3699006568947645,
+     "heat_flux_left": 0.5142149844296829,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458226129915,
+      0.5141832517415905
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057145577182288e-05,
+     "scatter_of_the_heat_flux": 0.00013856655767806775,
+     "energy_kept": 4.218847493575595e-15,
+     "fourth_moment": 28.12780055001226,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.046151390000005676,
+   "seconds_to_the_time": 0.27686333600001944,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 9.57986666681639e-05,
+   "seconds_of_the_run": 0.35638234300000704,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-198",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3697947156016799,
+     "heat_flux_left": 0.514182543030274,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458193392236,
+      0.5141832514224423
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057093171225278e-05,
+     "scatter_of_the_heat_flux": 0.00013856618424387012,
+     "energy_kept": -1.2656542480726785e-14,
+     "fourth_moment": 28.12967299979781,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04624559800001293,
+   "seconds_to_the_time": 0.27724686199996995,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 0.00011818583333441286,
+   "seconds_of_the_run": 0.3575301399999944,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3698778240555257,
+     "heat_flux_left": 0.5141720448565368,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458171567116,
+      0.514183251294783
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057221905119443e-05,
+     "scatter_of_the_heat_flux": 0.00013856157774695162,
+     "energy_kept": -3.9968028886505635e-15,
+     "fourth_moment": 28.128929477709853,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.045776346000000245,
+   "seconds_to_the_time": 0.27462749800000097,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 0.00011772416666685122,
+   "seconds_of_the_run": 0.35411241599999954,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3698188676662357,
+     "heat_flux_left": 0.5142037228309034,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.3698145817156712,
+      0.514183251294783
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057650992002241e-05,
+     "scatter_of_the_heat_flux": 0.00013856940124588128,
+     "energy_kept": 5.551115123125783e-15,
+     "fourth_moment": 28.129584629667853,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.045866541000002314,
+   "seconds_to_the_time": 0.2752299590000007,
+   "collisions_per_step": 166666666,
+   "host_seconds_per_step": 0.00011777716666590739,
+   "seconds_of_the_run": 0.35518832900000064,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.36985118885622564,
+     "heat_flux_left": 0.5142050512664968,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458193392236,
+      0.5141832514224425
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057392920275995e-05,
+     "scatter_of_the_heat_flux": 0.00013855956334620477,
+     "energy_kept": -4.440892098500626e-15,
+     "fourth_moment": 28.129446659570192,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04584215699999561,
+   "seconds_to_the_time": 0.27489413699998977,
+   "collisions_per_step": 166666668,
+   "host_seconds_per_step": 0.00010276333333318159,
+   "seconds_of_the_run": 0.3538388169999962,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3697731556742097,
+     "heat_flux_left": 0.5141106254966425,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.3698145821521736,
+      0.5141832516777609
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057831982544538e-05,
+     "scatter_of_the_heat_flux": 0.00013854538642866338,
+     "energy_kept": -4.884981308350689e-15,
+     "fourth_moment": 28.125504388959804,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.045791586999996525,
+   "seconds_to_the_time": 0.27465540900001884,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 0.00010341833333171735,
+   "seconds_of_the_run": 0.35354477200000645,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.369814046412291,
+     "heat_flux_left": 0.5140759740936823,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458160654546,
+      0.5141832511032941
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057246552914465e-05,
+     "scatter_of_the_heat_flux": 0.00013856545859225743,
+     "energy_kept": 2.4424906541753444e-15,
+     "fourth_moment": 28.12889350755737,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04583030500000973,
+   "seconds_to_the_time": 0.2749472170000047,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 0.00010313399999972717,
+   "seconds_of_the_run": 0.35409681199999454,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.3697821901696896,
+     "heat_flux_left": 0.5142244543779668,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458171567116,
+      0.514183251294783
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.056325944333663e-05,
+     "scatter_of_the_heat_flux": 0.000138557179444943,
+     "energy_kept": 2.886579864025407e-15,
+     "fourth_moment": 28.131007845881673,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.045793943999996145,
+   "seconds_to_the_time": 0.2746964469999682,
+   "collisions_per_step": 166666666,
+   "host_seconds_per_step": 0.0001161423333305341,
+   "seconds_of_the_run": 0.35445101600001294,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.36997556927379394,
+     "heat_flux_left": 0.5141885529207866,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.3698145821521736,
+      0.5141832516777609
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057040593953201e-05,
+     "scatter_of_the_heat_flux": 0.0001385568906087278,
+     "energy_kept": 2.4424906541753444e-15,
+     "fourth_moment": 28.12506435812782,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.04583817599998952,
+   "seconds_to_the_time": 0.2749431660000141,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 0.00014366649999904743,
+   "seconds_of_the_run": 0.3543678770000156,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.3333333333333333,
+   "cost": 1,
+   "steps": 6,
+   "id": "K-199",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 6,
+     "stress_left": 0.36974243474021906,
+     "heat_flux_left": 0.5141578180845658,
+     "scheme_leaves": [
+      0.3698145818611719,
+      0.5141832513798892
+     ],
+     "its_layout_leaves": [
+      0.36981458149741997,
+      0.5141832510394645
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.057826509291008e-05,
+     "scatter_of_the_heat_flux": 0.00013856203525494543,
+     "energy_kept": -8.881784197001252e-15,
+     "fourth_moment": 28.127835689259584,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.045811650000018744,
+   "seconds_to_the_time": 0.27488677300001996,
+   "collisions_per_step": 166666667,
+   "host_seconds_per_step": 0.00012138783333644672,
+   "seconds_of_the_run": 0.3541793480000024,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36850728714075554,
+     "heat_flux_left": 0.5136327623167497,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300330396906,
+      0.5136007198893713
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055413790979551e-05,
+     "scatter_of_the_heat_flux": 0.00013850538451692514,
+     "energy_kept": -6.217248937900877e-15,
+     "fourth_moment": 28.126863393726982,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023391926000002172,
+   "seconds_to_the_time": 0.28045391200000225,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 7.37470000000684e-05,
+   "seconds_of_the_run": 0.36154369800000197,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36823814863266247,
+     "heat_flux_left": 0.5135116734436055,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300290366755,
+      0.5136007195274211
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053738335750354e-05,
+     "scatter_of_the_heat_flux": 0.00013848311493896217,
+     "energy_kept": 2.220446049250313e-15,
+     "fourth_moment": 28.1268801571468,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023226606000001482,
+   "seconds_to_the_time": 0.27863368299998825,
+   "collisions_per_step": 83333334,
+   "host_seconds_per_step": 5.7202916666554415e-05,
+   "seconds_of_the_run": 0.3578167249999993,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36838944725849576,
+     "heat_flux_left": 0.5137281202335668,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300330396906,
+      0.5136007198893713
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054714351987257e-05,
+     "scatter_of_the_heat_flux": 0.00013849899759947173,
+     "energy_kept": 0.0,
+     "fourth_moment": 28.127282683442882,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023231885000001284,
+   "seconds_to_the_time": 0.27877964700000746,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 5.388866666677927e-05,
+   "seconds_of_the_run": 0.35770873399999914,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.3683014646110221,
+     "heat_flux_left": 0.5135943652466809,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300360419524,
+      0.5136007201909965
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055247013617571e-05,
+     "scatter_of_the_heat_flux": 0.0001384883784363021,
+     "energy_kept": -7.771561172376096e-15,
+     "fourth_moment": 28.122804131826655,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023263080000006653,
+   "seconds_to_the_time": 0.27903203000002463,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 5.869316666699357e-05,
+   "seconds_of_the_run": 0.3590403070000008,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36826536710508073,
+     "heat_flux_left": 0.5136433823730169,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330033039692,
+      0.5136007198893713
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055206557041817e-05,
+     "scatter_of_the_heat_flux": 0.00013851931276294085,
+     "energy_kept": 6.8833827526759706e-15,
+     "fourth_moment": 28.127173408250147,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0232464580000169,
+   "seconds_to_the_time": 0.2789564590000282,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 6.432316666623213e-05,
+   "seconds_of_the_run": 0.35861704799998506,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.3682853960178474,
+     "heat_flux_left": 0.5135779021809098,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300290366755,
+      0.5136007195274211
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053570800455936e-05,
+     "scatter_of_the_heat_flux": 0.00013848132829582125,
+     "energy_kept": 8.215650382226158e-15,
+     "fourth_moment": 28.12785518055318,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.02328563199998257,
+   "seconds_to_the_time": 0.27929857899997046,
+   "collisions_per_step": 83333334,
+   "host_seconds_per_step": 8.508758333410545e-05,
+   "seconds_of_the_run": 0.3600839570000005,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36844298296255884,
+     "heat_flux_left": 0.5135498431917742,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330036041952,
+      0.5136007201909965
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054504802407901e-05,
+     "scatter_of_the_heat_flux": 0.0001384868713107787,
+     "energy_kept": 3.1086244689504383e-15,
+     "fourth_moment": 28.122753256433597,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023219496999985267,
+   "seconds_to_the_time": 0.2785880939999572,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 5.360850000120839e-05,
+   "seconds_of_the_run": 0.35777827799998363,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-200",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.3683715522964667,
+     "heat_flux_left": 0.5136352165979631,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300330396906,
+      0.5136007198893713
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055264642538761e-05,
+     "scatter_of_the_heat_flux": 0.00013849124876824336,
+     "energy_kept": -6.661338147750939e-16,
+     "fourth_moment": 28.125683169813538,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023288570000005393,
+   "seconds_to_the_time": 0.2792480949999856,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 8.593300000114823e-05,
+   "seconds_of_the_run": 0.36051881800000274,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.3684208757516543,
+     "heat_flux_left": 0.5136223667821039,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330029036676,
+      0.5136007195274209
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055791189481385e-05,
+     "scatter_of_the_heat_flux": 0.00013851133206218308,
+     "energy_kept": -7.993605777301127e-15,
+     "fourth_moment": 28.1266436830068,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023010622000001035,
+   "seconds_to_the_time": 0.2759125500000046,
+   "collisions_per_step": 83333335,
+   "host_seconds_per_step": 7.839300000019496e-05,
+   "seconds_of_the_run": 0.35533770099999984,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.3683128466283212,
+     "heat_flux_left": 0.5135898400103758,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300340404446,
+      0.5136007200703464
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054450903729703e-05,
+     "scatter_of_the_heat_flux": 0.00013849458412558597,
+     "energy_kept": 8.43769498715119e-15,
+     "fourth_moment": 28.12636357691405,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.022976907999996854,
+   "seconds_to_the_time": 0.27570962000000065,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 7.91416666666341e-05,
+   "seconds_of_the_run": 0.3552803950000012,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.3683202074748535,
+     "heat_flux_left": 0.5135429249130391,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330033039691,
+      0.5136007198893714
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054700393797428e-05,
+     "scatter_of_the_heat_flux": 0.00013847259500709386,
+     "energy_kept": -4.218847493575595e-15,
+     "fourth_moment": 28.12535011537373,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.022993268999996985,
+   "seconds_to_the_time": 0.2758136270000193,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 8.075224999970487e-05,
+   "seconds_of_the_run": 0.35528988100000447,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36834750422087503,
+     "heat_flux_left": 0.5135024537315559,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330033039691,
+      0.5136007198893714
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055636379715004e-05,
+     "scatter_of_the_heat_flux": 0.0001384793334655449,
+     "energy_kept": 6.439293542825908e-15,
+     "fourth_moment": 28.12232153246516,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.022979594999995356,
+   "seconds_to_the_time": 0.27583346400002995,
+   "collisions_per_step": 83333334,
+   "host_seconds_per_step": 7.640124999970983e-05,
+   "seconds_of_the_run": 0.3550603340000009,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36832164184833016,
+     "heat_flux_left": 0.5135833967597775,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330033039691,
+      0.5136007198893712
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054965564763313e-05,
+     "scatter_of_the_heat_flux": 0.0001385090840385469,
+     "energy_kept": -3.1086244689504383e-15,
+     "fourth_moment": 28.12730423001232,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.02300275399997531,
+   "seconds_to_the_time": 0.2760251009999024,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 9.104283333272178e-05,
+   "seconds_of_the_run": 0.3568226950000053,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.36830030380534867,
+     "heat_flux_left": 0.513626740941035,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330029036676,
+      0.513600719527421
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054134712008708e-05,
+     "scatter_of_the_heat_flux": 0.00013849409510394912,
+     "energy_kept": 1.021405182655144e-14,
+     "fourth_moment": 28.12800711546855,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023008472999975993,
+   "seconds_to_the_time": 0.2759660009999152,
+   "collisions_per_step": 83333334,
+   "host_seconds_per_step": 8.153474999990824e-05,
+   "seconds_of_the_run": 0.3562758730000155,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.368407654758581,
+     "heat_flux_left": 0.5136051334725101,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.3683330035041199,
+      0.5136007201306715
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054774228188866e-05,
+     "scatter_of_the_heat_flux": 0.00013849051764707834,
+     "energy_kept": 3.1086244689504383e-15,
+     "fourth_moment": 28.12317570249683,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.023006033999990905,
+   "seconds_to_the_time": 0.2758898940000165,
+   "collisions_per_step": 83333333,
+   "host_seconds_per_step": 9.010233333365629e-05,
+   "seconds_of_the_run": 0.3556495760000189,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.16666666666666666,
+   "cost": 1,
+   "steps": 12,
+   "id": "K-201",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 12,
+     "stress_left": 0.3683415081035376,
+     "heat_flux_left": 0.5136004451076547,
+     "scheme_leaves": [
+      0.3683330032706104,
+      0.5136007198692627
+     ],
+     "its_layout_leaves": [
+      0.36833300290366766,
+      0.5136007195274209
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055087733545577e-05,
+     "scatter_of_the_heat_flux": 0.0001384838300151503,
+     "energy_kept": -5.329070518200751e-15,
+     "fourth_moment": 28.124858724802532,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.02300411699999927,
+   "seconds_to_the_time": 0.2759119600000304,
+   "collisions_per_step": 83333335,
+   "host_seconds_per_step": 8.59685833347612e-05,
+   "seconds_of_the_run": 0.3556669989999932,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.3679249164186968,
+     "heat_flux_left": 0.5135984764311343,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892860903859,
+      0.5134620654938752
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05468960578278e-05,
+     "scatter_of_the_heat_flux": 0.0001384930599503979,
+     "energy_kept": 1.3322676295501878e-15,
+     "fourth_moment": 28.127475896150262,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011691664999993634,
+   "seconds_to_the_time": 0.28064345300000326,
+   "collisions_per_step": 41666667,
+   "host_seconds_per_step": 4.78651249998426e-05,
+   "seconds_of_the_run": 0.36090521100000217,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.3678898086701828,
+     "heat_flux_left": 0.5134863799539596,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928570674444,
+      0.5134620651419265
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054028053540106e-05,
+     "scatter_of_the_heat_flux": 0.00013846943537529626,
+     "energy_kept": 3.1086244689504383e-15,
+     "fourth_moment": 28.125810979939427,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011688279000004798,
+   "seconds_to_the_time": 0.2803834409999979,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 4.647983333327943e-05,
+   "seconds_of_the_run": 0.3600911269999969,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.3680009496425024,
+     "heat_flux_left": 0.5135060737305076,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928637811673,
+      0.5134620657871656
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053903541276562e-05,
+     "scatter_of_the_heat_flux": 0.00013846369071533946,
+     "energy_kept": 4.440892098500626e-16,
+     "fourth_moment": 28.12591651521482,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011684673999994288,
+   "seconds_to_the_time": 0.2802943649999605,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 4.163399999986458e-05,
+   "seconds_of_the_run": 0.35964174400000104,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.3680217584527246,
+     "heat_flux_left": 0.5133973524575983,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928637811673,
+      0.5134620657871657
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054507507446956e-05,
+     "scatter_of_the_heat_flux": 0.00013846812537145333,
+     "energy_kept": -3.9968028886505635e-15,
+     "fourth_moment": 28.122296581987225,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011678664000001504,
+   "seconds_to_the_time": 0.2803240819999644,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 4.768495833336791e-05,
+   "seconds_of_the_run": 0.36048009699999284,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36798642699272455,
+     "heat_flux_left": 0.5134048577473331,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892857067444,
+      0.5134620651419266
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054731822450857e-05,
+     "scatter_of_the_heat_flux": 0.000138485500514547,
+     "energy_kept": 1.176836406102666e-14,
+     "fourth_moment": 28.1253094093742,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011717190000013034,
+   "seconds_to_the_time": 0.2813337040000192,
+   "collisions_per_step": 41666668,
+   "host_seconds_per_step": 5.1809708333886796e-05,
+   "seconds_of_the_run": 0.3620730080000101,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36804793879260556,
+     "heat_flux_left": 0.5135255570603695,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928570674444,
+      0.5134620651419265
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053498242875769e-05,
+     "scatter_of_the_heat_flux": 0.000138480628719843,
+     "energy_kept": 1.1546319456101628e-14,
+     "fourth_moment": 28.12738179148504,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011683425999990504,
+   "seconds_to_the_time": 0.2803902520000463,
+   "collisions_per_step": 41666667,
+   "host_seconds_per_step": 4.8852499999677924e-05,
+   "seconds_of_the_run": 0.35998573900002384,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36808861364660855,
+     "heat_flux_left": 0.5135588394916971,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892863781165,
+      0.5134620657871658
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054162286693469e-05,
+     "scatter_of_the_heat_flux": 0.00013849195902115294,
+     "energy_kept": 6.661338147750939e-16,
+     "fourth_moment": 28.122644886581345,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.01167928799998208,
+   "seconds_to_the_time": 0.28043960699997683,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 4.142754166617616e-05,
+   "seconds_of_the_run": 0.3599366649999922,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-202",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36787546676235033,
+     "heat_flux_left": 0.5134401154554794,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892860903859,
+      0.5134620654938753
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054216560288948e-05,
+     "scatter_of_the_heat_flux": 0.00013846690461576932,
+     "energy_kept": -7.549516567451064e-15,
+     "fourth_moment": 28.123988710288938,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011702827999982901,
+   "seconds_to_the_time": 0.2809840430000463,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 7.360866666653958e-05,
+   "seconds_of_the_run": 0.36249332799999934,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.3679588050298239,
+     "heat_flux_left": 0.5135194129539654,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928599447545,
+      0.513462065435217
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05446110510967e-05,
+     "scatter_of_the_heat_flux": 0.00013848590872070352,
+     "energy_kept": -9.769962616701378e-15,
+     "fourth_moment": 28.126782020151623,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011544362000002195,
+   "seconds_to_the_time": 0.27729878999999613,
+   "collisions_per_step": 41666667,
+   "host_seconds_per_step": 7.30048333332789e-05,
+   "seconds_of_the_run": 0.35894360500000033,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36783138328583925,
+     "heat_flux_left": 0.5134983742936405,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892862822067,
+      0.5134620657285073
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053896966483563e-05,
+     "scatter_of_the_heat_flux": 0.00013848394150378982,
+     "energy_kept": -4.884981308350689e-15,
+     "fourth_moment": 28.12662321049861,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011553636000002143,
+   "seconds_to_the_time": 0.27711597000005384,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 6.898054166685579e-05,
+   "seconds_of_the_run": 0.357458476000005,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.3680876479694546,
+     "heat_flux_left": 0.513485997808151,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928599447545,
+      0.5134620654352169
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054421090926963e-05,
+     "scatter_of_the_heat_flux": 0.00013847229659945222,
+     "energy_kept": -1.0658141036401503e-14,
+     "fourth_moment": 28.12577364193768,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011555127999997694,
+   "seconds_to_the_time": 0.27723566399996,
+   "collisions_per_step": 41666668,
+   "host_seconds_per_step": 6.671074999964333e-05,
+   "seconds_of_the_run": 0.35731997300000273,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.3679364103833076,
+     "heat_flux_left": 0.5134397269705491,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892863781168,
+      0.5134620657871655
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05520013292566e-05,
+     "scatter_of_the_heat_flux": 0.00013847152023446687,
+     "energy_kept": -1.9984014443252818e-15,
+     "fourth_moment": 28.121693423080544,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011547092999990127,
+   "seconds_to_the_time": 0.2771910429999451,
+   "collisions_per_step": 41666668,
+   "host_seconds_per_step": 6.584879166678566e-05,
+   "seconds_of_the_run": 0.3577124419999933,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36774773958793294,
+     "heat_flux_left": 0.5133773432823431,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928580265466,
+      0.5134620652005845
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054608230064432e-05,
+     "scatter_of_the_heat_flux": 0.00013847969883836513,
+     "energy_kept": 8.215650382226158e-15,
+     "fourth_moment": 28.126169673080906,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011592140000004747,
+   "seconds_to_the_time": 0.2782200590001196,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 7.096937500013685e-05,
+   "seconds_of_the_run": 0.3596453870000005,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36797216064544863,
+     "heat_flux_left": 0.5134766873577153,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892859944754,
+      0.5134620654352169
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05331658902495e-05,
+     "scatter_of_the_heat_flux": 0.0001384731350606078,
+     "energy_kept": 2.0650148258027912e-14,
+     "fourth_moment": 28.1270800778203,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011557531000022436,
+   "seconds_to_the_time": 0.27713345599997297,
+   "collisions_per_step": 41666666,
+   "host_seconds_per_step": 7.154762499913166e-05,
+   "seconds_of_the_run": 0.35731939200002216,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36803407976163194,
+     "heat_flux_left": 0.5135703732682206,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.3679892859944755,
+      0.513462065435217
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054333438015774e-05,
+     "scatter_of_the_heat_flux": 0.0001384800039239045,
+     "energy_kept": -9.769962616701378e-15,
+     "fourth_moment": 28.12231985782509,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011546969999983503,
+   "seconds_to_the_time": 0.27718622699995876,
+   "collisions_per_step": 41666667,
+   "host_seconds_per_step": 7.554512500007604e-05,
+   "seconds_of_the_run": 0.3576685979999752,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-2",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.08333333333333333,
+   "cost": 1,
+   "steps": 24,
+   "id": "K-203",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 24,
+     "stress_left": 0.36793700517361677,
+     "heat_flux_left": 0.5134165747044895,
+     "scheme_leaves": [
+      0.36798928602644504,
+      0.5134620654547691
+     ],
+     "its_layout_leaves": [
+      0.36798928599447567,
+      0.5134620654352168
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054408840224347e-05,
+     "scatter_of_the_heat_flux": 0.00013846673258442312,
+     "energy_kept": -5.773159728050814e-15,
+     "fourth_moment": 28.123606709595926,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.011561612999997806,
+   "seconds_to_the_time": 0.27746845699999767,
+   "collisions_per_step": 41666667,
+   "host_seconds_per_step": 0.00012160974999986252,
+   "seconds_of_the_run": 0.3593826600000227,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.3650793563675176,
+     "heat_flux_left": 0.5127185816274848,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.3650173627222222,
+      0.512726720220698
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.049123781352957e-05,
+     "scatter_of_the_heat_flux": 0.00013834053733306428,
+     "energy_kept": -5.995204332975845e-15,
+     "fourth_moment": 28.118935264376542,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13575118199999991,
+   "seconds_to_the_time": 0.2715007100000051,
+   "collisions_per_step": 499999997,
+   "host_seconds_per_step": 0.0002791569999978094,
+   "seconds_of_the_run": 0.3516649869999995,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.36519484508917066,
+     "heat_flux_left": 0.5127728972950799,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.3650173621180555,
+      0.5127267197433317
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.049359037920505e-05,
+     "scatter_of_the_heat_flux": 0.0001383471919727822,
+     "energy_kept": 5.551115123125783e-15,
+     "fourth_moment": 28.11994231488247,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13579035799999417,
+   "seconds_to_the_time": 0.27147405399999514,
+   "collisions_per_step": 499999997,
+   "host_seconds_per_step": 0.0002336189999994076,
+   "seconds_of_the_run": 0.3502763640000097,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.36509303042865887,
+     "heat_flux_left": 0.5127622164077662,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.3650173627222222,
+      0.512726720220698
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.049686822863293e-05,
+     "scatter_of_the_heat_flux": 0.00013835266768253774,
+     "energy_kept": -7.549516567451064e-15,
+     "fourth_moment": 28.119736665489658,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.135681237,
+   "seconds_to_the_time": 0.27123815000000207,
+   "collisions_per_step": 499999997,
+   "host_seconds_per_step": 0.0002324825000030728,
+   "seconds_of_the_run": 0.35004137200000685,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.365026529738854,
+     "heat_flux_left": 0.5126594482203324,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.3650173627222222,
+      0.512726720220698
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.049773703607323e-05,
+     "scatter_of_the_heat_flux": 0.0001383286740215588,
+     "energy_kept": -5.551115123125783e-15,
+     "fourth_moment": 28.1163801302696,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.1358125670000021,
+   "seconds_to_the_time": 0.2715734639999994,
+   "collisions_per_step": 499999997,
+   "host_seconds_per_step": 0.00023398000000440788,
+   "seconds_of_the_run": 0.3509033850000094,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.36513082043465983,
+     "heat_flux_left": 0.512790530384351,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.36501736151388886,
+      0.5127267191068434
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.049866206472459e-05,
+     "scatter_of_the_heat_flux": 0.00013835029950389654,
+     "energy_kept": -1.021405182655144e-14,
+     "fourth_moment": 28.1181882553325,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.1357893760000195,
+   "seconds_to_the_time": 0.27150865999999496,
+   "collisions_per_step": 500000000,
+   "host_seconds_per_step": 0.0003308860000004188,
+   "seconds_of_the_run": 0.3521379780000018,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.36517206415459275,
+     "heat_flux_left": 0.5128416758147714,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.3650173621180555,
+      0.5127267197433317
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.048806622858619e-05,
+     "scatter_of_the_heat_flux": 0.000138353164832416,
+     "energy_kept": 4.218847493575595e-15,
+     "fourth_moment": 28.1219996407557,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13588090299998612,
+   "seconds_to_the_time": 0.2714848009999855,
+   "collisions_per_step": 499999997,
+   "host_seconds_per_step": 0.00022234700000467456,
+   "seconds_of_the_run": 0.3503367909999895,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.3650468802015375,
+     "heat_flux_left": 0.512651989626167,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.3650173627222222,
+      0.512726720220698
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.048987182224341e-05,
+     "scatter_of_the_heat_flux": 0.00013833212882260283,
+     "energy_kept": 2.6645352591003757e-15,
+     "fourth_moment": 28.115497186725506,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13571393699999135,
+   "seconds_to_the_time": 0.2712462129999835,
+   "collisions_per_step": 499999997,
+   "host_seconds_per_step": 0.00021879150000359004,
+   "seconds_of_the_run": 0.3503222429999937,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 1.0,
+   "cost": 1,
+   "steps": 2,
+   "id": "K-204",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 2,
+     "stress_left": 0.3650445014686135,
+     "heat_flux_left": 0.5127756136279117,
+     "scheme_leaves": [
+      0.3650173611111112,
+      0.5127267184880354
+     ],
+     "its_layout_leaves": [
+      0.3650173627222222,
+      0.512726720220698
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.049341877898885e-05,
+     "scatter_of_the_heat_flux": 0.00013833739011915507,
+     "energy_kept": -1.9095836023552692e-14,
+     "fourth_moment": 28.117701198591313,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.13587557699997888,
+   "seconds_to_the_time": 0.27165171799995846,
+   "collisions_per_step": 499999997,
+   "host_seconds_per_step": 0.0003207394999975577,
+   "seconds_of_the_run": 0.351620539999999,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.36719198551470783,
+     "heat_flux_left": 0.5131999739788238,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.3671376502955601,
+      0.5132300647831363
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052989626852828e-05,
+     "scatter_of_the_heat_flux": 0.00013844427862640652,
+     "energy_kept": -3.9968028886505635e-15,
+     "fourth_moment": 28.123576311601084,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.08915981199999834,
+   "seconds_to_the_time": 0.2676087390000035,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.0002923093333322413,
+   "seconds_of_the_run": 0.3471932359999954,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.36719068993781684,
+     "heat_flux_left": 0.5132388186175643,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.36713764978283336,
+      0.5132300642608199
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052880513795302e-05,
+     "scatter_of_the_heat_flux": 0.00013844166128381162,
+     "energy_kept": 8.881784197001252e-16,
+     "fourth_moment": 28.124161892366306,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.08920489999999859,
+   "seconds_to_the_time": 0.2675674239999921,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.00029300700000097396,
+   "seconds_of_the_run": 0.3475200600000079,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3672100204391097,
+     "heat_flux_left": 0.513347050261988,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.3671376504557872,
+      0.5132300648781029
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05270469214113e-05,
+     "scatter_of_the_heat_flux": 0.00013842804415822104,
+     "energy_kept": 4.440892098500626e-16,
+     "fourth_moment": 28.123446810079095,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.08914072599999656,
+   "seconds_to_the_time": 0.2673493629999939,
+   "collisions_per_step": 333333334,
+   "host_seconds_per_step": 0.0002783999999991238,
+   "seconds_of_the_run": 0.346677633000013,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.36712349955317103,
+     "heat_flux_left": 0.5131932303941531,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.36713765106465013,
+      0.5132300653291944
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053368598071416e-05,
+     "scatter_of_the_heat_flux": 0.00013842969794980483,
+     "energy_kept": -1.1102230246251565e-16,
+     "fourth_moment": 28.12093432788105,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.08916228799999715,
+   "seconds_to_the_time": 0.2674414920000032,
+   "collisions_per_step": 333333332,
+   "host_seconds_per_step": 0.00028485999999835104,
+   "seconds_of_the_run": 0.3467939360000116,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3672383307130214,
+     "heat_flux_left": 0.5131968895185918,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.36713764975078794,
+      0.5132300642370782
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053586699789988e-05,
+     "scatter_of_the_heat_flux": 0.00013845342981367757,
+     "energy_kept": 4.440892098500626e-16,
+     "fourth_moment": 28.123919074298982,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0891595690000031,
+   "seconds_to_the_time": 0.26760467000002564,
+   "collisions_per_step": 333333334,
+   "host_seconds_per_step": 0.00029383266667082353,
+   "seconds_of_the_run": 0.3473146960000122,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.36725162534377315,
+     "heat_flux_left": 0.5133178076041006,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.36713764962260625,
+      0.5132300641421116
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052863545675324e-05,
+     "scatter_of_the_heat_flux": 0.0001384546911909197,
+     "energy_kept": 1.0658141036401503e-14,
+     "fourth_moment": 28.12619883049368,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.08923148800002423,
+   "seconds_to_the_time": 0.267586418000036,
+   "collisions_per_step": 333333335,
+   "host_seconds_per_step": 0.0002753946666681865,
+   "seconds_of_the_run": 0.3475012220000053,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.3672569014960557,
+     "heat_flux_left": 0.5132393088299411,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.36713765122487724,
+      0.5132300655191276
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053094561999968e-05,
+     "scatter_of_the_heat_flux": 0.00013844403753554758,
+     "energy_kept": 5.773159728050814e-15,
+     "fourth_moment": 28.120714121658697,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.08917063100000178,
+   "seconds_to_the_time": 0.26759521799999675,
+   "collisions_per_step": 333333333,
+   "host_seconds_per_step": 0.000266245000005938,
+   "seconds_of_the_run": 0.3469246450000014,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.6666666666666666,
+   "cost": 1,
+   "steps": 3,
+   "id": "K-205",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 3,
+     "stress_left": 0.36714612154180093,
+     "heat_flux_left": 0.5133079711803316,
+     "scheme_leaves": [
+      0.3671376502753835,
+      0.5132300646846526
+     ],
+     "its_layout_leaves": [
+      0.3671376501673784,
+      0.5132300646881696
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053220961028023e-05,
+     "scatter_of_the_heat_flux": 0.0001384411859760526,
+     "energy_kept": -7.549516567451064e-15,
+     "fourth_moment": 28.121892434376065,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.08912830700000995,
+   "seconds_to_the_time": 0.26737896600002387,
+   "collisions_per_step": 333333332,
+   "host_seconds_per_step": 0.00046344566666789433,
+   "seconds_of_the_run": 0.34791798199998425,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3676922693168196,
+     "heat_flux_left": 0.5133002577351612,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867566138042,
+      0.5133416526683868
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.0541371096422e-05,
+     "scatter_of_the_heat_flux": 0.0001384663031385302,
+     "energy_kept": -1.6209256159527285e-14,
+     "fourth_moment": 28.124569054027297,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06906306699999476,
+   "seconds_to_the_time": 0.2762116379999995,
+   "collisions_per_step": 250000001,
+   "host_seconds_per_step": 0.00013406324999998276,
+   "seconds_of_the_run": 0.3555863790000018,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36755406542249275,
+     "heat_flux_left": 0.5134179093604312,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867564662778,
+      0.5133416525785404
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053719253589604e-05,
+     "scatter_of_the_heat_flux": 0.0001384679835633365,
+     "energy_kept": 7.549516567451064e-15,
+     "fourth_moment": 28.125601884448944,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0690745349999986,
+   "seconds_to_the_time": 0.27621048000000314,
+   "collisions_per_step": 250000002,
+   "host_seconds_per_step": 0.0001345052499992505,
+   "seconds_of_the_run": 0.3551013780000005,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36756444627363344,
+     "heat_flux_left": 0.5133575858871123,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867562892461,
+      0.5133416523539243
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053394687616474e-05,
+     "scatter_of_the_heat_flux": 0.00013843754301688828,
+     "energy_kept": -5.329070518200751e-15,
+     "fourth_moment": 28.123462832500927,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06913751999999818,
+   "seconds_to_the_time": 0.2763897499999928,
+   "collisions_per_step": 250000001,
+   "host_seconds_per_step": 0.00012600324999922918,
+   "seconds_of_the_run": 0.3553564179999995,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3676026233925914,
+     "heat_flux_left": 0.5133153682832181,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.36758675797104773,
+      0.513341653971161
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054569275495526e-05,
+     "scatter_of_the_heat_flux": 0.0001384490512713783,
+     "energy_kept": -4.440892098500626e-16,
+     "fourth_moment": 28.121003917557513,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06906941100000097,
+   "seconds_to_the_time": 0.276259476000007,
+   "collisions_per_step": 249999995,
+   "host_seconds_per_step": 0.00013275650000110772,
+   "seconds_of_the_run": 0.3552599590000085,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36752469861742065,
+     "heat_flux_left": 0.5132970557019124,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867559056773,
+      0.5133416519945382
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054516995658664e-05,
+     "scatter_of_the_heat_flux": 0.00013846943065618135,
+     "energy_kept": 9.103828801926284e-15,
+     "fourth_moment": 28.124259876844707,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06913908199999241,
+   "seconds_to_the_time": 0.27654941199998007,
+   "collisions_per_step": 250000003,
+   "host_seconds_per_step": 0.00015473900000273488,
+   "seconds_of_the_run": 0.35592724299999645,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36771437993561257,
+     "heat_flux_left": 0.5133218266371364,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867564662778,
+      0.5133416525785404
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053004467839163e-05,
+     "scatter_of_the_heat_flux": 0.00013844263636130774,
+     "energy_kept": 8.215650382226158e-15,
+     "fourth_moment": 28.125065187051206,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06907564000002253,
+   "seconds_to_the_time": 0.27623536500001933,
+   "collisions_per_step": 250000002,
+   "host_seconds_per_step": 0.0001360982499960528,
+   "seconds_of_the_run": 0.35578239000000167,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.367572060183184,
+     "heat_flux_left": 0.5133794661946787,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.36758675797104773,
+      0.513341653971161
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053728760893381e-05,
+     "scatter_of_the_heat_flux": 0.00013845550959379156,
+     "energy_kept": 6.661338147750939e-16,
+     "fourth_moment": 28.12111814098849,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06906130299998381,
+   "seconds_to_the_time": 0.2761958209999875,
+   "collisions_per_step": 249999995,
+   "host_seconds_per_step": 0.00012959325000139188,
+   "seconds_of_the_run": 0.3550652259999936,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-206",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36751101089872684,
+     "heat_flux_left": 0.5134183681666854,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867567023201,
+      0.51334165271331
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053898315566037e-05,
+     "scatter_of_the_heat_flux": 0.000138448644364638,
+     "energy_kept": -9.325873406851315e-15,
+     "fourth_moment": 28.12278264304551,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0691442620000089,
+   "seconds_to_the_time": 0.2764158930000349,
+   "collisions_per_step": 250000002,
+   "host_seconds_per_step": 0.0001463067500040438,
+   "seconds_of_the_run": 0.35550544700001296,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.367624257740066,
+     "heat_flux_left": 0.5133095006667352,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.36758675646627775,
+      0.513341652601002
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05358207146725e-05,
+     "scatter_of_the_heat_flux": 0.00013845768541625853,
+     "energy_kept": 2.220446049250313e-16,
+     "fourth_moment": 28.12388370350357,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0668842380000001,
+   "seconds_to_the_time": 0.26750025300000146,
+   "collisions_per_step": 249999999,
+   "host_seconds_per_step": 0.00024303824999982737,
+   "seconds_of_the_run": 0.34694800500000156,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3675981758893153,
+     "heat_flux_left": 0.5133539003701791,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867560827091,
+      0.513341652241616
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053440103114037e-05,
+     "scatter_of_the_heat_flux": 0.00013846515265027246,
+     "energy_kept": 6.661338147750939e-16,
+     "fourth_moment": 28.125301171108024,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06688872499999832,
+   "seconds_to_the_time": 0.2675621719999981,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 0.00025244174999983215,
+   "seconds_of_the_run": 0.3475903269999918,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36753873116521363,
+     "heat_flux_left": 0.5132829995145003,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867567908361,
+      0.5133416529154646
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053175311099705e-05,
+     "scatter_of_the_heat_flux": 0.0001384407967467716,
+     "energy_kept": -8.659739592076221e-15,
+     "fourth_moment": 28.12393939356055,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0669519489999999,
+   "seconds_to_the_time": 0.26768695799999875,
+   "collisions_per_step": 249999998,
+   "host_seconds_per_step": 0.0002445145000002924,
+   "seconds_of_the_run": 0.3471381419999915,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3675529620291618,
+     "heat_flux_left": 0.5133614582280711,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867570858889,
+      0.513341653072696
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054013455096385e-05,
+     "scatter_of_the_heat_flux": 0.00013845274734602828,
+     "energy_kept": 4.884981308350689e-15,
+     "fourth_moment": 28.121499478416244,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06696915899999567,
+   "seconds_to_the_time": 0.2679200420000143,
+   "collisions_per_step": 249999998,
+   "host_seconds_per_step": 0.00027685425000356645,
+   "seconds_of_the_run": 0.3475300149999896,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36751313480209497,
+     "heat_flux_left": 0.5134339472512228,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867549910133,
+      0.5133416510736116
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053833418077707e-05,
+     "scatter_of_the_heat_flux": 0.00013846868476835654,
+     "energy_kept": 1.0880185641326534e-14,
+     "fourth_moment": 28.12477018326835,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06695341300002156,
+   "seconds_to_the_time": 0.26773750699999255,
+   "collisions_per_step": 250000004,
+   "host_seconds_per_step": 0.0002838992500002746,
+   "seconds_of_the_run": 0.3477239329999975,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3676214151821517,
+     "heat_flux_left": 0.5133627145698485,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867559646878,
+      0.5133416520394614
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052906832320822e-05,
+     "scatter_of_the_heat_flux": 0.00013845888522756418,
+     "energy_kept": 9.992007221626409e-15,
+     "fourth_moment": 28.126827689068907,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06697166500001117,
+   "seconds_to_the_time": 0.26781268499999555,
+   "collisions_per_step": 250000001,
+   "host_seconds_per_step": 0.0002597827499997152,
+   "seconds_of_the_run": 0.34865019299999744,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3675912892855959,
+     "heat_flux_left": 0.5131862087002491,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867569678678,
+      0.5133416530053111
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053333815909146e-05,
+     "scatter_of_the_heat_flux": 0.00013843902018319858,
+     "energy_kept": -4.884981308350689e-15,
+     "fourth_moment": 28.11976526372897,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0669981400000097,
+   "seconds_to_the_time": 0.2679703850000408,
+   "collisions_per_step": 249999998,
+   "host_seconds_per_step": 0.00026370049999968614,
+   "seconds_of_the_run": 0.3475172260000079,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-207",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36757536641709526,
+     "heat_flux_left": 0.5132660196831486,
+     "scheme_leaves": [
+      0.36758675624007087,
+      0.5133416523239757
+     ],
+     "its_layout_leaves": [
+      0.3675867571448996,
+      0.5133416530277728
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054087109006972e-05,
+     "scatter_of_the_heat_flux": 0.00013846188986572805,
+     "energy_kept": -9.103828801926284e-15,
+     "fourth_moment": 28.12339025950469,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.06695973899999785,
+   "seconds_to_the_time": 0.2677834240000152,
+   "collisions_per_step": 249999999,
+   "host_seconds_per_step": 0.00025409175000135065,
+   "seconds_of_the_run": 0.3473104910000018,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.3678408997132997,
+     "heat_flux_left": 0.5134167930214534,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.3678463489489597,
+      0.5134082961099443
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054159908605815e-05,
+     "scatter_of_the_heat_flux": 0.00013847671641926412,
+     "energy_kept": -1.199040866595169e-14,
+     "fourth_moment": 28.12519263947442,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03479610400000155,
+   "seconds_to_the_time": 0.2784433160000148,
+   "collisions_per_step": 124999999,
+   "host_seconds_per_step": 0.00011556075000029864,
+   "seconds_of_the_run": 0.35911198000000155,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.367665834745251,
+     "heat_flux_left": 0.5133207767338778,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.3678463488187005,
+      0.5134082960272736
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052975577988675e-05,
+     "scatter_of_the_heat_flux": 0.00013845049715391464,
+     "energy_kept": 8.881784197001252e-16,
+     "fourth_moment": 28.12495495716782,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03477619299999901,
+   "seconds_to_the_time": 0.2781459980000136,
+   "collisions_per_step": 124999999,
+   "host_seconds_per_step": 0.00010313662500038845,
+   "seconds_of_the_run": 0.3581154990000073,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.36777720908312694,
+     "heat_flux_left": 0.5133443908059079,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.3678463489489597,
+      0.5134082961099442
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053778760298457e-05,
+     "scatter_of_the_heat_flux": 0.00013846966735417084,
+     "energy_kept": -1.0880185641326534e-14,
+     "fourth_moment": 28.126012500284514,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03478539300000705,
+   "seconds_to_the_time": 0.27802673899999775,
+   "collisions_per_step": 125000001,
+   "host_seconds_per_step": 0.0001040274999990487,
+   "seconds_of_the_run": 0.3573594160000084,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.36775614632471937,
+     "heat_flux_left": 0.513370173096119,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.3678463495742034,
+      0.5134082967299737
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055013353669556e-05,
+     "scatter_of_the_heat_flux": 0.0001384660115057079,
+     "energy_kept": -2.220446049250313e-16,
+     "fourth_moment": 28.121440135336606,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03479212799999232,
+   "seconds_to_the_time": 0.27815514600001734,
+   "collisions_per_step": 125000000,
+   "host_seconds_per_step": 0.00010599374999742395,
+   "seconds_of_the_run": 0.3579205510000065,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.3678793905244873,
+     "heat_flux_left": 0.5134226877692628,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634832371577,
+      0.5134082954899142
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054763841429502e-05,
+     "scatter_of_the_heat_flux": 0.0001384785908124792,
+     "energy_kept": 4.6629367034256575e-15,
+     "fourth_moment": 28.125110600342104,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.034779112000023815,
+   "seconds_to_the_time": 0.27833825099997966,
+   "collisions_per_step": 125000000,
+   "host_seconds_per_step": 0.00012518137500094895,
+   "seconds_of_the_run": 0.35897190299999693,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.36779436780029984,
+     "heat_flux_left": 0.5133757026854546,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634853213044,
+      0.5134082957379263
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052891277519406e-05,
+     "scatter_of_the_heat_flux": 0.00013845919578020413,
+     "energy_kept": 1.9761969838327786e-14,
+     "fourth_moment": 28.126487391809796,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.034804392000012285,
+   "seconds_to_the_time": 0.27824455199998965,
+   "collisions_per_step": 125000000,
+   "host_seconds_per_step": 0.00010565887500035842,
+   "seconds_of_the_run": 0.3582257639999966,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.3678312679858968,
+     "heat_flux_left": 0.5133388550170517,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.3678463495742034,
+      0.5134082967299737
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05410304243456e-05,
+     "scatter_of_the_heat_flux": 0.00013845754918452675,
+     "energy_kept": 2.6645352591003757e-15,
+     "fourth_moment": 28.120923706834148,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03480188000000339,
+   "seconds_to_the_time": 0.27834886999997366,
+   "collisions_per_step": 125000000,
+   "host_seconds_per_step": 0.0001120023750011967,
+   "seconds_of_the_run": 0.357735636000001,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-208",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.3677947850781379,
+     "heat_flux_left": 0.5134865722831253,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634902711527,
+      0.5134082961512794
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054149711584252e-05,
+     "scatter_of_the_heat_flux": 0.0001384628422327283,
+     "energy_kept": -1.199040866595169e-14,
+     "fourth_moment": 28.12425200345037,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03480875899998637,
+   "seconds_to_the_time": 0.27823564900000974,
+   "collisions_per_step": 124999999,
+   "host_seconds_per_step": 9.919975000016734e-05,
+   "seconds_of_the_run": 0.3579993490000106,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.36775031049272394,
+     "heat_flux_left": 0.5133842239160653,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634855818227,
+      0.5134082959446029
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05414124500608e-05,
+     "scatter_of_the_heat_flux": 0.00013846415017273444,
+     "energy_kept": -1.1324274851176597e-14,
+     "fourth_moment": 28.124717542796457,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03358965399999647,
+   "seconds_to_the_time": 0.26877111200000314,
+   "collisions_per_step": 125000000,
+   "host_seconds_per_step": 0.00022043412500050152,
+   "seconds_of_the_run": 0.34948083999999824,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.3678818115146096,
+     "heat_flux_left": 0.5135208220334856,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.3678463476203166,
+      0.5134082950145583
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054050853310603e-05,
+     "scatter_of_the_heat_flux": 0.0001384871011808416,
+     "energy_kept": 1.554312234475219e-14,
+     "fourth_moment": 28.127262334126225,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0335927760000061,
+   "seconds_to_the_time": 0.26870080399997676,
+   "collisions_per_step": 125000001,
+   "host_seconds_per_step": 0.000202306499998528,
+   "seconds_of_the_run": 0.3486963619999983,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.36792017290275025,
+     "heat_flux_left": 0.5134179862041558,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.3678463485581823,
+      0.5134082959446027
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054125480827218e-05,
+     "scatter_of_the_heat_flux": 0.00013847205713616063,
+     "energy_kept": -1.199040866595169e-14,
+     "fourth_moment": 28.125613539910216,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03360667100000114,
+   "seconds_to_the_time": 0.2687683130000238,
+   "collisions_per_step": 124999997,
+   "host_seconds_per_step": 0.00020580850000051498,
+   "seconds_of_the_run": 0.348827557000007,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.36773134021397547,
+     "heat_flux_left": 0.5134052755464452,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634897501156,
+      0.5134082963166207
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05471696361542e-05,
+     "scatter_of_the_heat_flux": 0.00013846517476718694,
+     "energy_kept": 2.4424906541753444e-15,
+     "fourth_moment": 28.121291743963162,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03357927100000779,
+   "seconds_to_the_time": 0.2686046800000099,
+   "collisions_per_step": 124999997,
+   "host_seconds_per_step": 0.00021664424999912058,
+   "seconds_of_the_run": 0.3488051799999994,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.3679686681483497,
+     "heat_flux_left": 0.5133991385597004,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.367846347411902,
+      0.5134082946838756
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054580974999767e-05,
+     "scatter_of_the_heat_flux": 0.00013848871358994755,
+     "energy_kept": -1.0658141036401503e-14,
+     "fourth_moment": 28.12522701871628,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.033701155000017025,
+   "seconds_to_the_time": 0.269415983999977,
+   "collisions_per_step": 125000002,
+   "host_seconds_per_step": 0.00022813762500106805,
+   "seconds_of_the_run": 0.3501177759999905,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.367824348796675,
+     "heat_flux_left": 0.5134679320253723,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634803714567,
+      0.5134082953865762
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053256042183557e-05,
+     "scatter_of_the_heat_flux": 0.0001384742362690029,
+     "energy_kept": 4.440892098500626e-16,
+     "fourth_moment": 28.127323471321407,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03357949599998733,
+   "seconds_to_the_time": 0.2686370949999457,
+   "collisions_per_step": 125000000,
+   "host_seconds_per_step": 0.00021650237499670766,
+   "seconds_of_the_run": 0.34956953899998666,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.3678619168144748,
+     "heat_flux_left": 0.5134082739275824,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634834976776,
+      0.5134082956965909
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054035274293138e-05,
+     "scatter_of_the_heat_flux": 0.00013846651557968242,
+     "energy_kept": -1.7763568394002505e-15,
+     "fourth_moment": 28.122248526560092,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.03358289600001285,
+   "seconds_to_the_time": 0.2686275700000351,
+   "collisions_per_step": 125000001,
+   "host_seconds_per_step": 0.00021058262500162073,
+   "seconds_of_the_run": 0.34897539600001437,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.25,
+   "cost": 1,
+   "steps": 8,
+   "id": "K-209",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 8,
+     "stress_left": 0.367816945263096,
+     "heat_flux_left": 0.5134057282955229,
+     "scheme_leaves": [
+      0.3678463489055402,
+      0.5134082960823876
+     ],
+     "its_layout_leaves": [
+      0.36784634876659683,
+      0.5134082959859382
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054298539404574e-05,
+     "scatter_of_the_heat_flux": 0.0001384744104181106,
+     "energy_kept": 8.881784197001252e-16,
+     "fourth_moment": 28.123991275203494,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.0335890829999812,
+   "seconds_to_the_time": 0.26877021299998205,
+   "collisions_per_step": 124999999,
+   "host_seconds_per_step": 0.00021566150000040807,
+   "seconds_of_the_run": 0.3489288720000161,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.36792495756473065,
+     "heat_flux_left": 0.5134701512879942,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550689464726,
+      0.513416052413272
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054204005207279e-05,
+     "scatter_of_the_heat_flux": 0.00013848971916946752,
+     "energy_kept": -2.4424906541753444e-15,
+     "fourth_moment": 28.126113722925457,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.017500923000000057,
+   "seconds_to_the_time": 0.2800071779999769,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 0.00010211993749997816,
+   "seconds_of_the_run": 0.361312765000001,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.36774126331343954,
+     "heat_flux_left": 0.513431612544512,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550677227165,
+      0.5134160523339742
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054248093284833e-05,
+     "scatter_of_the_heat_flux": 0.00013848868581134774,
+     "energy_kept": 6.439293542825908e-15,
+     "fourth_moment": 28.127485714065937,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.01750097700001163,
+   "seconds_to_the_time": 0.2798446020000114,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 9.283806249982263e-05,
+   "seconds_of_the_run": 0.35981619099999307,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.367790661639409,
+     "heat_flux_left": 0.513451525793989,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.3678755068946471,
+      0.5134160524132719
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053815028444279e-05,
+     "scatter_of_the_heat_flux": 0.00013846357751987463,
+     "energy_kept": -7.327471962526033e-15,
+     "fourth_moment": 28.125839377363395,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.01748360700000262,
+   "seconds_to_the_time": 0.27979400399999577,
+   "collisions_per_step": 62499999,
+   "host_seconds_per_step": 8.424456250022416e-05,
+   "seconds_of_the_run": 0.3594652210000078,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.36798354032947633,
+     "heat_flux_left": 0.5134229617260553,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550748204983,
+      0.5134160530080056
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05501591918563e-05,
+     "scatter_of_the_heat_flux": 0.00013847274642906225,
+     "energy_kept": -1.021405182655144e-14,
+     "fourth_moment": 28.12121194636394,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.017500859999984186,
+   "seconds_to_the_time": 0.27995689600001583,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 8.493843749945995e-05,
+   "seconds_of_the_run": 0.35986658299998453,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3678316634462436,
+     "heat_flux_left": 0.5132668357688653,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550630724475,
+      0.5134160518185382
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054417318172919e-05,
+     "scatter_of_the_heat_flux": 0.0001384788840880397,
+     "energy_kept": 6.8833827526759706e-15,
+     "fourth_moment": 28.124522311443794,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.017506611000015937,
+   "seconds_to_the_time": 0.28019888400007176,
+   "collisions_per_step": 62500001,
+   "host_seconds_per_step": 0.00010055718750123788,
+   "seconds_of_the_run": 0.3607283859999768,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3678183460972295,
+     "heat_flux_left": 0.5134631006390473,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550650304546,
+      0.5134160520564317
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052904801134046e-05,
+     "scatter_of_the_heat_flux": 0.00013847855602750907,
+     "energy_kept": 2.042810365310288e-14,
+     "fourth_moment": 28.127304451263633,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.017485307999976385,
+   "seconds_to_the_time": 0.279823829999998,
+   "collisions_per_step": 62500001,
+   "host_seconds_per_step": 8.383818749990724e-05,
+   "seconds_of_the_run": 0.3595795530000032,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.36779087253001386,
+     "heat_flux_left": 0.5133451563602455,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550748204983,
+      0.5134160530080056
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053890558908314e-05,
+     "scatter_of_the_heat_flux": 0.00013845844330139868,
+     "energy_kept": 3.3306690738754696e-15,
+     "fourth_moment": 28.121409820534172,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.017502820999993673,
+   "seconds_to_the_time": 0.27995650800002636,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 8.643399999996859e-05,
+   "seconds_of_the_run": 0.35971922300001324,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "hdsmc-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-210",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3677880895962012,
+     "heat_flux_left": 0.513359922449726,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.3678755069680725,
+      0.5134160524529207
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05435409883537e-05,
+     "scatter_of_the_heat_flux": 0.0001384656858740923,
+     "energy_kept": -5.10702591327572e-15,
+     "fourth_moment": 28.123975716161613,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.017503903999994463,
+   "seconds_to_the_time": 0.2801394979999827,
+   "collisions_per_step": 62499999,
+   "host_seconds_per_step": 9.070156250068351e-05,
+   "seconds_of_the_run": 0.36085169899999414,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 1,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3678983997041588,
+     "heat_flux_left": 0.5133963960086007,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.3678755048632135,
+      0.5134160507876661
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054143350007676e-05,
+     "scatter_of_the_heat_flux": 0.00013847418672261345,
+     "energy_kept": -9.769962616701378e-15,
+     "fourth_moment": 28.125059249891564,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.01691307500000505,
+   "seconds_to_the_time": 0.27049688899999325,
+   "collisions_per_step": 62499999,
+   "host_seconds_per_step": 0.00029384674999999305,
+   "seconds_of_the_run": 0.3540849789999996,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 2,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3677231247664179,
+     "heat_flux_left": 0.5134160463496993,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550486321346,
+      0.5134160507876662
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053993018275998e-05,
+     "scatter_of_the_heat_flux": 0.00013848218077661456,
+     "energy_kept": 6.661338147750939e-15,
+     "fourth_moment": 28.12673130518142,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.016854330000001028,
+   "seconds_to_the_time": 0.26959322999999813,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 0.0002001851874995353,
+   "seconds_of_the_run": 0.351870820000002,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 3,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3679468960305908,
+     "heat_flux_left": 0.5134250781086501,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.3678755054506162,
+      0.5134160513824
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05451398404509e-05,
+     "scatter_of_the_heat_flux": 0.00013847904561694964,
+     "energy_kept": -4.884981308350689e-15,
+     "fourth_moment": 28.125609607394388,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.016871839000003774,
+   "seconds_to_the_time": 0.26989675400001545,
+   "collisions_per_step": 62499999,
+   "host_seconds_per_step": 0.00019717131250018838,
+   "seconds_of_the_run": 0.3514982509999953,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 4,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.36786287615067925,
+     "heat_flux_left": 0.5134682316121939,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.3678755052548154,
+      0.5134160511445065
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.055112873049498e-05,
+     "scatter_of_the_heat_flux": 0.00013846884731931743,
+     "energy_kept": -5.440092820663267e-15,
+     "fourth_moment": 28.121815113725514,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.01687580500001218,
+   "seconds_to_the_time": 0.2698789410000302,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 0.00021394724999979076,
+   "seconds_of_the_run": 0.3524289679999981,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 5,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3678987103224036,
+     "heat_flux_left": 0.513409084999994,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550427581106,
+      0.51341605009381
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054693104464908e-05,
+     "scatter_of_the_heat_flux": 0.00013848846298676457,
+     "energy_kept": -8.881784197001252e-16,
+     "fourth_moment": 28.125896393027194,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.016880958000001556,
+   "seconds_to_the_time": 0.270055009000032,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 0.00021909168749978392,
+   "seconds_of_the_run": 0.3526418350000142,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 6,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3679621075083559,
+     "heat_flux_left": 0.5134530875918677,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.36787550456951235,
+      0.5134160504902991
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.052802897621933e-05,
+     "scatter_of_the_heat_flux": 0.00013847038660067687,
+     "energy_kept": 1.0436096431476471e-14,
+     "fourth_moment": 28.126519655615773,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.016872553000013113,
+   "seconds_to_the_time": 0.26989278899998226,
+   "collisions_per_step": 62499999,
+   "host_seconds_per_step": 0.00020188812499988273,
+   "seconds_of_the_run": 0.3517057220000197,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 7,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.36789212906324276,
+     "heat_flux_left": 0.5133813266786791,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.3678755055485165,
+      0.5134160514418731
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054042276675277e-05,
+     "scatter_of_the_heat_flux": 0.00013847457184221014,
+     "energy_kept": 8.43769498715119e-15,
+     "fourth_moment": 28.122077519207544,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.01688310999998066,
+   "seconds_to_the_time": 0.2700406719999364,
+   "collisions_per_step": 62500000,
+   "host_seconds_per_step": 0.00019476431249998427,
+   "seconds_of_the_run": 0.35165371499999765,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "stages-3",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.125,
+   "cost": 1,
+   "steps": 16,
+   "id": "K-211",
+   "seed": 8,
+   "measured": [
+    {
+     "steps": 16,
+     "stress_left": 0.3678502761618326,
+     "heat_flux_left": 0.5134094998251665,
+     "scheme_leaves": [
+      0.36787550685385506,
+      0.5134160523868385
+     ],
+     "its_layout_leaves": [
+      0.3678755051569149,
+      0.5134160509859107
+     ],
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054151489329006e-05,
+     "scatter_of_the_heat_flux": 0.00013847202506701755,
+     "energy_kept": -1.1102230246251565e-14,
+     "fourth_moment": 28.124269634730645,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.016865963000014972,
+   "seconds_to_the_time": 0.2699160630000961,
+   "collisions_per_step": 62500002,
+   "host_seconds_per_step": 0.0001946318750007947,
+   "seconds_of_the_run": 0.352239768000004,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 1,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.2200773700000056,
+    "sift True, blind 0, gather False": 0.21604968100000121,
+    "sift False, blind 0, gather False": 0.21810524200000003,
+    "sift True, blind 4, gather False": 0.20443405900000045,
+    "sift True, blind 8, gather False": 0.2114910760000015,
+    "sift False, blind 8, gather False": 0.21486181600000265
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3678528708713841,
+     "heat_flux_left": 0.5133555391949645,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054008579405384e-05,
+     "scatter_of_the_heat_flux": 0.00013846369391876765,
+     "energy_kept": -5.551115123125783e-15,
+     "fourth_moment": 28.12468387218506,
+     "at_the_start": [
+      4.000084236622442,
+      1.0000280040693401,
+      29.752129079539507
+     ]
+    }
+   ],
+   "seconds_per_step": 0.20458053800000187,
+   "seconds_to_the_time": 0.8182525680000126,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.1237499997207578e-06,
+   "seconds_of_the_run": 5.1751984570000005,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 2,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.2192171060000021,
+    "sift True, blind 0, gather False": 0.21564323600000534,
+    "sift False, blind 0, gather False": 0.21779117800001302,
+    "sift True, blind 4, gather False": 0.2045206749999977,
+    "sift True, blind 8, gather False": 0.2115293720000011,
+    "sift False, blind 8, gather False": 0.21501786099999265
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36795043120430215,
+     "heat_flux_left": 0.5135329497494551,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054087665694345e-05,
+     "scatter_of_the_heat_flux": 0.00013847649300087396,
+     "energy_kept": 4.6629367034256575e-15,
+     "fourth_moment": 28.126076923600337,
+     "at_the_start": [
+      4.000147450835012,
+      1.0000881901840224,
+      29.752638907317476
+     ]
+    }
+   ],
+   "seconds_per_step": 0.20454928599998823,
+   "seconds_to_the_time": 0.8180994909999697,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.268749997507257e-06,
+   "seconds_of_the_run": 5.111078495000001,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 3,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.219813158000008,
+    "sift True, blind 0, gather False": 0.21605768499999556,
+    "sift False, blind 0, gather False": 0.2178767080000057,
+    "sift True, blind 4, gather False": 0.20440096000000096,
+    "sift True, blind 8, gather False": 0.2116040020000014,
+    "sift False, blind 8, gather False": 0.21495428100000424
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36786848022516133,
+     "heat_flux_left": 0.5134726345656511,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054234837575134e-05,
+     "scatter_of_the_heat_flux": 0.00013847831448198894,
+     "energy_kept": -8.659739592076221e-15,
+     "fourth_moment": 28.126074754968634,
+     "at_the_start": [
+      4.000108805227541,
+      1.00005835840928,
+      29.751926366531364
+     ]
+    }
+   ],
+   "seconds_per_step": 0.20455966999999475,
+   "seconds_to_the_time": 0.8180294479999759,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.0252500004526155e-06,
+   "seconds_of_the_run": 5.1088211849999965,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 4,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.2194095279999999,
+    "sift True, blind 0, gather False": 0.21605436199999417,
+    "sift False, blind 0, gather False": 0.21786669400000847,
+    "sift True, blind 4, gather False": 0.20448688800001946,
+    "sift True, blind 8, gather False": 0.2114740300000051,
+    "sift False, blind 8, gather False": 0.21504531799999427
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3678500458516135,
+     "heat_flux_left": 0.5134925241903407,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054897185453446e-05,
+     "scatter_of_the_heat_flux": 0.00013847113931275996,
+     "energy_kept": -5.551115123125783e-16,
+     "fourth_moment": 28.121671117064484,
+     "at_the_start": [
+      3.9998543080787954,
+      0.9998903527158929,
+      29.748682718217122
+     ]
+    }
+   ],
+   "seconds_per_step": 0.20457494400000087,
+   "seconds_to_the_time": 0.8181276490000187,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.1024999935216329e-06,
+   "seconds_of_the_run": 5.0786500799999885,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 5,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.2233684109999956,
+    "sift True, blind 0, gather False": 0.21594496199998048,
+    "sift False, blind 0, gather False": 0.21779974200001107,
+    "sift True, blind 4, gather False": 0.20453977500000065,
+    "sift True, blind 8, gather False": 0.21163293600000088,
+    "sift False, blind 8, gather False": 0.21511317100001293
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36782558681649935,
+     "heat_flux_left": 0.5133230913939987,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054178139879215e-05,
+     "scatter_of_the_heat_flux": 0.00013847433463069932,
+     "energy_kept": -5.773159728050814e-15,
+     "fourth_moment": 28.12520591575593,
+     "at_the_start": [
+      4.00017139712856,
+      0.9999862320015362,
+      29.751440300491634
+     ]
+    }
+   ],
+   "seconds_per_step": 0.2045833699999946,
+   "seconds_to_the_time": 0.8185082739999814,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.8515000022034656e-06,
+   "seconds_of_the_run": 5.160162466999992,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 6,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.22014354899999944,
+    "sift True, blind 0, gather False": 0.21585947399998417,
+    "sift False, blind 0, gather False": 0.2180131679999988,
+    "sift True, blind 4, gather False": 0.20457440499998825,
+    "sift True, blind 8, gather False": 0.2112859729999741,
+    "sift False, blind 8, gather False": 0.2149688920000017
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.36789751271878945,
+     "heat_flux_left": 0.5134637752516374,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.053002121320273e-05,
+     "scatter_of_the_heat_flux": 0.00013847537715299538,
+     "energy_kept": 1.0436096431476471e-14,
+     "fourth_moment": 28.126196125370594,
+     "at_the_start": [
+      4.000265098905597,
+      1.0001983901234714,
+      29.75275403170199
+     ]
+    }
+   ],
+   "seconds_per_step": 0.20444924499997796,
+   "seconds_to_the_time": 0.8178517429999772,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.1787500042714782e-06,
+   "seconds_of_the_run": 5.08412521599999,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 7,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.22238014399999884,
+    "sift True, blind 0, gather False": 0.21576905099999522,
+    "sift False, blind 0, gather False": 0.21778791600002023,
+    "sift True, blind 4, gather False": 0.20439139999999156,
+    "sift True, blind 8, gather False": 0.21139572200002021,
+    "sift False, blind 8, gather False": 0.21492651599999135
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3677771972566507,
+     "heat_flux_left": 0.5133899800910549,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.054313902323638e-05,
+     "scatter_of_the_heat_flux": 0.0001384772783035085,
+     "energy_kept": -9.992007221626409e-16,
+     "fourth_moment": 28.122440026330693,
+     "at_the_start": [
+      3.9998830344247223,
+      1.0000015042015657,
+      29.748802433161522
+     ]
+    }
+   ],
+   "seconds_per_step": 0.20443264200000044,
+   "seconds_to_the_time": 0.8175867230000051,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.274999995359849e-06,
+   "seconds_of_the_run": 5.132522737999977,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "K",
+   "contestant": "bird-batches",
+   "particles": 1000000000,
+   "cells": 1,
+   "zeta": 0.5,
+   "cost": 1,
+   "steps": 4,
+   "id": "K-212",
+   "seed": 8,
+   "ways_of_the_batches": {
+    "sift True, blind 0, gather True": 0.21929372700000727,
+    "sift True, blind 0, gather False": 0.215926163000006,
+    "sift False, blind 0, gather False": 0.2178276300000448,
+    "sift True, blind 4, gather False": 0.2043972039999744,
+    "sift True, blind 8, gather False": 0.21133879499996056,
+    "sift False, blind 8, gather False": 0.21499489499996116
+   },
+   "way_of_the_batches": "sift True, blind 4, gather False",
+   "measured": [
+    {
+     "steps": 4,
+     "stress_left": 0.3678333667282131,
+     "heat_flux_left": 0.5134362424728679,
+     "scheme_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "its_layout_leaves": null,
+     "boltzmann_leaves": [
+      0.36787944117144233,
+      0.513417119032592
+     ],
+     "scatter_of_the_stress": 8.05399974138821e-05,
+     "scatter_of_the_heat_flux": 0.00013847070483506924,
+     "energy_kept": -5.773159728050814e-15,
+     "fourth_moment": 28.124302744099165,
+     "at_the_start": [
+      4.00002480523206,
+      0.9999789952590548,
+      29.75041676374778
+     ]
+    }
+   ],
+   "seconds_per_step": 0.20459051699998554,
+   "seconds_to_the_time": 0.8183194639999556,
+   "collisions_per_step": 250000000,
+   "host_seconds_per_step": 1.041999993844911e-06,
+   "seconds_of_the_run": 5.108632302999979,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  }
+ ],
+ "checks_failed": 0,
+ "seconds_of_the_checks": 22.799272537231445,
+ "seconds": 260.7666380405426
+}

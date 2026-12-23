@@ -1,0 +1,31 @@
+# READ FROM A FIGURE for this file: Schmidt 1969, Fig. 10, single runs in argon, from a 300 dots per inch scan.
+# Reading error about 0.003 in lambda1/delta and 0.02 in Mach. Some markers overlap near Mach 6 and 8, so a few runs may be missing.
+# lambda1=(16/5) sqrt(gamma/(2 pi)) mu1/(rho1 a1); Schmidt gives 5.49 cm at 300 K and 1 micron of mercury.
+mach,lambda1_over_delta
+2.8,0.268
+2.78,0.258
+2.88,0.257
+2.79,0.246
+4.02,0.308
+4.07,0.3
+3.89,0.288
+4.05,0.288
+4.04,0.277
+4.03,0.248
+6.04,0.292
+6.04,0.282
+5.96,0.277
+6.13,0.277
+6.11,0.257
+6.08,0.254
+7.54,0.242
+7.85,0.264
+7.91,0.26
+8.08,0.26
+8.15,0.254
+8.0,0.25
+7.94,0.246
+7.91,0.242
+8.19,0.241
+8.14,0.232
+8.18,0.224

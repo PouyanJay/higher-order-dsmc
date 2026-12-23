@@ -1,0 +1,77 @@
+# Calculated reciprocal density thickness of normal shocks in a monatomic gas, from several authors and collision models. Simulation, not experiment.
+# All values are in the same form: lambda1 = (16/5) mu1 / (rho1 sqrt(2 pi R T1)), delta = (rho2-rho1)/max(drho/dx).
+# grade T: printed in the source. grade V: recovered from a vector drawing, about 0.001 unless the note says otherwise.
+# Hard sphere rows from Roohi: 1.016 converts his geometric mean free path to lambda1 with the exact hard sphere viscosity.
+mach,lambda1_over_delta,model,source,grade,note
+1.1,0.0453,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+1.2,0.0707,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+1.59,0.163,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+2.0,0.2223,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+2.5,0.2601,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+3.0,0.2782,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+3.5,0.2853,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+4.0,0.2873,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+4.5,0.2857,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+5.0,0.2833,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+6.0,0.2749,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+7.0,0.2654,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+8.0,0.2563,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+9.0,0.2468,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+10.0,0.2385,ab_initio_argon_300K,Dias_Sharipov_2017_fig3,V,
+1.1,0.0453,hard_sphere,Dias_Sharipov_2017_fig3,V,
+1.59,0.1791,hard_sphere,Dias_Sharipov_2017_fig3,V,
+2.0,0.2594,hard_sphere,Dias_Sharipov_2017_fig3,V,
+2.5,0.3224,hard_sphere,Dias_Sharipov_2017_fig3,V,
+3.0,0.362,hard_sphere,Dias_Sharipov_2017_fig3,V,
+4.0,0.4048,hard_sphere,Dias_Sharipov_2017_fig3,V,
+5.0,0.4255,hard_sphere,Dias_Sharipov_2017_fig3,V,
+6.0,0.4373,hard_sphere,Dias_Sharipov_2017_fig3,V,
+7.0,0.4441,hard_sphere,Dias_Sharipov_2017_fig3,V,
+8.0,0.4492,hard_sphere,Dias_Sharipov_2017_fig3,V,
+9.0,0.4521,hard_sphere,Dias_Sharipov_2017_fig3,V,
+10.0,0.4543,hard_sphere,Dias_Sharipov_2017_fig3,V,
+1.2,0.0805,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+1.5,0.1526,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+1.7,0.1906,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+2.0,0.2225,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+2.3,0.2525,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+2.5,0.2646,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+3.0,0.2745,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+3.5,0.2804,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+4.0,0.2804,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+4.5,0.2765,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+5.0,0.2724,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+6.0,0.2605,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+7.0,0.2545,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+8.0,0.2465,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+9.0,0.2385,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+10.0,0.2325,lennard_jones_boltzmann,Dodulad_Tcheremissine_2013_via_Dias_Sharipov_2017_fig3,V,
+2,0.2604,hard_sphere,Roohi_2611.31996_text,T,source gives delta in units of 1/(sqrt2 pi d^2 n1): M2=3.902 M3=2.806 M5=2.389 M8=2.265 M10=2.2363
+3,0.3621,hard_sphere,Roohi_2611.31996_text,T,source gives delta in units of 1/(sqrt2 pi d^2 n1): M2=3.902 M3=2.806 M5=2.389 M8=2.265 M10=2.2363
+5,0.4253,hard_sphere,Roohi_2611.31996_text,T,source gives delta in units of 1/(sqrt2 pi d^2 n1): M2=3.902 M3=2.806 M5=2.389 M8=2.265 M10=2.2363
+8,0.4486,hard_sphere,Roohi_2611.31996_text,T,source gives delta in units of 1/(sqrt2 pi d^2 n1): M2=3.902 M3=2.806 M5=2.389 M8=2.265 M10=2.2363
+10,0.4543,hard_sphere,Roohi_2611.31996_text,T,source gives delta in units of 1/(sqrt2 pi d^2 n1): M2=3.902 M3=2.806 M5=2.389 M8=2.265 M10=2.2363
+1.51,0.1458,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+1.99,0.2238,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+3.01,0.2744,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+3.99,0.2725,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+5.01,0.265,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+6.0,0.2497,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+7.02,0.232,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+8.01,0.2239,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+10.98,0.1991,dsmc_viscosity_exponent_0.72,Lumpkin_Chapman_via_2106.16092_fig6,V,
+1.7,0.164,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+2,0.193,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+2.5,0.202,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+3,0.205,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+4,0.186,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+5,0.163,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+6,0.145,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+7,0.128,maxwell_gas_monte_carlo,Solovchuk_Sheu_1101.0188_table1,T,
+2.05,0.229,lennard_jones_trajectory_dsmc_300K,Daultry_Ball_2411.13423_fig9,V,slope of a cubic fitted here to the recovered curve between 0.2 and 0.8; about 3 per cent
+3.8,0.292,lennard_jones_trajectory_dsmc_300K,Daultry_Ball_2411.13423_fig9,V,slope of a cubic fitted here to the recovered curve between 0.2 and 0.8; about 3 per cent
+6.5,0.278,lennard_jones_trajectory_dsmc_300K,Daultry_Ball_2411.13423_fig9,V,slope of a cubic fitted here to the recovered curve between 0.2 and 0.8; about 3 per cent
+9,0.263,lennard_jones_trajectory_dsmc_300K,Daultry_Ball_2411.13423_fig9,V,slope of a cubic fitted here to the recovered curve between 0.2 and 0.8; about 3 per cent
+1.55,0.147,lennard_jones_molecular_dynamics_300K,Schwartzentruber_Valentini_via_2411.13423_fig7,V,slope of a cubic fitted here to the recovered points between 0.2 and 0.8; about 5 per cent
+5,0.273,lennard_jones_molecular_dynamics_300K,Schwartzentruber_Valentini_via_2411.13423_fig7,V,slope of a cubic fitted here to the recovered points between 0.2 and 0.8; about 5 per cent
+9,0.269,lennard_jones_molecular_dynamics_300K,Schwartzentruber_Valentini_via_2411.13423_fig7,V,slope of a cubic fitted here to the recovered points between 0.2 and 0.8; about 5 per cent

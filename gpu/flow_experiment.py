@@ -70,6 +70,11 @@ def gap_of(run):
         # A gas whose collisions are followed along their path may name
         # the stride of its paths.
         of_the_gas = {"stride": run["stride"]} if "stride" in run else {}
+        # A gas of molecules that turn may name its temperature and how
+        # far its force reaches.
+        for key in ("kelvin", "reach"):
+            if key in run:
+                of_the_gas[key] = run[key]
         more["gas"] = gases.GASES[run["gas"]](**of_the_gas)
     if "speed" in run:
         more["speed"] = run["speed"]
@@ -198,19 +203,28 @@ def fastest_way(backend, f, run, seed):
     # can be put to the test before any is made.
     followed = hasattr(f.gap.gas, "well")
     if name == "bird-batches":
-        ways = WAYS_OF_THE_BATCHES + ((TESTED_BATCHES,) if followed else ())
+        # The tested batches come first: they are the fastest in a gas of
+        # followed paths, and a trial that runs out of its seconds must
+        # not leave them out.
+        ways = ((TESTED_BATCHES,) if followed else ()) + WAYS_OF_THE_BATCHES
     else:
         # One thread to a cell of a million particles would take a second
-        # a step, and need not be tried.
-        ways = [way for way in WAYS_OF_THE_ROUNDS if way != "cells" or run["per_cell"] <= 200000]
+        # a step, and need not be tried. Where the paths are followed it
+        # takes 200 times as long as one thread to a pair in cells of
+        # 50 000: with molecules, more than an hour a step.
+        most = 5000 if followed else 200000
+        ways = [way for way in WAYS_OF_THE_ROUNDS if way != "cells" or run["per_cell"] <= most]
         if followed:
-            ways.extend(WAYS_OF_THE_FOLLOWED)
+            # First, for the same reason, and the longest budget of them
+            # ahead: it is the fastest with ten million particles.
+            ways = list(reversed(WAYS_OF_THE_FOLLOWED)) + ways
         if "ways" in run:
             ways = [way for way in ways if way.split()[0] in run["ways"]]
     times = {}
     began = time.perf_counter()
     for way in ways:
-        if times and time.perf_counter() - began > 60.0:
+        # A run may name the seconds that its trial is given.
+        if times and time.perf_counter() - began > run.get("trial", 60.0):
             break
         if name == "bird-batches":
             f.scheme = BirdInAFlow(backend, run["cost"], batches=way)
@@ -306,11 +320,17 @@ def a_wave(backend, run, seed=1):
     began = f.steps
     wave = flow.Wave(gap, flow.height_of_the_wave(backend.sums(), gap))
     seconds = 0.0
+    # The whole curve is kept, so that it can be held against another
+    # scheme's, or fitted in another way, without the run made again.
+    looks = [[began * gap.time_step, wave.start]]
     for step in range(began + 1, wave.steps + 1):
         flown, collided = _timed(backend, f)
         seconds += flown + collided
         if step % wave.every == 0:
-            wave.look(step, flow.height_of_the_wave(backend.sums(), gap))
+            looks.append([step * gap.time_step, flow.height_of_the_wave(backend.sums(), gap)])
+            wave.look(step, looks[-1][1])
+    out["looks_of"], out["looks"] = ["time", "height"], looks
+    out["fitted_from"] = wave.since
     out["viscosity"] = wave.viscosity()
     out["by_its_step"] = flow.viscosity_of_a_wave_by_the_step(run["contestant"], gap)
     out["steps"] = wave.steps

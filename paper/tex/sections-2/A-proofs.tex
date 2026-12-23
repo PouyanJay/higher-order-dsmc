@@ -1,0 +1,262 @@
+\section{The statements and their proofs}
+\label{app:proofs}
+\renewcommand{\thetheorem}{\Alph{section}.\arabic{theorem}}
+
+% The statements and the proofs of Sections 3 to 5 and 11 stood in the text until 19 December 2026. They were moved here
+% word for word (checked by the comparison in plan.md, Section 2). The text keeps what it uses of each as prose, with the
+% numbered equations where they were; here such an equation is set again under its own number, by \tag.
+This appendix states the propositions, lemmas and theorems of the paper in full and proves them, in the order of the text. It also shows that the constant of \cref{thm:one-step} is the best that the three properties of $G$ give. An equation that stands in the text has the same number here. The notation is that of the text: the step $S_m$ of \cref{eq:taylor}, the groups of \cref{eq:groups}, the factors $c_{kj}$ of \cref{eq:recursion}, Wild's weights $w_k$ of \cref{eq:wild}, the numbers of the pairs $N_k$ of \cref{eq:counts}, the draw of $l$ in \cref{alg:step}, the families of \cref{sec:method}, the budget, the turns $t_i$ and the list $W$ of \cref{alg:carry}, the norm of \cref{sec:order}, the numbers $b_n$ and $B_m=b_{m+1}/(m+1)!$ of \cref{eq:bell}, and for the last proof the steps of \cref{sec:relatives}.
+
+\subsection{The groups and their shares}
+
+\begin{proposition}[The ladder]
+  \label[proposition]{prop:ladder}
+  Let $f(\stime)$ solve \cref{eq:collision}, and let the groups be made from $f(\stime)$ at every $\stime$. Then
+  \begin{equation*}
+    \frac{\dd f_j}{\dd\stime}=(j+1)\,(f_{j+1}-f_j),\qquad j=0,1,2,\dots
+    \tag{\ref{eq:ladder}}
+  \end{equation*}
+\end{proposition}
+\begin{proof}
+  For $j=0$ it is \cref{eq:collision}. Let it hold for the groups $0$ to $j-1$. The steps are those of \cref{eq:third}. Both arguments of every $G$ in $f_j=\frac1j\sum_{l=0}^{j-1}\gain{f_l}{f_{j-1-l}}$ change with $\stime$. The second parts of the derivative, added up from the other end of the sum, are the first parts again, by the symmetry of $G$. So the derivative is twice the sum of the first parts. Into them goes the ladder of the group $l$:
+  \begin{align*}
+    \frac{\dd f_j}{\dd\stime}&=\frac2j\sum_{l=0}^{j-1}G\Bigl(\frac{\dd f_l}{\dd\stime},f_{j-1-l}\Bigr)=\frac2j\sum_{l=0}^{j-1}(l+1)\,\gain{f_{l+1}-f_l}{f_{j-1-l}}\\
+    &=\frac2j\,\biggl[\,\sum_{l=0}^{j}l\,\gain{f_l}{f_{j-l}}-\sum_{l=0}^{j-1}(l+1)\,\gain{f_l}{f_{j-1-l}}\biggr].
+  \end{align*}
+  The first sum of the bracket holds the terms with $f_{l+1}$, counted by $l+1$ in the place of $l$, and its term $l=0$ is zero. In it the terms $l$ and $j-l$ are the same meeting, and their weights add up to $j$. In the second sum the terms $l$ and $j-1-l$ are the same, and their weights add up to $j+1$. Each sum is then half of that weight times the plain sum, and by \cref{eq:groups} the plain sums are $(j+1)f_{j+1}$ and $jf_j$. So
+  \begin{equation*}
+    \frac{\dd f_j}{\dd\stime}=\frac2j\,\biggl[\frac j2\,(j+1)\,f_{j+1}-\frac{j+1}2\,j\,f_j\biggr]=(j+1)\,(f_{j+1}-f_j).\qedhere
+  \end{equation*}
+\end{proof}
+
+\begin{proposition}[The step in groups]
+  \label[proposition]{prop:shares}
+  For every order $m$,
+  \begin{equation*}
+    S_m(\cf)f=\sum_{j=0}^{m}\share{m}{j}(\cf)\,f_j,\qquad
+    \share{m}{j}(\cf)=\sum_{k=j}^{m}c_{kj}\,\frac{\cf^k}{k!},
+    \tag{\ref{eq:step}}
+  \end{equation*}
+  with
+  \begin{equation*}
+    c_{kj}=(-1)^k\sum_{i=0}^{j}(-1)^i\binom ji(i+1)^k=(-1)^{k-j}\,j!\,S(k+1,j+1),
+    \tag{\ref{eq:factors}}
+  \end{equation*}
+  where $S(k+1,j+1)$ is a Stirling number of the second kind. The shares add up to one for every $m$ and $\cf$.
+\end{proposition}
+\begin{proof}
+  By \cref{eq:ladder} the $k$th derivative of $f=f_0$ is $\sum_jc_{kj}f_j$, with the factors of \cref{eq:recursion}. \Cref{eq:factors} is their closed form. At $k=0$ its sum is $(1-1)^j$, which is the start of \cref{eq:recursion}. For the step from $k$ to $k+1$, put the sum into the right hand side of \cref{eq:recursion}. With $j\binom{j-1}i=(j-i)\binom ji$ the factor of $(-1)^{k+i}\binom ji(i+1)^k$ is $(j-i)-(j+1)=-(i+1)$, which makes the sum that of $c_{k+1,j}$. The second form is the usual one of the Stirling numbers. They vanish for $j>k$, so the $k$th derivative goes no further up than the group $k$. Collecting the groups in \cref{eq:taylor} then gives \cref{eq:step}: the group $j$ takes $c_{kj}\,\cf^k/k!$ from every term from the $j$th on. What one group loses in \cref{eq:recursion} the next one gains, so $\sum_jc_{kj}=0$ for $k\ge1$, and only $c_{00}=1$ is left in the sum of the shares.
+\end{proof}
+
+\begin{proposition}[The longest step]
+  \label[proposition]{prop:longest}
+  For every order $m$ and every step $0\le\cf\le2/(m+1)$, no share $\share mj(\cf)$ is negative. For $\cf>2/(m+1)$ the share of the group $m-1$ is negative.
+\end{proposition}
+\begin{proof}
+  Let $S(n,r)$ be the number of ways to put $n$ things into $r$ blocks, none of them empty. A new thing joins one of the $r$ blocks or makes a block by itself, so $S(n+1,r)=r\,S(n,r)+S(n,r-1)$. By \cref{eq:recursion} and induction over $k$, the factor $c_{kj}$ has the sign $(-1)^{k-j}$ where it is not zero, and its size $d_{kj}$ obeys $d_{k+1,j}=j\,d_{k,j-1}+(j+1)\,d_{kj}$. For $d_{kj}/j!$ that is the rule of $S(k+1,j+1)$, and the two start alike, $d_{00}=S(1,1)=1$ and $d_{0j}=S(1,j+1)=0$ for $j\ge1$. So $d_{kj}=j!\,S(k+1,j+1)$, as in \cref{eq:factors}.
+
+  Next, $S(n,r-1)\le\frac12\,r(r-1)\,S(n,r)$ for $n\ge r\ge1$. For $r=1$ the left hand side is nothing. For $r\ge2$, join two blocks of a way into $r$ blocks: this gives a way into $r-1$ blocks, and there are $\frac12\,r(r-1)$ pairs of blocks to join. Every way into $r-1$ blocks comes about so, because $n\ge r$ and so one of its blocks holds two things or more, and that block can be cut in two. With the rule of $S$ it follows that
+  \begin{equation*}
+    S(n+1,r)\le\tfrac12\,r(r+1)\,S(n,r)\qquad\text{for }n\ge r\ge1 .
+  \end{equation*}
+  Now let $j\le m-1$ and $0\le\cf\le2/(m+1)$, and let $u_k=d_{kj}\,\cf^k/k!$ for $k=j,\dots,m$. These are the sizes of the terms of the share, $\share mj(\cf)=u_j-u_{j+1}+u_{j+2}-\cdots$ up to $u_m$. In the order 3 at $\cf=1/2$, for example, the group 1 has $u_1=0.5$, $u_2=0.375$ and $u_3=0.146$ by \cref{eq:second}, and its share is $0.5-0.375+0.146=0.271$. By the bound with $n=k+1$ and $r=j+1$, and because $k\ge j$,
+  \begin{equation*}
+    u_{k+1}\le\frac{(j+1)(j+2)}{2\,(k+1)}\,\cf\,u_k\le\frac{j+2}2\,\cf\,u_k\le\frac{j+2}{m+1}\,u_k\le u_k .
+  \end{equation*}
+  So the terms do not grow. Taken two by two from the first, each pair is not negative, and a term that is left alone at the end has a plus. So no share of a group below the last is negative. The last group has the one term $\share mm(\cf)=\cf^m$. Beyond $2/(m+1)$ the share of \cref{eq:last-but-one} is negative.
+\end{proof}
+
+\begin{proposition}[Every order makes the same number of collisions]
+  \label[proposition]{prop:same-work}
+  $\sum_{k=1}^{m}N_k=N\cf/2$ for every order $m$.
+\end{proposition}
+\begin{proof}
+  Write $D_k=2N_k/N$, so that $D_k=\share mk+\sum_{l>k}D_l/l$. Let $H_k=1+\frac12+\dots+\frac1k$, multiply by $H_k$ and add up over $k$:
+  \begin{equation*}
+    \sum_{k}H_kD_k=\sum_kH_k\share mk+\sum_l\frac{D_l}l\sum_{k<l}H_k .
+  \end{equation*}
+  Since $\sum_{k<l}H_k=l\,(H_l-1)$, the last sum is $\sum_l(H_l-1)D_l$, and what remains is $\sum_kD_k=\sum_kH_k\share mk$. Now $\share mk$ is the series of $w_k$ cut after $\cf^m$, and $w_k$ begins with $\cf^k$, so the right hand side is the series of $\sum_{k\ge1}H_kw_k$ cut after $\cf^m$. With $q=1-\e^{-\cf}$,
+  \begin{equation*}
+    \sum_{k\ge1}H_kw_k=(1-q)\sum_{k\ge1}H_kq^k=-\ln(1-q)=\cf ,
+  \end{equation*}
+  and $\cf$ cut after $\cf^m$ is $\cf$.
+\end{proof}
+
+\subsection{Rounds that do not wait}
+
+\begin{proposition}[The gas is the same]
+  \label[proposition]{prop:same-gas}
+  Rounds that do not wait leave every particle with the same velocity, bit for bit, as rounds that wait, for any budget. They always come to an end.
+\end{proposition}
+\begin{proof}
+  What a pair does to its two particles is a function of their velocities and of the random numbers of the pair, which its place in the step settles. So the gas is settled by the order of the pairs of each particle. A round has each particle in one pair at most, so the numbers $t_i$ follow the order of the rounds, and a pair is put to the test and followed only when all the earlier pairs of both its particles are done. By induction over the pairs of the step, in the order of their rounds, each pair reads the velocities that it would have read if every round had waited. As for the end: among the pairs of $W$, one of the earliest round has no earlier pair in front of it, so it is followed, and its path is finite.
+\end{proof}
+
+\subsection{One step, and why its constant cannot be smaller}
+
+\begin{lemma}
+  \label[lemma]{lem:derivatives}
+  (a) $\norm{\gain gh}\le\norm g\,\norm h$. (b) Along every solution of \cref{eq:collision} that starts from a distribution, $\norm{\dd^nf/\dd\stime^n}\le b_n$ at all times.
+\end{lemma}
+\begin{proof}
+  (a) Split $g$ and $h$ into their positive and negative parts. By linearity and by the property (ii) of \cref{sec:two-ways}, $\abs{\gain gh}\le\gain{\abs g}{\abs h}$, and by (iii) the integral of the right hand side is $\norm g\,\norm h$. (b) For $n=0$ the norm is one at all times. Differentiate \cref{eq:collision} $n$ times by the rule of Leibniz for a bilinear $G$:
+  \begin{equation*}
+    f^{(n+1)}=\sum_{k=0}^n\binom nk\gain{f^{(k)}}{f^{(n-k)}}-f^{(n)} .
+  \end{equation*}
+  By (a) its norm is at most $\sum_k\binom nk\,b_k\,b_{n-k}+b_n=b_{n+1}$.
+\end{proof}
+
+\begin{theorem}[One step]
+  \label{thm:one-step}
+  Let $f(\stime)$ solve \cref{eq:collision} from the distribution $f$. For every order $m$ and every $\cf\ge0$
+  \begin{equation*}
+    \norm{S_m(\cf)f-f(\cf)}\le B_m\,\cf^{m+1}.
+    \tag{\ref{eq:one-step}}
+  \end{equation*}
+\end{theorem}
+\begin{proof}
+  By \cref{eq:taylor} the difference is the remainder of a Taylor series,
+  \begin{equation*}
+    f(\cf)-S_m(\cf)f=\int_0^\cf\frac{(\cf-\stime)^m}{m!}\,f^{(m+1)}(\stime)\,\dd\stime ,
+  \end{equation*}
+  and by \cref{lem:derivatives} its norm is at most $b_{m+1}\,\cf^{m+1}/(m+1)!$.
+\end{proof}
+
+The constant $B_m$ of \cref{thm:one-step} cannot be made smaller by the three properties of $G$ alone. The numbers $b_n$ are the derivatives at $\stime=0$ of $y(\stime)=1/(2\e^{-\stime}-1)$, which solves $y'=y^2+y$ with $y(0)=1$. From $n=1$ on they are twice the ordered Bell numbers 1, 3, 13, 75, 541. They grow so that $B_m\approx1.4427^{m+2}$.
+\Cref{lem:derivatives,thm:one-step} use only the three properties of $G$. So they hold as well if the distributions are replaced by sequences $(g_0,g_1,\dots)$ with the norm $\sum_j\abs{g_j}$, and $G$ by the operation that sends the unit sequences $i$ and $j$ to the unit sequence $i+j+1$. From the unit sequence 0 the groups are the unit sequences, the solution is $(w_0(\stime),w_1(\stime),\dots)$, and the error of one step is
+\begin{equation}
+  E_m(\cf)=\sum_{j=0}^m\,\bigl|w_j(\cf)-\share mj(\cf)\bigr|+(1-\e^{-\cf})^{m+1}.
+  \label{eq:worst}
+\end{equation}
+Its first term in $\cf$ is $B_m\cf^{m+1}$, so no smaller constant holds for everything that has the three properties. For any gas the error of a step is at most $E_m(\cf)$, since the groups have the norm one and the error is $\sum_j(w_j-\share mj)f_j$, with $\share mj=0$ for $j>m$. At the longest step of the orders 1 to 5, $E_m$ is 1.53, 0.73, 0.24, 0.060 and 0.012, where the largest that the norm of a difference can be is 2.
+
+\subsection{A fixed time, for every gas with a bound}
+
+\begin{lemma}
+  \label[lemma]{lem:apart}
+  For two distributions $f$, $g$ and $0\le\cf\le2/(m+1)$,
+  \begin{equation*}
+    \norm{S_m(\cf)f-S_m(\cf)g}\le e_m\norm{f-g},\qquad e_m=\sum_{k=0}^m\frac{\cf^k}{k!}\le\e^\cf .
+  \end{equation*}
+\end{lemma}
+\begin{proof}
+  First, $\norm{f_j-g_j}\le(j+1)\norm{f-g}$ for the groups of the two. It holds for $j=0$. If it holds up to $j$, then
+  \begin{equation*}
+    f_{j+1}-g_{j+1}=\frac1{j+1}\sum_{l=0}^j\bigl[\gain{f_l-g_l}{f_{j-l}}+\gain{g_l}{f_{j-l}-g_{j-l}}\bigr]
+  \end{equation*}
+  has by \cref{lem:derivatives}(a) a norm of at most $\frac1{j+1}\sum_l[(l+1)+(j-l+1)]\norm{f-g}=(j+2)\norm{f-g}$. By \cref{prop:longest} no share is negative, so the left hand side of the lemma is at most $\sum_j\share mj(j+1)\norm{f-g}$. Finally $\sum_j(j+1)w_j(\cf)=\e^\cf$, so $\sum_j(j+1)\share mj(\cf)$ is the series of $\e^\cf$ cut after $\cf^m$.
+\end{proof}
+
+\begin{theorem}[A fixed time]
+  \label{thm:fixed-time}
+  Let $0\le\cf\le2/(m+1)$, let $\stime_n=n\cf$, let $f^n$ be the gas after $n$ steps of the order $m$ from the distribution $f^0$, and let $f(\stime)$ solve \cref{eq:collision} from $f^0$ as well. Then
+  \begin{equation*}
+    \norm{f^n-f(\stime_n)}\le B_m\,(\e^{\stime_n}-1)\,\cf^m .
+    \tag{\ref{eq:fixed-time}}
+  \end{equation*}
+\end{theorem}
+\begin{proof}
+  Let $\epsilon_i=\norm{f^i-f(i\cf)}$. A step from $f^{i-1}$ and a step from $f((i-1)\cf)$ differ by at most $e_m\epsilon_{i-1}$ by \cref{lem:apart}, and the second differs from $f(i\cf)$ by at most $B_m\cf^{m+1}$. So $\epsilon_i\le e_m\epsilon_{i-1}+B_m\cf^{m+1}$, and with $\epsilon_0=0$ and $1+\cf\le e_m\le\e^\cf$
+  \begin{equation*}
+    \epsilon_n\le B_m\cf^{m+1}\,\frac{e_m^n-1}{e_m-1}\le B_m\cf^{m+1}\,\frac{\e^{\stime_n}-1}\cf .\qedhere
+  \end{equation*}
+\end{proof}
+
+\subsection{A fixed time, for Maxwell molecules}
+
+\begin{theorem}[Maxwell molecules]
+  \label{thm:maxwell}
+  Let
+  \begin{equation*}
+    d(f,g)=\sup_{\bm\xi\ne0}\frac{\bigl|\hat f(\bm\xi)-\hat g(\bm\xi)\bigr|}{\abs{\bm\xi}^2}
+  \end{equation*}
+  be the distance of Gabetta, Toscani and Wennberg~\cite{gabetta1995}, with $\hat f$ the Fourier transform of $f$, and let $M$ be the gas in equilibrium that has the mean velocity and the energy of $f^0$. Under the conditions of \cref{thm:fixed-time}, and for Maxwell molecules,
+  \begin{equation*}
+    d(f^n,f(\stime_n))\le B_m\,\stime_n\,\cf^m\,d(f^0,M).
+    \tag{\ref{eq:maxwell}}
+  \end{equation*}
+\end{theorem}
+
+The proof needs a lemma and stands after it. For Maxwell molecules the gain has a closed form in Fourier space~\cite{bobylev1975}:
+\begin{equation}
+  \widehat{\gain gh}(\bm\xi)=\frac12\int\beta\biggl(\frac{\bm\xi\cdot\bm\sigma}{\abs{\bm\xi}}\biggr)\bigl[\hat g(\bm\xi_+)\hat h(\bm\xi_-)+\hat h(\bm\xi_+)\hat g(\bm\xi_-)\bigr]\,\dd\bm\sigma,\qquad
+  \bm\xi_\pm=\frac{\bm\xi\pm\abs{\bm\xi}\bm\sigma}2,
+  \label{eq:fourier}
+\end{equation}
+with $\beta\ge0$, $\int\beta\,\dd\bm\sigma=1$ and $\abs{\bm\xi_+}^2+\abs{\bm\xi_-}^2=\abs{\bm\xi}^2$. The distance $d$ of \cref{thm:maxwell} is finite for two distributions of one mean velocity and finite energies. It holds the second moments: the pressure tensors of the two differ by at most $2d(f,g)$ along any direction.
+
+\begin{lemma}
+  \label[lemma]{lem:maxwell}
+  For distributions with one mean velocity, $d\bigl(\gain{f_1}{f_2},\gain{g_1}{g_2}\bigr)\le\max\{d(f_1,g_1),\,d(f_2,g_2)\}$.
+\end{lemma}
+\begin{proof}
+  Let $D$ be the right hand side. The transform of a distribution is at most one in size, so for either order of the two arguments
+  \begin{equation*}
+    \bigl|\hat f_1(\bm\xi_+)\,\hat f_2(\bm\xi_-)-\hat g_1(\bm\xi_+)\,\hat g_2(\bm\xi_-)\bigr|\le D\,\abs{\bm\xi_+}^2+D\,\abs{\bm\xi_-}^2=D\,\abs{\bm\xi}^2 ,
+  \end{equation*}
+  and $\beta$ integrates to one.
+\end{proof}
+
+Group by group it follows that $d(f_j,g_j)\le d(f,g)$. Up to the longest step the shares are nonnegative (\cref{prop:longest}) and add up to one, and so do Wild's weights. So neither a step nor the solution moves two gases apart:
+\begin{equation}
+  d\bigl(S_m(\cf)f,S_m(\cf)g\bigr)\le d(f,g)\quad\text{for}\quad0\le\cf\le\frac2{m+1},\qquad d\bigl(f(\stime),g(\stime)\bigr)\le d(f,g)\quad\text{for all }\stime.
+  \label{eq:not-apart}
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:maxwell}]
+  Collisions leave the gas in equilibrium as it is, $\gain MM=M$, so every group of $M$ is $M$, and $d(f_j,M)\le d(f,M)$. One step from $f$ is off by $\sum_j(\share mj-w_j)f_j$, with $\share mj=0$ for $j>m$. The factors add up to nothing, so $M$ can be taken from every $f_j$:
+  \begin{equation*}
+    d\bigl(S_m(\cf)f,f(\cf)\bigr)\le\sum_{j}\,\bigl|\share mj-w_j\bigr|\,d(f_j,M)\le E_m(\cf)\,d(f,M).
+  \end{equation*}
+  By \cref{eq:not-apart} the errors of $n$ steps add up and do not grow, and $d(f(\stime),M)\le d(f^0,M)$. So $d(f^n,f(\stime_n))\le n\,E_m(\cf)\,d(f^0,M)$. Finally $E_m(\cf)\le B_m\cf^{m+1}$, because \cref{thm:one-step} holds for the sequences of \cref{eq:worst} too.
+\end{proof}
+
+\subsection{One rate, and one step of particles}
+
+\begin{proposition}[A quantity that relaxes at one rate]
+  \label[proposition]{prop:rate}
+  Let $q$ be linear in the distribution, with $\dd q/\dd\stime=-\lambda q$ along every solution of \cref{eq:collision}. One step of the order $m$ leaves of it the share
+  \begin{equation*}
+    r_m(x)=\sum_{k=0}^m\frac{(-x)^k}{k!},\qquad x=\lambda\cf,
+    \tag{\ref{eq:share-left}}
+  \end{equation*}
+  where the equation leaves $\e^{-x}$. For $x\le1$ the two differ by at most $x^{m+1}/(m+1)!$.
+\end{proposition}
+\begin{proof}
+  $q$ is linear, so by \cref{eq:taylor} the step leaves the Taylor polynomial of $q(0)\e^{-\lambda\stime}$. The rest is the remainder of the series of $\e^{-x}$.
+\end{proof}
+
+\begin{proposition}[One step of particles]
+  \label[proposition]{prop:unbiased}
+  Let the $N$ particles of a cell be drawn independently from $f$, and let a step be made as \cref{alg:step} says, with no two particles of one family in a pair and with $N\share mj$ particles in the group $j$ on average. Then the mean of the gas after the step, over the draws, is $S_m(\cf)f$ exactly, for any $N$.
+\end{proposition}
+\begin{proof}
+  Follow a particle that ends in the group $k$ back through its meetings. It goes back to $k+1$ particles of the start, and they are all different, since otherwise two of one family would have met. Which ones they are does not depend on a velocity. So they are $k+1$ independent draws from $f$, and by induction over the rounds, with $l$ drawn evenly, the particle has the distribution $f_k$ of \cref{eq:groups}. The mean of the gas is then $\sum_j\share mj f_j$.
+\end{proof}
+
+\subsection{Why an order takes as many rounds}
+
+% Source: our own proof; checked by second/higher_rounds/floor_check.py and read by a separate session of this project,
+% which is not an outside review (its programs: second/higher_rounds/review-floor/; see plan.md, Section 2).
+\begin{proposition}[The fewest rounds]
+  \label[proposition]{prop:fewest}
+  Let the stress that a step of the form of \cref{sec:kind} leaves, from a gas that has a stress, be right up to a term of the order $\cf^{m+1}$ in Maxwell molecules that scatter evenly, for every share of dummy collisions. Then the step takes at least $m$ rounds. The same holds for Maxwell molecules with no dummy collisions, if the stress is right to the same order for every law of scattering.
+\end{proposition}
+\begin{proof}
+  Let the step take $K$ rounds, and let $A(g)$ be the stress of $g$: the part without trace of its second moment about the mean velocity of $f$, which is linear in $g$. Take Maxwell molecules that scatter evenly, and let the bound $\Lambda$ be set at or above their constant $\sigma_Tc_r$, so that a share $\theta$ of the meetings are dummy collisions, $0\le\theta<1$. For two distributions \cref{eq:gain} then reads $\gain gh=(1-\theta)\,G_0(g,h)+\frac12\theta\,(g+h)$, with $G_0$ the gas that comes out of the true collisions. These pass on a quarter of the stress of each partner (\cref{sec:order}), so for distributions of one mean velocity
+  \begin{equation}
+    A(\gain gh)=\gamma\,[A(g)+A(h)],\qquad \gamma=\frac{1+\theta}4 ,
+    \label{eq:passed-on}
+  \end{equation}
+  and $\gamma$ takes every value with $\frac14\le\gamma<\frac12$. Because $G$ is linear in each argument, this holds whatever the signs of $g$ and $h$ are, if each adds up to one. By \cref{eq:collision} the stress of the solution is $A(f)\,\e^{-(1-2\gamma)\stime}$.
+
+  Every group that can be there after $k$ rounds has the stress $p(\gamma)\,A(f)$, where $p$ is a polynomial of a degree of at most $k$ whose coefficients depend on $\cf$ alone. Before the first round this holds with $p=1$ for the gas and $p=0$ for $M$, which has the mean velocity of $f$ and no stress. A group $\gain gh$ of the round $k$ has by \cref{eq:passed-on} the polynomial $\gamma\,(p_g+p_h)$, of a degree of at most $k$. Mixing does not raise the degree. Every group adds up to one and has the mean velocity of $f$, as \cref{eq:passed-on} asks: $G$ keeps both, and so does a mix whose shares add up to one. So the step leaves the stress $p(\cf,\gamma)\,A(f)$, with a polynomial in $\gamma$ of a degree of at most $K$.
+
+  Now take $K+2$ different values $\gamma_0,\dots,\gamma_{K+1}$ of $\gamma$ and the numbers $\omega_j=\prod_{i\ne j}(\gamma_j-\gamma_i)^{-1}$. They make the divided difference of the order $K+1$: the sum $\sum_j\omega_j\gamma_j^k$ is zero for $k=0,\dots,K$, and it is one for $k=K+1$. So $\sum_j\omega_j\,p(\cf,\gamma_j)=0$ for every $\cf$. If the stress of the step is right up to a term of the order $\cf^{m+1}$ in each of these gases, then, since $A(f)$ is not zero,
+  \begin{equation*}
+    \sum_{j=0}^{K+1}\omega_j\,\e^{-(1-2\gamma_j)\cf}=\sum_{k\ge0}\frac{\cf^k}{k!}\,\sum_{j=0}^{K+1}\omega_j\,(2\gamma_j-1)^k
+  \end{equation*}
+  is of the order $\cf^{m+1}$ as well. Its terms up to $k=K$ vanish, and its term $k=K+1$ is $(2\cf)^{K+1}/(K+1)!$, which is not zero. So $K+1\ge m+1$, and the step takes at least $m$ rounds.
+\end{proof}
+
+The law of scattering can take the place of the dummy collisions. By \cref{eq:fourier}, Maxwell molecules with no dummy collisions obey \cref{eq:passed-on} with $\gamma=\frac14(1+\langle P_2\rangle)$, for the two partners of a meeting together, as $G$ counts them. Here $\langle P_2\rangle$ is the mean of $\frac12(3\cos^2\chi-1)$ over the angle $\chi$ of scattering, and $\gamma$ takes every value between $\frac18$ and $\frac12$. The proof then goes as before, and gives the second statement of \cref{prop:fewest}.

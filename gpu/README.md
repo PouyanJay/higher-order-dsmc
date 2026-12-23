@@ -683,10 +683,11 @@ card the wave took Bird's scheme 133 seconds to its end, the third order
 
 Of the two, the parts give the third order 1.2 with ten million
 particles and not waiting the rest. Not waiting makes a step of the third
-order 1.5 to 1.6 times as fast up to ten million particles and 1.07 with
+order 1.4 to 1.5 times as fast up to ten million particles and 1.09 with
 a hundred million, where the card is full and a step is bound by the
-work in all; it gives the second order 1.2 to 1.5 and Nanbu's scheme
-next to nothing, since a lower order has fewer rounds and more pairs in
+work in all (means of five rounds on five cards; the first round alone
+had 1.5 to 1.6 and 1.07); it gives the second order 1.2 to 1.3 and
+Nanbu's scheme next to nothing, since a lower order has fewer rounds and more pairs in
 each.
 
 As first built, the rounds that do not wait were no faster on the H100:
@@ -696,3 +697,707 @@ on the card are what made them pay.
 
 The tables are in `results/gpu/path-parts-tables.txt`, and what they show
 and do not show is in the build plan (Section 7, what step 16 shows).
+
+# Molecules that turn
+
+The fourth and fifth parts follow the path of two atoms of argon. The
+sixth part has the collision that argon stood in for: two molecules that
+turn as they pass, of nitrogen and of carbon dioxide. The constants of
+both forces are in, from the supplements of their papers, with the
+viscosity that each paper calculated for its force, which the unit of
+time of the gas is taken from.
+
+**The molecule.** A stiff rod: its atoms keep their distances, so it has
+a place, a direction and a turning, and it does not shake. A rod has a
+few sites on its axis, five for nitrogen and seven for carbon dioxide,
+and every site of one rod acts on every site of the other. Two sites at
+the distance R have the energy
+
+    A exp(-alpha R) - f6(b R) C6 / R^6 - f8(b R) C8 / R^8 + q q' / R,
+
+where f_n(x) = 1 - exp(-x) (1 + x + ... + x^n / n!) takes the far pull
+away where the two are near. That is the form in which Hellmann fitted
+the force that quantum mechanics gives (nitrogen: Mol. Phys. 111 (2013)
+387, doi:10.1080/00268976.2012.726379; carbon dioxide: Chem. Phys. Lett.
+613 (2014) 133, doi:10.1016/j.cplett.2014.08.057). The papers print the
+form and the deepest place of the well, and the constants are in their
+supplements. Those of nitrogen are in `molecule_force.py`, the version B,
+which its paper adjusted and calculated its viscosity with. Typed in,
+they give all 408 energies that the supplement prints for the fitted
+force to half of the last digit printed, and the deepest place of the
+well as the paper has it (3.9954 angstrom, 50.13 degrees, 157.14
+kelvin). Those of carbon dioxide are in too, its version B, which its
+paper improved by the measured second virial coefficient and tabulates
+the viscosity of. They were read by a program out of the Fortran routine
+of the supplement (`CO2_CO2_pot.f90`), and are the same digit for digit
+(a digit off in one of them, or two kinds of pair taken for each other,
+is caught). They give the one energy that the routine says it prints,
+-723.480 kelvin at 3.533 angstrom and 58.60 degrees, as -723.48006, and
+each of the 56 constants a ten-thousandth off moves it by more than its
+last digit; the deepest place of the well is as the paper has it (3.533
+angstrom, 58.60 degrees, 723.5 kelvin). The text file of the supplement
+prints the same constants, and they give all 1229 energies that it
+prints for the fitted force to half of the last digit printed (held
+against its column of the version A they are off by 609 kelvin). Its
+viscosity at 173 temperatures, 150 to 2000 kelvin, is in line for line.
+`a_made_up_rotor()` has every kind of term with numbers that
+were made up: it is for the machinery, and it is no gas of nature.
+
+**A particle** has six numbers in this build and three in every other:
+its velocity, and its turning, a vector at right angles to its axis
+whose half square is the energy of its turning. Where the axis points is
+drawn anew at each collision, in the plane that the turning leaves it.
+The kernels are compiled a second time for it (`HDSMC_MOLECULES`), so
+the kernels of every other gas are the text they were.
+
+**The path.** Half a push, a flight in which each axis is turned about
+its turning exactly, half a push; the force is worked out once a step.
+Between 0.8 of the reach and the reach the energy is faded to nothing, so
+that the force ends there and the cut is the gas and not an error of it.
+A path can be left after any step and gone on with, and then ends with
+the same bits, so the rounds that do not wait carry these pairs as they
+carry those of argon. At its end the velocity and the two turnings are
+stretched to the energy that the pair came with.
+
+**The count of pairs.** As for argon: hard spheres as wide as the reach,
+one bound for all cells, and a pair collides if a uniform number times
+the bound is under its own relative speed. The unit of time is taken
+from the viscosity that the paper of the force calculated at the
+temperature of the gas. Past the end of that table it is taken from the
+table carried on, and the gas says so in its name.
+
+**The flows.** A flow starts with its turning at the temperature of its
+flight. A wall gives a molecule a turning of its own temperature, and a
+mirror leaves it. The shock wave takes the ends of a gas whose heats are
+in the ratio 7 to 5, and its profile has the temperature of the turning
+beside that of the flight.
+
+| File | What it holds |
+| --- | --- |
+| `molecule_force.py` | The force of two rods written out in Python, the made-up rod, and the constants of nitrogen and carbon dioxide. |
+| `molecule_checks.py` | The checks: the force, the paths, the collisions, the start, the walls, what a flow keeps, and that every way of making a step leaves the same gas. |
+| `molecule_matrix.py` | The runs, in ten blocks: M1 to M6 and M9 to M12. |
+| `molecule_curves.py` | The runs of M4 held against each other without a fit, from their kept looks. |
+| `molecule_status.py` | How many runs of each block are done, counted from the files of the results, for the status page. |
+
+`kernels.h` holds the force and the path of two rods; `flow_kernels.h`,
+`flow_cuda.cu`, `flow_cpu.c` and `flow_backends.py` the turning of a
+particle in a flow; `gases.py` the gas; `shock.py` and `flow.py` the wave
+of a gas that turns.
+
+## To run it
+
+On a laptop the checks find mistakes in the machinery and give no number
+for a paper. They need a Python with numpy (ten minutes):
+
+```bash
+python3 gpu/molecule_checks.py 20000
+```
+
+The matrix as a list, with a rough count of its work; with the seconds
+that a step of a path of nitrogen takes it gives the dollars:
+
+```bash
+python3 gpu/molecule_matrix.py 1e-9
+```
+
+On Modal. The first two blocks, which measure what a step of a path
+costs on the card, and then a block of flows, with a tag of its own so
+that its files do not write over those of another block of the same
+size:
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix molecules --blocks M1,M2 --particles-of-the-checks 400000 --tag molecules
+```
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix molecules --blocks M4 --split "1e+06:2" --particles-of-the-checks 400000 --tag molecules-M4
+```
+
+Every call makes the checks of argon's paths and those of the molecules
+on its card before its runs, and makes no run if one fails: 104 checks,
+which take the card ten minutes, so 70 cents a job. A job is cut after 90
+minutes, and a run that is cut is lost, so a job starts no run after its
+first 60; the call made again takes up after the last run that ended.
+(Until 20 December 2026 the cut was at 55 minutes and the last start at
+45, and the first runs below were made under those.) One call can be
+given a later cut, with the last start half an hour before it:
+
+```bash
+HDSMC_JOB_MINUTES=150 modal run gpu/flow_modal.py --what runs --card H100 --matrix molecules --blocks M4 --ids M4-124,M4-125,M4-126 --particles-of-the-checks 400000 --tag molecules-CO2-M4-300K
+```
+
+That is how M3 and M4 of carbon dioxide are run, a call for each
+temperature of each block, so that Bird's scheme and the two orders of
+H-DSMC are made on one card and their seconds can be held against each
+other. The runs of carbon dioxide are named by their numbers in the whole
+matrix (`--ids`); `--gases-of-the-runs` alone would number them afresh. `--long-checks` adds a turning that starts
+cold and a shock wave of rods. Those two have not ended on a card: the
+first job, which had them, was stopped by hand after 24 minutes.
+
+Runs that a call did not get to are named by their numbers, and the
+checks are made before them as before. With `--split` they are dealt out
+in turn, so that of the three at 3000 kelvin Bird's scheme and the order
+3 share one card, as they do at 300 and at 1000 kelvin:
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix molecules --blocks M3 --ids M3-010,M3-013,M3-014 --particles-of-the-checks 400000 --tag molecules-M3-tenth
+```
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix molecules --blocks M4 --ids M4-021,M4-022,M4-023 --split "1e+06:2" --particles-of-the-checks 400000 --tag molecules-M4-3000K
+```
+
+Where the matrix stands, block by block, is counted from the files of
+the results and written for its status page (`results/molecule-matrix`:
+the page, the count, and `notes.json` with the runs that are on a card
+at the moment):
+
+```bash
+python3 gpu/molecule_status.py
+```
+
+A rehearsal of the machinery on a card, with the made-up molecule in the
+place of the two gases and every gas a thousand times smaller. Its
+numbers are of no gas of nature:
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix molecules --gases-of-the-runs made-up-rotors --blocks M1,M2,M3,M4 --fewer 1000 --tag molecules-rehearsal
+```
+
+## The matrix
+
+83 runs on H100 cards, 53 of nitrogen and 30 of carbon dioxide.
+
+| Block | What it asks | Runs |
+| --- | --- | --- |
+| M1 | One collision: what a path keeps, how long it is, what a step of it costs, at 300 and 6000 kelvin and two strides | 8 |
+| M2 | How the lengths of the paths are spread, at three temperatures | 6 |
+| M3 | A gas at rest stays at rest, the flight and the turning at one temperature, with a million molecules | 12 |
+| M4 | A turning that starts cold: how fast it catches up with the flight | 18 |
+| M5 | The viscosity by a shear wave, against the one that the paper of the force calculated, at 300 and 1000 kelvin with Bird and the order 3 | 8 |
+| M6 | The shock wave in nitrogen at Mach 2.0 and 6.1, a million molecules, Bird and the order 3, against the measured waves | 4 |
+| M9 | The speed in cells of 500: nitrogen with 1 and 10 million molecules, carbon dioxide with 10 million; Bird at three steps and the order 3, once | 12 |
+| M10 | The speed in cells of 50 and of 50 000, 10 million molecules of nitrogen, once | 8 |
+| M11 | What the step in parts and the rounds that do not wait bring alone, 10 million molecules of nitrogen, order 3, once | 3 |
+| M12 | The speed at 6000 kelvin, 10 million molecules of nitrogen, once | 4 |
+
+The contestants are Bird's scheme in batches and the orders 2 and 3 of
+H-DSMC. Nanbu's scheme is not run. Bird's scheme with one thread to a
+cell is not run either, by the author's word of 20 December 2026 (46
+runs fewer than the 520 before): it did not end a run of a million
+molecules in 45 minutes, and Bird's scheme in batches leaves the same
+gas bit for bit, which the checks show on the card with one thread to a
+cell as the gas that the others are held against. So H-DSMC is held
+against the faster of the two.
+
+Still open: the temperatures and the source for how fast the turning
+catches up (the version of the force of carbon dioxide is B,
+as that of nitrogen is). The reach of 12 angstrom, the
+fading from 0.8 of it and the stride of 0.03 angstrom are first choices;
+M1 has settled nothing about the reach, and a run with each of them
+halved is still to be made.
+
+The first runs (below) left two more. The matrix as it stands cannot be
+run at once. M7 (Mach 8 in nitrogen, for the pictures) and M8 (the shock
+wave in carbon dioxide) were dropped by the author for their cost, and M6
+was cut from 54 runs of 20 million molecules, 9 to 99 hours of a card
+each, to four of a million, with a wave that travels 30 mean free paths
+and not 45. In a cheap model gas with a quarter of a million particles
+the shorter way leaves the wave as thick (0.2670 in the middle of 25
+seeds against 0.2677 of 19 at Mach 6.1, and 0.2324 of 34 against 0.2371
+of 20 at Mach 2.0, where one seed scatters by 0.005 and 0.015), for two
+thirds of the steps. A job is cut after 90 minutes, so they need a later
+cut (`HDSMC_JOB_MINUTES`). The runs left out keep their numbers. Both
+Mach numbers are in Figure 9 of Alsmeyer (1976, read in full), who
+measured nine of them in nitrogen from 1.53 to 10 in a shock tube, the
+mean free path over the thickness to about 4 in a hundred. As it was first sized the whole matrix would
+cost several times the 800 to 2600
+dollars that were counted before a card had followed a path. And
+at 1000 and at 3000 kelvin the turning has not caught up by the time 20
+at which M4
+ends, so the hotter gases of M4 need a longer run.
+
+## What it found
+
+All of it is of 20 December 2026, on H100 cards, and from single runs
+with one seed: a first look, and no number of it is one for a paper yet.
+It is of nitrogen, but for the paragraphs on carbon dioxide.
+The files are `results/gpu/molecules-*.json`.
+
+**The checks.** All 104 pass on the card in each of seven jobs: the 48 of
+argon's paths and the 56 of the molecules, which are made with the
+made-up rod and with nitrogen, with every scheme leaving the same gas
+bit for bit in each of its ways. The
+large cells of that last check are of 1000 and 300 molecules, where
+those of argon are of 3000: the gas that the others are held against is
+made with one thread to a cell, and with 3000 it took the card twelve
+minutes.
+
+**M1, one collision** (a million pairs each). No path is cut off.
+
+| Kelvin | Stride, angstrom | Steps of a path, mean and longest | Energy off, mean and worst | Seconds for a step of a path |
+| --- | --- | --- | --- | --- |
+| 300 | 0.03 | 922 and 31 327 | 4.3e-11 and 2.0e-09 | 2.26e-09 |
+| 300 | 0.015 | 1844 and 81 494 | 5.3e-12 and 2.7e-10 | 2.56e-09 |
+| 6000 | 0.03 | 847 and 30 449 | 2.8e-12 and 4.0e-10 | 1.98e-09 |
+| 6000 | 0.015 | 1693 and 60 898 | 3.5e-13 and 4.5e-11 | 1.96e-09 |
+
+Half the stride leaves an eighth of the error of the energy. The turning
+of the pair as a whole is kept to 2e-13 at the worst. Followed backwards
+from its end, a path at 6000 kelvin comes home (off by 1.3e-08 at the
+worst). At 300 kelvin the middle path is off by 2.6e-14 and one in a
+hundred by more than 3.7e-12, but one in ten thousand by more than 0.017
+of what it started with and the worst by more than all of it, and half
+the stride does not change that (0.017 again). So fewer than one path in a hundred
+and more than one in ten thousand does not come home at 300 kelvin. These
+are read as pairs that go round each other for long, where the last
+digit of a number grows along the path; that reading was not tested.
+
+One thread of the card alone takes 1.52e-05 seconds for a step of a path
+(64 paths with the card to themselves), which is 6700 times the 2.26e-09
+of a full card. A launch ends when its longest path does, so a launch
+with a path of 30 000 steps takes half a second however few pairs it
+has.
+
+**M2, the lengths** (400 000 pairs each). A straight path has 800 steps.
+The mean is 924 steps at 300 kelvin, 865 at 1000 and 848 at 6000; one
+path in a hundred has more than 2870, 2510 and 2444; one in ten thousand
+more than 11 559, 10 421 and 8737; the longest 28 731, 42 435 and
+28 972. At 300 kelvin the paths of more than 2000 steps are 3.3 in a
+hundred and take a tenth of all steps. Among the first 6000 paths drawn,
+the mean path is 0.36 of the longest of 32 in a row (0.36 and 0.37 at the
+other two temperatures): if the 32 threads that a card works together
+wait for the longest of their paths, a third of their steps are of paths
+still going. That the card groups them so was not looked at.
+
+**M4, a turning that starts cold** (a million molecules in cells of 500,
+to the time 20, which is 310 steps at 300 kelvin, 394 at 1000 and 473 at
+3000).
+
+| Kelvin | Contestant | The turning nears the flight in | Seconds of card to the end | Seconds a step |
+| --- | --- | --- | --- | --- |
+| 300 | Bird in batches | 3.225 | 1219.2 | 3.93 |
+| 300 | H-DSMC, order 2 in 5 parts | 3.219 | 480.8 | 1.55 |
+| 300 | H-DSMC, order 3 in 6 parts | 3.210 | 439.7 | 1.42 |
+| 1000 | Bird in batches | 5.535 | 1277.3 | 3.24 |
+| 1000 | H-DSMC, order 2 in 5 parts | 5.538 | 511.5 | 1.30 |
+| 1000 | H-DSMC, order 3 in 6 parts | 5.528 | 479.3 | 1.22 |
+| 3000 | Bird in batches | 7.408 | 1249.6 | 2.64 |
+| 3000 | H-DSMC, order 2 in 5 parts | 7.388 | 486.2 | 1.03 |
+| 3000 | H-DSMC, order 3 in 6 parts | 7.318 | 522.2 | 1.10 |
+
+The times are in mean times between collisions, as the viscosity of the
+paper of the force gives them. At 300 kelvin the gas ends with its flight
+and its turning at 0.6006 and 0.6000 (Bird), 0.6005 and 0.6001, 0.6008
+and 0.5998, where three fifths of the start is 0.6004 and a scatter is
+0.0013. At 1000 kelvin it ends at 0.604 and 0.595 with all three, and at
+3000 kelvin at 0.610 and 0.586: not yet at one temperature, so the time
+there is that of a fit to a turning still on its way, and a longer run
+is needed to show its end. The three contestants give the time within 5
+in a thousand of each other at 300 kelvin, 2 in a thousand at 1000, and
+12 in a thousand at 3000 (7.408 with Bird, 7.318 with the order 3); with
+one seed each, whether the last is a difference or scatter is not known.
+The curves themselves are closer than their fits: read without one (when
+the difference of the two temperatures has first fallen to 1/e of what it
+was, `molecule_curves.py`), the orders of H-DSMC are within 0.3% of Bird
+at all three temperatures, 0.17% for the order 3 at 3000 kelvin. The fit
+goes down to a tenth of the difference, where its logarithm is noisy.
+This reading was chosen after the runs were seen.
+The runs at 3000 kelvin were made after the cut of a job was moved to 90
+minutes. Each H-DSMC run took
+its rounds without waiting (a budget of 640 to 959 steps of a path a
+round, the rest carried), and Bird's batches wait for their slowest path.
+At each temperature Bird and the order 3 ran on one card, where the order
+3 took 2.8 times less (300 kelvin), 2.7 times less (1000) and 2.4 times
+less (3000); the order 2
+ran on the other card, and one card is not as fast as another. The
+timings for a paper are those of M9 to M12, made once each.
+No source for how fast the turning of nitrogen catches up has been read,
+so these times are held against nothing yet.
+
+**M3, a gas at rest**, with a million molecules. It was sized at ten
+million, where a run does not fit a job; a million is its size now, by
+the author's word of 20 December 2026, and the first files of it have
+"tenth" in their names.
+
+| Kelvin | Contestant | Flight | Turning | Fourth of the flight (5/3) | Second of the turning (2) | Seconds of card |
+| --- | --- | --- | --- | --- | --- | --- |
+| 300 | Bird in batches | 1.00021 | 1.00044 | 1.6679 | 2.0003 | 1110.5 |
+| 300 | H-DSMC, order 2 in 5 parts | 1.00081 | 0.99953 | 1.6672 | 2.0015 | 473.6 |
+| 300 | H-DSMC, order 3 in 6 parts | 1.00042 | 1.00012 | 1.6670 | 1.9987 | 455.9 |
+| 1000 | Bird in batches | 1.00065 | 0.99978 | 1.6662 | 1.9975 | 1418.4 |
+| 1000 | H-DSMC, order 2 in 5 parts | 1.00038 | 1.00018 | 1.6670 | 2.0012 | 691.3 |
+| 1000 | H-DSMC, order 3 in 6 parts | 1.00068 | 0.99973 | 1.6689 | 1.9963 | 534.3 |
+
+A scatter is 0.0013, and in all six runs the flight and the turning are
+within one scatter of each other (the widest apart by 0.0013, the order
+2 at 300 kelvin). The six ran on three cards, so their seconds are not to
+be held against each other. Bird's scheme with one thread to a cell did
+not end either of its runs in 45 minutes, and the limit cut both jobs
+that held them; it is not run any more.
+
+**Carbon dioxide, M1 and M2** (two jobs; 132 checks in each, where they
+were 104 before the gas of carbon dioxide could be made, and none failed;
+they took 1381 and 1390 seconds).
+
+| Kelvin | Stride, angstrom | Steps of a path, mean and longest | Energy off, middle and mean | Paths cut off | Seconds for a step of a path |
+| --- | --- | --- | --- | --- | --- |
+| 300 | 0.03 | 1178 and 51 200 | 2.3e-11 and 4.6e-05 | 8 | 6.00e-09 |
+| 300 | 0.015 | 2355 and 102 400 | 2.9e-12 and 5.7e-05 | 8 | 5.68e-09 |
+| 6000 | 0.03 | 856 and 44 550 | 2.3e-12 and 1.0e-11 | 0 | 4.94e-09 |
+| 6000 | 0.015 | 1712 and 89 099 | 2.9e-13 and 1.3e-12 | 0 | 4.26e-09 |
+
+At 300 kelvin 8 paths of a million are cut off, at either stride: they
+have taken 64 times the steps of a straight path (51 200 and 102 400,
+the longest in the table) and the pair is still within the reach.
+Nitrogen has none in a million. The well of carbon dioxide is 723 kelvin
+deep, 2.4 times the temperature, where that of nitrogen is 157, half of
+it; so these are read as pairs caught going round each other, and that
+reading was not tested. Such a pair is let go as it is. In a flow its
+energy is then set to what it came in with (`molecules_for_a_while`), so
+the gas keeps its energy, and the rule is the same for every scheme. In
+this block the energy is taken as the path left it: that is why the mean
+is off by 4.6e-05 and the worst path by 9.6 times what it came in with,
+while the middle path is off by 2.3e-11 and one in ten thousand by more
+than 1.8e-09. At 6000 kelvin the worst is off by 1.4e-09. Half the
+stride leaves an eighth of the middle error. The turning of the pair as
+a whole is kept to 7e-13 at the worst. Followed backwards, one path in a
+hundred at 300 kelvin is off by more than 1.3e-09 and one in ten
+thousand by more than 1.6 times what it started with, at either stride
+(nitrogen: 0.017); at 6000 kelvin the worst is off by 0.077, and by
+4.8e-04 at half the stride. A step of a path takes 2.7 times as long as
+nitrogen's (6.00e-09 against 2.26e-09 seconds, with 49 pairs of sites
+against 25), and one thread alone 3.08e-05 seconds.
+
+The lengths (M2, 400 000 pairs each): the mean is 1180 steps at 300
+kelvin, 941 at 1000 and 858 at 6000, where nitrogen has 924, 865 and
+848; one path in a hundred has more than 3949, 2785 and 2447; one in ten
+thousand more than 19 266, 8391 and 9344; the longest 51 200 (cut off),
+21 967 and 25 744. By these a collision at 300 kelvin costs the card 3.4
+times nitrogen's (1178 steps of 6.00e-09 seconds against 922 of
+2.26e-09), and the gas has 7.0 meetings in its unit of time where
+nitrogen has 10.5: a run to the time 20 is then expected to cost about
+2.3 times nitrogen's. That was an estimate; M3 and M4 have measured it
+(below).
+
+**Carbon dioxide, M3 and M4** (a million molecules in cells of 500, to
+the time 20, which is 207 steps at 300 kelvin, 312 at 1000 and 354 at
+2000). Five jobs, one for each temperature of each block, under a job
+limit of 150 minutes, so that Bird and the two orders are made on one
+card; 132 checks in each, none failed. The last run of M4 at 300 kelvin
+(the order 3) was not begun, since its card was past its last start: it
+was made on a card of its own, in a sixth job. That card took 1410
+seconds for the checks and the card of its Bird 1396, so the two are
+about as fast, but its 2.93 below is not of one card as the others are.
+
+M3, a gas at rest:
+
+| Kelvin | Contestant | Flight | Turning | Fourth of the flight (5/3) | Second of the turning (2) | Seconds of card | Bird's over it |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 300 | Bird in batches | 1.00006 | 1.00066 | 1.6660 | 2.0011 | 3317.6 | |
+| 300 | H-DSMC, order 2 in 5 parts | 1.00045 | 1.00007 | 1.6665 | 2.0000 | 1145.6 | 2.90 |
+| 300 | H-DSMC, order 3 in 6 parts | 1.00081 | 0.99954 | 1.6651 | 2.0031 | 910.7 | 3.64 |
+| 1000 | Bird in batches | 1.00027 | 1.00035 | 1.6666 | 1.9999 | 1767.2 | |
+| 1000 | H-DSMC, order 2 in 5 parts | 1.00003 | 1.00071 | 1.6646 | 1.9986 | 824.6 | 2.14 |
+| 1000 | H-DSMC, order 3 in 6 parts | 1.00034 | 1.00024 | 1.6662 | 1.9958 | 705.5 | 2.50 |
+
+A scatter is 0.0013: in all six the flight and the turning are within one
+scatter of 1 and of each other.
+
+M4, a turning that starts cold:
+
+| Kelvin | Contestant | The turning nears the flight in (a fit) | The difference falls to 1/e in | Seconds of card | Bird's over it |
+| --- | --- | --- | --- | --- | --- |
+| 300 | Bird in batches | 1.849 | 1.013 | 4099.4 | |
+| 300 | H-DSMC, order 2 in 5 parts | 1.830 | 1.014 | 1824.2 | 2.25 |
+| 300 | H-DSMC, order 3 in 6 parts | 1.837 | 1.007 | 1399.4 (another card) | 2.93 |
+| 1000 | Bird in batches | 2.164 | 1.155 | 2311.5 | |
+| 1000 | H-DSMC, order 2 in 5 parts | 2.151 | 1.153 | 943.4 | 2.45 |
+| 1000 | H-DSMC, order 3 in 6 parts | 2.157 | 1.151 | 846.3 | 2.73 |
+| 2000 | Bird in batches | 2.635 | 1.394 | 1910.8 | |
+| 2000 | H-DSMC, order 2 in 5 parts | 2.649 | 1.389 | 834.9 | 2.29 |
+| 2000 | H-DSMC, order 3 in 6 parts | 2.634 | 1.393 | 756.2 | 2.53 |
+
+All end at one temperature: the flight and the turning are between 0.5998
+and 0.6011 in every run, where three fifths of the start is 0.6004 and a
+scatter is 0.0013. The fitted times are up to 1.0% apart (the order 2 at
+300 kelvin); without a fit, the difference falls to 1/e within 0.6% of
+Bird's time in every run (0.59% for the order 3 at 300 kelvin, 0.4% for
+the others).
+The seconds are of single runs. Carbon dioxide costs most where it is
+cold: a gas that starts at 300 kelvin with a cold turning ends at 180,
+where the well is four times the temperature. Against nitrogen's runs, on
+other cards, M4 took 3.4 times as long with Bird at 300 kelvin and 1.8
+times at 1000, where 2.3 had been expected at 300.
+
+**M5** was made smaller before it was run. As it was sized (two million
+molecules in a wave of 100 mean free paths, four temperatures, 18 runs)
+one run takes a card 3 to 20 hours by the seconds a step of M3 and M4.
+The author cut it to 300 and 1000 kelvin with Bird's scheme and the order
+3, and to a million molecules in a wave of 50 (`shorter-wave`), which
+dies in a quarter of the time. The dropped runs are numbered and left
+out, so the finished ones keep their numbers. Its first two starts were
+lost: one was stopped after three minutes so that a run keeps its whole
+curve, and one made its checks and then did not know the shorter wave
+(about 3.8 dollars in all). A job now lays out its runs before its checks.
+
+The shorter wave was held against a gas whose viscosity is known (Maxwell
+molecules, a million particles, the order 3, on the laptop: a check of
+the code and no result). At the step of 0.5 mean collision times it gives
+the viscosity 0.8% too low (64 seeds, error 0.13%), and the longer wave
+does the same (1.2%, 15 seeds, error 0.15%), at a wave of three heights;
+at the step of 0.25 it is 0.3% high (21 seeds, error 0.17%). So this is
+of the step and not of the length of the wave, and the step of nitrogen
+is 0.06 at 300 kelvin and 0.05 at 1000. One run of a million has a
+scatter of 1.0% in it (the 64 seeds at the height 0.6), so one run of M5
+can say no more than that.
+
+Nitrogen's four runs (21 December 2026, Bird's scheme and the order 3 of
+a temperature on one card, 132 checks and none failed on each):
+
+| Kelvin | Scheme | Viscosity over the paper's | Seconds to the end |
+| --- | --- | --- | --- |
+| 300 | Bird | 1.0004 | 3686 |
+| 300 | order 3 | 1.0140 | 1375 (2.68 times as fast) |
+| 1000 | Bird | 0.9982 | 4661 |
+| 1000 | order 3 | 1.0117 | 1755 (2.66 times as fast) |
+
+All four lie within 1.4 scatters of 1. The heights of the two waves differ
+by 0.0012 in the root of the mean square over 63 to 65 looks at both
+temperatures, where the noise of two gases of a million is 0.0014. The
+order 3 is high at both, by 1.3% in the middle, which two runs of one
+seed cannot tell from noise. In argon with 50 million atoms the same
+scheme at the same collision fraction gives 1.0018 (two runs) and Bird's
+1.0027 (three), so nothing of the kind is in the scheme there.
+
+**M9, M10 and M12: the speed** (21 December 2026, H100 cards, one timing
+each). The seconds of the card for a unit of the time of the gas; the
+number by which the order 3 is as fast is against the fastest of Bird's
+three steps:
+
+| Gas, kelvin | Molecules | A cell | Bird at 1.2 | at 2.4 | at 4.8 | Order 3 at 2.4 | Times as fast | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| nitrogen, 300 | 1 million | 500 | 69.3 | 58.0 | 55.0 | 22.2 | 2.48 | one card |
+| nitrogen, 300 | 10 million | 500 | 187.1 | 168.0 | 160.8 | 70.8 | 2.27 | one card (the steps 1.2 and 2.4 on another) |
+| nitrogen, 300 | 10 million | 50 | 175.4 | 177.2 | 165.0 | 71.7 | 2.30 | two cards |
+| nitrogen, 300 | 10 million | 50 000 | 195.8 | 171.4 | 160.9 | 70.5 | 2.28 | two cards |
+| nitrogen, 6000 | 10 million | 500 | 249.2 | 226.8 | 227.3 | 110.0 | 2.06 | one card |
+| carbon dioxide, 300 | 10 million | 500 | 408.7 | 378.0 | 359.7 | 146.8 | 2.45 | two cards |
+
+Bird's fastest step is the longest of the three in all but the hot gas,
+where the two longer ones are level; a longer one was not timed. Two
+cards differ little: the order 3 took 71.4 and 70.8 in nitrogen, and
+146.8 and 144.4 in carbon dioxide, and the ways that two cards both
+tried differ by at most 6 in a hundred, most of them by less than 3. No
+run of the first card in cells of 50 000 was made on the second. In cells
+of 50 the order 3 made 57 of
+a thousand collisions in cells that held so many molecules at the time
+that they were over its longest step, as it does in argon.
+
+Four of Bird's timings were made twice. The trial of the ways had 1800
+seconds and came to the batches whose pairs are tested first last of all;
+at the step 4.8 with ten million molecules (and at 2.4 in carbon dioxide)
+it never came to them, and they are the fastest in every gas of followed
+paths with ten million, about twice as fast as the next. The first
+timings of M9-071, M10-083 and M9-156, M9-157 are therefore not to be
+used, and the files `molecules-M9M10-again-*` and
+`molecules-CO2-M9-again-*` hold the ones that are. The shorter trial of
+those two jobs in turn cut the order 3 short in M10-087 and in carbon
+dioxide's M9-159, which are not to be used from them. A trial now takes
+the ways that are known as the fastest first, and leaves one thread to a
+cell out in cells of more than 5000 where paths are followed: it held a
+card for an hour and a half in cells of 50 000 and was stopped by hand.
+
+**M11: each idea alone** (nitrogen, 10 million molecules, cells of 500).
+A unit of the time of the gas takes the order 3 189.7 seconds as it is
+(a step of 0.4, every round waiting), 129.4 with rounds that do not wait,
+196.8 with its step in six parts, and 71.4 with both. Against Bird's
+fastest that is 0.85, 1.24, 0.82 and 2.25 times as fast: neither brings
+the gain alone.
+
+**M6 at Mach 2.0** (a million molecules, one card, 132 checks and none
+failed). The path over the thickness is 0.2250 with Bird's scheme and
+0.2349 with the order 3, which took 2262 seconds to the end against 5673
+(2.51 times as fast). In a cheap model gas one run of this size scatters
+by about 0.008, so the two are level. Alsmeyer (1976) has 0.215 by the
+steepest of the slopes in the inset of his Figure 9, read off the scan by
+eye (`paper/literature/data`; first read as 0.216), and bars from 0.203 to
+0.223 in his Figure 10: both waves are thinner than his, Bird's by a
+little more than his bar and the order 3's by more than that. Between a
+quarter and three quarters of the rise ours are 2.34 and 2.49 mean free
+paths wide and his 2.54 (`paper/second/molecules.py` reads them off the
+profiles; a first reading gave 2.36 and 2.43). The density itself is within 0.022 of his
+everywhere (root of the mean square 0.011 with Bird, 0.008 with the order
+3), of a rise of 1. The turning is half risen 0.2 mean free paths ahead
+of the density in both.
+
+**M6 at Mach 6.1** (a million molecules, one card, 132 checks and none
+failed). The path over the thickness is 0.3533 with Bird's scheme and
+0.3603 with the order 3, which took 6262 seconds to the end against 15 013
+(2.40 times as fast). One run of this size scatters by about 0.0025 in a
+cheap model gas (0.0048 over 15 seeds of a quarter of the particles), and
+the fit of the steepest place by more, 0.004 to 0.005, from the scatter of
+the cells of these two runs. A wider fit gives 0.349 to both. So the two
+are level, and their densities differ by 0.0034 (root of the mean square),
+which is the scatter of the cells. Alsmeyer has 0.349 by the inset of his
+Figure 9 and three points of 0.340, 0.351 and 0.345 near this Mach number
+in his Figure 10, with bars from 0.333 to 0.357; he gives about 4 in a
+hundred for this number. Bird's run is 1.2% above his 0.349 and the order
+3 3.2%. Between a quarter and three quarters of the rise ours are both
+1.58 mean free paths wide, and so is his. One thing does not agree: behind
+the wave our density comes up more slowly, 0.932 and 0.934 of its rise two
+paths behind the middle where his is 0.963, the same with both schemes. The
+largest gap is 0.031, his error for the density is 1 in a hundred, and the
+cause was not looked for. The turning is half risen 0.78 mean free paths
+ahead of the density in both, against 0.2 at Mach 2.0: more at the higher
+Mach number, as Robben and Talbot (1966) found, whose gas was colder. The
+readings of his figures are in `paper/literature/data/nitrogen_shock_*`.
+
+**What it cost.** 29.4 dollars of H100: 1.7 for the first checks that
+were stopped, 1.4 for M1 and M2, 12.1 for M4 (7.6 for its first two jobs
+and 4.5 for the three runs at 3000 kelvin), and 14.3 for M3 (11.1 for
+the first three jobs and 3.15 for the three runs that they left). About
+6.9 of it is the checks before each job, and about 5 the two runs with
+one thread to a cell that did not end. A run of a million molecules to
+the time 20 costs about 70 cents with H-DSMC and 1.5 to 1.8 dollars with
+Bird in batches, with the trial of its ways. Carbon dioxide's M1 and M2
+cost 3.41 dollars more (2857 seconds of card, 2771 of them the checks),
+which makes 32.8; its M3 and M4 43.6 dollars (36 576 seconds of card in
+six jobs, 8350 of them the checks), which makes 76.4.
+
+M5 cost 21.4 dollars with its two lost starts (3.8), M9 to M12 with
+everything made twice and the card that was stuck 68.4 (of which about 7
+were lost on that card and 12 went to Bird's timings made again), and M6
+11.9 at Mach 2.0 and 28.0 at Mach 6.1. That makes about 206 dollars for
+the molecules so far.
+
+**On the laptop**, with the made-up rod and with nitrogen: the 56 checks
+pass. The checks of argon pass as before (48 of its paths, 50 of the flow
+and those of the shock wave), and the kernels of every other gas are
+letter for letter the text they were.
+
+# For the paper
+
+What was added to the programs of this folder for the paper (the folder
+`paper`), with what it found.
+
+**The short collision.** The kernels of one cell have the collision of
+Maxwell molecules written out on its own again (`collide` in
+`kernels.h`). When the collision was made to serve every gas, a step of
+H-DSMC with a billion particles went from 69 to 80 ms on an H100, and
+nothing showed it, since the digits were the same. With the short one it
+is 69 again. A check holds the two to each other, digit for digit.
+
+**The stages of Runge and Kutta** (`Stages` in `layout.py`, and the
+contestants `stages-2`, `stages-3` and, in parts, `stages-3-4`). The
+orders 2 and 3 can also be made of steps of Nanbu's scheme on parts of
+the gas. Blocks K and L of `experiment.py` hold them beside H-DSMC in one
+cell, and block W5 of `shock_matrix.py` in a shock wave:
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix shock --blocks W5 --tag stages
+```
+
+It has the same error near equilibrium, one 1.6 to 2.4 times smaller in
+the fourth moment, and steps of up to 1. In one large cell it is as fast
+to about 3%. In the shock wave of a model gas, in cells of 500, it is 5
+to 25% slower as it is made here, where its part of a cell is mixed again
+before each later round; in argon whose paths are followed it is as fast
+to 5%.
+
+**The shock wave** (`shock.py`, `shock_checks.py`, `shock_matrix.py`): a
+stream onto a mirror, which sends a wave back through it. Its profile,
+its thickness and its asymmetry are measured on the card.
+
+**Argon's own force** (`argon_force.py`, the gas `argon` of `gases.py`).
+The force between two atoms of argon as quantum mechanics gives it
+(Jaeger, Hellmann, Bich and Vogel 2009), in the place of that of
+Lennard-Jones. The formula is too long for the inner loop of a path, so
+the kernels take a table of it: 512 cubic pieces in the square of the
+distance, whose energy is the formula's to a part in a million. The force
+goes behind the numbers of the gas, and a graphics processor has kernels
+compiled for it alone, so that Lennard-Jones costs what it did. With it
+the gas is as viscous as argon is measured to be, to 0.13% from 300 to
+8000 kelvin, where Lennard-Jones is 2% over at 300 and 8% under at 8000.
+A collision by the table takes longer: a step of ten million particles is
+1.3 times as long for Bird's scheme and 1.6 times for the third order.
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix shock --blocks W6 --split 2e+07:5 --tag shock-own
+modal run gpu/flow_modal.py --what runs --card H100 --matrix path --blocks P6,P8 --from-seed 2 --tag path-again-2
+```
+
+The first makes the shock waves with it, the second the timings of argon
+again, with both forces, on a card of its own.
+
+**A stream past a cylinder** (`stream.py`, `stream_checks.py`,
+`stream_matrix.py`): a flow in two dimensions, at Mach 10. New particles
+come in at a circle about the cylinder and leave at it, and the wall keeps
+count of the pressure, the friction and the heat that it is given. The
+cells are thin at the wall and grow outwards. The collisions are made by
+the same kernels as in the other flows, in cells that are of many sizes.
+
+```bash
+python3 gpu/stream_checks.py
+modal run gpu/flow_modal.py --what runs --card H100 --matrix stream --blocks C1,C2,C3,C4,C5,C6 --split 2e+07:4 --tag stream
+python3 gpu/stream_pictures.py
+```
+
+The last takes the pictures out of the results, which would be hundreds
+of megabytes with them, into one file of those that the paper draws.
+
+At the three densities of Lofthouse (2008) the curves along the wall lie
+on the published ones. The drag is 0.9 to 1.5% under the published one and
+the heat at the front 2 to 4%, for every scheme alike; finer cells, more
+particles and a wider circle do not change that. A step is divided into
+as many parts as the densest cells at the wall need, though most of the
+flow is thin. So with a cheap collision and 130 particles to a cell the
+rounds of H-DSMC are nearly empty: the third order ran at 0.76 of the
+speed of Bird's scheme at the step 0.01, 1.21 at 0.02 and 0.60 at 0.04.
+With 500 and more to a cell it is 1.1 to 1.3 times as fast.
+
+**Beside SPARTA** (`sparta/`): the sheared gas and the cylinder in the DSMC
+code of Sandia, to hold ours against one that others wrote. `in.sheared`
+and `in.cylinder` are its inputs, `sparta_runs.py` gives them their numbers
+and reads what comes out, `sparta_modal.py` builds the code for the card
+and runs it there, and `sparta_laptop.py` runs the two lower densities of
+the cylinder on one processor.
+
+```bash
+modal run gpu/sparta/sparta_modal.py --what speed
+modal run gpu/sparta/sparta_modal.py --what beside
+modal run gpu/sparta/sparta_modal.py --what cylinder
+modal run gpu/sparta/sparta_modal.py --what cells
+python3 gpu/sparta/sparta_laptop.py path/to/spa_serial
+```
+
+Cards of one kind are not all as fast: a lone thread took a third longer on
+some than on the one of block F3. So `--what beside` times SPARTA and our
+own code (`ours.py`) in turn on one card, on three cards, and the paper
+takes its numbers from there. With 20 000 cells and more the third order is
+2.8 to 3.4 times as fast as SPARTA at the fastest of four settings, and
+with fewer 7 to 48 times. Our Bird's scheme with one thread to a cell is
+already 2.4 to 3.2 times as fast as SPARTA, which is a general code and
+carries more than our flows need: that part is owed to the code, not to
+the method. It was 4.37 dollars of an H100.
+
+The drag of the cylinder is 0.8 to 1.4% under the published one in SPARTA
+too, and ours to 0.1% when both settle for the same time. At the highest
+density the wake fills slowly: block C7 of `stream_matrix.py` has it after
+146 and 480 units of time, beside the 240 of C3.
+
+```bash
+modal run gpu/flow_modal.py --what runs --card H100 --matrix stream --blocks C7 --tag stream-settle
+```
+
+**The lengths of the paths** (`path_lengths.py`): how many steps the path
+of a colliding pair of argon takes: 377 in the mean, over 2,149 for one
+in ten thousand, and 4,428 for the longest of 400 000.
+
+**A picture of the vortices** (block V of `second_matrix.py`): the gas of
+Test 11 in one copy of 12 million particles, and the field of its ring.
+At the speed 2.3 the third order has a ring of 3.41% of the speed of the
+cylinder and Bird's scheme 3.42%. At 1.56, under the critical speed of
+the gas, Nanbu's scheme at the step 0.5 has one of 1.96% and the two
+others none. It was 2.18 dollars of an H100.

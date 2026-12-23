@@ -1,0 +1,2169 @@
+{
+ "label": "speed",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+ "commit": "d45cd118e48c77190e32be8163a63e692d91a3e0",
+ "runs": [
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.350589513778687,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00547225,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0010879,
+    "Coll": 0.0009861,
+    "Sort": 0.00303955,
+    "Comm": 3.0634e-05,
+    "Modify": 0.0,
+    "Output": 0.000327765
+   },
+   "attempts": 1879964.44,
+   "collisions": 1500032.32,
+   "last_line": [
+    300.0,
+    1.0944342,
+    9999999.0,
+    1880340.0,
+    1500409.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.175540447235107,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0036815949999999997,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0013357,
+    "Coll": 0.0009827500000000001,
+    "Sort": 0.0007931,
+    "Comm": 2.9109000000000002e-05,
+    "Modify": 0.0,
+    "Output": 0.0005406
+   },
+   "attempts": 1879972.22,
+   "collisions": 1500021.105,
+   "last_line": [
+    300.0,
+    0.73629829,
+    9999999.0,
+    1879881.0,
+    1500002.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.680355548858643,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0035066399999999997,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.00158825,
+    "Coll": 0.00098955,
+    "Sort": 0.00056275,
+    "Comm": 2.95235e-05,
+    "Modify": 0.0,
+    "Output": 0.000336355
+   },
+   "attempts": 1879966.03,
+   "collisions": 1500002.22,
+   "last_line": [
+    300.0,
+    0.70131579,
+    9999999.0,
+    1879952.0,
+    1498914.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.262174606323242,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.005475600000000001,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0010850999999999999,
+    "Coll": 0.0009873500000000001,
+    "Sort": 0.0030669,
+    "Comm": 2.99015e-05,
+    "Modify": 0.0,
+    "Output": 0.00030607
+   },
+   "attempts": 1879969.48,
+   "collisions": 1500019.225,
+   "last_line": [
+    300.0,
+    1.0951122,
+    9999999.0,
+    1880044.0,
+    1500072.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.64711332321167,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00354435,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0013593,
+    "Coll": 0.0011455,
+    "Sort": 0.0007008499999999999,
+    "Comm": 2.96865e-05,
+    "Modify": 0.0,
+    "Output": 0.000308365
+   },
+   "attempts": 1879969.795,
+   "collisions": 1500012.595,
+   "last_line": [
+    300.0,
+    0.70878961,
+    9999999.0,
+    1880134.0,
+    1500381.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.878650188446045,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0038248500000000003,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0015945,
+    "Coll": 0.001191,
+    "Sort": 0.00046080500000000006,
+    "Comm": 3.0083000000000003e-05,
+    "Modify": 0.0,
+    "Output": 0.0005481500000000001
+   },
+   "attempts": 1879967.16,
+   "collisions": 1499997.67,
+   "last_line": [
+    300.0,
+    0.76494793,
+    9999999.0,
+    1879846.0,
+    1499470.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.906485080718994,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00557985,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.00100775,
+    "Coll": 0.0008877500000000001,
+    "Sort": 0.0033164500000000003,
+    "Comm": 2.9968500000000003e-05,
+    "Modify": 0.0,
+    "Output": 0.00033767
+   },
+   "attempts": 1879968.845,
+   "collisions": 1500017.225,
+   "last_line": [
+    300.0,
+    1.1159642,
+    9999999.0,
+    1879945.0,
+    1499126.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.240799427032471,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00342119,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0013012499999999999,
+    "Coll": 0.0008857,
+    "Sort": 0.00088045,
+    "Comm": 2.92615e-05,
+    "Modify": 0.0,
+    "Output": 0.00032428
+   },
+   "attempts": 1879971.205,
+   "collisions": 1500004.925,
+   "last_line": [
+    300.0,
+    0.68422668,
+    9999999.0,
+    1879920.0,
+    1499427.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.648698329925537,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.003434125,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0015534000000000001,
+    "Coll": 0.0009267,
+    "Sort": 0.0005726500000000001,
+    "Comm": 3.18065e-05,
+    "Modify": 0.0,
+    "Output": 0.000349315
+   },
+   "attempts": 1879977.05,
+   "collisions": 1500028.93,
+   "last_line": [
+    300.0,
+    0.68681222,
+    9999999.0,
+    1879906.0,
+    1499943.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.497329711914062,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.005623,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.00100655,
+    "Coll": 0.0008917500000000001,
+    "Sort": 0.00335895,
+    "Comm": 2.9265e-05,
+    "Modify": 0.0,
+    "Output": 0.000336235
+   },
+   "attempts": 1879975.725,
+   "collisions": 1500015.64,
+   "last_line": [
+    300.0,
+    1.1245885,
+    9999999.0,
+    1880016.0,
+    1500727.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.297162771224976,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00356009,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0013035499999999999,
+    "Coll": 0.0010658,
+    "Sort": 0.00082035,
+    "Comm": 2.93385e-05,
+    "Modify": 0.0,
+    "Output": 0.000340825
+   },
+   "attempts": 1879979.84,
+   "collisions": 1500040.99,
+   "last_line": [
+    300.0,
+    0.71200471,
+    9999999.0,
+    1880092.0,
+    1500107.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.626994371414185,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.003563495,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.00155365,
+    "Coll": 0.0011396000000000002,
+    "Sort": 0.0005079,
+    "Comm": 3.00075e-05,
+    "Modify": 0.0,
+    "Output": 0.00033182999999999997
+   },
+   "attempts": 1879972.54,
+   "collisions": 1500026.26,
+   "last_line": [
+    300.0,
+    0.71266688,
+    9999999.0,
+    1879879.0,
+    1499322.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 10.669429540634155,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0123769,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.00101645,
+    "Coll": 0.00486005,
+    "Sort": 0.0059074999999999996,
+    "Comm": 3.0449499999999997e-05,
+    "Modify": 0.0,
+    "Output": 0.0005622499999999999
+   },
+   "attempts": 1879974.4,
+   "collisions": 1500008.845,
+   "last_line": [
+    300.0,
+    2.4753668,
+    10000000.0,
+    1879950.0,
+    1500138.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.865195751190186,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00782885,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0012864500000000002,
+    "Coll": 0.004882,
+    "Sort": 0.00129575,
+    "Comm": 3.0336e-05,
+    "Modify": 0.0,
+    "Output": 0.00033358
+   },
+   "attempts": 1879973.065,
+   "collisions": 1500003.85,
+   "last_line": [
+    300.0,
+    1.5656994,
+    10000000.0,
+    1879957.0,
+    1499930.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.429064989089966,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00756985,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0015194,
+    "Coll": 0.0048712,
+    "Sort": 0.0008502999999999999,
+    "Comm": 2.975e-05,
+    "Modify": 0.0,
+    "Output": 0.000298895
+   },
+   "attempts": 1879974.005,
+   "collisions": 1500006.465,
+   "last_line": [
+    300.0,
+    1.5139562,
+    10000000.0,
+    1879945.0,
+    1500254.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 9.985025644302368,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.012203150000000001,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0010109,
+    "Coll": 0.00486085,
+    "Sort": 0.0059675,
+    "Comm": 2.99715e-05,
+    "Modify": 0.0,
+    "Output": 0.00033359
+   },
+   "attempts": 1879975.46,
+   "collisions": 1500009.395,
+   "last_line": [
+    300.0,
+    2.4406183,
+    10000000.0,
+    1879985.0,
+    1500162.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.776791095733643,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0079494,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0012864,
+    "Coll": 0.00508,
+    "Sort": 0.0012281,
+    "Comm": 2.9719999999999997e-05,
+    "Modify": 0.0,
+    "Output": 0.000325
+   },
+   "attempts": 1879973.13,
+   "collisions": 1500004.155,
+   "last_line": [
+    300.0,
+    1.5898693,
+    10000000.0,
+    1879911.0,
+    1499459.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 9.009589195251465,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0078099499999999995,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0015175,
+    "Coll": 0.0051635,
+    "Sort": 0.0007745499999999999,
+    "Comm": 2.97665e-05,
+    "Modify": 0.0,
+    "Output": 0.00032451
+   },
+   "attempts": 1879972.11,
+   "collisions": 1500007.405,
+   "last_line": [
+    300.0,
+    1.561976,
+    10000000.0,
+    1880015.0,
+    1499956.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 29.493536710739136,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0774715,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0025177,
+    "Coll": 0.0441885,
+    "Sort": 0.030393500000000004,
+    "Comm": 2.9779500000000002e-05,
+    "Modify": 0.0,
+    "Output": 0.00034174499999999996
+   },
+   "attempts": 1879973.59,
+   "collisions": 1499975.97,
+   "last_line": [
+    300.0,
+    15.494296,
+    10000000.0,
+    1879995.0,
+    1499836.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 22.105632543563843,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0529705,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0028983999999999998,
+    "Coll": 0.044558,
+    "Sort": 0.0051685,
+    "Comm": 3.1229e-05,
+    "Modify": 0.0,
+    "Output": 0.00031426
+   },
+   "attempts": 1879974.125,
+   "collisions": 1499975.865,
+   "last_line": [
+    300.0,
+    10.594089,
+    10000000.0,
+    1879980.0,
+    1500069.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 21.441452741622925,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0505395,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0034808,
+    "Coll": 0.044307,
+    "Sort": 0.00241275,
+    "Comm": 3.01015e-05,
+    "Modify": 0.0,
+    "Output": 0.000308465
+   },
+   "attempts": 1879972.705,
+   "collisions": 1499972.66,
+   "last_line": [
+    300.0,
+    10.107852,
+    10000000.0,
+    1879984.0,
+    1499973.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 29.77188777923584,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.077507,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0025208,
+    "Coll": 0.0445015,
+    "Sort": 0.030126499999999997,
+    "Comm": 3.04305e-05,
+    "Modify": 0.0,
+    "Output": 0.00032761
+   },
+   "attempts": 1879975.02,
+   "collisions": 1499975.44,
+   "last_line": [
+    300.0,
+    15.501401,
+    10000000.0,
+    1879985.0,
+    1499920.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 22.414854526519775,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0526305,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.00289615,
+    "Coll": 0.044241,
+    "Sort": 0.0051224999999999994,
+    "Comm": 3.06105e-05,
+    "Modify": 0.0,
+    "Output": 0.000339785
+   },
+   "attempts": 1879974.325,
+   "collisions": 1499976.005,
+   "last_line": [
+    300.0,
+    10.526079,
+    10000000.0,
+    1879979.0,
+    1500020.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 21.73410701751709,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.050694499999999997,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0034851500000000002,
+    "Coll": 0.0444475,
+    "Sort": 0.002391,
+    "Comm": 3.09985e-05,
+    "Modify": 0.0,
+    "Output": 0.000339015
+   },
+   "attempts": 1879972.975,
+   "collisions": 1499973.1,
+   "last_line": [
+    300.0,
+    10.138839,
+    10000000.0,
+    1879973.0,
+    1499933.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 71.54029178619385,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.049960950000000004,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0093925,
+    "Coll": 0.007850000000000001,
+    "Sort": 0.0293465,
+    "Comm": 3.055e-05,
+    "Modify": 0.0,
+    "Output": 0.0033410000000000002
+   },
+   "attempts": 18799740.33,
+   "collisions": 15000133.53,
+   "last_line": [
+    300.0,
+    9.9921783,
+    99999999.0,
+    18798703.0,
+    15000375.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 66.3956413269043,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03048095,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011975499999999998,
+    "Coll": 0.0079035,
+    "Sort": 0.007192,
+    "Comm": 3.01675e-05,
+    "Modify": 0.0,
+    "Output": 0.0033797
+   },
+   "attempts": 18799747.595,
+   "collisions": 15000073.235,
+   "last_line": [
+    300.0,
+    6.0961716,
+    99999999.0,
+    18799383.0,
+    15003675.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 64.38753986358643,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03095475,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.014538500000000001,
+    "Coll": 0.0079375,
+    "Sort": 0.00497815,
+    "Comm": 3.1099e-05,
+    "Modify": 0.0,
+    "Output": 0.00346885
+   },
+   "attempts": 18799748.335,
+   "collisions": 15000083.74,
+   "last_line": [
+    300.0,
+    6.1909319,
+    99999999.0,
+    18800169.0,
+    14998176.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 70.18741774559021,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0499045,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.009401,
+    "Coll": 0.007763,
+    "Sort": 0.0293085,
+    "Comm": 3.07995e-05,
+    "Modify": 0.0,
+    "Output": 0.00340075
+   },
+   "attempts": 18799755.65,
+   "collisions": 15000025.955,
+   "last_line": [
+    300.0,
+    9.9808719,
+    99999999.0,
+    18799823.0,
+    15004149.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 69.32065987586975,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0332677,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011982,
+    "Coll": 0.0093765,
+    "Sort": 0.006313,
+    "Comm": 3.093e-05,
+    "Modify": 0.0,
+    "Output": 0.0055645
+   },
+   "attempts": 18799748.31,
+   "collisions": 15000166.215,
+   "last_line": [
+    300.0,
+    6.653521,
+    99999999.0,
+    18799698.0,
+    15001078.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 64.87272047996521,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0315298,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.014537500000000002,
+    "Coll": 0.00979,
+    "Sort": 0.0039758,
+    "Comm": 3.0236e-05,
+    "Modify": 0.0,
+    "Output": 0.0031957
+   },
+   "attempts": 18799758.645,
+   "collisions": 15000037.735,
+   "last_line": [
+    300.0,
+    6.3059501,
+    99999999.0,
+    18800045.0,
+    14999785.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 69.8793523311615,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.05285599999999999,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.008631,
+    "Coll": 0.008657,
+    "Sort": 0.032223,
+    "Comm": 3.0370000000000002e-05,
+    "Modify": 0.0,
+    "Output": 0.0033141
+   },
+   "attempts": 18799727.385,
+   "collisions": 15000373.8,
+   "last_line": [
+    300.0,
+    10.57117,
+    99999999.0,
+    18799542.0,
+    15000181.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 62.61872363090515,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03172405,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011626000000000001,
+    "Coll": 0.008687,
+    "Sort": 0.008144,
+    "Comm": 3.01525e-05,
+    "Modify": 0.0,
+    "Output": 0.0032366
+   },
+   "attempts": 18799725.895,
+   "collisions": 15000323.75,
+   "last_line": [
+    300.0,
+    6.3447923,
+    99999999.0,
+    18799686.0,
+    15001049.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 63.7131564617157,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0323624,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.014452,
+    "Coll": 0.0088425,
+    "Sort": 0.00569,
+    "Comm": 3.11365e-05,
+    "Modify": 0.0,
+    "Output": 0.00334685
+   },
+   "attempts": 18799740.41,
+   "collisions": 15000380.19,
+   "last_line": [
+    300.0,
+    6.4724616,
+    99999999.0,
+    18799887.0,
+    15001988.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 69.80471014976501,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0530275,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.00864,
+    "Coll": 0.0086345,
+    "Sort": 0.032504,
+    "Comm": 3.05625e-05,
+    "Modify": 0.0,
+    "Output": 0.00321835
+   },
+   "attempts": 18799730.305,
+   "collisions": 15000375.025,
+   "last_line": [
+    300.0,
+    10.605446,
+    99999999.0,
+    18799805.0,
+    15000134.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 63.392083406448364,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0326613,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011626000000000001,
+    "Coll": 0.010346500000000002,
+    "Sort": 0.007483,
+    "Comm": 2.9945000000000002e-05,
+    "Modify": 0.0,
+    "Output": 0.0031755499999999996
+   },
+   "attempts": 18799724.35,
+   "collisions": 15000310.33,
+   "last_line": [
+    300.0,
+    6.5322451,
+    99999999.0,
+    18799733.0,
+    15000602.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 64.48930835723877,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0330949,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.014453,
+    "Coll": 0.011084,
+    "Sort": 0.00423185,
+    "Comm": 3.0288e-05,
+    "Modify": 0.0,
+    "Output": 0.00329525
+   },
+   "attempts": 18799744.62,
+   "collisions": 15000351.21,
+   "last_line": [
+    300.0,
+    6.6189581,
+    99999999.0,
+    18799735.0,
+    14998297.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 71.11705708503723,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.055264499999999994,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.008625500000000001,
+    "Coll": 0.007317000000000001,
+    "Sort": 0.035949,
+    "Comm": 3.0932e-05,
+    "Modify": 0.0,
+    "Output": 0.0033412999999999997
+   },
+   "attempts": 18799739.755,
+   "collisions": 14999926.125,
+   "last_line": [
+    300.0,
+    11.052877,
+    99999999.0,
+    18799865.0,
+    14999690.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 63.75711417198181,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.032376999999999996,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011758,
+    "Coll": 0.007775,
+    "Sort": 0.009723500000000001,
+    "Comm": 3.1312e-05,
+    "Modify": 0.0,
+    "Output": 0.003089
+   },
+   "attempts": 18799738.365,
+   "collisions": 14999937.845,
+   "last_line": [
+    300.0,
+    6.4753821,
+    99999999.0,
+    18799667.0,
+    14999996.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 63.094545125961304,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0327095,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0141415,
+    "Coll": 0.0085685,
+    "Sort": 0.0069545,
+    "Comm": 2.9808e-05,
+    "Modify": 0.0,
+    "Output": 0.0030153999999999997
+   },
+   "attempts": 18799740.795,
+   "collisions": 14999925.54,
+   "last_line": [
+    300.0,
+    6.5418913,
+    99999999.0,
+    18799788.0,
+    14999817.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 70.53929591178894,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.055204,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0086245,
+    "Coll": 0.007327,
+    "Sort": 0.0360195,
+    "Comm": 3.04235e-05,
+    "Modify": 0.0,
+    "Output": 0.0032022
+   },
+   "attempts": 18799737.13,
+   "collisions": 14999922.54,
+   "last_line": [
+    300.0,
+    11.040776,
+    99999999.0,
+    18799814.0,
+    15000211.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 63.55572009086609,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03330645,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011755999999999999,
+    "Coll": 0.009733,
+    "Sort": 0.008531,
+    "Comm": 3.13175e-05,
+    "Modify": 0.0,
+    "Output": 0.00325455
+   },
+   "attempts": 18799737.25,
+   "collisions": 14999927.505,
+   "last_line": [
+    300.0,
+    6.6612785,
+    99999999.0,
+    18799585.0,
+    14999810.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 63.214975357055664,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0326327,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.014136500000000001,
+    "Coll": 0.010585,
+    "Sort": 0.0046075,
+    "Comm": 3.0928e-05,
+    "Modify": 0.0,
+    "Output": 0.00327235
+   },
+   "attempts": 18799735.21,
+   "collisions": 14999927.625,
+   "last_line": [
+    300.0,
+    6.5265305,
+    99999999.0,
+    18799738.0,
+    14998613.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 90.85429549217224,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.1228465,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.008359,
+    "Coll": 0.046071999999999995,
+    "Sort": 0.065285,
+    "Comm": 3.0355e-05,
+    "Modify": 0.0,
+    "Output": 0.0030981999999999997
+   },
+   "attempts": 18799739.615,
+   "collisions": 14999968.555,
+   "last_line": [
+    300.0,
+    24.569308,
+    100000000.0,
+    18799783.0,
+    15001933.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 75.81924319267273,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0749535,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0112275,
+    "Coll": 0.0461945,
+    "Sort": 0.0142035,
+    "Comm": 3.0446000000000003e-05,
+    "Modify": 0.0,
+    "Output": 0.0032973000000000004
+   },
+   "attempts": 18799740.05,
+   "collisions": 14999967.82,
+   "last_line": [
+    300.0,
+    14.990694,
+    100000000.0,
+    18799770.0,
+    15000196.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 74.70496845245361,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0723485,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.013755999999999999,
+    "Coll": 0.046619,
+    "Sort": 0.008583,
+    "Comm": 3.00605e-05,
+    "Modify": 0.0,
+    "Output": 0.00336
+   },
+   "attempts": 18799739.055,
+   "collisions": 14999967.91,
+   "last_line": [
+    300.0,
+    14.46966,
+    100000000.0,
+    18799785.0,
+    15002085.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 1,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 89.57036137580872,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 1 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.12371499999999999,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.008409999999999999,
+    "Coll": 0.0461545,
+    "Sort": 0.06578,
+    "Comm": 3.1275e-05,
+    "Modify": 0.0,
+    "Output": 0.0033385999999999997
+   },
+   "attempts": 18799736.745,
+   "collisions": 14999960.57,
+   "last_line": [
+    300.0,
+    24.74294,
+    100000000.0,
+    18799807.0,
+    15001621.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "sliced",
+    "reorder": 1
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 77.39379167556763,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.07624500000000001,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.011236999999999999,
+    "Coll": 0.048411499999999996,
+    "Sort": 0.0134395,
+    "Comm": 3.02125e-05,
+    "Modify": 0.0,
+    "Output": 0.0031266500000000003
+   },
+   "attempts": 18799737.38,
+   "collisions": 14999966.76,
+   "last_line": [
+    300.0,
+    15.249029,
+    100000000.0,
+    18799778.0,
+    15002085.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "sliced",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 75.19641089439392,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist sliced -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.07345850000000001,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.013755999999999999,
+    "Coll": 0.048691500000000006,
+    "Sort": 0.0077529999999999995,
+    "Comm": 3.0545e-05,
+    "Modify": 0.0,
+    "Output": 0.0032271
+   },
+   "attempts": 18799740.965,
+   "collisions": 14999970.115,
+   "last_line": [
+    300.0,
+    14.691641,
+    100000000.0,
+    18799747.0,
+    15002174.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "sliced",
+    "reorder": 100
+   }
+  }
+ ],
+ "stopped": [],
+ "seconds": 1976.5389494895935
+}

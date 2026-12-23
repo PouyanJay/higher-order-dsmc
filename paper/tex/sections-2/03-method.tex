@@ -1,0 +1,186 @@
+\section{The method}
+\label{sec:method}
+
+\emph{How can a particle collide twice in a step if its pairs are to be independent?} By making the second collision in a second round, and by working out beforehand how many particles each round needs. This section derives those numbers for any order, from \cref{eq:collision} and the three properties of $G$ alone.
+
+\subsection{Where the groups come from}
+
+% Source: the derivation of the article (its Equations 8 to 22), in the scaled time of \cref{eq:collision}: the Taylor
+% series first, then the derivatives one after another, each of which brings in one group, then the rule for every group.
+% Every step is checked on a small gas by second/derivation_check.py, each beside a version with one thing wrong that
+% must fail: the two parts of the derivative of G(f,f), the factor 2, the weights 2 and 1 in f_3, the ladder up to the
+% group 8 by the product rule and up to the group 5 as the slope along the solution, the factors of the derivatives up to the eighth
+% against the Taylor series of the solution, and the numbers of the example (745, 165, 90; 700 and 300; 740.5 for the order 3; 740.8).
+A step of the method is a Taylor series. Let $f$ be the gas that the step finds, and let $f(\stime)$ be the solution of \cref{eq:collision} that starts from it. After a step of the length $\cf$ the gas is $f(\cf)$. A step of the order $m$ takes the Taylor series of $f(\cf)$, cut after the power $\cf^m$. We write $S_m(\cf)f$ for the gas that it gives:
+\begin{equation}
+  S_m(\cf)f=f+\cf\,\frac{\dd f}{\dd\stime}+\frac{\cf^2}{2!}\,\frac{\dd^2f}{\dd\stime^2}+\dots+\frac{\cf^m}{m!}\,\frac{\dd^mf}{\dd\stime^m} .
+  \label{eq:taylor}
+\end{equation}
+All the derivatives are taken at the start of the step. So the task is to find the derivatives of $f$, one after another. Each of them brings in one new kind of particle, and these kinds are the groups of the method. The first derivative is \cref{eq:collision} itself. Write $f_0=f$ for the gas, and $f_1=\gain{f_0}{f_0}$ for the gas that comes out when two of its particles meet. Then $\dd f/\dd\stime=f_1-f_0$: particles leave $f_0$ and come back as $f_1$. Both are made from the gas as it is at the time $\stime$, so they change with it. \Cref{eq:taylor} takes them at the start of the step, where $f_0$ is the particles as the step found them. Cut after its first power, it is $(1-\cf)\,f_0+\cf f_1$, which is Nanbu's scheme, \cref{eq:nanbu}.
+
+The second derivative is the derivative of $\gain ff-f$. Its new part is the derivative of $\gain ff$. Both arguments of $G$ change with the time, and $G$ is linear in each of them. So the derivative has two parts, one for each partner of a meeting, as the derivative of a product has. By the symmetry of $G$ the two parts are equal:
+\begin{equation}
+  \frac{\dd}{\dd\stime}\,\gain ff=G\Bigl(\frac{\dd f}{\dd\stime},f\Bigr)+G\Bigl(f,\frac{\dd f}{\dd\stime}\Bigr)=2\,\gain{f_1-f_0}{f_0}=2\,(f_2-f_1),\qquad f_2=\gain{f_1}{f_0}.
+  \label{eq:second-derivative}
+\end{equation}
+The third form puts in the first derivative, $f_1-f_0$. The last one uses the linearity once more, $\gain{f_1-f_0}{f_0}=\gain{f_1}{f_0}-\gain{f_0}{f_0}$, and gives the new term a name. It is a new gas: $f_2$ comes out when a particle that has met once meets one that has not. Whichever of the two is followed, two meetings lie behind it: this one, and the earlier one of the pair. The factor 2 counts the two partners, since either of them may be the one that has met before. The left hand side of \cref{eq:second-derivative} is the derivative of $f_1$. So $\dd f_1/\dd\stime=2\,(f_2-f_1)$, and the second derivative of $f$ is $2\,(f_2-f_1)-(f_1-f_0)=2f_2-3f_1+f_0$.
+
+The third derivative needs the derivative of $f_2=\gain{f_1}{f_0}$. It is found in the same way. Both arguments change, at the two rates that are known by now:
+\begin{equation}
+  \begin{split}
+  \frac{\dd f_2}{\dd\stime}&=G\Bigl(\frac{\dd f_1}{\dd\stime},f_0\Bigr)+G\Bigl(f_1,\frac{\dd f_0}{\dd\stime}\Bigr)=2\,\gain{f_2-f_1}{f_0}+\gain{f_1}{f_1-f_0}\\[2pt]
+  &=\bigl[\,2\,\gain{f_2}{f_0}+\gain{f_1}{f_1}\bigr]-3\,\gain{f_1}{f_0}=3\,(f_3-f_2),\qquad f_3=\tfrac13\,\bigl[\,2\,\gain{f_2}{f_0}+\gain{f_1}{f_1}\bigr].
+  \end{split}
+  \label{eq:third}
+\end{equation}
+Two kinds of meeting make the new gas $f_3$. In the first a particle with two meetings behind it meets a fresh one. In the second two particles meet that have each met once. Both leave particles with three meetings behind them. The weights 2 and 1 can be read as a count. The two earlier meetings can be shared between the partners in three ways: two and none, one and one, none and two. The first and the last are the same meeting, by the symmetry of $G$.
+
+The pattern is now plain: $\dd f_0/\dd\stime=f_1-f_0$, $\dd f_1/\dd\stime=2\,(f_2-f_1)$ and $\dd f_2/\dd\stime=3\,(f_3-f_2)$. Each gas passes into the next one, at a rate that grows by one from gas to gas. And each new gas is made by meetings of the gases before it, with every way to share their earlier meetings counted once. Both rules hold all the way up. Set $f_0=f$ and
+\begin{equation}
+  f_{j+1}=\frac{1}{j+1}\sum_{l=0}^{j}\gain{f_l}{f_{j-l}},\qquad j=0,1,2,\dots
+  \label{eq:groups}
+\end{equation}
+The sum takes the mean over the $j+1$ ways to share $j$ earlier meetings between two partners, $l$ and $j-l$. For $j=0$, 1 and 2 these are the $f_1$, $f_2$ and $f_3$ found above, and the next one is $f_4=\frac12\,[\gain{f_3}{f_0}+\gain{f_2}{f_1}]$. We call $f_j$ the \emph{group} $j$. Every group is a distribution, since it is a mean of distributions. A particle of the group $j$ has $j$ meetings behind it: its own, and all those that lay behind its partners when it met them. \Cref{fig:groups}(a) draws these histories as trees. \Cref{eq:groups} also says how such a particle is made: draw $l$ from $0,1,\dots,j-1$, each as likely, and let a particle of the group $l$ meet one of the group $j-1-l$. The groups are the terms of Wild's sum~\cite{wild1951,mckean1966}. Let them be made from the solution $f(\stime)$ at every time $\stime$. Then the pattern of the first three holds for every group:
+\begin{equation}
+  \frac{\dd f_j}{\dd\stime}=(j+1)\,(f_{j+1}-f_j),\qquad j=0,1,2,\dots
+  \label{eq:ladder}
+\end{equation}
+We call \cref{eq:ladder} the \emph{ladder}. It is \cref{prop:ladder} of \ref{app:proofs}, which states the propositions, lemmas and theorems of this paper in full and proves them. The proof takes the steps of \cref{eq:third} for any group. Added up over the sum of \cref{eq:groups}, the two parts of the derivative are equal. The ladder of the lower groups goes into them, and the terms are counted. The ladder has a plain reading. A particle of the group $j$ goes back to $j+1$ particles of the gas $f$, the white balls of its tree in \cref{fig:groups}(a). Each of them meets others at the rate one. When one does, the history has one more meeting, and the particle moves up to the group $j+1$. So a group passes its particles on at a rate that grows with it, because a longer history holds more particles that can meet another.
+
+\subsection{The shares of the groups}
+
+With the ladder every derivative of $f$ is a sum of groups. The first two were found above. Each further one follows from the one before, by differentiating its groups with \cref{eq:ladder}. The third comes from the second as $2\cdot3\,(f_3-f_2)-3\cdot2\,(f_2-f_1)+(f_1-f_0)$. So
+\begin{equation}
+  \frac{\dd f}{\dd\stime}=f_1-f_0,\qquad
+  \frac{\dd^2f}{\dd\stime^2}=2f_2-3f_1+f_0,\qquad
+  \frac{\dd^3f}{\dd\stime^3}=6f_3-12f_2+7f_1-f_0 .
+  \label{eq:derivatives}
+\end{equation}
+The $k$th derivative brings in the group $k$ and goes no further up. Write $c_{kj}$ for the factor of the group $j$ in the $k$th derivative, so that $c_{21}=-3$ and $c_{33}=6$. One derivative gives the next by
+\begin{equation}
+  c_{k+1,j}=j\,c_{k,j-1}-(j+1)\,c_{kj},\qquad c_{00}=1,\quad c_{0j}=0\ \text{ for }j\ge1 .
+  \label{eq:recursion}
+\end{equation}
+The reason is the ladder: the group $j$ gains $j$ times the factor of the group below it and loses $j+1$ times its own. For example, $c_{32}=2\,c_{21}-3\,c_{22}=2\cdot(-3)-3\cdot2=-12$. Now put the derivatives into \cref{eq:taylor} and collect what stands at each group. For the orders 2 and 3,
+\begin{equation}
+  \begin{split}
+  S_2(\cf)f&=f_0+\cf\,(f_1-f_0)+\frac{\cf^2}2\,(2f_2-3f_1+f_0)
+  =\Bigl(1-\cf+\frac{\cf^2}2\Bigr)f_0+\Bigl(\cf-\frac32\,\cf^2\Bigr)f_1+\cf^2f_2 ,\\[2pt]
+  S_3(\cf)f&=f_0+\cf\,(f_1-f_0)+\frac{\cf^2}2\,(2f_2-3f_1+f_0)+\frac{\cf^3}6\,(6f_3-12f_2+7f_1-f_0)\\
+  &=\Bigl(1-\cf+\frac{\cf^2}2-\frac{\cf^3}6\Bigr)f_0+\Bigl(\cf-\frac32\,\cf^2+\frac76\,\cf^3\Bigr)f_1+\bigl(\cf^2-2\cf^3\bigr)f_2+\cf^3f_3 .
+  \end{split}
+  \label{eq:second}
+\end{equation}
+The factors in front of the groups are their \emph{shares} in the new gas. Those of one order add up to one. Where none of them is negative they say how to sample the new gas, as the two shares of \cref{eq:nanbu} do: a particle of it is of the group $j$ with the probability of that share. Take $\cf=0.3$ and the order 2. The shares are 74.5\%, 16.5\% and 9.0\%. Of 1000 particles, 745 are left as they were, 165 come out of a meeting of two fresh particles, and 90 come out of a meeting in which one partner had met before. Nanbu's scheme leaves 700, and its other 300 come out of meetings of two fresh particles. The order 3 leaves 740.5 on average. The exact share of the untouched is $\e^{-0.3}$, which is 740.8 of them. Every order is collected in the same way. The group $j$ takes $c_{kj}\,\cf^k/k!$ from the $k$th derivative, for every $k$ from $j$ to $m$. So for every order $m$
+\begin{equation}
+  S_m(\cf)f=\sum_{j=0}^{m}\share{m}{j}(\cf)\,f_j,\qquad
+  \share{m}{j}(\cf)=\sum_{k=j}^{m}c_{kj}\,\frac{\cf^k}{k!},
+  \label{eq:step}
+\end{equation}
+and the factors have a closed form,
+\begin{equation}
+  c_{kj}=(-1)^k\sum_{i=0}^{j}(-1)^i\binom ji(i+1)^k=(-1)^{k-j}\,j!\,S(k+1,j+1),
+  \label{eq:factors}
+\end{equation}
+where $S(k+1,j+1)$ is a Stirling number of the second kind. The shares add up to one for every $m$ and $\cf$ (\cref{prop:shares}).
+
+\begin{table}[t]
+  \begin{minipage}[t]{0.425\textwidth}
+    \caption{The factors of the powers of $\cf$ in the shares of the groups. A row, added up as far as the column $\cf^m$, is the share of the group at the order $m$.}
+    \label{tab:shares}
+    \small\centering
+    \renewcommand{\arraystretch}{1.22}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cr*{5}{r}@{}}
+      \toprule
+      Group & $1$ & $\cf$ & $\cf^2$ & $\cf^3$ & $\cf^4$ & $\cf^5$\\
+      \addlinespace[5.7pt]
+      \midrule
+      \rows{factors}
+      \bottomrule
+    \end{tabular*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.535\textwidth}
+    \caption{The pairs of each round at the longest step of an order, over the number of particles of the cell, and their sum. It is half of the longest step at every order (\cref{prop:same-work}).}
+    \label{tab:rounds}
+    \small\centering
+    \renewcommand{\arraystretch}{1.22}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc*{6}{c}@{}}
+      \toprule
+      & Longest & \multicolumn{5}{c}{Round}\\
+      \cmidrule(lr){3-7}
+      Order & step & 1 & 2 & 3 & 4 & 5 & Sum\\
+      \midrule
+      \rows{rounds}
+      \bottomrule
+    \end{tabular*}
+  \end{minipage}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{groups}
+  \caption{The groups. (a) The meetings behind a particle of the groups 0 to 3: a white ball is a particle as the step found it, and a bar leads to what came out of a collision. (b) Where the particles of a cell go in the three rounds of a step of the order 3 at its longest, $\cf=1/2$. There the group 2 ends empty. (c) The shares of \cref{eq:step} against the length of the step, for five orders, each up to its longest step.}
+  \label{fig:groups}
+\end{figure}
+
+The proof shows that the factors of \cref{eq:factors} obey \cref{eq:recursion}. What one group loses there the next one gains, which is why the shares add up to one. \Cref{tab:shares} has the factors of the shares. Its rows, read as far as $\cf^2$ and $\cf^3$, are the shares of the orders 2 and 3 in \cref{eq:second}. \Cref{fig:groups}(c) draws the shares. The share of the particles that a step leaves untouched, $\share{m}{0}$, is the series of $\e^{-\cf}$ cut after $\cf^m$. The share of the last group is $\share{m}{m}=\cf^m$. As the order grows the shares tend to
+\begin{equation}
+  w_j(\cf)=\e^{-\cf}\,(1-\e^{-\cf})^j,
+  \label{eq:wild}
+\end{equation}
+which follows from the first form of \cref{eq:factors} by adding up over $k$. With these weights the sum over all the groups is the exact solution of \cref{eq:collision}, Wild's sum. So the shares of the order $m$ are the Taylor polynomials of Wild's weights. The time relaxed methods~\cite{gabetta1997,pareschi2001,trazzi2009} keep the weights $w_j$ up to $j=m$ and give what is left over to a gas in equilibrium. Here nothing is left over, and no particle is drawn from equilibrium.
+
+\subsection{The longest step}
+
+\Cref{eq:step} can be sampled only where no share is negative. From \cref{eq:recursion}, $c_{mm}=m!$ and $c_{m,m-1}=-m!\,(m+1)/2$, so
+\begin{equation}
+  \share{m}{m-1}(\cf)=\cf^{m-1}\biggl(1-\frac{m+1}2\,\cf\biggr).
+  \label{eq:last-but-one}
+\end{equation}
+It turns negative at $\cf=2/(m+1)$. No other share is negative up to there, at any order (\cref{prop:longest}): the terms of a share alternate in sign, begin with a plus and do not grow in size. The longest step of the order $m$ is therefore
+\begin{equation}
+  \cf\le\frac{2}{m+1},
+  \label{eq:longest}
+\end{equation}
+which is 1, 2/3, 1/2, 2/5 and 1/3 for the orders 1 to 5. The higher the order, the shorter its longest step. \Cref{sec:computation} makes long steps of the flow from several steps of the method.
+
+\subsection{Rounds of separate pairs}
+
+A step in a cell of $N$ particles is made in $m$ rounds. The round $k$ makes the group $k$. Each of its $N_k$ pairs takes one particle out of a group $l$ and one out of the group $k-1-l$, with $l$ drawn evenly from $0$ to $k-1$, and puts both into the group $k$. A pair that is turned down keeps its velocities and joins the group $k$ all the same, because $G$ counts dummy collisions. No particle is in two pairs of a round, so the pairs of a round are independent.
+
+A pair of the round $l$ takes $2/l$ particles out of any one group below it, on average. The group $k$ is to be left with $N\share mk$ particles after the rounds above it have taken theirs. This sets the numbers of the pairs from the last round down:
+\begin{equation}
+  N_m=\frac N2\,\share mm,\qquad
+  N_k=\frac12\,\biggl(N\share mk+\sum_{l=k+1}^{m}\frac2l\,N_l\biggr),\qquad k=m-1,\dots,1.
+  \label{eq:counts}
+\end{equation}
+For the second order $N_2=N\cf^2/2$ and $N_1=N(\cf-\cf^2)/2$. \Cref{tab:rounds} has the numbers at the longest step of each order. Every order makes the same number of collisions: $\sum_{k=1}^{m}N_k=N\cf/2$ for every order $m$ (\cref{prop:same-work}). The proof has a meaning. Let $H_k=1+\frac12+\dots+\frac1k$. A particle of the group $k$ has met others $H_k$ times itself, on average, and the other meetings of its history are those of its partners. With the shares of the groups this adds up to $\cf$ meetings of a particle in a step, at every order. The order does not change how often the particles of a cell meet. It changes who meets whom. So the work of a step is the same for every order, and what a high order costs is only the number of its rounds.
+
+\begin{algorithm}[t]
+  \caption{One step of the order $m$ in a cell of $N$ particles}
+  \label{alg:step}
+  \small
+  \begin{algorithmic}[1]
+    \State $\cf\gets n\Lambda\Delta t$; stop if $\cf>2/(m+1)$
+    \State work out $N_m,\dots,N_1$ from \cref{eq:counts}, made whole numbers that are right on average
+    \State put every particle into the group 0
+    \For{$k=1$ to $m$} \Comment{the rounds, one after another}
+      \For{each of the $N_k$ pairs} \Comment{all of them at once}
+        \State draw $l$ evenly from $0,\dots,k-1$
+        \State take a particle $i$ out of the group $l$ and a particle $j$ out of the group $k-1-l$
+        \State with the probability $\sigma_Tc_r/\Lambda$, collide $i$ and $j$
+        \State put $i$ and $j$ into the group $k$, whether they collided or not
+      \EndFor
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:step} is the whole step. Every collision is that of a real pair, so the mass, the momentum and the energy of a cell are kept exactly. The order 1 is Nanbu's scheme in Babovsky's form. The groups last one step: the next one finds all the particles in the group 0.
+Two partners of $\gain{f_l}{f_{k-1-l}}$ are to be independent of each other. Two particles that have met in the same step are not, and neither are two that have both met a third. The step therefore keeps the particles that have met in it apart from each other. We call such particles a \emph{family}. In a cell of many particles this matters little. In a small one it does, and so does the fact that the numbers of \cref{eq:counts} are not whole. The supplement says how both are dealt with.
+
+\subsection{Gas mixtures}
+
+The ladder of \cref{eq:ladder} rests on one rate at which every particle meets others. In a mixture the gases have different rates, and the particles of a step would no longer sort by the number of their meetings alone. The rates can be made equal: the gas that meets others most often sets the rate, and each other gas is given dummy collisions among its own particles to make up the difference. The mixture is then one gas of particles that carry a name besides their velocity, and all of this section holds for it as it stands. \ref{app:mixtures} has the derivation.
+In one gas as in a mixture, then, a particle can collide as often as the order allows, if its collisions are made in as many rounds. The pairs of a round are independent, the numbers of the pairs are known beforehand for any order, and no order collides more than another.

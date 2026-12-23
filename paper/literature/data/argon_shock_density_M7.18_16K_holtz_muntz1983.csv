@@ -1,0 +1,29 @@
+# Argon, Mach 7.183, T1 = 16 K, n1 = 1.144e21 per cubic metre. Density measured by Holtz and Muntz 1983.
+# Marker centres recovered from the vector drawing in arXiv:2411.13423 Fig. 3. Grade V. rho_normalised = (rho-rho1)/(rho2-rho1).
+# That paper turned dimensionless positions into metres with lambda = 4.35e-4 m. Divide by 0.435 mm to undo it. Several runs were plotted at the same x.
+x_mm,rho_normalised
+-8.804,-0.003
+-5.004,0.028
+-3.751,0.048
+-3.75,0.032
+-3.749,0.018
+-2.517,0.085
+-2.497,0.063
+-1.248,0.223
+-1.246,0.157
+-1.228,0.202
+-1.227,0.175
+-0.023,0.517
+-0.002,0.489
+-0.001,0.431
+-0.001,0.454
+1.221,0.833
+1.242,0.798
+1.243,0.745
+1.262,0.773
+1.875,0.907
+2.49,0.97
+2.491,0.949
+3.743,0.988
+3.743,0.995
+4.38,1.003

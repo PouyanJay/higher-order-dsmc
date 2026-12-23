@@ -1,0 +1,233 @@
+{
+ "label": "molecules-M3-tenth-H100-1e+06-1",
+ "note": "This job hit its limit of 3300 s while Bird's scheme with one thread to a cell (M3-011) was running, so it returned nothing. The run below is what it had kept on the volume before that; its checks (104, none failed, as its log printed) are not in this file.",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+ "runs": [
+  {
+   "block": "M3",
+   "what": "rest",
+   "flow": "rest",
+   "contestant": "bird-batches",
+   "copies": 10,
+   "per_cell": 500,
+   "zeta": 2.4,
+   "cost": 1,
+   "gas": "nitrogen",
+   "kelvin": 300.0,
+   "trial": 1800.0,
+   "time": 20.0,
+   "every": 2.0,
+   "long_step": true,
+   "particles": 1000000,
+   "cells": 2000,
+   "gas_of_the_flow": "nitrogen at 300 kelvin, every collision followed",
+   "time_step": 0.06468359097869117,
+   "id": "M3-008",
+   "seed": 1,
+   "way": "sift True, blind 0, gather the tested",
+   "ways": {
+    "sift True, blind 0, gather True": 3.968512508999993,
+    "sift True, blind 0, gather False": 5.784787078000022,
+    "sift False, blind 0, gather False": 7.595049960999972,
+    "sift True, blind 4, gather False": 6.66003010899999,
+    "sift True, blind 8, gather False": 6.867121181000016,
+    "sift False, blind 8, gather False": 7.233726296999976,
+    "sift True, blind 0, gather the tested": 2.920467787000007
+   },
+   "steps": 310,
+   "looks_of": [
+    "time",
+    "flight",
+    "turning"
+   ],
+   "looks": [
+    [
+     0.0,
+     1.0006187,
+     0.9998203
+    ],
+    [
+     2.0051913,
+     1.0000719,
+     1.0006406
+    ],
+    [
+     4.0103826,
+     1.001163,
+     0.9990039
+    ],
+    [
+     6.015574,
+     1.000124,
+     1.0005623
+    ],
+    [
+     8.0207653,
+     1.0003033,
+     1.0002935
+    ],
+    [
+     10.0259566,
+     1.000327,
+     1.0002578
+    ],
+    [
+     12.0311479,
+     1.0001134,
+     1.0005783
+    ],
+    [
+     14.0363392,
+     1.0002863,
+     1.000319
+    ],
+    [
+     16.0415306,
+     0.9996606,
+     1.0012575
+    ],
+    [
+     18.0467219,
+     0.9999094,
+     1.0008842
+    ],
+    [
+     20.0519132,
+     1.0009394,
+     0.9993392
+    ]
+   ],
+   "energy_moved_by": -4.107825191113079e-15,
+   "seconds_per_step": 3.5822516877677453,
+   "seconds_to_the_end": 1110.498023208001,
+   "scatter": 0.0012909944487358056,
+   "counted": {
+    "collisions": 372000268.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1200000.864516129,
+   "flight": 1.0002060196679858,
+   "turning": 1.0004393363209878,
+   "flight_less_turning": -0.00023331665300196924,
+   "fourth_of_the_flight": 1.6678830452908155,
+   "second_of_the_turning": 2.000283863682608,
+   "flight_by_axis": [
+    1.0025491570948142,
+    0.9993544236945937,
+    1.0009147262585925
+   ],
+   "turning_by_axis": [
+    0.6677840832953075,
+    0.6660669308231982,
+    0.6648274104793923
+   ],
+   "turning_and_flight": -0.0006174204902364972,
+   "energies_of_the_turning": [
+    221001,
+    172002,
+    134983,
+    104359,
+    81548,
+    63190,
+    48937,
+    38888,
+    29770,
+    23148,
+    18189,
+    14125,
+    10940,
+    8537,
+    6878,
+    5308,
+    3924,
+    3160,
+    2479,
+    1941,
+    1503,
+    1176,
+    884,
+    633,
+    531,
+    447,
+    309,
+    282,
+    209,
+    171,
+    119,
+    96,
+    87,
+    52,
+    30,
+    31,
+    23,
+    24,
+    14,
+    15,
+    15,
+    14,
+    7,
+    2,
+    3,
+    1,
+    0,
+    2
+   ],
+   "edges": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0,
+    8.25,
+    8.5,
+    8.75,
+    9.0,
+    9.25,
+    9.5,
+    9.75,
+    10.0,
+    10.25,
+    10.5,
+    10.75,
+    11.0,
+    11.25,
+    11.5,
+    11.75,
+    12.0
+   ],
+   "seconds_of_the_run": 1239.326707667,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  }
+ ],
+ "out_of_time": true
+}

@@ -1,0 +1,78 @@
+\section{Two ways to make the collisions}
+\label{sec:two-ways}
+
+\emph{What does each of the two classical schemes give up?} Both solve the same equation, so the equation comes first. It also gives the one number that measures a collision step, and ties it to the Knudsen number of the flow.
+
+\subsection{The equation, the Knudsen number and the collision fraction}
+
+% Source: the form and the order of the article (its Equations 5 and 6 and the collision fraction after them), with the collision
+% frequency written nu, since mu is the viscosity in this paper. The numbers: "most molecules" at Kn = 10 is e^{-0.1} = 0.905;
+% one in seven and four in ten are Poisson's law at 0.3 and 1 (0.1425 and 0.418); 1000 and 200 steps are 1/(zeta Kn) at
+% Kn = 0.01; the bracket of the collision step with dummy collisions. All checked by second/knudsen_check.py.
+% With f adding up to one at every place it is n f that flies, so the first equation is written for n f (found by the
+% in-project reading of 19 December 2026); n does not change in the collision step.
+% The letters: \stime is the time counted in mean times between two meetings, \tcoll that mean time, \trelax the time in which
+% a flux relaxes (Section 6). The times of the flow are written t (t, Delta t, t_c, t_q); the time counted in meetings is tau.
+% The example of the bound: the runs count their pairs for a closing speed of eight thermal speeds (FASTEST in gpu/gases.py);
+% at four, 4.6% of the pairs of a gas in equilibrium would close faster, so four is no bound (second/knudsen_check.py).
+Two things describe the gas. Its number density $n$ says how many molecules there are at a place. Its distribution $f(\pos,\vel,t)$ says how their velocities $\vel$ are spread there, with $\int f\,\dd\vel=1$ at every place. So $nf$ counts the molecules by place and velocity. To write the equation without units, take a length $L$ of the flow and a reference state of the gas, that ahead of a body for example. Count lengths in $L$, and speeds in the mean thermal speed of that state, the mean speed of its molecules when the gas is at rest. The unit of time is then the time in which a molecule flies as far as $L$ at that speed. Count densities and collision rates in those of that state. The Boltzmann equation then reads
+\begin{equation}
+  \frac{\partial(nf)}{\partial t}+\vel\cdot\nabla_{\pos}(nf)=\frac{n}{\Kn}\,Q(f,f) ,\qquad\Kn=\frac{\text{mean free path}}{L} .
+  \label{eq:boltzmann}
+\end{equation}
+On the left the molecules fly, and on the right they collide. One number remains in it, the Knudsen number $\Kn$. The mean free path is how far a molecule of the reference state flies between two collisions, on average, so $\Kn$ weighs the flying against the colliding. At $\Kn=0.01$ a molecule collides a hundred times on a way as long as $L$, and the gas is close to a fluid. At $\Kn=10$ most molecules cross the flow without a collision.
+
+A particle simulation takes the two sides in turn. In every time step $\Delta t$ the particles first fly as if there were no collisions, $\partial(nf)/\partial t+\vel\cdot\nabla_{\pos}(nf)=0$: they move and meet the walls. Then the particles of each cell collide as if they were at one place. This second part is the collision step. Collisions neither make nor lose molecules, so $n$ does not change in it, and the factor $n$ cancels:
+\begin{equation}
+  \frac{\partial f}{\partial t}=\frac1{\Kn}\,Q(f,f)=\frac1{\Kn}\,\bigl[P(f,f)-\nu f\bigr] ,
+  \label{eq:split}
+\end{equation}
+\begin{equation}
+  P(f,f)=n\iint c_r\,\sigma(c_r,\chi)\,f(\vel')f(\vel'_*)\,\dd\dir\,\dd\vel_* ,\qquad
+  \nu=n\int\sigma_T\,c_r\,f(\vel_*)\,\dd\vel_* .
+  \label{eq:gain-loss}
+\end{equation}
+The bracket has two terms. The gain $P(f,f)$ is the molecules that collisions bring to the velocity $\vel$. The loss $\nu f$ is the molecules that collisions take away from it. So $\nu$ is the collision frequency: how often a molecule of the velocity $\vel$ collides, counted in the collision frequency of the reference state. In \cref{eq:gain-loss} $c_r=\abs{\vel-\vel_*}$ is the relative speed of a pair and $\sigma_T(c_r)=\int\sigma\,\dd\dir$ its total cross section. Their product $\sigma_Tc_r$ measures how often the pair collides. Further, $\sigma$ is the differential cross section, $\chi$ is the angle by which a collision turns the relative velocity, and $\vel'$, $\vel'_*$ are the velocities that a collision with the direction $\dir$ turns into $\vel$, $\vel_*$.
+
+How often a molecule collides can depend on how fast it is: $\nu$ is a function of $\vel$. In a gas of hard spheres a fast molecule sweeps through more of the gas than a slow one, and collides more often. Maxwell molecules are the simple case. Their $\sigma_Tc_r$ is the same for every pair, so $\nu$ is one number, the same for every molecule and for any $f$. Such a gas has one clock: the mean collision time $\tcoll$, the mean time between two collisions of a molecule. One number then sets a collision step, the time step counted in mean collision times. We call it the \emph{collision fraction}:
+\begin{equation}
+  \cf=\frac{\Delta t}{\tcoll}=\frac{\nu\,\Delta t}{\Kn} ,\qquad\tcoll=\frac{\Kn}{\nu} .
+  \label{eq:zeta}
+\end{equation}
+It is the mean number of collisions that a molecule has in one step. A molecule comes through a step without a collision with the probability $\e^{-\cf}$. For a small $\cf$ nearly every molecule that collides does so once, so $\cf$ is close to the share of the molecules that collide. As $\cf$ grows, a second and a third collision in a step become common. At $\cf=0.3$ one in seven of the molecules that collide does so more than once, and at $\cf=1$ four in ten.
+
+The Knudsen number stands in the denominator of \cref{eq:zeta}. At the same time step a denser gas, with a smaller $\Kn$, has more collisions in a step, and so a larger $\cf$. To keep $\cf$ the time step has to shrink with the Knudsen number. Take the reference state, where $\nu=1$. There $\Delta t=\cf\,\Kn$, so a molecule needs $1/(\cf\,\Kn)$ steps to fly as far as $L$: 1000 steps at $\Kn=0.01$ and $\cf=0.1$, and 200 at $\cf=0.5$. This is why the direct simulation grows expensive as the Knudsen number falls, and why it matters how large a $\cf$ a collision step can take.
+
+A gas in general has no such clock: its fast molecules collide more often than its slow ones, so no single number counts the collisions of a step. Particle codes give it one by a simple device~\cite{koura1986,ivanov1988}. Let $\Lambda$ be a number that $\sigma_Tc_r$ does not exceed for any pair of the cell, $\sigma_Tc_r\le\Lambda$, and keep $\Lambda$ fixed during the step. Now treat all pairs alike: let each of them \emph{meet} as often as a pair at the bound would collide. When a pair meets, it collides with the probability $\sigma_Tc_r/\Lambda$. Otherwise both particles keep their velocities. This is called a dummy collision. The gas is not changed: the rate of the meetings times the probability is $\sigma_Tc_r$ again, so every pair collides as often as it should. Take hard spheres, with $\Lambda$ set for a closing speed of eight thermal speeds, as in the runs of this paper. A pair that closes at four collides in half of its meetings, and a pair that closes at two in a quarter. A pair above $\Lambda$ would need a probability larger than one, so $\Lambda$ has to be a bound. What is won is one clock: every particle now meets others at the same rate, whatever its velocity. It is the $\nu$ of \cref{eq:gain-loss} with $\Lambda$ in the place of $\sigma_Tc_r$. From here on $\nu$ stands for this rate of the meetings, and $\tcoll=\Kn/\nu$ for the mean time between two meetings of a particle. For Maxwell molecules $\Lambda$ is their constant, and every meeting is a collision.
+
+With the bound the collision step takes one simple form. For distributions $g$ and $h$ let
+\begin{equation}
+  \begin{split}
+  \gain{g}{h}(\vel)={}&\frac12\iint\frac{c_r\,\sigma}{\Lambda}\,\bigl[g(\vel')h(\vel'_*)+h(\vel')g(\vel'_*)\bigr]\,\dd\dir\,\dd\vel_*\\
+  &+\frac12\int\biggl(1-\frac{\sigma_T c_r}{\Lambda}\biggr)\bigl[g(\vel)h(\vel_*)+h(\vel)g(\vel_*)\bigr]\,\dd\vel_* .
+  \end{split}
+  \label{eq:gain}
+\end{equation}
+In words, $\gain{g}{h}$ is the gas that comes out when particles of $g$ meet particles of $h$. Its first line is the pairs that collide, and its second line the pairs that have a dummy collision and keep their velocities. Three properties of $G$ carry everything that follows: (i) it is linear in each of its arguments, and $\gain{g}{h}=\gain{h}{g}$; (ii) it is nonnegative where $g$ and $h$ are; and (iii) $\int\gain{g}{h}\,\dd\vel=\int g\,\dd\vel\int h\,\dd\vel$, since a meeting neither makes nor loses a particle.
+So $\gain{g}{h}$ is a distribution whenever $g$ and $h$ are. Now put $g=h=f$. The dummy collisions add the same term to the gain and to the loss of \cref{eq:split}. Its bracket becomes $\nu\,[\gain ff-f]$, with $\nu$ now the one rate of the meetings: what comes out of the meetings, less what goes into them. Last, count the time in mean times between two meetings of a particle, $\stime=t/\tcoll$. The collision step of any gas that has a bound is then
+\begin{equation}
+  \frac{\dd f}{\dd\stime}=\gain{f}{f}-f .
+  \label{eq:collision}
+\end{equation}
+This is the form that the paper works with from here on. The Knudsen number does not show in it: it has gone into the unit of the time. It comes back with the length of a step. In the time $\stime$ a step is as long as the collision fraction of \cref{eq:zeta}, $\Delta\stime=\cf$. So $\cf$ is the mean number of meetings that a particle has in one step, dummy collisions among them. For Maxwell molecules it is the time step in mean collision times, as before. In the units of the gas itself, seconds and metres for example, no Knudsen number appears. There the rate of the meetings is the number density times the bound, and a code works out $\cf=n\Lambda\,\Delta t$ (\cref{alg:step}).
+
+\subsection{Bird's scheme}
+
+Bird's scheme~\cite{bird1963,bird1994}, with its pairs counted without a time counter~\cite{bird1989}, picks $N\cf/2$ pairs one after another among the $N$ particles of a cell. A particle can be picked again, and it then has the velocity that its last collision gave it. If the number of the pairs is drawn from a Poisson distribution, this is the collision process of $N$ particles itself, whatever the length of the step. The collision step then has no error of the time step~\cite{garcia2000,roohi2026}. Wagner proved that the scheme converges as $N$ grows~\cite{wagner1992}.
+What it gives up is independence. The third pair of a step may hold a particle of the first, and it must then wait for it. At $\cf=0.3$ a quarter of the pairs of a step hold a particle of an earlier one. A machine that makes all the pairs at once would use velocities that are out of date.
+
+\subsection{Nanbu's scheme}
+
+Nanbu's scheme~\cite{nanbu1980}, in the form with pairs of Babovsky~\cite{babovsky1986}, takes \cref{eq:collision} one step forward by Euler's rule,
+\begin{equation}
+  f^{n+1}=(1-\cf)\,f^n+\cf\,\gain{f^n}{f^n}.
+  \label{eq:nanbu}
+\end{equation}
+Both shares are nonnegative up to $\cf=1$, and they say how to sample the new gas: $N\cf/2$ pairs are drawn among the particles so that no particle is in two, and they collide. All of them can be made at once, in any order.
+What it gives up is accuracy. No particle collides twice in a step. At $\cf=0.5$ a Maxwell molecule should come through the step untouched with the probability $\e^{-0.5}=0.607$, and 9.0\% of the molecules should collide two times or more. In Nanbu's scheme 0.5 of them are untouched and none collides twice. Its error in a step is of the order $\cf^2$ and at a fixed time of the order $\cf$. Its convergence is proved~\cite{babovsky1989}, and so is its rate~\cite{borghi2026}.
+So Bird's scheme gives up independent pairs, and Nanbu's gives up the second collision. The next section asks whether either has to be given up.

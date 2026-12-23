@@ -1,0 +1,94 @@
+\section{Is it faster?}
+\label{sec:speed}
+
+\emph{The gas is right. What did it cost?} Every speed in this section is given over that of Bird's scheme in our own code: it is the time that Bird's scheme takes on the same card, divided by the time that the scheme in question takes, for the same gas and the same stretch of its time. \Cref{tab:sparta} has SPARTA as well. Unless it is said otherwise, Bird's scheme is made in batches, the stricter of the two ways of \cref{sec:computation}. The card is one NVIDIA H100 with 80\,GB, in double precision. Each timing is made after ten untimed steps, as the middle one of three sets of twenty. The sets agree to 0.07\% in the middle of all cases.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{speed-all}
+  \caption{Every speed that was measured for the orders 2 and 3, over that of Bird's scheme in batches. A dot is one setting: a gas, a size, a cell, a step, a cost of the collision. The bar and the number at the right are the middle of a row.}
+  \label{fig:speed-all}
+\end{figure}
+
+\subsection{All of them}
+
+\begin{table}[t]
+  \centering
+  \caption{The collisions of one step in one cell of Maxwell molecules on an H100: the time, and the speed over that of Bird's scheme in batches.}
+  \label{tab:one-cell}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+    \toprule
+    & & \multicolumn{4}{c}{Time of a step, ms} & \multicolumn{3}{c}{Times as fast as Bird}\\
+    \cmidrule(lr){3-6}\cmidrule(l){7-9}
+    Particles & $\cf$ & Bird & Nanbu & H-DSMC 2 & H-DSMC 3 & Nanbu & H-DSMC 2 & H-DSMC 3\\
+    \midrule
+    \rows{one-cell}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\Cref{fig:speed-all} leaves nothing out. Its rows go from the collisions alone to whole flows, and from a cheap collision to a costly one.
+The collisions alone are made about three times as fast. \Cref{tab:one-cell} has one cell of Maxwell molecules, from a million particles to a billion. With a hundred million and more the orders 2 and 3 are 2.8 to 3.0 times as fast as Bird's scheme. At a billion particles and $\cf=0.5$ a step takes 69\,ms and Bird's 206. The three orders take the same time there, as \cref{prop:same-work} says they should. With a made-up collision that costs up to ten thousand turns of a loop, the middle of all cases is 3.0 for both orders.
+
+A whole flow gains what its collisions leave it to gain. The flight and the sorting cost the same in every scheme. With a cheap collision they are more than half of a step in most flows. Over all the flows with a cheap collision the collisions are made about twice as fast, and the whole step 1.3 times as fast (middle of all cases). \Cref{fig:where}(b) shows every flow against the share of the time that Bird's scheme spends on its collisions. With a billion particles a flow in cells of 500 is 1.30 times as fast with the order 3, and one in cells of 5 million 1.47 times. Over the faster of the two ways to run Bird's scheme, whichever it is, a flow of 100 million or a billion particles gains 1.1 to 1.5 times in cells of 500 and more (\cref{fig:where}(a)).
+
+\subsection{From a laptop to a billion particles}
+
+\Cref{fig:speed-size} follows the size of the gas. In one cell the order 3 is 2.9, 2.4, 2.9 and 3.0 times as fast as Bird's scheme with 1, 10, 100 and 1000 million particles. A whole flow in cells of 500 gains less at 10 million, where the card is not yet full, and 1.3 times from 100 million on. Independent pairs help a machine with few processors less. In one cell of 4 million particles at $\cf=0.3$ the order 2 is 2.6 times as fast on four processors, and 3.1 times on eight, as Bird's scheme on one. But Bird's scheme in batches can use the same processors, and over it the lead is 7\% on four and 14\% on eight. In a cell of hundreds of thousands of particles it is behind.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{speed-size}
+  \caption{The speed against the size of the gas. Above, the time of the card for a unit of the time of the gas. Below, the speed over that of Bird's scheme in batches. (a) One cell, its collisions alone. (b) A whole flow with a cheap collision. (c) A whole flow of argon whose paths are followed, with its own force; each point is the mean of four rounds on four cards. The small pale points are the order 3 with the force of Lennard-Jones.}
+  \label{fig:speed-size}
+\end{figure}
+
+\subsection{Beside SPARTA}
+
+How fast is this beside a code that others use? SPARTA~\cite{plimpton2019,sparta2026} makes Bird's scheme with one thread to a cell, as most codes for GPUs do. We ran the sheared gas in it and in our own code, the two in turn on the same card, with the same particles, cells and step, and SPARTA at the fastest of four settings (see the supplement). \Cref{tab:sparta} has the time of a whole step. With 20\,000 cells and more the order 3 is 2.8 to 3.4 times as fast as SPARTA. With few cells it is far ahead, since one thread to a cell then leaves most of the card idle: 7.0 and 8.2 times with 2000 cells, and 48 times with 200.
+
+\begin{table}[t]
+  \centering
+  \caption{The sheared gas in SPARTA and in our code, at the collision fraction 0.3 with a cheap collision: the time of a whole step on an H100, and the speed of H-DSMC 3 over SPARTA and over the faster of our two ways to run Bird's scheme. SPARTA makes Bird's scheme with one thread to a cell. The numbers are means over three cards, and the two codes ran in turn on each. No speed differs by more than 6\% from card to card.}
+  \label{tab:sparta}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+    \toprule
+    & & & \multicolumn{4}{c}{Time of a step, ms} & \multicolumn{2}{c}{H-DSMC 3: times as fast as}\\
+    \cmidrule(lr){4-7}\cmidrule(l){8-9}
+    Particles & Particles & & & Bird, a thread & Bird, & & & our faster\\[-2pt]
+    in all & in a cell & Cells & SPARTA & to a cell & batches & H-DSMC 3 & SPARTA & Bird\\
+    \midrule
+    \rows{sparta}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+This lead has two parts, and only one of them belongs to the method. SPARTA is a general code. It carries what bodies of any shape, cells of many sizes and gases that react need, and our code does not. With the same scheme, one thread to a cell in both, our code is already 2.4 to 3.2 times as fast. That is what a code made for these flows is worth. What independent pairs add to it is in the last column: 1.07 to 1.36 times in five of the eight gases, and nothing in cells of 50 or in 10 million particles in cells of 500, where Bird's scheme with one thread to a cell is 3 to 7\% ahead. A billion particles were not run in SPARTA. Its particles have 96 bytes each, so they would need 96\,GB, and the card has 80.
+
+\subsection{Argon, with every path followed}
+
+Here the collisions are nearly all of the work, and the three ideas of \cref{sec:computation} come together. \Cref{tab:argon} has a flow of 1, 10 and 100 million atoms in cells of 500. The order 3 makes its step in six parts and the order 2 in five, with rounds that do not wait. Bird's scheme is run at three lengths of the step, and the fastest is taken.
+With the force of Lennard-Jones, the order 3 is $1.66\pm0.02$, $1.73\pm0.01$ and $1.38\pm0.01$ times as fast as Bird's scheme in batches at the three sizes, and the order 2 is $2.33\pm0.02$, $1.96\pm0.03$ and $1.40\pm0.01$ times as fast. Over Bird's scheme with one thread to a cell, as most codes have it, it is $9.9\pm0.8$, $4.5\pm0.1$ and 2.1 for the order 3, and $13.9\pm1.0$, $5.1\pm0.1$ and 2.1 for the order 2. With argon's own force the gains are smaller: 1.50, 1.48 and 1.25 for the order 3. That force costs more to work out, and at 10 million atoms it adds about 6\,ms to the step of every scheme, which brings the ratio of any two nearer to one.
+
+\begin{table}[t]
+  \centering
+  \caption{Argon whose paths are followed, in cells of 500: the time of the card for a unit of the time of the gas, in which an atom of the speed $\sqrt{RT}$ goes 0.63 mean free paths, and the speed over Bird's scheme in batches at the fastest of three steps. Means of five rounds (Lennard-Jones) and of four (its own force), each on a card of its own.}
+  \label{tab:argon}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{1 million} & \multicolumn{2}{c}{10 million} & \multicolumn{2}{c}{100 million}\\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    Force & Method & ms & Speed & ms & Speed & ms & Speed\\
+    \midrule
+    \rows{argon}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+What is each idea worth? At 10 million atoms with the force of Lennard-Jones, the order 3 in its longest single step is 1.02 times as fast as Bird's scheme. With the step in parts it is 1.23 times as fast, and with rounds that do not wait 1.73 times. Not waiting makes a step of the order 3 in parts 1.4 to 1.5 times as fast up to 10 million atoms, and one of the order 2 1.2 to 1.3 times. With 100 million it gives only 1.09 and 1.05: the card is full then, other cells have work for the idle threads, and a step is bound by the work in all.
+
+A shock wave is a whole calculation from its start to its end. In argon by its own force, the order 3 brings it to its end 1.25 to 1.8 times as fast as Bird's scheme (1.45 in the middle), and the order 2 1.5 to 2.0 times (1.6). With the force of Lennard-Jones it is 1.5 to 1.9 times (1.7) and 1.8 to 2.6 times (2.1). Nanbu's scheme in four parts is faster still, 1.9 and 2.5 times in the middle, and in this gas its wave is right too (\cref{sec:shock}). In the model gases, where it is not, the order 3 is 1.4 times and the order 2 1.5 times as fast as Bird's scheme at a collision fraction of 0.8, and 1.9 and 2.1 times at 1.6.
+Is it faster, then? Yes: about three times for the collisions alone, about 1.3 times for a whole flow with a cheap collision in cells of 500 and more, and 1.25 to 2.3 times for argon whose paths are followed. Beside SPARTA our code with the order 3 makes a step of the sheared gas at least 2.8 times as fast, the worth of the code and that of the method together. How much it is depends on what the collisions cost and on how much of the step they are. Molecules, whose collisions cost more still, are timed in \cref{sec:molecules}.

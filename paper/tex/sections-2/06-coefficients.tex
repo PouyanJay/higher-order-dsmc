@@ -1,0 +1,71 @@
+\section{What does the error do to the gas?}
+\label{sec:coefficients}
+
+\emph{A flow does not see the error of a collision step. What does it see?} It sees a gas that is a little less viscous than it should be, or a little more. One formula says by how much, for every method, every gas and every step.
+
+\subsection{One formula}
+
+Take a gas that is sheared. While the particles fly, the shear builds up a stress in the gas, at a constant rate $\Gamma$. The collisions take it away again, with the relaxation time $\trelax$. In the exact gas the two balance where the stress is $\Gamma\trelax$, and the viscosity is in proportion to it. A simulation does one after the other. Let the stress be $q$ after a collision step. During the flight it grows to $q+\Gamma\Delta t$, and the next collision step leaves the share $r$ of that. In the steady state $q=r\,(q+\Gamma\Delta t)$, so $q=\Gamma\Delta t\,r/(1-r)$. The momentum that the particles carry during the flight is that of the mean stress between its start and its end, $q+\frac12\Gamma\Delta t=\frac12\Gamma\Delta t\,\frac{1+r}{1-r}$. Over the exact value $\Gamma\trelax$ this is
+\begin{equation}
+  \frac{\text{coefficient of the simulated gas}}{\text{coefficient of the gas}}=\frac x2\,\frac{1+r}{1-r},\qquad x=\frac{\Delta t}{\trelax}.
+  \label{eq:formula}
+\end{equation}
+The argument does not ask what the flux is made of. It holds for the stress, the heat flux and the drift of one gas through another, and so for the viscosity, the heat conduction and the diffusion. What a method is enters through one number, the share $r$ that its collision step leaves. For Bird's scheme $r=\e^{-x}$. For the order $m$ it is $r_m(x)$ of \cref{eq:share-left}. Put into \cref{eq:formula} they give
+\begin{align}
+  \text{Bird's scheme:}&\quad 1+\frac{x^2}{12}+\dots \label{eq:bird-coefficient}\\[3pt]
+  \text{Nanbu's scheme:}&\quad 1-\frac x2 \label{eq:nanbu-coefficient}\\[3pt]
+  \text{order 2:}&\quad 1+\frac{x^2}{4-2x} \label{eq:second-coefficient}\\[3pt]
+  \text{order $m$:}&\quad 1+\frac{x^2}{12}+(-1)^m\frac{x^m}{(m+1)!}+\dots \label{eq:m-coefficient}
+\end{align}
+For Maxwell molecules $x=\cf/2$ for the viscosity and $x=\cf/3$ for the heat conduction. At $\cf=0.5$, the gas of Nanbu's scheme is 12.5\% less viscous than it should be.
+
+\Cref{eq:bird-coefficient} is the known effect of the time step on Bird's scheme, which grows with its square~\cite{hadjiconstantinou2000,garcia2000}. It comes from taking flight and collisions in turn, since the collision step itself has no error. \Cref{eq:m-coefficient} shows this error beside that of the collision step. At the order 1 the collision step decides. At the order 2 the two are of the same power. From the order 3 on, the error of the collision step is the smaller one, and no higher order can make the coefficients better, unless the splitting is made better too. This is why the flows below stop at the order 3.
+
+\begin{table}[t]
+  \centering
+  \caption{Three coefficients of the gas over their true values, by \cref{eq:formula} and as they were measured with their errors. The viscosity is that of a sheared gas and the conduction that of a gas between a hot and a cold wall, both in Maxwell molecules. The diffusion is that of argon and helium left to mix. The order 3 was not run at the step 0.5, its longest: in a flow some cells are denser than the mean.}
+  \label{tab:coefficients}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{$\cf=0.1$} & \multicolumn{2}{c}{$\cf=0.3$} & \multicolumn{2}{c}{$\cf=0.5$}\\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    Coefficient & Method & Formula & Measured & Formula & Measured & Formula & Measured\\
+    \midrule
+    \rows{coefficients}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\subsection{Does it hold?}
+
+\Cref{tab:coefficients} has the three coefficients. Nanbu's gas is off by what the formula says, to within the scatter of the runs or a few parts in a thousand. The order 3 and Bird's scheme cannot be told apart. The largest difference from the formula in the viscosity is 0.9\%, that of the order 2 at $\cf=0.1$. The measured conduction lies up to 1.8\% under the formula, for every scheme alike and at the shortest step too, so this is not an effect of the collision step. It was not looked into further.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{one-formula}
+  \caption{One formula for what the step does to the gas. (a) The error of the viscosity, the heat conduction and the diffusion against the step over the time in which the flux relaxes: \cref{eq:formula} as lines, the measurements as points. (b) Everything that was measured in ten flows against what the formula says of it.}
+  \label{fig:one-formula}
+\end{figure}
+
+The formula is then put to the test in flows. Where the coefficient is known, the theory of the flow says what the flow should do, and the simulation shows whether it does. \Cref{fig:one-formula}(b) has all 301 values that were measured in ten flows. Of them, 293 lie within one percentage point of the formula, which has no fitted number in it. \Cref{tab:flows} gives one line for each kind of measurement. The worst case is the speed at which vortices set in between two cylinders in Nanbu's gas: the formula says 5.7\% too low, and the runs give 3.8\%.
+
+\begin{table}[t]
+  \centering
+  \caption{What the step does to eleven quantities of ten flows, in per cent of their true values: by the formula, and measured. The last five are taken over Bird's scheme at a very short step. The beam is the share of it that comes through unscattered. The vortices were run at one step.}
+  \label{tab:flows}
+  \footnotesize
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Nanbu, $\cf=0.3$} & \multicolumn{2}{c}{Nanbu, $\cf=0.5$} & \multicolumn{2}{c}{H-DSMC 2, $\cf=0.5$} & \multicolumn{2}{c}{H-DSMC 3, $\cf=0.3$}\\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    Quantity & Formula & Measured & Formula & Measured & Formula & Measured & Formula & Measured\\
+    \midrule
+    \rows{flows}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+The beam needs a word. A beam that crosses a gas loses its particles at their first collision, which is the fastest change there is ($\lambda=1$). After 2.25 mean free paths, 11.5\% of it should be left. With Nanbu's scheme at $\cf=0.5$ it is 5.5\%. A steady flow does not forgive the time step: it makes the same error anew at every step.
+In all, the error of a collision step makes the gas less viscous or more so, by \cref{eq:formula}. Nanbu's gas is off by a part of the size of the step. From the order 3 on, what is left is the error of taking flight and collisions in turn, which Bird's scheme has as well.

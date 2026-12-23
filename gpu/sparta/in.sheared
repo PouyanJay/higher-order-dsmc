@@ -1,0 +1,36 @@
+# The sheared gas of gpu/flow.py in SPARTA: Maxwell molecules between two
+# walls 40 units apart that slide past each other, in 200 cells from wall to
+# wall, and as many rows of them side by side as the gas is to be large. The
+# mass of a molecule is Boltzmann's constant, so that the thermal speed is
+# one at the temperature one, and the diameter is such that a molecule meets
+# another once in a unit of time.
+#
+#   rows            how many rows of 200 cells
+#   real            1 / (particles in a unit of area)
+#   dt              the step, which is the collision fraction
+
+seed            ${seed}
+dimension       2
+global          gridcut 0.0 particle/reorder ${reorder} optmove ${optmove}
+boundary        s p p
+variable        y1 equal 0.2*${rows}
+create_box      0.0 40.0 0.0 ${y1} -0.5 0.5
+create_grid     200 ${rows} 1
+global          nrho 1.0 fnum ${real}
+
+species         maxwell.species M
+mixture         gas M vstream 0.0 0.0 0.0 temp 1.0
+surf_collide    low diffuse 1.0 1.0 translate 0.0 -0.3 0.0
+surf_collide    high diffuse 1.0 1.0 translate 0.0 0.3 0.0
+bound_modify    xlo collide low
+bound_modify    xhi collide high
+
+collide         vss gas maxwell.vss
+collide_modify  vremax 0 no partners random
+create_particles gas n 0
+timestep        ${dt}
+
+stats_style     step cpu np nattempt ncoll
+stats           1000000
+run             ${warm}
+run             ${timed}

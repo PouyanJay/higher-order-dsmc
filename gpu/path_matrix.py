@@ -24,9 +24,12 @@ shear wave, for its viscosity:
                with its rounds waiting for their slowest pair and with
                the slow pairs carried (flow_kernels.h), against Bird's
                scheme at the steps 1.2, 2.4 and 4.8;
-  P7, parts:   the shear wave of those to its end.
+  P7, parts:   the shear wave of those to its end;
+  P8, force:   the contestants of P6, with every way, where the force is
+               the one that quantum mechanics gives two atoms of argon
+               (argon_force.py) in the place of that of Lennard-Jones.
 
-Every block but the last is run with the paths taken in steps of one
+Every block to P4 is run with the paths taken in steps of one
 length of time and of one length of way; the wave says which.
 
 The rule of the first matrix holds: a contestant is run at a step only if
@@ -129,6 +132,11 @@ def matrix(fewer=1, particles_of_the_wave=20000000):
         add("P7", "wave", "wave", name, 1, per_cell, WHOLE, "followed", seeds=1, long_step=True)
     for name in ("hdsmc-2", "hdsmc-3"):
         add("P7", "wave", "wave", name, 1, per_cell, longest_of(name), "followed", seeds=1, long_step=True)
+    for copies, cells in ((10, 500), (100, 500), (1000, 500)):
+        for zeta in (1.2, 2.4, 4.8):
+            add("P8", "timing", "shear", "bird-batches", copies, cells, zeta, "argon", long_step=True)
+        for name in ("bird-cells",) + IN_PARTS:
+            add("P8", "timing", "shear", name, copies, cells, WHOLE, "argon", long_step=True)
     for number, run in enumerate(runs):
         run["id"] = "%s-%03d" % (run["block"], number)
     return runs

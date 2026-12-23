@@ -1,0 +1,63 @@
+\section{Its nearest relatives}
+\label{sec:relatives}
+
+\emph{Is there another way to the same order?} There are two, and both are close to this one. This section sets H-DSMC beside each of them, and then says what the three have in common and which of them to take.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{relaxed}
+  \caption{H-DSMC beside the time relaxed method, in Maxwell molecules far from equilibrium. (a) The fourth moment of the speed after five mean collision times, against the length of the step; it is to be 14.547. (b) The error of the share of fast particles. (c) The pairs tested and the particles replaced by equilibrium, for each particle in a mean collision time.}
+  \label{fig:relaxed}
+\end{figure}
+
+\subsection{The time relaxed methods}
+
+The time relaxed methods~\cite{gabetta1997,pareschi1999,pareschi2000,pareschi2001,trazzi2009} sample the first terms of Wild's sum with its own weights $w_j$ of \cref{eq:wild}. What the terms left out should have held is filled with particles drawn from the gas in equilibrium. At the order 2, Algorithm 4.4 of Pareschi and Russo~\cite{pareschi2001} makes two rounds of separate pairs, with the numbers of pairs that \cref{eq:counts} has for $m=2$ and with other weights in them. Trazzi, Pareschi and Wennberg~\cite{trazzi2009} go to any order by recursion, one history after another. Filbet and Russo~\cite{filbet2003} have a step of the second order on a grid that draws nothing from equilibrium. The time relaxed methods are made for gases close to equilibrium, where $\cf$ can be large: they stay stable for a step of any length and bring the gas to equilibrium in the limit. H-DSMC is not made for that. Its step ends at \cref{eq:longest}.
+
+% Source: the conditions as read in Pareschi and Russo 2001 (literature/collision-schemes.md,
+% Strand 3); which of them the shares of \cref{eq:step} meet is checked with exact
+% fractions for the orders 1 to 8 by second/relaxed_conditions.py.
+Are the shares of H-DSMC then weights of a time relaxed method? Pareschi and Russo leave the best choice of the weights open~\cite{pareschi2001}, under three conditions. For a short step the weights are to be right to the first order. They are to add up to one. And for a long step all of them are to vanish but that of equilibrium. The shares of \cref{eq:step} meet the first condition and the second. They do not meet the third, and cannot: nothing is given to equilibrium, so the shares of the groups add up to one for a step of any length. They also stay nonnegative only up to the step of \cref{eq:longest}, where the weights of a time relaxed method do so for every step. So H-DSMC is not a time relaxed method as these are defined, and it does not have their limit of a long step. It is one in a wider sense, that of a sum of Wild's terms with weights that are not negative: its order 2 is Algorithm 4.4 with the shares of \cref{eq:step} and with no particle from equilibrium. What is worked out here for that form is the shares for every order in closed form, the rounds of \cref{eq:counts} that make them, the longest step, and the error with its constant.
+
+At the steps that H-DSMC takes, the particles from equilibrium are an error. \Cref{fig:relaxed} has a gas far from equilibrium, after five mean collision times. At $\cf=0.5$ the fourth moment of the speed is too large by 0.288, 0.133 and 0.054 with the time relaxed method at the orders 1, 2 and 3, and by 0.063 with Nanbu's scheme. With H-DSMC at the orders 2 and 3 it is right to 0.001, the scatter of the runs. The exact value is 14.547, and that of equilibrium is 15. In return, the time relaxed method makes fewer collisions: at the order 3 and $\cf=0.5$ it tests a tenth fewer pairs, and replaces 5\% of the particles in a mean collision time instead.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{beside}
+  \caption{H-DSMC (filled marks, full lines) beside the Runge-Kutta rounds of the same order (open marks, broken lines). (a) The particles that collide in each round. (b) The error of the stress and (c) that of the fourth moment after two mean collision times, measured with a billion particles and by the theory. (d) The speed in one cell. (e) The thickness of shock waves over that of Bird's scheme, and (f) the speed to the end of the wave.}
+  \label{fig:beside}
+\end{figure}
+
+\subsection{Steps of Nanbu's scheme, arranged as a Runge-Kutta method}
+
+\Cref{eq:nanbu} is a step of Euler's rule, and there are known ways to join steps of Euler's rule into a step of a higher order without a negative share. They are the strong stability preserving Runge-Kutta methods~\cite{gottlieb2001}. The one of the order 2 is that of Heun, $f^{n+1}=\frac12f^n+\frac12\euler(\euler(f^n))$, where $\euler$ is a step of Nanbu's scheme. That of the order 3 is
+\begin{equation}
+  f^{n+1}=\tfrac13f^n+\tfrac23\,\euler\bigl(\tfrac34f^n+\tfrac14\euler(\euler(f^n))\bigr).
+  \label{eq:stages}
+\end{equation}
+With particles a share means a part of the cell: a third of the particles is left as it is, and so on. Each step $\euler$ is a round of separate pairs.
+% Source: Dimarco and Pareschi 2011, first arXiv version (1010.1472v1), Sections 2.1, 3.3 (Remark 1, Proposition 5) and 4, read by a
+% reading session of this project on 19 December 2026; slides of Dimarco (Catania, February 2023), pages 14 to 16, read directly.
+% The journal version was not read. Ohwada 1998 and 2000 were not opened. See literature/collision-schemes.md.
+Runge-Kutta steps of the collision equation have been made with particles before. Dimarco and Pareschi~\cite{dimarco2011} set Runge-Kutta methods with nonnegative coefficients inside an exponential step, up to the order 3, and note that such a step is a mean of distributions with nonnegative weights and can therefore be sampled as the time relaxed methods are. Their weights stay nonnegative for a step of any length, and a part of the particles is drawn from equilibrium. The rounds here are the plain form: steps of Nanbu's scheme alone, nothing from equilibrium, and a longest step in return. The one of the order 2 is close to a scheme that Ohwada gave for flight and collisions together~\cite{ohwada1998,ohwada2000}. We did not find the plain form of the order 3 written for particles. Both were built here on the same machinery. It makes 2 and 3 rounds and, again, $N\cf/2$ collisions.
+
+\Cref{fig:beside} sets the two side by side. Near equilibrium they are the same: a quantity that relaxes at one rate is left the same share $r_m(x)$ by both, so the viscosity, the conduction and the diffusion of \cref{sec:coefficients} are the same.
+Far from equilibrium the Runge-Kutta rounds are the better ones: their error of the fourth moment is 1.6 to 2.4 times smaller at the same step.
+Their longest step is longer, $\cf=1$ at both orders. At that step they are less accurate than H-DSMC at its own longest step: the stress is off by 6.2\% at the order 2 and 0.8\% at the order 3, against 2.4\% and 0.08\%.
+Their speed is the same in one large cell, to about 3\% from 10 million particles up. In the shock wave of a model gas, in cells of 500, they took 5 to 16\% longer at the order 2 and 16 to 25\% longer at the order 3. In argon whose paths are followed there was no difference above 5\%. The longer time in small cells is that of our code, which mixes the cell once more before each later round. Another layout may make up for it.
+
+\subsection{Three schemes of one kind}
+\label{sec:kind}
+
+% Source: the formula and the time relaxed method, build-plan.md (Test 17); the
+% Runge-Kutta rounds in parts and with a budget, results/gpu/stages-H100-2e+07.json;
+% the numbers are those of the two subsections above.
+The three are schemes of one kind. In each, the collisions of a step can be made in rounds of separate pairs, and the share of the cell that a round takes is fixed beforehand and is not negative. Nanbu's scheme is the one with a single round. They differ in how the shares are chosen. The time relaxed methods take Wild's own weights and give what is left to equilibrium. H-DSMC takes the Taylor polynomials of those weights and gives nothing to equilibrium. The Runge-Kutta rounds take the shares of a Runge-Kutta method for differential equations. What the kind gives is the subject of this paper: collisions that are accurate and independent at once, and for that reason fast on a machine that makes many of them together. Two results of the paper hold for every scheme of the kind. \Cref{eq:formula} asks of a scheme only the share $r$ that its step leaves. And rounds that do not wait and steps in parts ask only that a step is made in rounds: they are part of how H-DSMC is computed, and the Runge-Kutta rounds were run with both in argon.
+
+% Source: the proof is in A-proofs.tex; checked by second/higher_rounds/floor_check.py and read by a separate session of this
+% project, which is not an outside review (see plan.md, Section 2). The time relaxed methods take m rounds at every order: the group j
+% takes j rounds (eq:groups) and what is cut off is of the order m+1. The fact on Runge-Kutta methods is the classical one (order of an
+% explicit method is at most its number of stages); a textbook is still to be cited for it, after it is checked against the book. The hypothesis "for every share" is needed: the example in the text.
+How few rounds can a scheme of the kind do with? Let the groups of a step, here any gases that it makes, be built round by round. Before the first round there is the gas $f$, and its equilibrium $M$ if the scheme draws from it. A round makes groups $\gain gh$ from groups $g$ and $h$ that were there before it, and groups may be mixed, with shares that depend on $\cf$ alone and add up to one. A mix is a group like any other, and the gas after the last round is one. The three schemes of this section are of this form. A step of this form takes at least $m$ rounds, if the stress that it leaves is to be right up to a term of the order $\cf^{m+1}$ in Maxwell molecules that scatter evenly, for every share of dummy collisions (\cref{prop:fewest}). The idea of the proof is that of the stress in \cref{sec:order}: a meeting passes on a fixed part $\gamma$ of the stress of each partner, so the stress after a step has no higher power of $\gamma$ than the number of its rounds, and the order $m$ asks for $\gamma^m$. The signs of the shares play no part. What counts is that the shares do not know the gas. Shares made for one gas can do with less: in Maxwell molecules that scatter evenly, with no dummy collisions, the single round $(1-a)f+a\,\gain ff$ with $a=2(1-\e^{-\cf/2})$ leaves the stress of the solution. With dummy collisions the same round is of the first order only. So a scheme of this form whose stress is to be right to its order in every gas takes at least a round for each order, whatever its shares. For a Runge-Kutta method this is the known fact that an explicit method of the order $m$ has at least $m$ stages, which is shown on a linear equation in the same way. H-DSMC takes just that at every order (\cref{eq:counts}), and so do the time relaxed methods. The Runge-Kutta rounds do at the orders 2 and 3.
+
+Which scheme to take depends on the gas. Near equilibrium, with steps far longer than those here, it is the time relaxed method. At the orders 2 and 3, H-DSMC and the Runge-Kutta rounds give the same viscosity, conduction and diffusion at about the same cost. The Runge-Kutta rounds had the smaller error of the fourth moment far from equilibrium, and their longest step is longer, so at these orders H-DSMC is neither the only way nor the most accurate one. Of the three it is the one that draws nothing from equilibrium and has a form for every order: one closed form gives the shares, the numbers of the pairs and the longest step, with as many rounds as the order, which is the fewest that a scheme of this form can do with if its stress is to be right to that order in every gas (\cref{prop:fewest}), and the analysis of \cref{sec:order} covers them all. That is why it is the scheme that this paper follows from the equation to the flows.

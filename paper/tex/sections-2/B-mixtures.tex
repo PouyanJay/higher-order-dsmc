@@ -1,0 +1,30 @@
+\section{Mixtures}
+\label{app:mixtures}
+
+Let the gas $s$ of a mixture have the distribution $f_s$ with $\int f_s\,\dd\vel=x_s$, its share of the number density $n$, and let each pair of gases have a bound of its collision rate, $\hat\Lambda_{st}=\hat\Lambda_{ts}\ge(\sigma_Tc_r)_{st}$. With the dummy collisions that a bound $\Lambda_{st}$ brings, and in the units of the gas, in which no Knudsen number appears (\cref{sec:two-ways}), the collision step is
+\begin{equation}
+  \frac{\partial f_s}{\partial t}=n\sum_t\Lambda_{st}\,\gain{f_s}{f_t}_{s}-\nu_sf_s,\qquad\nu_s=n\sum_tx_t\Lambda_{st},
+  \label{eq:mixture}
+\end{equation}
+where $\gain{f_s}{f_t}_s$ is the gas $s$ that comes out when particles of $s$ meet particles of $t$, as in \cref{eq:gain}. A particle of the gas $s$ meets others at the rate $\nu_s$.
+
+The ladder of \cref{eq:ladder} needs one rate for all the particles: each of the $j+1$ particles of a history must gain a meeting at the same rate, whatever it is. So the bounds are levelled. A bound can be raised and cannot be lowered. With $\hat\nu_s=n\sum_tx_t\hat\Lambda_{st}$ take
+\begin{equation}
+  \nu=\max_s\hat\nu_s,\qquad\Lambda_{ss}=\hat\Lambda_{ss}+\frac{\nu-\hat\nu_s}{n\,x_s},\qquad\Lambda_{st}=\hat\Lambda_{st}\quad(s\ne t).
+  \label{eq:levelled}
+\end{equation}
+Then $\nu_s=\nu$ for every gas. Taking the largest bound for every pair is levelled as it stands, at the price of more dummy collisions.
+
+Write $F$ for the distribution over the velocity and the name of the gas together. With levelled bounds \cref{eq:mixture} is $\dd F/\dd\stime=\mathcal G(F,F)-F$ in the time $\stime=\nu t$, where the part of the gas $s$ of $\mathcal G(F,H)$ is $\frac n{2\nu}\sum_t\Lambda_{st}[\gain{f_s}{h_t}_s+\gain{h_s}{f_t}_s]$. It is bilinear, symmetric and nonnegative. The third property of $G$ holds for two distributions that have the gases in the shares of the cell: the gas $s$ in $\mathcal G(F,H)$ then numbers
+\begin{equation*}
+  \frac n\nu\sum_t\Lambda_{st}\,x_sx_t=x_s\,\frac{\nu_s}\nu=x_s .
+\end{equation*}
+So $\mathcal G(F,H)$ has the gases in the shares of the cell again. The group 0 is the cell itself, so by induction every group has them, and \cref{sec:method} holds as it stands, with $\cf=\nu\Delta t$. Without the levelling, the gas that meets others more often would crowd the higher groups.
+
+\Cref{alg:step} changes in one place. A pair is drawn out of its two groups as before and is kept with the probability $\Lambda_{st}/\Lambda_{\max}$, where $\Lambda_{\max}$ is the largest bound of the cell. Otherwise it is drawn again. The pair that is kept collides with the probability $(\sigma_Tc_r)_{st}/\Lambda_{st}$. With the masses $m_s$, $m_t$ and the direction $\dir$ the velocities become
+\begin{equation}
+  \vel'=\bm V+\frac{m_t}{m_s+m_t}\,c_r\,\dir,\qquad\vel'_*=\bm V-\frac{m_s}{m_s+m_t}\,c_r\,\dir,\qquad\bm V=\frac{m_s\vel+m_t\vel_*}{m_s+m_t}.
+  \label{eq:masses}
+\end{equation}
+
+A mixture of two gases of Maxwell molecules gives a check. Let unlike molecules collide at the constant rate $\kappa$. The drift of one gas through the other, the difference of their mean velocities, then decays at the rate $\nu_D=n\kappa\,(x_1m_1+x_2m_2)/(m_1+m_2)$. The drift is linear in $F$, so by \cref{prop:rate} one step of the order $m$ leaves $r_m(\nu_D\Delta t)$ of it.

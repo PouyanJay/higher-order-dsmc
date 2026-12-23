@@ -1,0 +1,78 @@
+\section{Molecules that turn}
+\label{sec:molecules}
+
+\emph{What does the method give where a collision costs most?} Argon stood in for a collision that cannot be looked up in a table. Molecules are that collision. Two molecules that pass each other also turn each other, and how far depends on where their axes point, not only on how fast and how far off centre they meet. So every path is followed, as in direct molecular simulation~\cite{normanthesis2013,schwartzentruber2018}. This section does it for nitrogen and for carbon dioxide and asks the two questions of the paper once more: is the gas right, and is it faster?
+
+\subsection{The molecules and their paths}
+
+A molecule is a stiff rod here. Its atoms keep their distances, so it has a place, a direction and a turning, and it does not vibrate. Each rod has a few sites on its axis, five for nitrogen and seven for carbon dioxide, and every site of one rod acts on every site of the other. Two sites at the distance $\ell$ have the energy
+\begin{equation}
+  \phi(\ell)=A\,\mathrm{e}^{-\alpha\ell}-D_6(b\ell)\,\frac{C_6}{\ell^6}-D_8(b\ell)\,\frac{C_8}{\ell^8}+\frac{z\,z'}{\ell},\qquad
+  D_n(x)=1-\mathrm{e}^{-x}\sum_{k=0}^{n}\frac{x^k}{k!}.
+  \label{eq:sites}
+\end{equation}
+The first term pushes the sites apart. The next two pull them together from afar, and $D_n$ takes that pull away where they are close. The last is the force of their charges $z$ and $z'$. Hellmann worked out the energy of two molecules from quantum mechanics, at 408 places for nitrogen and at 1229 for carbon dioxide, and fitted this form to it~\cite{hellmann2013,hellmann2014}. We take his version B of each. In it one choice of the calculation was set so that the force gives the measured second virial coefficient, which is a property of the gas at rest. Nothing was fitted to a viscosity, to a relaxation or to a shock wave. Our constants, typed in from his supplements, give every energy printed there to half of its last digit.
+
+A particle keeps its velocity and its turning, and not where its axis points. A rod turns many times between two collisions, so that is drawn anew at each meeting, in the plane at right angles to its turning. The path of a pair is followed as that of argon (\cref{sec:computation}): half a push, a flight in which each rod turns about its turning exactly, and half a push, in strides of 0.03\,\AA. The force ends at 12\,\AA, faded to nothing from 0.8 of that, and at the end of the path the energy is set to what the pair came in with. Two molecules meet when they would pass within these 12\,\AA. The time is counted in mean collision times of hard spheres that have the viscosity of the force, as Hellmann's tables give it at the temperature of the gas.
+These paths are long and very uneven. In nitrogen at 300\,K a path takes 924 steps on average, where one that flew straight through would take 800. One in a hundred takes more than 2870, and the longest of 400\,000 took 28\,731. Those of carbon dioxide are longer still, 1180 steps on average and one in a hundred over 3949, and each step costs 2.7 times as much, with 49 pairs of sites against 25. Its well is 723\,K deep, 2.4 times the temperature, and 8 paths in a million are still going after 64 times the steps of a straight one. We take them for pairs caught going round each other, but did not test it. Such a path is let go where it is and its energy set back, by the same rule in every scheme. In Bird's scheme the collisions take 99.97 to 99.998\% of the time of a step, and following the paths alone 99.74 to 99.95\%. This is the case for which rounds that do not wait were made. Their budget is 640 to 959 steps of a path. Before every run 132 checks passed on its card, among them that every scheme leaves the same gas bit for bit in each of its ways of making a step, with rods as with atoms.
+
+\subsection{Is the gas right?}
+
+Four tests have an answer that does not hang on the scheme (\cref{fig:molecules-gas,tab:molecules-gas}). Each is a single run with one seed, so a difference smaller than the scatter of one run is not a finding. First, a gas at rest must stay at rest. With a million molecules at 300 and 1000\,K, in all twelve runs of the two gases, two temperatures and three schemes, the temperatures of the flight and of the turning stay within one scatter (0.0013) of one and of each other. The fourth moment of the flight is 1.665 to 1.669, where equilibrium has $5/3$, and the second moment of the turning 1.996 to 2.003, where it has 2.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{molecules-gas}
+  \caption{Is the gas of the molecules right? (a), (b) The shock wave in nitrogen at two Mach numbers, a million molecules: the density, the temperature of the flight and that of the turning, each over its rise through the wave, by H-DSMC 3 in colour and by Bird's scheme as thin black lines, with the density measured by Alsmeyer~\cite{alsmeyer1976} as circles. (c), (d) A gas whose turning starts cold: the temperature of the flight less that of the turning, over what it was at first, at three temperatures of each gas. (e) The viscosity of nitrogen by a shear wave, over that of the force; the bars are the scatter of one run. Every curve and every point is one run.}
+  \label{fig:molecules-gas}
+\end{figure}
+
+Second, a gas whose turning starts cold. Its flight and its turning come to one temperature, and \cref{fig:molecules-gas}(c), (d) shows the gap of the two over what it was at first. The three schemes lie on each other at every temperature of both gases. Read where the gap has fallen to $1/\mathrm{e}$, the orders 2 and 3 are within 0.6\% of Bird's scheme (\cref{tab:molecules-gas}), and no two curves are more than 0.0033 apart anywhere. This way to read the curves was chosen after the runs were seen. We have read no measurement of how fast the turning of these gases catches up, so the times are held against Bird's scheme only. Nitrogen at 1000 and 3000\,K has not yet come to one temperature at the end of its run, 20 mean collision times.
+Third, the viscosity, from a shear wave in nitrogen at 300 and 1000\,K. Bird's scheme gives 1.000 and 0.998 of the viscosity that Hellmann computed for the force, so the gas of rods has the viscosity of its force. The order 3 gives 1.014 and 1.012. One run scatters by about 1\%, as 64 runs of Maxwell molecules show. The order 3 is thus 1.3\% high at both temperatures, and two single runs cannot tell that from their scatter. In argon with 50 million atoms, where the scatter is smaller, it left the viscosity within 0.2\% of the theory (\cref{sec:accuracy-time}). The order 2 and carbon dioxide were not run here.
+
+\begin{table}[t]
+  \caption{Is the gas of the molecules right? Single runs with one seed and a million molecules. The time of the turning is read where the gap of the two temperatures has first fallen to $1/\mathrm{e}$ of what it was. One run of the viscosity scatters by about 0.01, and one of the shock wave by about 0.008 at Mach 2.0 and 0.004 at Mach 6.1. Alsmeyer's number is the steepest slope of his measured density~\cite{alsmeyer1976}, and in brackets the range of his error bars at that Mach number (three measurements near Mach 6.1). Speed: the time of the card that Bird's scheme took for the whole run over that of H-DSMC 3, both at the step of H-DSMC 3; $^{\ast}$ the two on two cards of the same kind, all others on one.}
+  \label{tab:molecules-gas}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}
+    \toprule
+    Gas & & Bird & H-DSMC 2 & H-DSMC 3 & Reference & Speed\\
+    \midrule
+    \rows{molecules-gas}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Last, the experiment. Alsmeyer measured the density through shock waves in nitrogen at nine Mach numbers from 1.53 to 10~\cite{alsmeyer1976}. Two of them, Mach 2.0 and 6.1, were run with a million molecules, the gas ahead at 300\,K and the wave travelling 30 mean free paths. \Cref{fig:molecules-gas}(a), (b) lays the density on the measured one. It is 0.8 to 1.2\% of the rise away from it (root of the mean square), with either scheme, near what argon gave (0.5 to 0.8\%). At Mach 6.1 the mean free path over the thickness is 0.353 with Bird's scheme and 0.360 with the order 3, where Alsmeyer has 0.349, with an error of about 4\%. At Mach 2.0 it is 0.225 and 0.235, where he has 0.215 with bars from 0.203 to 0.223. Our waves are thinner than the measured one there, as they are in argon (\cref{sec:shock}). The width from a quarter to three quarters of the rise, which hangs on more than the steepest place, is 2.34 mean free paths with Bird's scheme and 2.49 with the order 3, where his density has 2.54.
+Two more things are seen, with both schemes alike. Behind the wave at Mach 6.1 our density comes up more slowly than his: two mean free paths behind the middle it is at 0.93 of the rise, and his at 0.96. We have not looked for the cause. And the turning warms ahead of the density. Its temperature is half risen 0.2 mean free paths before the density at Mach 2.0, and 0.8 at Mach 6.1. Robben and Talbot measured this in nitrogen: at Mach 1.7 the temperature of the turning followed the density, and at high Mach numbers it went ahead of it by more as the Mach number grew~\cite{robbentalbot1966}. Their gas ahead was colder than ours, so only the trend is compared.
+So the gas is right as far as these tests reach. At rest, as the turning catches up, in the viscosity and through the shock wave, the order 3 gives what Bird's scheme gives, within or near the scatter of one run, and its shock waves are as near the experiment as Bird's.
+
+\subsection{Is it faster?}
+
+\Cref{tab:molecules-speed} times the step of a gas at rest, as \cref{sec:speed} does for argon. Bird's scheme in batches is run at the collision fractions 1.2, 2.4 and 4.8, and the fastest is taken. That was the longest step in five of the six cases, and at 6000\,K the two longer steps are within 0.3\% of each other. A longer step was not timed: from 2.4 to 4.8 his scheme gained 4 to 7\% where it gained at all. The order 3 makes a step of 2.4 in six parts, with rounds that do not wait. Each is timed once, so there are no error bars. Where a row was timed on two cards of the same kind, they agree to within 6\%, mostly to under 3\%.
+
+\begin{table}[t]
+  \caption{The molecules: the time of the card for a unit of the time of the gas, in seconds, and the speed of H-DSMC 3 over Bird's scheme in batches at the fastest of its three steps, which are given by their collision fraction $\cf$. One timing each. $^{\ast}$ Bird's scheme and H-DSMC 3 on two cards of the same kind, all others on one. At 6000\,K the viscosity of the force, and with it the unit of time, is carried on past the end of Hellmann's table. In cells of 50, 57 collisions in a thousand of H-DSMC 3 fell in cells too full for its step, so that row is a speed only.}
+  \label{tab:molecules-speed}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrccccc@{}}
+    \toprule
+    & & & & \multicolumn{3}{c}{Bird, in batches} & H-DSMC 3 & \\
+    \cmidrule(lr){5-7}\cmidrule(lr){8-8}
+    Gas & & Molecules & In a cell & $\cf=1.2$ & 2.4 & 4.8 & 2.4 & Speed\\
+    \midrule
+    \rows{molecules-speed}
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+The order 3 makes the same gas 2.06 to 2.48 times as fast as Bird's scheme at its fastest step (\cref{fig:molecules-speed}(a)). It is 2.48 times with a million molecules of nitrogen and 2.27 times with 10 million, 2.30 and 2.28 times in cells of 50 and of 50\,000, 2.06 times at 6000\,K, and 2.45 times in carbon dioxide. The size of the cell hardly matters here, where with a cheap collision it decides the gain (\cref{sec:limits}). Nearly all of Bird's step goes to these collisions. So the molecules stand at the right edge of \cref{fig:where}(b), where the gain of the collisions is the gain of the whole flow. At 6000\,K the gain is smallest, and the paths there are a little shorter and more even, one in a hundred over 2444 steps against 2870 at 300\,K. That fits a smaller gain, since a round then has less idle time to win back. In the whole runs of \cref{tab:molecules-gas}, where Bird's scheme had the step of the order 3 and not its fastest, the order 3 was 2.4 to 2.9 times as fast.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{molecules-speed}
+  \caption{Is it faster? (a) The time of the card for a unit of the time of the gas, by Bird's scheme in batches at the fastest of three steps and by H-DSMC 3, with the speed of H-DSMC 3 over Bird's. (b) The order 3 with each idea of \cref{sec:computation} alone, at 10 million molecules of nitrogen, over Bird's scheme at its fastest step. One timing each.}
+  \label{fig:molecules-speed}
+\end{figure}
+
+\Cref{fig:molecules-speed}(b) takes the step apart, with 10 million molecules of nitrogen. The order 3 in one step of $\cf=0.4$, with rounds that wait, is 0.85 times as fast as Bird's scheme at its fastest step. Made in six parts and still waiting, it is 0.82 times as fast, and in one step that does not wait, 1.24 times. Both ideas together give 2.25 times. Neither alone gives much, and together they more than double the speed. With argon at 10 million atoms and the force of Lennard-Jones the two together gave 1.73 times (\cref{sec:speed}); with molecules they give 2.25. So, for molecules too, the answer to both questions is yes. The order 3 gives the gas of Bird's scheme, within or near the scatter of single runs, and it makes it 2.1 to 2.5 times as fast as his scheme at its fastest step.

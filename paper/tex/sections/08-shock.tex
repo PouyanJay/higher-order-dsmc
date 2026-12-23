@@ -1,0 +1,71 @@
+\section{A shock wave in argon}
+\label{sec:shock}
+
+\emph{Does all this hold where there is a measurement?} Across a shock wave the gas goes from one equilibrium to another in a few mean free paths, and in between it is in none. The density through such waves in argon was measured with a beam of electrons by Alsmeyer~\cite{alsmeyer1976}, and before by others~\cite{schmidt1969,linzerhornig1963}. It is the sharpest test of a collision step for which there is an experiment.
+
+\subsection{The wave}
+
+A stream of cold gas runs onto a mirror, and a shock wave travels back from it. No particle is put in or taken out, so the wave does not wander. The wave is followed as it travels 45 mean free paths (70 at Mach 1.55), and the gas is averaged in the frame of the wave. The cells are a quarter of a mean free path wide and hold 500 particles ahead of the wave. About 20 million particles are used for each wave and 100 million for the pictures. All lengths are in the mean free path $\lambda_1$ that Alsmeyer used, by the viscosity of the gas ahead of the wave:
+\begin{equation}
+  \lambda_1=\frac{16}5\,\frac{\mu_1}{\rho_1\sqrt{2\pi RT_1}},\qquad
+  \delta=\frac{\rho_2-\rho_1}{(\dd\rho/\dd x)_{\max}},
+  \label{eq:thickness}
+\end{equation}
+with $\delta$ the thickness of the wave and $\rho_1$, $\rho_2$ the densities ahead of it and behind.
+
+\subsection{What the step does to the wave}
+
+Take first a model gas of variable hard spheres. At a collision fraction of 0.8 behind the wave, the orders 2 and 3 make the step in two parts, and Nanbu's scheme in one. At every Mach number from 1.55 to 9, and with two laws of the viscosity, Nanbu's wave is 5 to 9\% too thin (\cref{fig:shock-step}). The waves of the orders 2 and 3 are as thick as Bird's to within 1.1\% at all of them, and mostly to within half a per cent.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{shock-step}
+  \caption{How far the thickness of the wave is off from Bird's scheme, for variable hard spheres: against the step at two Mach numbers, and against the Mach number at one step.}
+  \label{fig:shock-step}
+\end{figure}
+
+\Cref{fig:shock-inside} shows why, in argon at Mach 8. Inside the wave the cold stream and the hot gas are both there at once, as two groups of velocities. The wave is as thick as the cold stream can go before its atoms have collided. This is the beam of \cref{sec:coefficients} again, the quantity that suffers most from a missing second collision. Nanbu's scheme takes the atoms out of the stream too early (\cref{fig:shock-inside}(c)). With the order 3 nothing is left to see on the same scale.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{shock-inside}
+  \caption{Inside a shock wave at Mach 8, with 100 million atoms of argon whose paths are followed. (a) How many atoms have each velocity along the flow, place by place. Above it the density and the temperatures along the flow and across it. (b) The wave leaves the mirror. (c), (d) What the step of Nanbu's scheme and that of the order 3 change in the picture (a), each against Bird's scheme, in variable hard spheres at a collision fraction of 0.8.}
+  \label{fig:shock-inside}
+\end{figure}
+
+\subsection{Argon, with nothing fitted}
+
+A model gas can be made to fit, by the exponent of its viscosity. To leave no such freedom, the collisions are now followed along their paths, with the force between two atoms of argon that Jäger and others worked out from quantum mechanics~\cite{jager2009}. It holds no number that was fitted to a measured gas. Our table of it gives the viscosity of argon to 0.13\% from 300 to 8000\,K. The older force of Lennard-Jones is 2\% over it at 300\,K, where the stream is, and 8\% under it at 8000\,K, where the gas behind a wave of Mach 9 is.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{shock-experiment}
+  \caption{The shock wave in argon against the experiment. (a) The density through waves of five Mach numbers: the order 3 with argon's own force as lines, the measurements of Alsmeyer~\cite{alsmeyer1976} as points. (b) The mean free path over the thickness of the wave, against the Mach number, with the calculation of Dias and Sharipov~\cite{diassharipov2017} as a broken line. (c) The asymmetry of the wave: the area between its density and that of the gas ahead, in front of the middle, over the area between its density and that of the gas behind, after the middle. (d) How far the density of each scheme is off from the measured one, in variable hard spheres with $\mu\propto T^{0.72}$.}
+  \label{fig:shock-experiment}
+\end{figure}
+
+\Cref{fig:shock-experiment}(a) lays the density on the measured one. From Mach 2.05 to 9 the two are 0.5 to 0.8\% of the rise of the density apart (root of the mean square), and 1.7\% at Mach 1.55. With the force of Lennard-Jones it was 1.5\% at Mach 9. The thickness is a harder test, because it depends on the steepest place alone. \Cref{tab:shock} has it. Our waves are 2 to 8\% thinner than the measured ones from Mach 2 up, and 12\% at Mach 1.55.
+
+Is this difference ours? Dias and Sharipov~\cite{diassharipov2017} computed the same waves with the same force by Bird's scheme. At the nine whole Mach numbers from 2 to 10, our mean free path over the thickness lies 0.6 to 1.3\% under theirs. So two independent calculations agree with each other better than either does with the experiment, and both are off from it in the same direction. We do not know why.
+
+\begin{table}[t]
+  \centering
+  \caption{The mean free path over the thickness of the wave, $\lambda_1/\delta$, in argon by its own force, as means of two waves. The error of such a mean is 0.0008. The last column is the root of the mean square of the distance between the density of the order 3 and that of Alsmeyer, in per cent of the rise.}
+  \label{tab:shock}
+  \small
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    Mach & Bird & Nanbu & Order 2 & Order 3 & Dias, Sharipov~\cite{diassharipov2017} & Alsmeyer~\cite{alsmeyer1976} & Density, \%\\
+    \midrule
+    \rows{shock}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Where the order does not matter}
+
+In \cref{tab:shock} Nanbu's scheme is right as well: its waves are within 1.4\% of Bird's, as are those of the orders 2 and 3. The step is made in four parts there, and the atoms are counted as meeting when they pass within 2.5 diameters, where most of them only graze each other. Such a meeting changes little. A step then holds many meetings and few that matter, and even a first order step is fine enough. This is a property of the gas and not of the scheme. In the model gases above, where every collision turns the molecules far, it does not hold, and Nanbu's wave is too thin.
+
+The comparison with the experiment also has a warning in it. In the gas with $\mu\propto T^{0.72}$, which suits argon, Nanbu's density is 1.5 to 2.2 times as far from the measured one as that of the other schemes, at each of seven Mach numbers (\cref{fig:shock-experiment}(d)). In the gas with $T^{0.81}$ the waves are too thick above Mach 3, and Nanbu's error hides a part of that. \emph{An error of the time step can make a wrong gas look right.}
+
+\emph{With the force of quantum mechanics and nothing fitted, the density through the wave is the measured one to within 0.5 to 0.8\% of its rise from Mach 2 to 9. The orders 2 and 3 keep the thickness of Bird's scheme in every gas, and Nanbu's scheme does not.}

@@ -1,0 +1,2927 @@
+{
+ "label": "beside-1",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+ "commit": "d45cd118e48c77190e32be8163a63e692d91a3e0",
+ "runs": [
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 6.974526405334473,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.003387755,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.00132165,
+    "Coll": 0.0009759500000000001,
+    "Sort": 0.00078015,
+    "Comm": 3.0694e-05,
+    "Modify": 0.0,
+    "Output": 0.000279135
+   },
+   "attempts": 1879955.495,
+   "collisions": 1499988.1,
+   "last_line": [
+    300.0,
+    0.67754523,
+    9999999.0,
+    1879371.0,
+    1499842.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.4275195598602295,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.003420695,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0015691,
+    "Coll": 0.00098335,
+    "Sort": 0.00055725,
+    "Comm": 2.9443999999999998e-05,
+    "Modify": 0.0,
+    "Output": 0.00028139500000000004
+   },
+   "attempts": 1879969.935,
+   "collisions": 1500025.375,
+   "last_line": [
+    300.0,
+    0.68413132,
+    9999999.0,
+    1880093.0,
+    1499323.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.272290229797363,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00343339,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0013252,
+    "Coll": 0.00112765,
+    "Sort": 0.0006707000000000001,
+    "Comm": 3.0915e-05,
+    "Modify": 0.0,
+    "Output": 0.000278765
+   },
+   "attempts": 1879972.9,
+   "collisions": 1499975.73,
+   "last_line": [
+    300.0,
+    0.68667222,
+    9999999.0,
+    1880015.0,
+    1500256.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.149821996688843,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 1000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0037149500000000003,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0015761,
+    "Coll": 0.0011875499999999999,
+    "Sort": 0.00045166499999999997,
+    "Comm": 3.0879e-05,
+    "Modify": 0.0,
+    "Output": 0.000468645
+   },
+   "attempts": 1879990.98,
+   "collisions": 1500034.085,
+   "last_line": [
+    300.0,
+    0.74298445,
+    9999999.0,
+    1880320.0,
+    1501346.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50,
+    "plist": "flat",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.173424482345581,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00358617,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0013023000000000002,
+    "Coll": 0.0008867500000000001,
+    "Sort": 0.0008801000000000001,
+    "Comm": 3.1606e-05,
+    "Modify": 0.0,
+    "Output": 0.00048526
+   },
+   "attempts": 1879973.69,
+   "collisions": 1500018.15,
+   "last_line": [
+    300.0,
+    0.71722869,
+    9999999.0,
+    1880008.0,
+    1499000.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.173030853271484,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00334693,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.00153495,
+    "Coll": 0.00091775,
+    "Sort": 0.00056735,
+    "Comm": 3.0657499999999996e-05,
+    "Modify": 0.0,
+    "Output": 0.00029607
+   },
+   "attempts": 1879969.435,
+   "collisions": 1500008.03,
+   "last_line": [
+    300.0,
+    0.66938145,
+    9999999.0,
+    1879957.0,
+    1501119.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.241203308105469,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0034330949999999997,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0012973000000000001,
+    "Coll": 0.0010486,
+    "Sort": 0.00077845,
+    "Comm": 3.06305e-05,
+    "Modify": 0.0,
+    "Output": 0.000277945
+   },
+   "attempts": 1879974.115,
+   "collisions": 1500019.695,
+   "last_line": [
+    300.0,
+    0.68661329,
+    9999999.0,
+    1879941.0,
+    1500101.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 7.310611009597778,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 100 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0036841200000000004,
+   "timed_steps": 200,
+   "particles": 9999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0015398999999999999,
+    "Coll": 0.001133,
+    "Sort": 0.000491405,
+    "Comm": 3.1831e-05,
+    "Modify": 0.0,
+    "Output": 0.00048783
+   },
+   "attempts": 1879968.125,
+   "collisions": 1500018.98,
+   "last_line": [
+    300.0,
+    0.73681924,
+    9999999.0,
+    1880067.0,
+    1499705.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 500,
+    "plist": "flat",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.347564697265625,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0077383,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.00127195,
+    "Coll": 0.0048658,
+    "Sort": 0.00128555,
+    "Comm": 2.93815e-05,
+    "Modify": 0.0,
+    "Output": 0.00028548500000000004
+   },
+   "attempts": 1879973.27,
+   "collisions": 1500009.46,
+   "last_line": [
+    300.0,
+    1.5476529,
+    10000000.0,
+    1879962.0,
+    1500157.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.776252269744873,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.007708049999999999,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0015140000000000002,
+    "Coll": 0.00484325,
+    "Sort": 0.0008477999999999999,
+    "Comm": 3.19675e-05,
+    "Modify": 0.0,
+    "Output": 0.000470935
+   },
+   "attempts": 1879973.265,
+   "collisions": 1500002.965,
+   "last_line": [
+    300.0,
+    1.5416091,
+    10000000.0,
+    1879994.0,
+    1499594.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.923149585723877,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00791095,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.00129685,
+    "Coll": 0.0050485,
+    "Sort": 0.00117245,
+    "Comm": 3.5406e-05,
+    "Modify": 0.0,
+    "Output": 0.000357665
+   },
+   "attempts": 1879974.65,
+   "collisions": 1500010.775,
+   "last_line": [
+    300.0,
+    1.5821829,
+    10000000.0,
+    1879997.0,
+    1500375.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 8.567390203475952,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 10 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.00784465,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.00151495,
+    "Coll": 0.005051,
+    "Sort": 0.00075875,
+    "Comm": 3.18315e-05,
+    "Modify": 0.0,
+    "Output": 0.00048807
+   },
+   "attempts": 1879972.135,
+   "collisions": 1500005.815,
+   "last_line": [
+    300.0,
+    1.568924,
+    10000000.0,
+    1879985.0,
+    1500612.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 5000,
+    "plist": "flat",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 21.955008029937744,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.052485,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0028757,
+    "Coll": 0.0439625,
+    "Sort": 0.0051435,
+    "Comm": 3.09935e-05,
+    "Modify": 0.0,
+    "Output": 0.00047203500000000004
+   },
+   "attempts": 1879974.095,
+   "collisions": 1499975.97,
+   "last_line": [
+    300.0,
+    10.496954,
+    10000000.0,
+    1879975.0,
+    1499825.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 21.04239845275879,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.04992335,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0034579,
+    "Coll": 0.04375,
+    "Sort": 0.0024078,
+    "Comm": 3.068e-05,
+    "Modify": 0.0,
+    "Output": 0.00027677
+   },
+   "attempts": 1879973.555,
+   "collisions": 1499976.11,
+   "last_line": [
+    300.0,
+    9.9846594,
+    10000000.0,
+    1879982.0,
+    1499832.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 21.962275743484497,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.05234200000000001,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0028882,
+    "Coll": 0.044237,
+    "Sort": 0.00491475,
+    "Comm": 3.0769e-05,
+    "Modify": 0.0,
+    "Output": 0.00027159
+   },
+   "attempts": 1879973.595,
+   "collisions": 1499974.91,
+   "last_line": [
+    300.0,
+    10.468433,
+    10000000.0,
+    1879978.0,
+    1500081.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 10000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 1,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 21.42010259628296,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 1 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0506075,
+   "timed_steps": 200,
+   "particles": 10000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0034782000000000003,
+    "Coll": 0.0444375,
+    "Sort": 0.00236375,
+    "Comm": 3.09435e-05,
+    "Modify": 0.0,
+    "Output": 0.000296805
+   },
+   "attempts": 1879973.105,
+   "collisions": 1499975.16,
+   "last_line": [
+    300.0,
+    10.121459,
+    10000000.0,
+    1879986.0,
+    1500018.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 10000000,
+    "per_cell": 50000,
+    "plist": "flat",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 59.86635088920593,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.02983145,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0119275,
+    "Coll": 0.0079015,
+    "Sort": 0.007185,
+    "Comm": 3.10595e-05,
+    "Modify": 0.0,
+    "Output": 0.0027860000000000003
+   },
+   "attempts": 18799758.96,
+   "collisions": 15000117.81,
+   "last_line": [
+    300.0,
+    5.966281,
+    99999999.0,
+    18800955.0,
+    15002616.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 60.10008692741394,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.030217749999999998,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0144825,
+    "Coll": 0.0079115,
+    "Sort": 0.00496395,
+    "Comm": 2.9861e-05,
+    "Modify": 0.0,
+    "Output": 0.00283005
+   },
+   "attempts": 18799704.78,
+   "collisions": 15000071.245,
+   "last_line": [
+    300.0,
+    6.043534,
+    99999999.0,
+    18800545.0,
+    15002797.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 61.994921922683716,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03227245,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0119235,
+    "Coll": 0.009296,
+    "Sort": 0.0060999999999999995,
+    "Comm": 3.1823e-05,
+    "Modify": 0.0,
+    "Output": 0.00492135
+   },
+   "attempts": 18799757.505,
+   "collisions": 15000129.26,
+   "last_line": [
+    300.0,
+    6.4544767,
+    99999999.0,
+    18799828.0,
+    15001991.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50,
+   "variables": {
+    "seed": 20264,
+    "rows": 10000,
+    "real": 0.0008,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 60.44863295555115,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 10000 -var real 0.0008 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03119445,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0144875,
+    "Coll": 0.009871999999999999,
+    "Sort": 0.00401605,
+    "Comm": 3.09145e-05,
+    "Modify": 0.0,
+    "Output": 0.00278795
+   },
+   "attempts": 18799712.49,
+   "collisions": 15000045.795,
+   "last_line": [
+    300.0,
+    6.2388723,
+    99999999.0,
+    18799289.0,
+    14998111.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50,
+    "plist": "flat",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 60.16739559173584,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0318178,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011596500000000001,
+    "Coll": 0.008677,
+    "Sort": 0.008128,
+    "Comm": 3.0838e-05,
+    "Modify": 0.0,
+    "Output": 0.00338495
+   },
+   "attempts": 18799731.5,
+   "collisions": 15000376.27,
+   "last_line": [
+    300.0,
+    6.3635544,
+    99999999.0,
+    18799701.0,
+    14999479.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 59.50738263130188,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03176595,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0144215,
+    "Coll": 0.0088215,
+    "Sort": 0.005679999999999999,
+    "Comm": 3.08245e-05,
+    "Modify": 0.0,
+    "Output": 0.00281175
+   },
+   "attempts": 18799756.235,
+   "collisions": 15000335.775,
+   "last_line": [
+    300.0,
+    6.3531852,
+    99999999.0,
+    18799553.0,
+    14999918.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 60.58764123916626,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0325718,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0116035,
+    "Coll": 0.010137499999999999,
+    "Sort": 0.0074,
+    "Comm": 3.10495e-05,
+    "Modify": 0.0,
+    "Output": 0.0033992
+   },
+   "attempts": 18799725.565,
+   "collisions": 15000364.82,
+   "last_line": [
+    300.0,
+    6.5143484,
+    99999999.0,
+    18799628.0,
+    15000270.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 500,
+   "variables": {
+    "seed": 20264,
+    "rows": 1000,
+    "real": 8e-05,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 61.21842932701111,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 1000 -var real 8e-05 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0346999,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0144285,
+    "Coll": 0.0109975,
+    "Sort": 0.0042189,
+    "Comm": 3.2215e-05,
+    "Modify": 0.0,
+    "Output": 0.0050225
+   },
+   "attempts": 18799742.695,
+   "collisions": 15000330.175,
+   "last_line": [
+    300.0,
+    6.9399759,
+    99999999.0,
+    18799800.0,
+    15000135.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 500,
+    "plist": "flat",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 61.45791935920715,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03403505,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011734,
+    "Coll": 0.0077655,
+    "Sort": 0.0097055,
+    "Comm": 3.189e-05,
+    "Modify": 0.0,
+    "Output": 0.0047979500000000005
+   },
+   "attempts": 18799736.935,
+   "collisions": 14999919.795,
+   "last_line": [
+    300.0,
+    6.8070007,
+    99999999.0,
+    18799721.0,
+    15002464.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 59.33083987236023,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0326327,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.0141145,
+    "Coll": 0.008551,
+    "Sort": 0.006950499999999999,
+    "Comm": 3.093e-05,
+    "Modify": 0.0,
+    "Output": 0.00298555
+   },
+   "attempts": 18799741.74,
+   "collisions": 14999929.625,
+   "last_line": [
+    300.0,
+    6.5265279,
+    99999999.0,
+    18799817.0,
+    14997958.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 61.190141439437866,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03392925,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.011735,
+    "Coll": 0.009303,
+    "Sort": 0.0081175,
+    "Comm": 3.19565e-05,
+    "Modify": 0.0,
+    "Output": 0.0047415
+   },
+   "attempts": 18799744.845,
+   "collisions": 14999937.675,
+   "last_line": [
+    300.0,
+    6.7858401,
+    99999999.0,
+    18799767.0,
+    15000642.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 5000,
+   "variables": {
+    "seed": 20264,
+    "rows": 100,
+    "real": 8e-06,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 61.14066529273987,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 100 -var real 8e-06 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.03366665,
+   "timed_steps": 200,
+   "particles": 99999999,
+   "seconds_of_the_parts": {
+    "Move": 0.014121,
+    "Coll": 0.010239,
+    "Sort": 0.0045612000000000005,
+    "Comm": 3.2078e-05,
+    "Modify": 0.0,
+    "Output": 0.0047129500000000005
+   },
+   "attempts": 18799735.675,
+   "collisions": 14999925.835,
+   "last_line": [
+    300.0,
+    6.7333179,
+    99999999.0,
+    18799831.0,
+    14998846.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 5000,
+    "plist": "flat",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 72.27639722824097,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0749325,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.01123,
+    "Coll": 0.046366,
+    "Sort": 0.01414,
+    "Comm": 3.09465e-05,
+    "Modify": 0.0,
+    "Output": 0.0031658
+   },
+   "attempts": 18799741.505,
+   "collisions": 14999971.3,
+   "last_line": [
+    300.0,
+    14.986517,
+    100000000.0,
+    18799774.0,
+    15001781.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 73.05110263824463,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist dense -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0732795,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0139015,
+    "Coll": 0.0463755,
+    "Sort": 0.008685,
+    "Comm": 3.28785e-05,
+    "Modify": 0.0,
+    "Output": 0.0042845
+   },
+   "attempts": 18799739.91,
+   "collisions": 14999969.045,
+   "last_line": [
+    300.0,
+    14.65591,
+    100000000.0,
+    18799767.0,
+    15001585.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "dense",
+    "reorder": 100
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 10,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 75.98847436904907,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 10 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.076929,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.011255,
+    "Coll": 0.0483185,
+    "Sort": 0.0124635,
+    "Comm": 3.3215e-05,
+    "Modify": 0.0,
+    "Output": 0.0048589
+   },
+   "attempts": 18799738.02,
+   "collisions": 14999968.855,
+   "last_line": [
+    300.0,
+    15.385775,
+    100000000.0,
+    18799802.0,
+    15001031.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "flat",
+    "reorder": 10
+   }
+  },
+  {
+   "input": "in.sheared",
+   "started": 100000000,
+   "per_cell": 50000,
+   "variables": {
+    "seed": 20264,
+    "rows": 10,
+    "real": 8e-07,
+    "dt": 0.3,
+    "reorder": 100,
+    "optmove": "yes",
+    "warm": 100,
+    "timed": 200
+   },
+   "seconds_in_all": 72.11702632904053,
+   "command": "/opt/build/src/spa_kokkos_cuda -in in.sheared -log log.txt -k on g 1 -sf kk -pk kokkos gpu/aware no plist flat -var seed 20264 -var rows 10 -var real 8e-07 -var dt 0.3 -var reorder 100 -var optmove yes -var warm 100 -var timed 200",
+   "seconds_per_step": 0.0734865,
+   "timed_steps": 200,
+   "particles": 100000000,
+   "seconds_of_the_parts": {
+    "Move": 0.0137965,
+    "Coll": 0.048636,
+    "Sort": 0.0077015,
+    "Comm": 3.95255e-05,
+    "Modify": 0.0,
+    "Output": 0.00331255
+   },
+   "attempts": 18799738.885,
+   "collisions": 14999971.395,
+   "last_line": [
+    300.0,
+    14.697254,
+    100000000.0,
+    18799762.0,
+    15002655.0
+   ],
+   "version": "27 Aug 2026",
+   "asked": {
+    "flow": "sheared",
+    "particles": 100000000,
+    "per_cell": 50000,
+    "plist": "flat",
+    "reorder": 100
+   }
+  }
+ ],
+ "stopped": [],
+ "checks": {
+  "checks": 50,
+  "failed": 0
+ },
+ "ours": [
+  {
+   "block": "beside",
+   "id": "beside-10000000-50-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 1000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200000,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0010480359000016649,
+    0.0010452933499994544,
+    0.0010461581999997803
+   ],
+   "seconds_per_step": 0.0010464710000022137,
+   "seconds_of_flight_and_sorting": 0.0006351110000011317,
+   "seconds_of_the_collisions": 0.00041161100000408624,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 107989691.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499856.8194444445,
+   "parts": {
+    "move": 0.26629860223792884,
+    "sort": 0.3537327174954583,
+    "plan": 0.06257460338885995,
+    "collide": 0.3173940768777529
+   },
+   "energy": 3.038274263925357,
+   "seconds_of_the_run": 0.1268018080000033
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-50-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 1000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200000,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.0025972849999931213,
+    "sift True, blind 0, gather False": 0.0013784530000009454,
+    "sift False, blind 0, gather False": 0.0009605710000002432,
+    "sift True, blind 4, gather False": 0.0009764019999991547,
+    "sift True, blind 8, gather False": 0.0007417939999996292,
+    "sift False, blind 8, gather False": 0.000720590999996773
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.001346785200000511,
+    0.0013483979499994802,
+    0.001348327750000422
+   ],
+   "seconds_per_step": 0.0013481100000021229,
+   "seconds_of_flight_and_sorting": 0.0006377629999931855,
+   "seconds_of_the_collisions": 0.0007099319999994691,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 131984813.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499827.4204545454,
+   "parts": {
+    "move": 0.17597967381679291,
+    "sort": 0.23442042387785111,
+    "plan": 0.036820464667410395,
+    "draw": 0.10384329012864783,
+    "claim": 0.12855684550798455,
+    "collide": 0.28386709728210163,
+    "sift": 0.03651220471921152
+   },
+   "batches": 1,
+   "energy": 3.0403289229366313,
+   "seconds_of_the_run": 0.19588474200000405
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-50-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 1000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200000,
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.0009380859999978952,
+    "packed": 0.00043426999999951477,
+    "cells": 0.0006047529999975154
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0010719926000010815,
+    0.0010699574500012687,
+    0.0010696777499990874
+   ],
+   "seconds_per_step": 0.0010706710000008002,
+   "seconds_of_flight_and_sorting": 0.0006348680000058948,
+   "seconds_of_the_collisions": 0.00043544100000048047,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118488630.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499856.0759493671,
+   "parts": {
+    "move": 0.24629594431910823,
+    "sort": 0.33104272882877955,
+    "plan": 0.0360228050091751,
+    "round 1": 0.23583206550214647,
+    "round 2": 0.15080645634079065
+   },
+   "energy": 3.0387995022517953,
+   "seconds_of_the_run": 0.23019996200000037
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-50-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 1000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200000,
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.0010825250000010556,
+    "packed": 0.00048704799999654824,
+    "cells": 0.0006275960000010627
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0011296349500000246,
+    0.0011283746000003703,
+    0.0011295236000002263
+   ],
+   "seconds_per_step": 0.0011295609999990575,
+   "seconds_of_flight_and_sorting": 0.0006350149999931887,
+   "seconds_of_the_collisions": 0.0004945160000033866,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118448355.0,
+    "not_made": 2.4170188384394837,
+    "over_the_longest_step": 1087.0
+   },
+   "counted_in_a_thousand": 0.009197400813275526,
+   "collisions_per_step": 1499346.2658227847,
+   "parts": {
+    "move": 0.23071163154196464,
+    "sort": 0.305653090845325,
+    "plan": 0.030039828757249917,
+    "round 1": 0.23722586987076544,
+    "round 2": 0.10770082445143497,
+    "round 3": 0.08866875453326004
+   },
+   "energy": 3.0391141925335146,
+   "seconds_of_the_run": 0.11458335300000044
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-500-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 100,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 20000,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0010008499999997866,
+    0.000999867099999463,
+    0.0010007073000011246
+   ],
+   "seconds_per_step": 0.0010000030000014704,
+   "seconds_of_flight_and_sorting": 0.0006196360000032541,
+   "seconds_of_the_collisions": 0.0003802299999975389,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 107999610.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499994.5833333333,
+   "parts": {
+    "move": 0.2790888270113456,
+    "sort": 0.35859074872300806,
+    "plan": 0.06074695620471567,
+    "collide": 0.30157346806093066
+   },
+   "energy": 3.0389309521355585,
+   "seconds_of_the_run": 0.12165328999999048
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-500-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 100,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 20000,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.0024571520000051805,
+    "sift True, blind 0, gather False": 0.0013157129999967765,
+    "sift False, blind 0, gather False": 0.0008906679999967082,
+    "sift True, blind 4, gather False": 0.0010682070000029853,
+    "sift True, blind 8, gather False": 0.0006925520000038432,
+    "sift False, blind 8, gather False": 0.000669981000001485
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0012935222500011889,
+    0.0013025707499998874,
+    0.0012934604000022886
+   ],
+   "seconds_per_step": 0.0012933459999970864,
+   "seconds_of_flight_and_sorting": 0.0006228689999971948,
+   "seconds_of_the_collisions": 0.0006708579999923359,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 131998926.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499987.7954545454,
+   "parts": {
+    "move": 0.18235936820358634,
+    "sort": 0.23382989705104515,
+    "plan": 0.036302798074863814,
+    "draw": 0.059173964599827704,
+    "claim": 0.13442812145390295,
+    "collide": 0.317855237261668,
+    "sift": 0.036050613355106044
+   },
+   "batches": 1,
+   "energy": 3.0394430933962195,
+   "seconds_of_the_run": 0.35919324799999686
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-500-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 100,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 20000,
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.00040815399999871715,
+    "packed": 0.000392355999991878,
+    "cells": 0.00065375200000517
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0010099662499996498,
+    0.0010099511500008874,
+    0.0010107391499985852
+   ],
+   "seconds_per_step": 0.0010094799999933457,
+   "seconds_of_flight_and_sorting": 0.0006201710000084404,
+   "seconds_of_the_collisions": 0.00038928600000076585,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118499278.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499990.8607594937,
+   "parts": {
+    "move": 0.2657503795521712,
+    "sort": 0.33883276222224296,
+    "plan": 0.017943372031004497,
+    "round 1": 0.22645703635247574,
+    "round 2": 0.1510164498421056
+   },
+   "energy": 3.0396989883919057,
+   "seconds_of_the_run": 0.09224046199999236
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-500-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 100,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 20000,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.0004548710000022993,
+    "packed": 0.0004568989999995665,
+    "cells": 0.0006673919999968803
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0010776353499998947,
+    0.0010773997999997675,
+    0.0010771182999995688
+   ],
+   "seconds_per_step": 0.0010770869999987553,
+   "seconds_of_flight_and_sorting": 0.0006212519999877486,
+   "seconds_of_the_collisions": 0.0004557170000083488,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118499438.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499992.8860759493,
+   "parts": {
+    "move": 0.24816979195541405,
+    "sort": 0.3149241452498405,
+    "plan": 0.017274763341028745,
+    "round 1": 0.21518395434503898,
+    "round 2": 0.1118271073293244,
+    "round 3": 0.0926202377793533
+   },
+   "energy": 3.0398937158169637,
+   "seconds_of_the_run": 0.09545500599999457
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-5000-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 10,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 2000,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.002996671500001469,
+    0.002994986399999533,
+    0.0029948558500002775
+   ],
+   "seconds_per_step": 0.002993969000002039,
+   "seconds_of_flight_and_sorting": 0.0006235670000052096,
+   "seconds_of_the_collisions": 0.002369561999998382,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 107999775.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499996.875,
+   "parts": {
+    "move": 0.10314862770632645,
+    "sort": 0.13157061986903892,
+    "plan": 0.02299330170459575,
+    "collide": 0.7422874507200389
+   },
+   "energy": 3.0382447924122538,
+   "seconds_of_the_run": 0.2656846449999932
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-5000-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 10,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 2000,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.002283196999997017,
+    "sift True, blind 0, gather False": 0.001385999000007132,
+    "sift False, blind 0, gather False": 0.0009281410000028245,
+    "sift True, blind 4, gather False": 0.0011130549999904815,
+    "sift True, blind 8, gather False": 0.0007390499999928579,
+    "sift False, blind 8, gather False": 0.0007033729999932348
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.001328692200002024,
+    0.0013302230999990173,
+    0.001336418850000598
+   ],
+   "seconds_per_step": 0.0013270670000053997,
+   "seconds_of_flight_and_sorting": 0.0006261500000164233,
+   "seconds_of_the_collisions": 0.0007006510000024946,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 131999869.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499998.5113636365,
+   "parts": {
+    "move": 0.17894783978072223,
+    "sort": 0.23031836387859056,
+    "plan": 0.03754032421952892,
+    "draw": 0.05192845209013939,
+    "claim": 0.13657556867910622,
+    "collide": 0.3278111371450514,
+    "sift": 0.036878314206861294
+   },
+   "batches": 1,
+   "energy": 3.0391586092224636,
+   "seconds_of_the_run": 0.1974545829999954
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-5000-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 10,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 2000,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.00038174800000945197,
+    "packed": 0.00040737100000853843,
+    "cells": 0.005135738000006995
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.000999980599999617,
+    0.0009992179499995757,
+    0.0009986709999992628
+   ],
+   "seconds_per_step": 0.0009995690000010882,
+   "seconds_of_flight_and_sorting": 0.0006241359999989982,
+   "seconds_of_the_collisions": 0.00037508500000171807,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118499888.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499998.582278481,
+   "parts": {
+    "move": 0.2686472651231992,
+    "sort": 0.3479274096180678,
+    "plan": 0.018850478230053192,
+    "round 1": 0.22685547081510019,
+    "round 2": 0.13771937621357958
+   },
+   "energy": 3.039671554950504,
+   "seconds_of_the_run": 0.10799676199999908
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-5000-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 10,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 2000,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.0004326309999953537,
+    "packed": 0.0004642619999941644,
+    "cells": 0.0051390100000077155
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0010520850500014944,
+    0.0010534245500025464,
+    0.0010518380999975819
+   ],
+   "seconds_per_step": 0.0010528560000011566,
+   "seconds_of_flight_and_sorting": 0.000625061999997456,
+   "seconds_of_the_collisions": 0.00042658200000289526,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118499944.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499999.2911392406,
+   "parts": {
+    "move": 0.249126438425028,
+    "sort": 0.32711337002093815,
+    "plan": 0.01777949701186249,
+    "round 1": 0.22421413614625055,
+    "round 2": 0.09898571219520814,
+    "round 3": 0.08278084620071269
+   },
+   "energy": 3.038508487268344,
+   "seconds_of_the_run": 0.1081462950000116
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-50000-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 1,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.019772658950000733,
+    0.019792353949996767,
+    0.01978718980000451
+   ],
+   "seconds_per_step": 0.01977487999999994,
+   "seconds_of_flight_and_sorting": 0.0006335589999650892,
+   "seconds_of_the_collisions": 0.01914209700001379,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 107999949.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1499999.2916666667,
+   "parts": {
+    "move": 0.015543190272460717,
+    "sort": 0.02085897086910351,
+    "plan": 0.0035467780075105933,
+    "collide": 0.9600510608509252
+   },
+   "energy": 3.03821481378002,
+   "seconds_of_the_run": 1.4538591339999982
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-50000-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 1,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.0022893539999984114,
+    "sift True, blind 0, gather False": 0.0013722080000206915,
+    "sift False, blind 0, gather False": 0.000944842999984985,
+    "sift True, blind 4, gather False": 0.0010907430000202112,
+    "sift True, blind 8, gather False": 0.0007481609999899774,
+    "sift False, blind 8, gather False": 0.0007181300000240753
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0013490831999988019,
+    0.0013495799499963824,
+    0.0013448857000028624
+   ],
+   "seconds_per_step": 0.00134580100001358,
+   "seconds_of_flight_and_sorting": 0.0006348050000042349,
+   "seconds_of_the_collisions": 0.000710908000002064,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 132000065.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1500000.7386363635,
+   "parts": {
+    "move": 0.1746474731147076,
+    "sort": 0.24152043672704054,
+    "plan": 0.03535340555061782,
+    "draw": 0.0490318847642007,
+    "claim": 0.13354927363830485,
+    "collide": 0.3302596006545285,
+    "sift": 0.035637925550600025
+   },
+   "batches": 1,
+   "energy": 3.0406710479128947,
+   "seconds_of_the_run": 0.20469680499999754
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-50000-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 1,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.0003679169999770693,
+    "packed": 0.0003856380000115678,
+    "cells": 0.027136616999996477
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.000991167900002665,
+    0.0009933464499923162,
+    0.0009950534499992615
+   ],
+   "seconds_per_step": 0.0009931919999814909,
+   "seconds_of_flight_and_sorting": 0.0006339290000028086,
+   "seconds_of_the_collisions": 0.0003584950000004028,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118500029.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1500000.3670886075,
+   "parts": {
+    "move": 0.26965146210453744,
+    "sort": 0.3610883191021671,
+    "plan": 0.019038846507930158,
+    "round 1": 0.2139996621877077,
+    "round 2": 0.1362217100976576
+   },
+   "energy": 3.038842983708232,
+   "seconds_of_the_run": 0.19879692099999602
+  },
+  {
+   "block": "beside",
+   "id": "beside-10000000-50000-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 1,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 10000000,
+   "cells": 200,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.00041407099999446473,
+    "packed": 0.0004395189999968352,
+    "cells": 0.027081011999996463
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.0010416911500001902,
+    0.0010396821999989925,
+    0.0010392160499961278
+   ],
+   "seconds_per_step": 0.0010400059999824407,
+   "seconds_of_flight_and_sorting": 0.00063423299999954,
+   "seconds_of_the_collisions": 0.00040581999999744767,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 118500007.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1500000.0886075948,
+   "parts": {
+    "move": 0.2514437712928586,
+    "sort": 0.338731588503867,
+    "plan": 0.017195711227956913,
+    "round 1": 0.209747777221587,
+    "round 2": 0.10121814831253961,
+    "round 3": 0.08166300344119087
+   },
+   "energy": 3.0407096623946597,
+   "seconds_of_the_run": 0.17269563299998936
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 10000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000000,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.009004722699997103,
+    0.009002310349997345,
+    0.009006993899994598
+   ],
+   "seconds_per_step": 0.009006631000005427,
+   "seconds_of_flight_and_sorting": 0.005903633000002628,
+   "seconds_of_the_collisions": 0.003103278999986969,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 1079895130.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14998543.472222222,
+   "parts": {
+    "move": 0.28713554314336864,
+    "sort": 0.3707324141629011,
+    "plan": 0.01934813853577194,
+    "collide": 0.3227839041579583
+   },
+   "energy": 3.0386631175040866,
+   "seconds_of_the_run": 0.7136460379999789
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 10000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000000,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.007908170999996855,
+    "sift True, blind 0, gather False": 0.006565187000006745,
+    "sift False, blind 0, gather False": 0.006764159999988806,
+    "sift True, blind 4, gather False": 0.006678934000007075,
+    "sift True, blind 8, gather False": 0.006653704000001426,
+    "sift False, blind 8, gather False": 0.006551927000003843
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.012466344850001577,
+    0.012467696899999225,
+    0.012473225450000314
+   ],
+   "seconds_per_step": 0.01246666500000515,
+   "seconds_of_flight_and_sorting": 0.005901266000023497,
+   "seconds_of_the_collisions": 0.006563083999992614,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 1319867327.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14998492.352272727,
+   "parts": {
+    "move": 0.20300154234744358,
+    "sort": 0.2621168187763092,
+    "plan": 0.01378791708657552,
+    "draw": 0.15687367562794632,
+    "claim": 0.08624824673707136,
+    "collide": 0.2724847991699866,
+    "sift": 0.005487000254667446
+   },
+   "batches": 1,
+   "energy": 3.0402394384098983,
+   "seconds_of_the_run": 1.2286841700000082
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 10000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000000,
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.009063949999983834,
+    "packed": 0.003172703000018373,
+    "cells": 0.0055328260000067075
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.009067852349997452,
+    0.009067598449999537,
+    0.009066776799996035
+   ],
+   "seconds_per_step": 0.009067734000012706,
+   "seconds_of_flight_and_sorting": 0.0058990569999934905,
+   "seconds_of_the_collisions": 0.0031682569999986754,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1184880403.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14998486.11392405,
+   "parts": {
+    "move": 0.28354891396609755,
+    "sort": 0.36531448778088543,
+    "plan": 0.01781093604713492,
+    "round 1": 0.22337855354095304,
+    "round 2": 0.10994710866492904
+   },
+   "energy": 3.0392779302183746,
+   "seconds_of_the_run": 0.7819814009999959
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 10000,
+   "per_cell": 50,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000000,
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.010676248999999416,
+    "packed": 0.003369886000001543,
+    "cells": 0.005802660000000515
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.009269542449997914,
+    0.009271281399998088,
+    0.009268022399997734
+   ],
+   "seconds_per_step": 0.009270112999985258,
+   "seconds_of_flight_and_sorting": 0.005899684999974397,
+   "seconds_of_the_collisions": 0.003370080999985703,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1184500404.0,
+    "not_made": 17.370532197122614,
+    "over_the_longest_step": 13701.0
+   },
+   "counted_in_a_thousand": 0.011581566612128523,
+   "collisions_per_step": 14993676.0,
+   "parts": {
+    "move": 0.27663597426010567,
+    "sort": 0.3571002933891815,
+    "plan": 0.01809059598983745,
+    "round 1": 0.2355899844265454,
+    "round 2": 0.06483024229216897,
+    "round 3": 0.04775290964216104
+   },
+   "energy": 3.0390833965151223,
+   "seconds_of_the_run": 0.8617744989999778
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-500-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 1000,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 200000,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.010246402899994678,
+    0.010249174349988266,
+    0.010247256700003505
+   ],
+   "seconds_per_step": 0.010246727999970062,
+   "seconds_of_flight_and_sorting": 0.005762436000054549,
+   "seconds_of_the_collisions": 0.004484384000022601,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 1079988994.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999847.138888888,
+   "parts": {
+    "move": 0.25117180433791814,
+    "sort": 0.3140667886807652,
+    "plan": 0.007135726348127025,
+    "collide": 0.4276256806331896
+   },
+   "energy": 3.0386294077317775,
+   "seconds_of_the_run": 0.8000654789999544
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-500-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 1000,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 200000,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.006752462999997988,
+    "sift True, blind 0, gather False": 0.005291812999985268,
+    "sift False, blind 0, gather False": 0.0055077569999752995,
+    "sift True, blind 4, gather False": 0.005449240000018563,
+    "sift True, blind 8, gather False": 0.005271523999965666,
+    "sift False, blind 8, gather False": 0.005180206000034104
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.010973427599995488,
+    0.010980099150000911,
+    0.01098038220000035
+   ],
+   "seconds_per_step": 0.01094386099998701,
+   "seconds_of_flight_and_sorting": 0.005761799999959294,
+   "seconds_of_the_collisions": 0.0051805810000473684,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 1319986024.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999841.181818182,
+   "parts": {
+    "move": 0.2261036219778107,
+    "sort": 0.2824936157978841,
+    "plan": 0.005605651758136996,
+    "draw": 0.02602556616515835,
+    "claim": 0.1092137318818728,
+    "collide": 0.339115627287563,
+    "sift": 0.011442185131574023
+   },
+   "batches": 2,
+   "energy": 3.0402401599648017,
+   "seconds_of_the_run": 1.0754477710000288
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-500-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 1000,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 200000,
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.002915462999965257,
+    "packed": 0.0026602590000379678,
+    "cells": 0.003825164999966546
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.008420299200008686,
+    0.008415706049993333,
+    0.00841595125000083
+   ],
+   "seconds_per_step": 0.008417309999970257,
+   "seconds_of_flight_and_sorting": 0.005758077000052708,
+   "seconds_of_the_collisions": 0.002659751999999571,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1184988241.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999851.151898734,
+   "parts": {
+    "move": 0.30347962811840645,
+    "sort": 0.37727596035560124,
+    "plan": 0.004448459301629446,
+    "round 1": 0.20547667139757456,
+    "round 2": 0.10931928082678831
+   },
+   "energy": 3.0391140796144187,
+   "seconds_of_the_run": 0.7121407900000349
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-500-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 1000,
+   "per_cell": 500,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 200000,
+   "seed": 1,
+   "way": "packed",
+   "ways": {
+    "slots": 0.0031629420000172104,
+    "packed": 0.002783093999994435,
+    "cells": 0.003848870000012994
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.008549874500002375,
+    0.00855020859999911,
+    0.008546623899994188
+   ],
+   "seconds_per_step": 0.008548728999983268,
+   "seconds_of_flight_and_sorting": 0.0057572140000274885,
+   "seconds_of_the_collisions": 0.0027921000000219465,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1184987760.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999845.06329114,
+   "parts": {
+    "move": 0.2980054170917933,
+    "sort": 0.3705554022379518,
+    "plan": 0.004282726398623823,
+    "round 1": 0.21717484045983443,
+    "round 2": 0.06426627851773958,
+    "round 3": 0.04571533529405706
+   },
+   "energy": 3.039120307131582,
+   "seconds_of_the_run": 0.7237420929999985
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-5000-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 100,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 20000,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.009150858749995905,
+    0.00914822585000934,
+    0.009156084750009086
+   ],
+   "seconds_per_step": 0.009154727000009188,
+   "seconds_of_flight_and_sorting": 0.00579649500002688,
+   "seconds_of_the_collisions": 0.0033577650000324866,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 1079999590.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999994.305555556,
+   "parts": {
+    "move": 0.28143941262531197,
+    "sort": 0.3551045035415156,
+    "plan": 0.007687962933604272,
+    "collide": 0.3557681208995681
+   },
+   "energy": 3.0387726649759608,
+   "seconds_of_the_run": 0.7319817070000454
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-5000-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 100,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 20000,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.007361411000033513,
+    "sift True, blind 0, gather False": 0.005734872999937579,
+    "sift False, blind 0, gather False": 0.0057368320000250606,
+    "sift True, blind 4, gather False": 0.005770570999970914,
+    "sift True, blind 8, gather False": 0.005504539000071418,
+    "sift False, blind 8, gather False": 0.0054027219999852605
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.01129002785000921,
+    0.01124927955002022,
+    0.01125516155001378
+   ],
+   "seconds_per_step": 0.011207585000079234,
+   "seconds_of_flight_and_sorting": 0.005794845000082205,
+   "seconds_of_the_collisions": 0.00541365300000507,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 1319999151.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999990.352272727,
+   "parts": {
+    "move": 0.22533527115540342,
+    "sort": 0.2831856849735462,
+    "plan": 0.0049075758759022075,
+    "draw": 0.016073552477239964,
+    "claim": 0.10891882435286841,
+    "collide": 0.355971142440386,
+    "sift": 0.005607948724653818
+   },
+   "batches": 1,
+   "energy": 3.0402361695292175,
+   "seconds_of_the_run": 1.1049718570000095
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-5000-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 100,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 20000,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.0025918320000073436,
+    "packed": 0.002716790000022229,
+    "cells": 0.005402252000067165
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.008379614250009127,
+    0.008373427999981687,
+    0.008381104950007056
+   ],
+   "seconds_per_step": 0.008379622999996172,
+   "seconds_of_flight_and_sorting": 0.005792387999917992,
+   "seconds_of_the_collisions": 0.0025857589999986885,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1184998958.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999986.810126582,
+   "parts": {
+    "move": 0.30543906940461185,
+    "sort": 0.3838129398363221,
+    "plan": 0.0024193777759905625,
+    "round 1": 0.20830859112782246,
+    "round 2": 0.10002002185525302
+   },
+   "energy": 3.039222810369461,
+   "seconds_of_the_run": 0.7282734699999764
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-5000-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 100,
+   "per_cell": 5000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 20000,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.0027020570000786392,
+    "packed": 0.002895469999998568,
+    "cells": 0.00542013799997676
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.00848864489998391,
+    0.008567865649985152,
+    0.008654145149989745
+   ],
+   "seconds_per_step": 0.008493670000007114,
+   "seconds_of_flight_and_sorting": 0.0057928959998889695,
+   "seconds_of_the_collisions": 0.002701161000004504,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1184999095.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999988.544303797,
+   "parts": {
+    "move": 0.300349370094373,
+    "sort": 0.37793103560321134,
+    "plan": 0.0024010848649933074,
+    "round 1": 0.22272334970650212,
+    "round 2": 0.056966054706970325,
+    "round 3": 0.039629105023949875
+   },
+   "energy": 3.0391221993104183,
+   "seconds_of_the_run": 0.7417067699999507
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50000-bird-cells",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-cells",
+   "copies": 10,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000,
+   "seed": 1,
+   "steps_of_a_set": 20,
+   "sets": [
+    0.028855051750008444,
+    0.02884466889999544,
+    0.028860058899988418
+   ],
+   "seconds_per_step": 0.028850686000055248,
+   "seconds_of_flight_and_sorting": 0.005893408000133604,
+   "seconds_of_the_collisions": 0.022955260000003364,
+   "steps_before": 12,
+   "counted": {
+    "collisions": 1079999963.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 14999999.486111112,
+   "parts": {
+    "move": 0.09012866081526945,
+    "sort": 0.11668571288428421,
+    "plan": 0.0024196264832861496,
+    "collide": 0.7907659998171602
+   },
+   "energy": 3.038599877218914,
+   "seconds_of_the_run": 2.1288291080001045
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50000-bird-batches",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "bird-batches",
+   "copies": 10,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000,
+   "seed": 1,
+   "way": "sift False, blind 8, gather False",
+   "ways": {
+    "sift True, blind 0, gather True": 0.014522283000019343,
+    "sift True, blind 0, gather False": 0.005780251000032877,
+    "sift False, blind 0, gather False": 0.0059011020000525605,
+    "sift True, blind 4, gather False": 0.005894494000017403,
+    "sift True, blind 8, gather False": 0.005642544000011185,
+    "sift False, blind 8, gather False": 0.005546251999930973
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.011485215199985532,
+    0.011473532599984538,
+    0.011514262399998643
+   ],
+   "seconds_per_step": 0.011441596000054233,
+   "seconds_of_flight_and_sorting": 0.0058933309999247285,
+   "seconds_of_the_collisions": 0.005547234000005119,
+   "steps_before": 28,
+   "counted": {
+    "collisions": 1320000124.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 15000001.409090908,
+   "parts": {
+    "move": 0.22062784432144492,
+    "sort": 0.2852340198290369,
+    "plan": 0.00472025612772868,
+    "draw": 0.01478382818681826,
+    "claim": 0.10750567389672805,
+    "collide": 0.36179888282348266,
+    "sift": 0.005329494814760567
+   },
+   "batches": 1,
+   "energy": 3.0403483932880007,
+   "seconds_of_the_run": 1.248937125999987
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50000-hdsmc-2",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-2",
+   "copies": 10,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.002406414000006407,
+    "packed": 0.0025213369999619317,
+    "cells": 0.02937546900000143
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.008290875750014947,
+    0.008289739350004766,
+    0.008288629899993794
+   ],
+   "seconds_per_step": 0.008289718000014545,
+   "seconds_of_flight_and_sorting": 0.005892427000048883,
+   "seconds_of_the_collisions": 0.0023975139999947714,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1185000025.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 15000000.316455696,
+   "parts": {
+    "move": 0.30891068900272106,
+    "sort": 0.40011823113280665,
+    "plan": 0.002341798638646995,
+    "round 1": 0.18585303633194175,
+    "round 2": 0.10277624489388354
+   },
+   "energy": 3.039541071393963,
+   "seconds_of_the_run": 0.7894731679999722
+  },
+  {
+   "block": "beside",
+   "id": "beside-100000000-50000-hdsmc-3",
+   "what": "timing",
+   "flow": "shear",
+   "contestant": "hdsmc-3",
+   "copies": 10,
+   "per_cell": 50000,
+   "zeta": 0.3,
+   "cost": 1,
+   "particles": 100000000,
+   "cells": 2000,
+   "seed": 1,
+   "way": "slots",
+   "ways": {
+    "slots": 0.002558302000011281,
+    "packed": 0.002629813999988073,
+    "cells": 0.029328622000093674
+   },
+   "steps_of_a_set": 20,
+   "sets": [
+    0.008439753449994213,
+    0.008438563100014562,
+    0.008440901150004265
+   ],
+   "seconds_per_step": 0.008440933999963818,
+   "seconds_of_flight_and_sorting": 0.005892958999993425,
+   "seconds_of_the_collisions": 0.0025475599999253973,
+   "steps_before": 19,
+   "counted": {
+    "collisions": 1185000079.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 15000001.0,
+   "parts": {
+    "move": 0.30229678138317595,
+    "sort": 0.39153647967690086,
+    "plan": 0.0023315051729390175,
+    "round 1": 0.19614193239462893,
+    "round 2": 0.06443046018653124,
+    "round 3": 0.04326284118582398
+   },
+   "energy": 3.0396716120755514,
+   "seconds_of_the_run": 0.8000093140000217
+  }
+ ],
+ "seconds": 1257.48317360878
+}

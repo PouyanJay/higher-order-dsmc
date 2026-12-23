@@ -1,0 +1,65 @@
+\section{Real flows}
+\label{sec:flows}
+
+\emph{Does the error of a collision step matter in a flow that somebody would want to compute?} Four flows answer. In the first three the theory or a very short step says what is right. The fourth is the flow past a blunt body for which a published calculation exists. Flight and collisions are taken in turn. For the wall and the mixture the flight is made in two halves, one on either side of the collisions, as Strang proposed~\cite{strang1968}. Over many steps the two ways differ only in where a step begins.
+
+\subsection{A wall set in motion, a mixture spun up}
+
+A wall at the edge of a gas at rest begins to slide. Momentum diffuses into the gas, the faster the more viscous it is. \Cref{fig:flows}(a) and (b) show the velocity of the gas, and how far each scheme is off from Bird's scheme at a very short step. At $\cf=0.3$ Nanbu's gas, 7.5\% less viscous, lags behind by up to 1.35\% of the velocity of the wall. The orders 2 and 3 are on Bird's line.
+
+In a cylinder that begins to turn, a mixture of argon and helium does two things one after the other. First the turning is passed inwards, by viscosity. Then the heavy gas gathers at the wall and the light one at the axis, by diffusion. \Cref{fig:flows}(c) and (d) have the two gases in the end, when the wall moves at 3.6 thermal speeds. Nanbu's scheme at $\cf=0.5$ takes $4.3\pm0.3\%$ too long for the first and $6.3\pm0.6\%$ for the second (\cref{tab:flows}). The order 3 is within its scatter of the right times in both.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{flows}
+  \caption{Three flows. (a) The velocity of the gas beside a wall that began to slide, at three times, and (b) how far each scheme is off, in per cent of the velocity of the wall, at $\cf=0.3$. (c), (d) Argon and helium in a spun cylinder, in the end. (e) The strength of the vortices between two cylinders along the time, at $\cf=0.3$ and an inner cylinder at 1.9 thermal speeds.}
+  \label{fig:flows}
+\end{figure}
+
+\subsection{Vortices between two cylinders}
+
+A gas between two cylinders, of which the inner one turns, flows in circles. Above a certain speed this flow gives way, and rings of vortices form. The less viscous the gas, the lower that speed. So here the error of a collision step can decide not how strong something is, but whether it is there at all.
+
+The gas is one of variable hard spheres~\cite{bird1994} with the viscosity law of air ($\mu\propto T^{0.77}$), between cylinders whose radii are as 4 to 5, with a gap of 64 mean free paths and a mirror at each end, one gap apart. At $\cf=0.3$ the vortices set in at 1.620 thermal speeds with Bird's scheme at a very short step, at 1.618 and 1.624 with the orders 2 and 3, and at 1.558 with Nanbu's. At 1.9 thermal speeds, where every scheme has vortices, those of Nanbu's scheme end 12\% too strong (\cref{fig:flows}(e)).
+
+\Cref{fig:vortices} looks between the critical speeds. At $\cf=0.5$ the formula puts that of Nanbu's gas at 1.48. The inner cylinder is run at 1.56, with 12 million particles, three gases for each scheme. Bird's scheme has a ring of $0.04\pm0.02\%$ of the speed of the cylinder and the order 3 one of $0.06\pm0.02\%$, which is the scatter of the particles: there is no ring. Nanbu's scheme has one of $1.960\pm0.004\%$. \emph{Its vortices are made by the time step.} At 2.3 thermal speeds, where the gas does have a ring, Bird's scheme and the order 3 give it the same strength, $3.417\pm0.002\%$ and $3.418\pm0.002\%$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{vortices}
+  \caption{Vortices that are there and vortices that are not. Each picture is a cut through the gap between the cylinders, with the inner one at its foot. (a) The ring at 2.3 thermal speeds and $\cf=0.3$, by Bird's scheme and by the order 3, and (b) the gas that moves outwards in the middle of the gap. (c) The same cut at 1.56, between the critical speed of Nanbu's gas at $\cf=0.5$ and that of the true gas. (d) The strength of the ring along the time at that speed, in each of three gases.}
+  \label{fig:vortices}
+\end{figure}
+
+\subsection{Argon at Mach 10 past a cylinder}
+
+The last flow has a strong bow shock, a thin layer at a cold wall, and a wake so thin that a cell holds few particles. It is that of Lofthouse~\cite{lofthouse2008,lofthouse2007}: argon at Mach 10 and 200\,K past a cylinder of 12 inches (0.3048\,m) with a wall at 500\,K, at the Knudsen numbers that are labelled 0.25, 0.05 and 0.01 there. The gas is made of the same variable hard spheres ($\mu\propto T^{0.734}$). Half of the flow is followed, in 28\,800 to 432\,000 cells that are thin at the wall. A step of the flow holds several collision steps, as many as the densest cells at the wall need.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{cylinder}
+  \caption{Argon at Mach 10 past a cylinder. (a) The density, above, and the temperature, below, with the paths of the gas, by the order 3 at the label 0.05. (b) The way to the front of the cylinder. (c) to (e) What the wall is given, from its front to its rear, at three densities of the stream: the coefficients of pressure, friction and heat, with those of Lofthouse~\cite{lofthouse2008} as points. The lines of the three schemes lie on each other. (f), (g) What a step four times as long changes in the temperature, with Nanbu's scheme and with the order 3, each against Bird's. (h) The drag, and the heat at the front, against those published.}
+  \label{fig:cylinder}
+\end{figure}
+
+\Cref{fig:cylinder} has the flow and \cref{tab:cylinder} the numbers. All the schemes lie on the published curves of the pressure, the friction and the heat, at all three densities. The drag of the order 3 is that of Bird's scheme to 0.04\%. Nanbu's is 0.1\% lower at the two lower densities, and its heating of the front 0.8\% lower at the middle one. At the highest density no difference between the schemes stands clear of the errors.
+
+Two things have to be said plainly. First, our drag is 0.9 to 1.5\% under the published one and our heating 2 to 4\% under, for every scheme alike. Finer and coarser cells, shorter and longer steps, sixteen times the particles and a wider domain move the drag by about 0.1\% at the most. They were tried at the middle density, the wider domain at the lowest one too. The published curves themselves add up to a drag 0.3 to 0.7\% under the published tables. We have not found the cause of the rest. Second, at the usual short step this flow does not need a better collision step: Nanbu's scheme is nearly as good. Only at a step four times as long does its shock become visibly thinner, as \cref{fig:cylinder}(f) shows and as the next section makes clear.
+
+\begin{table}[t]
+  \centering
+  \caption{The cylinder against the calculation of Lofthouse~\cite{lofthouse2008}, in per cent. The drag and the heat at the front: how far they are off, with the error of our mean. The curves along the wall: the root of the mean square of the distance, over the highest value of the curve.}
+  \label{tab:cylinder}
+  \small
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    & & & & \multicolumn{3}{c}{Curve along the wall}\\
+    \cmidrule(l){5-7}
+    Kn (label) & Method & Drag & Heat at the front & Pressure & Friction & Heat\\
+    \midrule
+    \rows{cylinder}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\emph{Nanbu's error is a few per cent in most flows. Where a flow stands on an edge, it can make something that is not there. The orders 2 and 3 do in every flow what Bird's scheme does.}

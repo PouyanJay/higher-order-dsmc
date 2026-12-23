@@ -24,7 +24,9 @@ measures in its own test of the flow:
                    of vortices set in, for their strength, their growth
                    and the critical speed (Test 11);
   S, spun up:      argon and helium in a cylinder whose wall turns, for
-                   the times of spin-up and of separation (Test 12).
+                   the times of spin-up and of separation (Test 12);
+  V, a picture:    the vortices of block R in one copy of the flow, for
+                   the field of the rings at two speeds.
 
 A run to its end is of a billion particles where that costs little, and
 of a hundred million or fewer where it would cost dollars; each says which.
@@ -143,6 +145,16 @@ def matrix(fewer=1):
     for name in FOUR:
         add("S", "spin", "spin", name, 500, 2000, 0.3)
 
+    # V: one copy with the particles of twenty, so that the field can be
+    # drawn. First rings well above the critical speed; then a speed that
+    # is under the critical speed of the gas and above that of the gas that
+    # Nanbu's scheme makes of it at a step of a half, where its viscosity
+    # is an eighth too low.
+    for name in ("bird-batches", "hdsmc-3"):
+        add("V", "picture", "vortices", name, 1, 840, 0.3, speed=2.3, time=14000.0, stretches=56)
+    for name in ("bird-batches", "nanbu", "hdsmc-3-2"):
+        add("V", "picture", "vortices", name, 1, 840, 0.5, speed=1.56, time=40000.0, stretches=80)
+
     for number, run in enumerate(runs):
         run["id"] = "%s-%03d" % (run["block"], number)
     return runs
@@ -241,8 +253,61 @@ def _vortices(f, run):
     }
 
 
+def _picture(f, run):
+    """The field of the rings: the strength of each ring stretch by stretch,
+    and place by place the number density, the velocity and the temperature
+    of the gas, over the last quarter of the run and over single stretches
+    on the way there. It is looked at every fourth collision time."""
+    gap, backend = f.gap, f.backend
+    stretches = run["stretches"]
+    steps = max(1, int(round(run["time"] / stretches / gap.time_step)))
+    every = max(1, int(round(4.0 / gap.time_step)))
+    end = stretches - stretches // 4
+    shown = sorted({int(round(end * k / 6.0)) for k in range(1, 6)})
+    course, fields, whole = [], [], None
+
+    def drawn(rows):
+        """Row by row of the sums: the number density over the mean, the
+        velocity along the radius, round and along the axis, and the
+        temperature."""
+        mean = sum(row[0] for row in rows) / len(rows)
+        out = []
+        for n, r, t, z, along, across in (row[:6] for row in rows):
+            if n <= 0:
+                out.append((0.0, 0.0, 0.0, 0.0, 0.0))
+                continue
+            v = (r / n, t / n, z / n)
+            out.append((n / mean,) + v + (((along + across) / n - sum(x * x for x in v)) / 3.0,))
+        return [[round(value, 5) for value in column] for column in zip(*out)]
+
+    for stretch in range(1, stretches + 1):
+        backend.forget_the_cells()
+        added = None
+        for step in range(1, steps + 1):
+            f.step()
+            if step % every == 0:
+                backend.look_at_the_cells()
+                if stretch in shown or stretch > end:
+                    added = flow.added(added, backend.sums())
+        course.append(backend.rings(gap.along, gap.layers, cylinders.MODES)[0])
+        if stretch in shown:
+            fields.append({"until": stretch * steps * gap.time_step, "field": drawn(added)})
+        if stretch > end:
+            whole = flow.added(whole, added)
+    last = course[end:]
+    strongest = max(range(cylinders.MODES), key=lambda m: sum(abs(row[m]) for row in last))
+    strength = sum(abs(row[strongest]) for row in last) / len(last)
+    return {
+        "found": strength / gap.speed, "by_its_step": 0.0, "ring": strongest + 1, "strength": strength,
+        "least": 5.0 * 2.0 / math.sqrt(gap.per_copy), "course": course, "stretch": steps * gap.time_step,
+        "shells": gap.layers, "along": gap.along, "inner": gap.start, "gap": gap.length, "height": gap.height,
+        "columns": ["density", "velocity_r", "velocity_theta", "velocity_z", "temperature"],
+        "on_the_way": fields, "in_the_end": drawn(whole),
+    }
+
+
 MEASURES = {
-    "heat": _heat, "beam": _beam, "drift": _drift, "mixing": _mixing, "torque": _torque,
+    "picture": _picture, "heat": _heat, "beam": _beam, "drift": _drift, "mixing": _mixing, "torque": _torque,
     "spin": _spin, "vortices": _vortices,
 }
 
@@ -271,6 +336,18 @@ MAKERS.update({what: to_its_end for what in MEASURES})
 def said_of(result):
     """One line of what a run found."""
     what = result["what"]
+    if what == "shock":
+        import shock_matrix
+
+        return shock_matrix.said_of(result)
+    if what == "stream":
+        import stream_matrix
+
+        return stream_matrix.said_of(result)
+    if what in ("collision", "lengths", "rest", "cold"):
+        import molecule_matrix
+
+        return molecule_matrix.said_of(result)
     if what == "timing":
         return "%.3e s a step (%.3e flight and sorting, %.3e collisions)%s" % (
             result["seconds_per_step"], result["seconds_of_flight_and_sorting"],
@@ -303,7 +380,7 @@ def some_runs(make_backend, runs, say=print, done=None, made=()):
     results = []
     backend = None
     for run in sorted(runs, key=lambda r: (r["particles"], r["id"])):
-        for seed in range(1, run.get("seeds", 1) + 1):
+        for seed in range(run.get("from_seed", 1), run.get("from_seed", 1) + run.get("seeds", 1)):
             if (run["id"], seed) in made:
                 continue
             if backend is None or backend.particles != run["particles"]:
@@ -311,7 +388,20 @@ def some_runs(make_backend, runs, say=print, done=None, made=()):
                 backend = make_backend(run["particles"])
             began = time.perf_counter()
             try:
-                result = MAKERS[run["what"]](backend, run, seed)
+                if run["what"] == "shock":
+                    import shock_matrix
+
+                    result = shock_matrix.a_shock(backend, run, seed)
+                elif run["what"] == "stream":
+                    import stream_matrix
+
+                    result = stream_matrix.a_stream(backend, run, seed)
+                elif run["what"] in ("collision", "lengths", "rest", "cold"):
+                    import molecule_matrix
+
+                    result = molecule_matrix.MAKERS[run["what"]](backend, run, seed)
+                else:
+                    result = MAKERS[run["what"]](backend, run, seed)
             except Exception as error:  # noqa: BLE001
                 result = dict(run)
                 result.update({"seed": seed, "stopped": "%s: %s" % (type(error).__name__, error)})

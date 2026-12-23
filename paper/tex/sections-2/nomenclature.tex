@@ -1,0 +1,82 @@
+% The symbols of the paper, in a box at the head of a page.
+\begin{table}[t]
+\newcommand{\kind}[1]{\addlinespace[4pt]\multicolumn{3}{@{}l}{\sffamily\bfseries #1}\\\addlinespace[1pt]}
+\newcommand{\at}[1]{\textup{(\ref{#1})}}
+\setlength{\fboxsep}{9pt}
+\setlength{\tabcolsep}{0pt}
+\colorbox{ground}{\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+{\sffamily\bfseries\large Nomenclature}\hfill{\footnotesize\sffamily\color{quiet}The number at the right is that of the equation.}\par
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{minipage}[t]{78mm}
+\vspace{0pt}
+\begin{tabular}[t]{@{}p{13mm}>{\raggedright\arraybackslash}p{57mm}>{\raggedleft\arraybackslash}p{8mm}@{}}
+  \kind{Roman letters}
+  $\share mj$ & share of the group $j$ in a step of the order $m$ & \at{eq:step}\\
+  $A$, $b$, $C_n$ & constants of the energy $\phi$ of two sites; $D_n$ damps its pull & \at{eq:sites}\\
+  $B_m$ & constant in the bound of the error of one step & \at{eq:bell}\\
+  $c_r$ & relative speed of the two particles of a pair\\
+  $d(f,g)$ & distance of two gases of Maxwell molecules & \at{eq:maxwell}\\
+  $E_m$ & largest error of one step & \at{eq:worst}\\
+  $f$ & distribution of the velocities of the molecules & \at{eq:boltzmann}\\
+  $\hat f$ & its Fourier transform\\
+  $f_j$, $f^n$ & distribution of the group $j$; after $n$ steps & \at{eq:groups}\\
+  $G(g,h)$ & gas after particles of $g$ have met those of $h$ & \at{eq:gain}\\
+  $\Kn$ & Knudsen number: mean free path over $L$ & \at{eq:boltzmann}\\
+  $L$ & a length of the flow\\
+  $m$ & order of the step, number of its rounds\\
+  $M$ & distribution in equilibrium\\
+  $n$ & number density; in $f^n$, $\stime_n$: number of steps\\
+  $N$ & number of particles in a cell\\
+  $N_k$ & number of pairs in the round $k$ & \at{eq:counts}\\
+  $P$, $Q$ & gain of the collisions; gain less loss & \at{eq:split}\\
+  $\euler$ & one step of Nanbu's scheme & \at{eq:stages}\\
+  $q$ & a quantity that relaxes: stress, heat flux\\
+  $r$, $r_m$ & share of $q$ that a collision step leaves & \at{eq:share-left}\\
+  $R$ & specific gas constant; $\sqrt{RT}$: thermal speed\\
+  $S_m(\cf)$ & collision step of the order $m$ & \at{eq:taylor}\\
+  $t$, $\Delta t$ & time, time step\\
+  $\tcoll$ & mean time between two meetings & \at{eq:zeta}\\
+  $\trelax$ & time in which a flux relaxes; $x=\Delta t/\trelax$ & \at{eq:formula}\\
+  $T$ & temperature\\
+  $\vel$, $\vel_*$ & velocities of the two particles of a pair\\
+  $\vel'$, $\vel_*'$ & the same on the other side of a collision\\
+  $w_j$ & weight of the group $j$ in the exact solution & \at{eq:wild}\\
+  $z$, $z'$ & charges of two sites & \at{eq:sites}\\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{81mm}
+\vspace{0pt}
+\begin{tabular}[t]{@{}p{17mm}>{\raggedright\arraybackslash}p{56mm}>{\raggedleft\arraybackslash}p{8mm}@{}}
+  \kind{Greek letters}
+  $\gamma$ & part of the stress that a meeting passes on & \at{eq:passed-on}\\
+  $\Gamma$ & rate at which the flight builds up a flux\\
+  $\delta$ & thickness of a shock wave & \at{eq:thickness}\\
+  $\cf$ & collision fraction: the mean number of meetings of a particle in one step & \at{eq:zeta}\\
+  $\lambda$ & rate at which $q$ relaxes, in the time $\stime$\\
+  $\lambda_1$ & mean free path ahead of a shock wave & \at{eq:thickness}\\
+  $\Lambda$ & bound of $\sigma_Tc_r$ for the pairs of a cell\\
+  $\mu$, $\mu_1$ & viscosity, and ahead of a shock wave\\
+  $\nu$ & collision frequency; with a bound, the rate of the meetings & \at{eq:gain-loss}\\
+  $\rho_1$, $\rho_2$ & density ahead of a shock wave and behind it\\
+  $\sigma$, $\sigma_T$ & differential and total cross section\\
+  $\stime$ & time in units of $\tcoll$; $\stime_n=n\cf$ & \at{eq:collision}\\
+  $\phi(\ell)$ & energy of two sites at the distance $\ell$; $\alpha$, a constant of it & \at{eq:sites}\\
+  $\chi$ & angle by which a collision turns a pair\\
+  $\dir$ & direction that belongs to $\chi$\\
+\end{tabular}\par
+\renewcommand{\kind}[1]{\addlinespace[4pt]\multicolumn{2}{@{}l}{\sffamily\bfseries #1}\\\addlinespace[1pt]}
+\begin{tabular}[t]{@{}p{17mm}>{\raggedright\arraybackslash}p{64mm}@{}}
+  \kind{Words and short names}
+  DSMC & direct simulation Monte Carlo\\
+  H-DSMC $m$ & high-order DSMC, the method of this paper, at the order $m$; in the text also ``the order $m$''\\
+  meeting & a pair is picked: it collides or keeps its velocities\\
+  group $j$ & the particles with $j$ meetings behind them\\
+  round & pairs made at once, no particle in two of them\\
+  part & one of several collision steps in a step of the flow\\
+  rod & a molecule whose atoms keep their distances: it turns and does not vibrate\\
+  SPARTA & Stochastic PArallel Rarefied-gas Time-accurate Analyzer, the public DSMC code of Sandia National Laboratories\\
+\end{tabular}
+\end{minipage}
+\end{minipage}}
+\end{table}

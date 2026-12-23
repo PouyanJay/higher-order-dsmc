@@ -12,13 +12,17 @@ void k_flow_start(double *x, double *z, unsigned char *kinds, double *velocities
 }
 
 /* The number after the last cell counts the particles that a wall sent as
- * a beam. */
+ * a beam, or those in the store of a stream. */
 void k_flow_move(double *x, double *z, const unsigned char *kinds, double *velocities,
                  u64 particles, u64 cells_in_all, const double *flow, double time_step, u32 step,
-                 u32 k0, u32 k1, u32 *count) {
+                 u32 k0, u32 k1, u32 *count, const u32 *starts, double *surface) {
     for (u64 t = 0; t < particles; t++)
         count[moved(x, z, kinds, velocities, t, flow, time_step, step, k0, k1,
-                    count + cells_in_all)]++;
+                    count + cells_in_all, starts[cells_in_all], surface)]++;
+}
+
+void k_flow_look(const double *velocities, const u32 *starts, u64 cells, double *table) {
+    for (u64 t = 0; t < cells; t++) look_into_a_cell(velocities, starts, t, table);
 }
 
 /* Where each cell begins, from its count: `starts` has one number more
@@ -36,9 +40,15 @@ void k_flow_scatter(const double *x, const double *z, const unsigned char *kinds
         x_out[to] = x[t];
         if (flow[ALONG] > 1.0) z_out[to] = z[t];
         if (flow[KINDS_IN_THE_FLOW] > 1.0) kinds_out[to] = kinds[t];
-        v_out[3 * to] = velocities[3 * t];
-        v_out[3 * to + 1] = velocities[3 * t + 1];
-        v_out[3 * to + 2] = velocities[3 * t + 2];
+        v_out[OF_A_PARTICLE * to] = velocities[OF_A_PARTICLE * t];
+        v_out[OF_A_PARTICLE * to + 1] = velocities[OF_A_PARTICLE * t + 1];
+        v_out[OF_A_PARTICLE * to + 2] = velocities[OF_A_PARTICLE * t + 2];
+#ifdef HDSMC_MOLECULES
+        /* And its turning. */
+        v_out[OF_A_PARTICLE * to + 3] = velocities[OF_A_PARTICLE * t + 3];
+        v_out[OF_A_PARTICLE * to + 4] = velocities[OF_A_PARTICLE * t + 4];
+        v_out[OF_A_PARTICLE * to + 5] = velocities[OF_A_PARTICLE * t + 5];
+#endif
     }
 }
 
@@ -61,6 +71,12 @@ void k_flow_in_the_cells(const double *x, const double *z, const double *velocit
         u64 to = from + length < particles ? from + length : particles;
         if (from < to) first_component_in_the_cells(x, z, velocities, from, to, flow, of_the_cells);
     }
+}
+
+void k_flow_velocities(const double *x, const double *velocities, u64 particles, const double *how,
+                       u32 across, u32 bins, u32 *table) {
+    for (u64 t = 0; t < particles; t++)
+        count_by_place_and_velocity(x[t], velocities + OF_A_PARTICLE * t, how, across, bins, table);
 }
 
 void k_flow_owed(double *kept, u64 cells, const double *scheme, u32 k0, u32 k1) {
@@ -232,10 +248,12 @@ double k_flow_kept(const double *kept, u64 cells, int column) {
  * that passed the test. */
 u64 k_flow_changed(const double *velocities, const double *before, u64 particles) {
     u64 changed = 0;
-    for (u64 i = 0; i < particles; i++)
-        if (velocities[3 * i] != before[3 * i] || velocities[3 * i + 1] != before[3 * i + 1] ||
-            velocities[3 * i + 2] != before[3 * i + 2])
-            changed++;
+    for (u64 i = 0; i < particles; i++) {
+        int differs = 0;
+        for (int a = 0; a < OF_A_PARTICLE; a++)
+            if (velocities[OF_A_PARTICLE * i + a] != before[OF_A_PARTICLE * i + a]) differs = 1;
+        changed += differs;
+    }
     return changed;
 }
 
@@ -248,6 +266,15 @@ u32 k_flow_plan_of_one(u64 n, const double *scheme, double *kept, u32 *made) {
 void k_flow_wanted(u64 n, const double *scheme, const double *kept, double *wanted) {
     int over;
     wanted_by_a_cell(n, 0, scheme, kept, wanted, &over);
+}
+
+void k_flow_members(int order, int round, u64 s, const u32 *made, u64 n, const u32 *keys,
+                    u64 *two) {
+    members_of_a_pair(order, round, s, made, n, bits_of_a_cell(n), keys, two, two + 1);
+}
+
+u64 k_flow_order(u64 place, u64 n, const u32 *keys) {
+    return order_of(place, n, bits_of_a_cell(n), keys);
 }
 
 void k_flow_places(int order, int round, u64 s, const u32 *made, u64 *places) {
@@ -265,10 +292,27 @@ void k_flow_collide(double *velocities, const unsigned char *kinds, u64 pairs, u
 }
 
 /* One collision followed along its path: the cosine and the sine of the
- * angle it turns by, and the steps it took. */
+ * angle it turns by, and the steps it took. `force` is as behind the
+ * numbers of a gas. */
 void k_flow_path(double impact, double energy, double reach, double stride, int by_way,
-                 double *out) {
+                 const double *force, double *out) {
     int steps;
-    turned_along_a_path(impact, energy, reach, stride, by_way, out, out + 1, &steps);
+    turned_along_a_path(impact, energy, reach, stride, by_way, force, out, out + 1, &steps);
     out[2] = (double)steps;
 }
+
+#ifdef HDSMC_MOLECULES
+void k_flow_pull_of_molecules(const double *places, u64 threads, const double *gas, double *out) {
+    for (u64 t = 0; t < threads; t++) pull_for_the_checks(places, t, gas, out);
+}
+
+void k_flow_paths_of_molecules(double *states, const double *energies, u64 threads,
+                               const double *gas, int budget, int *steps) {
+    for (u64 t = 0; t < threads; t++) path_for_the_checks(states, energies, t, gas, budget, steps);
+}
+
+void k_flow_pairs_of_molecules(double *velocities, const unsigned char *kinds, u64 threads, u32 k0,
+                               u32 k1, const double *gas, int *steps) {
+    for (u64 t = 0; t < threads; t++) pair_for_the_checks(velocities, kinds, t, k0, k1, gas, steps);
+}
+#endif

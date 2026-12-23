@@ -1,0 +1,2686 @@
+{
+ "label": "molecules-CO2-M4-1000K-H100-1e+06",
+ "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10",
+ "cupy": "13.6.0",
+ "cuda": 12090,
+ "checks": [
+  "ok    the collision integrals of the force of Lennard-Jones, reaching 6 diameters: those of the published table at 5 temperatures, to 4.2e-04 of each",
+  "ok    the two integrals of atoms followed along their path, 0.34888 and 1.29214: with twice the points they move by 3.7e-06; an atom meets another 5.733 times in a unit of time, and the viscosity is 1.25318",
+  "ok    the two integrals of argon by its own force, 0.36591 and 1.34220: with twice the points they move by 5.6e-05; an atom meets another 5.466 times in a unit of time, and the viscosity is 1.25216",
+  "ok    the force of argon: its well is 143.123 kelvin deep at 0.3762 nm, as printed; the energy of its table is that of the formula to 4.1e-07",
+  "ok    the viscosity of argon by its own force, cut off at 2.5 diameters, over the measured one: +0.53% at 100 K, +0.13% at 300 K, -0.04% at 1000 K, -0.07% at 2000 K, -0.09% at 5000 K, -0.10% at 8000 K",
+  "ok    atoms followed along their path: a path followed in steps of one length of time, at a stride of 0.010 diameters, turns a pair by the angle of the integral, to 9.7e-05 at the worst of 3072 pairs; at twice the stride, to 3.7e-04",
+  "ok    the integral of the viscosity made of such paths is the theory's to +1.5e-05; a collision takes 378 steps of its path on average and 4644 at the most, and 4.2e-03 of the collisions take more than twice the steps of a straight path through the middle",
+  "ok    atoms followed along their path: a path followed in steps of one length of way, at a stride of 0.010 diameters, turns a pair by the angle of the integral, to 7.8e-04 at the worst of 3072 pairs; at twice the stride, to 2.5e-03",
+  "ok    the integral of the viscosity made of such paths is the theory's to +5.3e-05; a collision takes 341 steps of its path on average and 1484 at the most, and 9.3e-04 of the collisions take more than twice the steps of a straight path through the middle",
+  "ok    argon by its own force: a path followed in steps of one length of time, at a stride of 0.010 diameters, turns a pair by the angle of the integral, to 8.3e-04 at the worst of 3072 pairs; at twice the stride, to 3.5e-03",
+  "ok    the integral of the viscosity made of such paths is the theory's to +1.6e-05; a collision takes 386 steps of its path on average and 3802 at the most, and 3.5e-03 of the collisions take more than twice the steps of a straight path through the middle",
+  "ok    pairs of atoms followed along their path at the relative speed 1: 0.1244 pass the test, against 0.1250 (-1.1 scatters); the square of the sine of their turn is 0.34202 on average, against 0.34118 by the theory (+0.5 scatters); they are turned to every side alike (-0.0 and +0.1 scatters) and keep momentum and energy to 3e-16",
+  "ok    pairs of atoms followed along their path at the relative speed 2: 0.2499 pass the test, against 0.2500 (-0.1 scatters); the square of the sine of their turn is 0.19340 on average, against 0.19338 by the theory (+0.0 scatters); they are turned to every side alike (+0.2 and -0.9 scatters) and keep momentum and energy to 3e-16",
+  "ok    pairs of atoms followed along their path at the relative speed 4: 0.4994 pass the test, against 0.5000 (-0.8 scatters); the square of the sine of their turn is 0.10799 on average, against 0.10769 by the theory (+0.5 scatters); they are turned to every side alike (-0.1 and +0.1 scatters) and keep momentum and energy to 4e-16",
+  "ok    pairs of atoms followed along their path by way at the relative speed 2: 0.2500 pass the test, against 0.2500 (-0.1 scatters); the square of the sine of their turn is 0.19326 on average, against 0.19338 by the theory (-0.1 scatters); they are turned to every side alike (+2.1 and +0.5 scatters) and keep momentum and energy to 3e-16",
+  "ok    pairs of argon by its own force at the relative speed 1: 0.1244 pass the test, against 0.1250 (-1.1 scatters); the square of the sine of their turn is 0.32471 on average, against 0.32478 by the theory (-0.0 scatters); they are turned to every side alike (-0.0 and +0.2 scatters) and keep momentum and energy to 3e-16",
+  "ok    pairs of argon by its own force at the relative speed 4: 0.4994 pass the test, against 0.5000 (-0.8 scatters); the square of the sine of their turn is 0.11194 on average, against 0.11166 by the theory (+0.5 scatters); they are turned to every side alike (-0.2 and +0.2 scatters) and keep momentum and energy to 4e-16",
+  "ok    atoms followed along their path: 0.28260 of 100004 pairs pass the test, against 0.28209 for the rate of a pair over the bound (+0.4 scatters)",
+  "ok    the collisions of atoms followed along their path keep the momentum and the energy of a flow, in 7 ways of making them (the worst is off by 1.1e-16)",
+  "ok    the collisions of atoms followed along their path by way keep the momentum and the energy of a flow, in 7 ways of making them (the worst is off by 1.1e-16)",
+  "ok    the collisions of argon by its own force keep the momentum and the energy of a flow, in 7 ways of making them (the worst is off by 2.2e-16)",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of atoms followed along their path: the gas of one thread to a cell, bit for bit, in all 7 ways (71925 pairs in 6/6/6/3/1/1/6 batches)",
+  "ok    nanbu in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    stages-2 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    stages-3 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 3000 particles of a flow of atoms followed along their path: the gas of one thread to a cell, bit for bit, in all 7 ways (180002 pairs in 7/7/7/4/1/1/7 batches)",
+  "ok    nanbu in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    nanbu-16 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-2 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    stages-2 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    stages-3 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of atoms followed along their path: the gas of one thread to a cell, bit for bit, in all 1 ways (575839 pairs in 21 batches)",
+  "ok    nanbu-3 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-2-5 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 40 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 3000 particles of a flow of atoms followed along their path: the gas of one thread to a cell, bit for bit, in all 1 ways (1440005 pairs in 18 batches)",
+  "ok    nanbu-3 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-2-5 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 3000 particles of atoms followed along their path: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of argon by its own force: the gas of one thread to a cell, bit for bit, in all 1 ways (575896 pairs in 19 batches)",
+  "ok    nanbu-3 in cells of about 40 particles of argon by its own force: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-2-5 in cells of about 40 particles of argon by its own force: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 40 particles of argon by its own force: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    the third order with a step of 2.4 in six parts, 5759959 pairs asked in two steps: with 50 steps for a path 3588576 pairs carried, 1003974 at once at the most; with 750 steps for a path 31260 pairs carried, 1640 at once at the most; with 2000 steps for a path 381 pairs carried, 29 at once at the most; no particle is held when a step is over",
+  "ok    the far pull of two sites, taken away near them: the energy and its slope by the kernels are those of the sum in fifty digits to 1.2e-15 where the argument of the damping is under one and to 1.7e-12 from one on; the formula as it stands is off by 1.1e-08 under one",
+  "ok    the two ends of a shock wave in a gas of rods: the particles, the momentum and the energy that go in come out, to 2e-16, at Mach 1.2 to 15; a wave of no strength changes nothing",
+  "ok    a made-up rotor, at 300 places within reach: the energy of two molecules by the kernels is that of the formula to 8.6e-12, the push is its slope to 3.4e-07 and the twists to 2.2e-07, by differences; a constant of the force a thousandth off moves the energy by 2.8e-02; at the reach the energy and the push are 1e-14 of the depth of the well",
+  "ok    a made-up rotor at 300 kelvin, every collision followed, 300 paths of pairs that meet in it, at a stride of 0.030 angstrom: 951 steps on average and 6503 at the most, none cut off; part-way, 292 of them within reach, the energy is off by 2.7e-07 of itself on average, and by 4.0 times that at twice the stride; at its end a path is off by 5.4e-10 at the worst, and by 8 times as much on average at twice the stride",
+  "ok    the turning of the whole pair about its centre is kept along a path to 5.7e-15 of itself, and each axis keeps its length and stays at right angles to its turning to 8.0e-15",
+  "ok    run backwards, a path comes back to the velocity and the two turnings that it began with: to 1.5e-15 for half of them, 4.0e-14 for 99 in a hundred and 1.4e-09 at the worst, in the steps it took",
+  "ok    a path that is left after 7, 100 or 333 steps and gone on with ends with the same bits, in the same steps, as one that is followed to its end at once",
+  "ok    a made-up rotor at 6000 kelvin, every collision followed, 300 paths of pairs that meet in it, at a stride of 0.030 angstrom: 890 steps on average and 4208 at the most, none cut off; part-way, 288 of them within reach, the energy is off by 3.5e-08 of itself on average, and by 4.0 times that at twice the stride; at its end a path is off by 5.3e-11 at the worst, and by 7 times as much on average at twice the stride",
+  "ok    the turning of the whole pair about its centre is kept along a path to 5.0e-15 of itself, and each axis keeps its length and stays at right angles to its turning to 5.6e-15",
+  "ok    run backwards, a path comes back to the velocity and the two turnings that it began with: to 3.2e-16 for half of them, 2.8e-15 for 99 in a hundred and 3.6e-15 at the worst, in the steps it took",
+  "ok    a path that is left after 7, 100 or 333 steps and gone on with ends with the same bits, in the same steps, as one that is followed to its end at once",
+  "ok    180000 pairs of a made-up rotor at 300 kelvin, every collision followed: 0.28061 pass the test, against 0.28162 for their speeds over the bound (-1.0 scatters); a pair that is turned down is not touched; one that is made takes 895 steps of its path on average, keeps its momentum to 4e-16 and its energy to 9e-16, and passes 0.067 of the temperature between its flight and its turning on average",
+  "ok    the start of 360000 molecules: the turning has the temperature 0.9998 (-0.1 scatters from one), 0.3671 of the molecules have more than that energy (-0.9 scatters from 1/e), it lies to every side alike (2.1 scatters at the worst) and has nothing to do with the flight (+0.3 scatters); the sums of the kernels give the two temperatures of the particles",
+  "ok    flight alone, from no turning, between two walls at the temperature 1.5: after 60 steps 0.838 of the molecules turn, with the temperature 1.4980 (-0.8 scatters from that of the walls, and -0.7 in the share over it); with a mirror in the place of one wall 0.688 turn, with 1.5025 (+0.9 and +1.1)",
+  "ok    the collisions of a made-up rotor at 300 kelvin, every collision followed keep the momentum and the energy of a flow, of the flight and the turning together, in 10 ways of making them (the worst is off by 2.2e-16), while the turning alone moves by up to 1.4e-03",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of a made-up rotor at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 7 ways (14389 pairs in 5/5/5/2/1/1/5 batches)",
+  "ok    hdsmc-2 in cells of about 40 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 1000 particles of a flow of a made-up rotor at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 7 ways (17998 pairs in 6/6/6/3/1/1/6 batches)",
+  "ok    hdsmc-2 in cells of about 1000 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 1000 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of a made-up rotor at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 1 ways (115055 pairs in 17 batches)",
+  "ok    hdsmc-2-5 in cells of about 40 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 40 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 300 particles of a flow of a made-up rotor at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 1 ways (144007 pairs in 17 batches)",
+  "ok    hdsmc-2-5 in cells of about 300 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 300 particles of a made-up rotor at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    the third order with a step of 2.4 in six parts, 2879979 pairs asked in two steps: with 80 steps for a path 1869784 pairs carried, 647738 at once at the most; with 1200 steps for a path 209418 pairs carried, 11918 at once at the most; with 3200 steps for a path 7545 pairs carried, 473 at once at the most; no particle is held when a step is over",
+  "ok    nitrogen: the 16 energies kept from the supplement of its paper are given by the constants as typed in to 4.9e-04 kelvin, where the last digit printed is a thousandth; of 28 constants each a ten-thousandth off, 28 are seen in them",
+  "ok    nitrogen: the well is 157.14 kelvin deep, with the centres 3.9954 angstrom apart and the axes at 50.13 and 50.13 degrees to the line between them; printed are 157.14 kelvin, 3.9954 angstrom and 50.13 degrees",
+  "ok    nitrogen, at 300 places within reach: the energy of two molecules by the kernels is that of the formula to 6.1e-10, the push is its slope to 9.3e-06 and the twists to 4.1e-06, by differences; a constant of the force a thousandth off moves the energy by 8.7e-01; at the reach the energy and the push are 1e-14 of the depth of the well",
+  "ok    nitrogen at 300 kelvin, every collision followed, 300 paths of pairs that meet in it, at a stride of 0.030 angstrom: 973 steps on average and 8643 at the most, none cut off; part-way, 292 of them within reach, the energy is off by 1.3e-07 of itself on average, and by 4.0 times that at twice the stride; at its end a path is off by 5.8e-10 at the worst, and by 8 times as much on average at twice the stride",
+  "ok    the turning of the whole pair about its centre is kept along a path to 1.7e-14 of itself, and each axis keeps its length and stays at right angles to its turning to 1.0e-14",
+  "ok    run backwards, a path comes back to the velocity and the two turnings that it began with: to 3.0e-14 for half of them, 1.4e-12 for 99 in a hundred and 2.4e-07 at the worst, in the steps it took",
+  "ok    a path that is left after 7, 100 or 333 steps and gone on with ends with the same bits, in the same steps, as one that is followed to its end at once",
+  "ok    nitrogen at 6000 kelvin, every collision followed, 300 paths of pairs that meet in it, at a stride of 0.030 angstrom: 893 steps on average and 4203 at the most, none cut off; part-way, 288 of them within reach, the energy is off by 3.2e-08 of itself on average, and by 4.0 times that at twice the stride; at its end a path is off by 4.3e-11 at the worst, and by 8 times as much on average at twice the stride",
+  "ok    the turning of the whole pair about its centre is kept along a path to 5.4e-15 of itself, and each axis keeps its length and stays at right angles to its turning to 5.9e-15",
+  "ok    run backwards, a path comes back to the velocity and the two turnings that it began with: to 2.3e-15 for half of them, 1.7e-14 for 99 in a hundred and 3.1e-14 at the worst, in the steps it took",
+  "ok    a path that is left after 7, 100 or 333 steps and gone on with ends with the same bits, in the same steps, as one that is followed to its end at once",
+  "ok    180000 pairs of nitrogen at 300 kelvin, every collision followed: 0.28162 pass the test, against 0.28177 for their speeds over the bound (-0.1 scatters); a pair that is turned down is not touched; one that is made takes 925 steps of its path on average, keeps its momentum to 4e-16 and its energy to 9e-16, and passes 0.080 of the temperature between its flight and its turning on average",
+  "ok    the start of 360000 molecules: the turning has the temperature 0.9998 (-0.1 scatters from one), 0.3671 of the molecules have more than that energy (-0.9 scatters from 1/e), it lies to every side alike (2.1 scatters at the worst) and has nothing to do with the flight (+0.3 scatters); the sums of the kernels give the two temperatures of the particles",
+  "ok    flight alone, from no turning, between two walls at the temperature 1.5: after 60 steps 0.839 of the molecules turn, with the temperature 1.4998 (-0.1 scatters from that of the walls, and -0.0 in the share over it); with a mirror in the place of one wall 0.690 turn, with 1.4956 (-1.5 and -1.2)",
+  "ok    the collisions of nitrogen at 300 kelvin, every collision followed keep the momentum and the energy of a flow, of the flight and the turning together, in 10 ways of making them (the worst is off by 2.2e-16), while the turning alone moves by up to 1.2e-03",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of nitrogen at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 7 ways (14390 pairs in 5/5/5/2/1/1/5 batches)",
+  "ok    hdsmc-2 in cells of about 40 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 1000 particles of a flow of nitrogen at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 7 ways (17999 pairs in 6/6/6/3/1/1/6 batches)",
+  "ok    hdsmc-2 in cells of about 1000 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 1000 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of nitrogen at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 1 ways (115138 pairs in 17 batches)",
+  "ok    hdsmc-2-5 in cells of about 40 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 40 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 300 particles of a flow of nitrogen at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 1 ways (143967 pairs in 18 batches)",
+  "ok    hdsmc-2-5 in cells of about 300 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 300 particles of nitrogen at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    the third order with a step of 2.4 in six parts, 2879989 pairs asked in two steps: with 80 steps for a path 1876143 pairs carried, 662137 at once at the most; with 1200 steps for a path 235850 pairs carried, 13315 at once at the most; with 3200 steps for a path 8710 pairs carried, 500 at once at the most; no particle is held when a step is over",
+  "ok    carbon dioxide: the 17 energies kept from the supplement of its paper are given by the constants as typed in to 4.5e-04 kelvin, where the last digit printed is a thousandth; of 56 constants each a ten-thousandth off, 56 are seen in them",
+  "ok    carbon dioxide: the well is 723.48 kelvin deep, with the centres 3.5329 angstrom apart and the axes at 58.60 and 58.60 degrees to the line between them; printed are 723.48 kelvin, 3.5330 angstrom and 58.60 degrees",
+  "ok    carbon dioxide, at 300 places within reach: the energy of two molecules by the kernels is that of the formula to 2.0e-09, the push is its slope to 1.4e-05 and the twists to 1.8e-06, by differences; a constant of the force a thousandth off moves the energy by 1.1e+01; at the reach the energy and the push are 1e-14 of the depth of the well",
+  "ok    carbon dioxide at 300 kelvin, every collision followed, 300 paths of pairs that meet in it, at a stride of 0.030 angstrom: 1178 steps on average and 3353 at the most, none cut off; part-way, 296 of them within reach, the energy is off by 1.7e-07 of itself on average, and by 4.0 times that at twice the stride; at its end a path is off by 1.4e-09 at the worst, and by 8 times as much on average at twice the stride",
+  "ok    the turning of the whole pair about its centre is kept along a path to 3.5e-14 of itself, and each axis keeps its length and stays at right angles to its turning to 6.7e-15",
+  "ok    run backwards, a path comes back to the velocity and the two turnings that it began with: to 1.5e-13 for half of them, 2.1e-11 for 99 in a hundred and 6.2e-11 at the worst, in the steps it took",
+  "ok    a path that is left after 7, 100 or 333 steps and gone on with ends with the same bits, in the same steps, as one that is followed to its end at once",
+  "ok    carbon dioxide at 6000 kelvin, every collision followed, 300 paths of pairs that meet in it, at a stride of 0.030 angstrom: 915 steps on average and 5293 at the most, none cut off; part-way, 289 of them within reach, the energy is off by 2.6e-08 of itself on average, and by 4.0 times that at twice the stride; at its end a path is off by 1.4e-10 at the worst, and by 9 times as much on average at twice the stride",
+  "ok    the turning of the whole pair about its centre is kept along a path to 6.3e-15 of itself, and each axis keeps its length and stays at right angles to its turning to 5.6e-15",
+  "ok    run backwards, a path comes back to the velocity and the two turnings that it began with: to 6.8e-15 for half of them, 6.5e-14 for 99 in a hundred and 1.3e-10 at the worst, in the steps it took",
+  "ok    a path that is left after 7, 100 or 333 steps and gone on with ends with the same bits, in the same steps, as one that is followed to its end at once",
+  "ok    180000 pairs of carbon dioxide at 300 kelvin, every collision followed: 0.28173 pass the test, against 0.28201 for their speeds over the bound (-0.3 scatters); a pair that is turned down is not touched; one that is made takes 1180 steps of its path on average, keeps its momentum to 4e-16 and its energy to 9e-16, and passes 0.198 of the temperature between its flight and its turning on average",
+  "ok    the start of 360000 molecules: the turning has the temperature 0.9998 (-0.1 scatters from one), 0.3671 of the molecules have more than that energy (-0.9 scatters from 1/e), it lies to every side alike (2.1 scatters at the worst) and has nothing to do with the flight (+0.3 scatters); the sums of the kernels give the two temperatures of the particles",
+  "ok    flight alone, from no turning, between two walls at the temperature 1.5: after 60 steps 0.891 of the molecules turn, with the temperature 1.4979 (-0.8 scatters from that of the walls, and -1.2 in the share over it); with a mirror in the place of one wall 0.785 turn, with 1.5023 (+0.8 and +0.9)",
+  "ok    the collisions of carbon dioxide at 300 kelvin, every collision followed keep the momentum and the energy of a flow, of the flight and the turning together, in 10 ways of making them (the worst is off by 2.2e-16), while the turning alone moves by up to 1.2e-03",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of carbon dioxide at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 7 ways (14388 pairs in 4/4/4/1/1/1/4 batches)",
+  "ok    hdsmc-2 in cells of about 40 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 40 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 1000 particles of a flow of carbon dioxide at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 7 ways (17991 pairs in 5/5/5/2/1/1/5 batches)",
+  "ok    hdsmc-2 in cells of about 1000 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3 in cells of about 1000 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 40 particles of a flow of carbon dioxide at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 1 ways (115160 pairs in 17 batches)",
+  "ok    hdsmc-2-5 in cells of about 40 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 40 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    Bird's scheme in batches, in cells of about 300 particles of a flow of carbon dioxide at 300 kelvin, every collision followed: the gas of one thread to a cell, bit for bit, in all 1 ways (144013 pairs in 20 batches)",
+  "ok    hdsmc-2-5 in cells of about 300 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    hdsmc-3-6 in cells of about 300 particles of carbon dioxide at 300 kelvin, every collision followed: by slots, packed, tested, unwaited 0.1, unwaited 1.2, cells, the same gas bit for bit",
+  "ok    the third order with a step of 2.4 in six parts, 2879953 pairs asked in two steps: with 80 steps for a path 1903187 pairs carried, 750631 at once at the most; with 1200 steps for a path 462762 pairs carried, 27925 at once at the most; with 3200 steps for a path 26173 pairs carried, 1491 at once at the most; no particle is held when a step is over"
+ ],
+ "runs": [
+  {
+   "block": "M4",
+   "what": "cold",
+   "flow": "rest",
+   "contestant": "bird-batches",
+   "copies": 10,
+   "per_cell": 500,
+   "zeta": 2.4,
+   "cost": 1,
+   "gas": "carbon-dioxide",
+   "kelvin": 1000.0,
+   "trial": 1800.0,
+   "time": 20.0,
+   "every": 0.1,
+   "long_step": true,
+   "particles": 1000000,
+   "cells": 2000,
+   "gas_of_the_flow": "carbon dioxide at 1000 kelvin, every collision followed",
+   "time_step": 0.06428308631288483,
+   "id": "M4-127",
+   "seed": 1,
+   "way": "sift True, blind 0, gather the tested",
+   "ways": {
+    "sift True, blind 0, gather True": 6.198911873000043,
+    "sift True, blind 0, gather False": 10.412881489000029,
+    "sift False, blind 0, gather False": 14.030893134000053,
+    "sift True, blind 4, gather False": 12.034948536999991,
+    "sift True, blind 8, gather False": 13.900251413999968,
+    "sift False, blind 8, gather False": 14.22539291499993,
+    "sift True, blind 0, gather the tested": 4.8902844330000335
+   },
+   "steps": 312,
+   "looks_of": [
+    "time",
+    "flight",
+    "turning"
+   ],
+   "looks": [
+    [
+     0.0,
+     1.0006187,
+     0.0
+    ],
+    [
+     0.1285662,
+     0.953394,
+     0.0708371
+    ],
+    [
+     0.2571323,
+     0.9130923,
+     0.1312897
+    ],
+    [
+     0.3856985,
+     0.8784361,
+     0.183274
+    ],
+    [
+     0.5142647,
+     0.8491553,
+     0.2271951
+    ],
+    [
+     0.6428309,
+     0.8231891,
+     0.2661444
+    ],
+    [
+     0.771397,
+     0.8007681,
+     0.2997759
+    ],
+    [
+     0.8999632,
+     0.7808613,
+     0.3296361
+    ],
+    [
+     1.0285294,
+     0.7631153,
+     0.3562552
+    ],
+    [
+     1.1570956,
+     0.7473406,
+     0.3799172
+    ],
+    [
+     1.2856617,
+     0.7333492,
+     0.4009042
+    ],
+    [
+     1.4142279,
+     0.7209868,
+     0.4194478
+    ],
+    [
+     1.5427941,
+     0.7096944,
+     0.4363865
+    ],
+    [
+     1.6713602,
+     0.6997584,
+     0.4512905
+    ],
+    [
+     1.7999264,
+     0.690478,
+     0.4652111
+    ],
+    [
+     1.9284926,
+     0.6825639,
+     0.4770823
+    ],
+    [
+     2.0570588,
+     0.6752264,
+     0.4880885
+    ],
+    [
+     2.1856249,
+     0.6686154,
+     0.498005
+    ],
+    [
+     2.3141911,
+     0.6624443,
+     0.5072616
+    ],
+    [
+     2.4427573,
+     0.6570281,
+     0.515386
+    ],
+    [
+     2.5713235,
+     0.6521574,
+     0.522692
+    ],
+    [
+     2.6998896,
+     0.6476557,
+     0.5294445
+    ],
+    [
+     2.8284558,
+     0.6434981,
+     0.5356809
+    ],
+    [
+     2.957022,
+     0.6397259,
+     0.5413393
+    ],
+    [
+     3.0855881,
+     0.6365308,
+     0.5461318
+    ],
+    [
+     3.2141543,
+     0.6334352,
+     0.5507752
+    ],
+    [
+     3.3427205,
+     0.6306742,
+     0.5549168
+    ],
+    [
+     3.4712867,
+     0.6281015,
+     0.5587758
+    ],
+    [
+     3.5998528,
+     0.6256596,
+     0.5624387
+    ],
+    [
+     3.728419,
+     0.6237525,
+     0.5652993
+    ],
+    [
+     3.8569852,
+     0.6219603,
+     0.5679876
+    ],
+    [
+     3.9855514,
+     0.6202739,
+     0.5705172
+    ],
+    [
+     4.1141175,
+     0.618335,
+     0.5734256
+    ],
+    [
+     4.2426837,
+     0.6168317,
+     0.5756806
+    ],
+    [
+     4.3712499,
+     0.6155122,
+     0.5776598
+    ],
+    [
+     4.499816,
+     0.6143078,
+     0.5794664
+    ],
+    [
+     4.6283822,
+     0.6132296,
+     0.5810837
+    ],
+    [
+     4.7569484,
+     0.6120316,
+     0.5828807
+    ],
+    [
+     4.8855146,
+     0.6111297,
+     0.5842336
+    ],
+    [
+     5.0140807,
+     0.6104212,
+     0.5852962
+    ],
+    [
+     5.1426469,
+     0.6097729,
+     0.5862688
+    ],
+    [
+     5.2712131,
+     0.6088864,
+     0.5875984
+    ],
+    [
+     5.3997793,
+     0.6082498,
+     0.5885534
+    ],
+    [
+     5.5283454,
+     0.6075764,
+     0.5895635
+    ],
+    [
+     5.6569116,
+     0.6070325,
+     0.5903794
+    ],
+    [
+     5.7854778,
+     0.6063532,
+     0.5913982
+    ],
+    [
+     5.9140439,
+     0.6058278,
+     0.5921863
+    ],
+    [
+     6.0426101,
+     0.6054942,
+     0.5926868
+    ],
+    [
+     6.1711763,
+     0.6051825,
+     0.5931543
+    ],
+    [
+     6.2997425,
+     0.6047538,
+     0.5937975
+    ],
+    [
+     6.4283086,
+     0.6043765,
+     0.5943633
+    ],
+    [
+     6.5568748,
+     0.603916,
+     0.5950541
+    ],
+    [
+     6.685441,
+     0.6035117,
+     0.5956606
+    ],
+    [
+     6.8140071,
+     0.6032524,
+     0.5960495
+    ],
+    [
+     6.9425733,
+     0.6032231,
+     0.5960934
+    ],
+    [
+     7.0711395,
+     0.6030849,
+     0.5963007
+    ],
+    [
+     7.1997057,
+     0.6028059,
+     0.5967193
+    ],
+    [
+     7.3282718,
+     0.6025409,
+     0.5971168
+    ],
+    [
+     7.456838,
+     0.6024049,
+     0.5973207
+    ],
+    [
+     7.5854042,
+     0.6021187,
+     0.5977501
+    ],
+    [
+     7.7139704,
+     0.6022185,
+     0.5976004
+    ],
+    [
+     7.8425365,
+     0.6020379,
+     0.5978712
+    ],
+    [
+     7.9711027,
+     0.6020125,
+     0.5979093
+    ],
+    [
+     8.0996689,
+     0.6019086,
+     0.5980651
+    ],
+    [
+     8.228235,
+     0.6016326,
+     0.5984791
+    ],
+    [
+     8.3568012,
+     0.6016044,
+     0.5985215
+    ],
+    [
+     8.4853674,
+     0.6017151,
+     0.5983555
+    ],
+    [
+     8.6139336,
+     0.6018829,
+     0.5981038
+    ],
+    [
+     8.7424997,
+     0.601774,
+     0.5982671
+    ],
+    [
+     8.8710659,
+     0.6016774,
+     0.5984119
+    ],
+    [
+     8.9996321,
+     0.6017371,
+     0.5983224
+    ],
+    [
+     9.1281983,
+     0.6015769,
+     0.5985627
+    ],
+    [
+     9.2567644,
+     0.6014944,
+     0.5986865
+    ],
+    [
+     9.3853306,
+     0.6013559,
+     0.5988943
+    ],
+    [
+     9.5138968,
+     0.6012483,
+     0.5990556
+    ],
+    [
+     9.6424629,
+     0.6012305,
+     0.5990823
+    ],
+    [
+     9.7710291,
+     0.6009465,
+     0.5995083
+    ],
+    [
+     9.8995953,
+     0.600813,
+     0.5997086
+    ],
+    [
+     10.0281615,
+     0.6008134,
+     0.599708
+    ],
+    [
+     10.1567276,
+     0.6007114,
+     0.5998609
+    ],
+    [
+     10.2852938,
+     0.6007063,
+     0.5998686
+    ],
+    [
+     10.41386,
+     0.6007825,
+     0.5997544
+    ],
+    [
+     10.5424262,
+     0.6008436,
+     0.5996627
+    ],
+    [
+     10.6709923,
+     0.6007927,
+     0.599739
+    ],
+    [
+     10.7995585,
+     0.6005287,
+     0.6001351
+    ],
+    [
+     10.9281247,
+     0.6004572,
+     0.6002423
+    ],
+    [
+     11.0566908,
+     0.6004316,
+     0.6002807
+    ],
+    [
+     11.185257,
+     0.6005705,
+     0.6000723
+    ],
+    [
+     11.3138232,
+     0.6007096,
+     0.5998637
+    ],
+    [
+     11.4423894,
+     0.6005811,
+     0.6000565
+    ],
+    [
+     11.5709555,
+     0.6004106,
+     0.6003121
+    ],
+    [
+     11.6995217,
+     0.6003873,
+     0.6003471
+    ],
+    [
+     11.8280879,
+     0.60029,
+     0.6004931
+    ],
+    [
+     11.9566541,
+     0.6004906,
+     0.6001921
+    ],
+    [
+     12.0852202,
+     0.6003827,
+     0.6003541
+    ],
+    [
+     12.2137864,
+     0.6002893,
+     0.6004941
+    ],
+    [
+     12.3423526,
+     0.600202,
+     0.6006251
+    ],
+    [
+     12.4709187,
+     0.600098,
+     0.6007811
+    ],
+    [
+     12.5994849,
+     0.600027,
+     0.6008876
+    ],
+    [
+     12.7280511,
+     0.5999744,
+     0.6009666
+    ],
+    [
+     12.8566173,
+     0.5998479,
+     0.6011562
+    ],
+    [
+     12.9851834,
+     0.5997367,
+     0.6013231
+    ],
+    [
+     13.1137496,
+     0.599803,
+     0.6012236
+    ],
+    [
+     13.2423158,
+     0.5998146,
+     0.6012062
+    ],
+    [
+     13.370882,
+     0.6000211,
+     0.6008965
+    ],
+    [
+     13.4994481,
+     0.6002151,
+     0.6006054
+    ],
+    [
+     13.6280143,
+     0.6003786,
+     0.6003602
+    ],
+    [
+     13.7565805,
+     0.6004569,
+     0.6002427
+    ],
+    [
+     13.8851466,
+     0.6003604,
+     0.6003875
+    ],
+    [
+     14.0137128,
+     0.6003503,
+     0.6004027
+    ],
+    [
+     14.142279,
+     0.6003021,
+     0.6004749
+    ],
+    [
+     14.2708452,
+     0.6002275,
+     0.6005868
+    ],
+    [
+     14.3994113,
+     0.6001207,
+     0.6007471
+    ],
+    [
+     14.5279775,
+     0.6002253,
+     0.6005902
+    ],
+    [
+     14.6565437,
+     0.6003775,
+     0.6003618
+    ],
+    [
+     14.7851099,
+     0.6003637,
+     0.6003825
+    ],
+    [
+     14.913676,
+     0.6004923,
+     0.6001896
+    ],
+    [
+     15.0422422,
+     0.6004672,
+     0.6002273
+    ],
+    [
+     15.1708084,
+     0.6004843,
+     0.6002016
+    ],
+    [
+     15.2993745,
+     0.6004147,
+     0.6003061
+    ],
+    [
+     15.4279407,
+     0.6004286,
+     0.6002852
+    ],
+    [
+     15.5565069,
+     0.600169,
+     0.6006746
+    ],
+    [
+     15.6850731,
+     0.6001945,
+     0.6006363
+    ],
+    [
+     15.8136392,
+     0.6002338,
+     0.6005774
+    ],
+    [
+     15.9422054,
+     0.6003275,
+     0.6004369
+    ],
+    [
+     16.0707716,
+     0.6003125,
+     0.6004593
+    ],
+    [
+     16.1993378,
+     0.6003956,
+     0.6003346
+    ],
+    [
+     16.3279039,
+     0.6003025,
+     0.6004743
+    ],
+    [
+     16.4564701,
+     0.6002312,
+     0.6005812
+    ],
+    [
+     16.5850363,
+     0.6003472,
+     0.6004072
+    ],
+    [
+     16.7136024,
+     0.6002126,
+     0.6006092
+    ],
+    [
+     16.8421686,
+     0.6002203,
+     0.6005976
+    ],
+    [
+     16.9707348,
+     0.6003235,
+     0.6004429
+    ],
+    [
+     17.099301,
+     0.600207,
+     0.6006175
+    ],
+    [
+     17.2278671,
+     0.6003043,
+     0.6004717
+    ],
+    [
+     17.3564333,
+     0.6004006,
+     0.6003273
+    ],
+    [
+     17.4849995,
+     0.6002813,
+     0.6005062
+    ],
+    [
+     17.6135656,
+     0.6003542,
+     0.6003968
+    ],
+    [
+     17.7421318,
+     0.6003003,
+     0.6004776
+    ],
+    [
+     17.870698,
+     0.6002124,
+     0.6006095
+    ],
+    [
+     17.9992642,
+     0.6004857,
+     0.6001995
+    ],
+    [
+     18.1278303,
+     0.6003846,
+     0.6003512
+    ],
+    [
+     18.2563965,
+     0.6003959,
+     0.6003343
+    ],
+    [
+     18.3849627,
+     0.6003262,
+     0.6004388
+    ],
+    [
+     18.5135289,
+     0.6005515,
+     0.6001008
+    ],
+    [
+     18.642095,
+     0.6004526,
+     0.6002492
+    ],
+    [
+     18.7706612,
+     0.6002271,
+     0.6005874
+    ],
+    [
+     18.8992274,
+     0.6003107,
+     0.600462
+    ],
+    [
+     19.0277935,
+     0.600221,
+     0.6005965
+    ],
+    [
+     19.1563597,
+     0.6002075,
+     0.6006169
+    ],
+    [
+     19.2849259,
+     0.6001251,
+     0.6007404
+    ],
+    [
+     19.4134921,
+     0.6001224,
+     0.6007446
+    ],
+    [
+     19.5420582,
+     0.6000919,
+     0.6007902
+    ],
+    [
+     19.6706244,
+     0.5999492,
+     0.6010043
+    ],
+    [
+     19.7991906,
+     0.5999588,
+     0.6009899
+    ],
+    [
+     19.9277568,
+     0.6000555,
+     0.6008448
+    ],
+    [
+     20.0563229,
+     0.6001343,
+     0.6007266
+    ]
+   ],
+   "energy_moved_by": -8.326672684688674e-15,
+   "seconds_per_step": 7.408506173929483,
+   "seconds_to_the_end": 2311.4539262659987,
+   "scatter": 0.0012909944487358056,
+   "counted": {
+    "collisions": 374409425.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1200030.2083333333,
+   "level": 0.6003712340411598,
+   "flight": 0.6001343194692786,
+   "turning": 0.600726605898969,
+   "time_of_the_difference": 1.2981652435456597,
+   "time_of_the_turning": 2.163608739242766,
+   "looks_fitted": 22,
+   "seconds_of_the_run": 2546.4087521379997,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "M4",
+   "what": "cold",
+   "flow": "rest",
+   "contestant": "hdsmc-2-5",
+   "copies": 10,
+   "per_cell": 500,
+   "zeta": 2.4,
+   "cost": 1,
+   "gas": "carbon-dioxide",
+   "kelvin": 1000.0,
+   "trial": 1800.0,
+   "time": 20.0,
+   "every": 0.1,
+   "long_step": true,
+   "particles": 1000000,
+   "cells": 2000,
+   "gas_of_the_flow": "carbon dioxide at 1000 kelvin, every collision followed",
+   "time_step": 0.06428308631288483,
+   "id": "M4-128",
+   "seed": 1,
+   "way": "unwaited 1.2",
+   "ways": {
+    "slots": 6.307627285999843,
+    "packed": 5.552677043000131,
+    "cells": 45.681360956999924,
+    "tested": 4.254872339999565,
+    "unwaited 0.6": 3.5242285710000942,
+    "unwaited 0.8": 2.9134095300005356,
+    "unwaited 1": 2.5695954599996185,
+    "unwaited 1.2": 2.1940608899994913
+   },
+   "steps": 312,
+   "looks_of": [
+    "time",
+    "flight",
+    "turning"
+   ],
+   "looks": [
+    [
+     0.0,
+     1.0006187,
+     0.0
+    ],
+    [
+     0.1285662,
+     0.9535719,
+     0.0705702
+    ],
+    [
+     0.2571323,
+     0.9136036,
+     0.1305226
+    ],
+    [
+     0.3856985,
+     0.8791544,
+     0.1821965
+    ],
+    [
+     0.5142647,
+     0.8492447,
+     0.227061
+    ],
+    [
+     0.6428309,
+     0.8232344,
+     0.2660765
+    ],
+    [
+     0.771397,
+     0.8002851,
+     0.3005005
+    ],
+    [
+     0.8999632,
+     0.7801844,
+     0.3306515
+    ],
+    [
+     1.0285294,
+     0.7625831,
+     0.3570535
+    ],
+    [
+     1.1570956,
+     0.7470662,
+     0.3803287
+    ],
+    [
+     1.2856617,
+     0.7332087,
+     0.4011151
+    ],
+    [
+     1.4142279,
+     0.7205514,
+     0.4201009
+    ],
+    [
+     1.5427941,
+     0.7092341,
+     0.4370769
+    ],
+    [
+     1.6713602,
+     0.6992249,
+     0.4520908
+    ],
+    [
+     1.7999264,
+     0.6902475,
+     0.4655569
+    ],
+    [
+     1.9284926,
+     0.6820512,
+     0.4778513
+    ],
+    [
+     2.0570588,
+     0.6745208,
+     0.4891469
+    ],
+    [
+     2.1856249,
+     0.6679769,
+     0.4989628
+    ],
+    [
+     2.3141911,
+     0.6620931,
+     0.5077885
+    ],
+    [
+     2.4427573,
+     0.6565595,
+     0.5160888
+    ],
+    [
+     2.5713235,
+     0.6516231,
+     0.5234934
+    ],
+    [
+     2.6998896,
+     0.647148,
+     0.5302061
+    ],
+    [
+     2.8284558,
+     0.6430594,
+     0.536339
+    ],
+    [
+     2.957022,
+     0.6393229,
+     0.5419437
+    ],
+    [
+     3.0855881,
+     0.6358094,
+     0.547214
+    ],
+    [
+     3.2141543,
+     0.6327542,
+     0.5517968
+    ],
+    [
+     3.3427205,
+     0.6301022,
+     0.5557748
+    ],
+    [
+     3.4712867,
+     0.6275452,
+     0.5596103
+    ],
+    [
+     3.5998528,
+     0.6252363,
+     0.5630736
+    ],
+    [
+     3.728419,
+     0.6231904,
+     0.5661424
+    ],
+    [
+     3.8569852,
+     0.62138,
+     0.5688581
+    ],
+    [
+     3.9855514,
+     0.6198369,
+     0.5711727
+    ],
+    [
+     4.1141175,
+     0.618222,
+     0.5735951
+    ],
+    [
+     4.2426837,
+     0.6166043,
+     0.5760217
+    ],
+    [
+     4.3712499,
+     0.6149817,
+     0.5784556
+    ],
+    [
+     4.499816,
+     0.6137092,
+     0.5803644
+    ],
+    [
+     4.6283822,
+     0.6126261,
+     0.5819889
+    ],
+    [
+     4.7569484,
+     0.6116487,
+     0.583455
+    ],
+    [
+     4.8855146,
+     0.6107602,
+     0.5847878
+    ],
+    [
+     5.0140807,
+     0.6097775,
+     0.5862618
+    ],
+    [
+     5.1426469,
+     0.6089958,
+     0.5874344
+    ],
+    [
+     5.2712131,
+     0.6085028,
+     0.5881739
+    ],
+    [
+     5.3997793,
+     0.6078019,
+     0.5892252
+    ],
+    [
+     5.5283454,
+     0.6072028,
+     0.5901239
+    ],
+    [
+     5.6569116,
+     0.6065665,
+     0.5910784
+    ],
+    [
+     5.7854778,
+     0.6059727,
+     0.5919691
+    ],
+    [
+     5.9140439,
+     0.6054206,
+     0.5927972
+    ],
+    [
+     6.0426101,
+     0.6050804,
+     0.5933074
+    ],
+    [
+     6.1711763,
+     0.6045578,
+     0.5940913
+    ],
+    [
+     6.2997425,
+     0.604093,
+     0.5947886
+    ],
+    [
+     6.4283086,
+     0.6037629,
+     0.5952837
+    ],
+    [
+     6.5568748,
+     0.6035421,
+     0.595615
+    ],
+    [
+     6.685441,
+     0.6034703,
+     0.5957227
+    ],
+    [
+     6.8140071,
+     0.6033119,
+     0.5959602
+    ],
+    [
+     6.9425733,
+     0.6031321,
+     0.59623
+    ],
+    [
+     7.0711395,
+     0.6030633,
+     0.5963331
+    ],
+    [
+     7.1997057,
+     0.6028412,
+     0.5966663
+    ],
+    [
+     7.3282718,
+     0.6026896,
+     0.5968936
+    ],
+    [
+     7.456838,
+     0.6023435,
+     0.5974128
+    ],
+    [
+     7.5854042,
+     0.602097,
+     0.5977825
+    ],
+    [
+     7.7139704,
+     0.6017449,
+     0.5983108
+    ],
+    [
+     7.8425365,
+     0.6016576,
+     0.5984417
+    ],
+    [
+     7.9711027,
+     0.6015371,
+     0.5986224
+    ],
+    [
+     8.0996689,
+     0.601493,
+     0.5986886
+    ],
+    [
+     8.228235,
+     0.6013928,
+     0.5988389
+    ],
+    [
+     8.3568012,
+     0.6011666,
+     0.5991782
+    ],
+    [
+     8.4853674,
+     0.6011358,
+     0.5992243
+    ],
+    [
+     8.6139336,
+     0.6009526,
+     0.5994992
+    ],
+    [
+     8.7424997,
+     0.6011196,
+     0.5992487
+    ],
+    [
+     8.8710659,
+     0.6009861,
+     0.5994489
+    ],
+    [
+     8.9996321,
+     0.6006668,
+     0.5999278
+    ],
+    [
+     9.1281983,
+     0.6006844,
+     0.5999015
+    ],
+    [
+     9.2567644,
+     0.6006993,
+     0.5998792
+    ],
+    [
+     9.3853306,
+     0.6007521,
+     0.5998
+    ],
+    [
+     9.5138968,
+     0.6008621,
+     0.599635
+    ],
+    [
+     9.6424629,
+     0.6007793,
+     0.5997592
+    ],
+    [
+     9.7710291,
+     0.6007803,
+     0.5997577
+    ],
+    [
+     9.8995953,
+     0.6004952,
+     0.6001854
+    ],
+    [
+     10.0281615,
+     0.6005172,
+     0.6001523
+    ],
+    [
+     10.1567276,
+     0.6003197,
+     0.6004486
+    ],
+    [
+     10.2852938,
+     0.6004681,
+     0.6002259
+    ],
+    [
+     10.41386,
+     0.600362,
+     0.6003851
+    ],
+    [
+     10.5424262,
+     0.6005013,
+     0.6001761
+    ],
+    [
+     10.6709923,
+     0.6005897,
+     0.6000435
+    ],
+    [
+     10.7995585,
+     0.6006852,
+     0.5999003
+    ],
+    [
+     10.9281247,
+     0.6006442,
+     0.5999618
+    ],
+    [
+     11.0566908,
+     0.6008047,
+     0.599721
+    ],
+    [
+     11.185257,
+     0.6006717,
+     0.5999205
+    ],
+    [
+     11.3138232,
+     0.6006845,
+     0.5999013
+    ],
+    [
+     11.4423894,
+     0.6005034,
+     0.600173
+    ],
+    [
+     11.5709555,
+     0.6007588,
+     0.5997898
+    ],
+    [
+     11.6995217,
+     0.600679,
+     0.5999095
+    ],
+    [
+     11.8280879,
+     0.6006179,
+     0.6000013
+    ],
+    [
+     11.9566541,
+     0.6005453,
+     0.6001102
+    ],
+    [
+     12.0852202,
+     0.6003518,
+     0.6004005
+    ],
+    [
+     12.2137864,
+     0.6002398,
+     0.6005684
+    ],
+    [
+     12.3423526,
+     0.600129,
+     0.6007346
+    ],
+    [
+     12.4709187,
+     0.6001461,
+     0.6007089
+    ],
+    [
+     12.5994849,
+     0.6002755,
+     0.6005148
+    ],
+    [
+     12.7280511,
+     0.6001679,
+     0.6006763
+    ],
+    [
+     12.8566173,
+     0.6002059,
+     0.6006193
+    ],
+    [
+     12.9851834,
+     0.6001142,
+     0.6007568
+    ],
+    [
+     13.1137496,
+     0.6002465,
+     0.6005584
+    ],
+    [
+     13.2423158,
+     0.6001449,
+     0.6007108
+    ],
+    [
+     13.370882,
+     0.6002002,
+     0.6006278
+    ],
+    [
+     13.4994481,
+     0.6001495,
+     0.6007038
+    ],
+    [
+     13.6280143,
+     0.5999512,
+     0.6010013
+    ],
+    [
+     13.7565805,
+     0.5998755,
+     0.6011149
+    ],
+    [
+     13.8851466,
+     0.5997285,
+     0.6013353
+    ],
+    [
+     14.0137128,
+     0.5996574,
+     0.601442
+    ],
+    [
+     14.142279,
+     0.5997851,
+     0.6012504
+    ],
+    [
+     14.2708452,
+     0.6000417,
+     0.6008656
+    ],
+    [
+     14.3994113,
+     0.6000105,
+     0.6009123
+    ],
+    [
+     14.5279775,
+     0.6001303,
+     0.6007327
+    ],
+    [
+     14.6565437,
+     0.60034,
+     0.600418
+    ],
+    [
+     14.7851099,
+     0.6003087,
+     0.600465
+    ],
+    [
+     14.913676,
+     0.6003634,
+     0.6003829
+    ],
+    [
+     15.0422422,
+     0.5999831,
+     0.6009535
+    ],
+    [
+     15.1708084,
+     0.6000009,
+     0.6009267
+    ],
+    [
+     15.2993745,
+     0.599984,
+     0.6009521
+    ],
+    [
+     15.4279407,
+     0.5999808,
+     0.6009569
+    ],
+    [
+     15.5565069,
+     0.59998,
+     0.6009581
+    ],
+    [
+     15.6850731,
+     0.600113,
+     0.6007586
+    ],
+    [
+     15.8136392,
+     0.6001115,
+     0.6007609
+    ],
+    [
+     15.9422054,
+     0.6002368,
+     0.6005729
+    ],
+    [
+     16.0707716,
+     0.6003723,
+     0.6003697
+    ],
+    [
+     16.1993378,
+     0.6003683,
+     0.6003756
+    ],
+    [
+     16.3279039,
+     0.6003728,
+     0.600369
+    ],
+    [
+     16.4564701,
+     0.6006021,
+     0.6000249
+    ],
+    [
+     16.5850363,
+     0.6003782,
+     0.6003608
+    ],
+    [
+     16.7136024,
+     0.6002884,
+     0.6004955
+    ],
+    [
+     16.8421686,
+     0.6001179,
+     0.6007512
+    ],
+    [
+     16.9707348,
+     0.6001695,
+     0.6006738
+    ],
+    [
+     17.099301,
+     0.6003834,
+     0.600353
+    ],
+    [
+     17.2278671,
+     0.6002345,
+     0.6005763
+    ],
+    [
+     17.3564333,
+     0.6001442,
+     0.6007118
+    ],
+    [
+     17.4849995,
+     0.6005119,
+     0.6001603
+    ],
+    [
+     17.6135656,
+     0.6005968,
+     0.6000329
+    ],
+    [
+     17.7421318,
+     0.600723,
+     0.5998436
+    ],
+    [
+     17.870698,
+     0.6006414,
+     0.599966
+    ],
+    [
+     17.9992642,
+     0.600627,
+     0.5999876
+    ],
+    [
+     18.1278303,
+     0.6005666,
+     0.6000782
+    ],
+    [
+     18.2563965,
+     0.6005368,
+     0.6001229
+    ],
+    [
+     18.3849627,
+     0.6006173,
+     0.6000022
+    ],
+    [
+     18.5135289,
+     0.6004534,
+     0.6002481
+    ],
+    [
+     18.642095,
+     0.6004367,
+     0.6002731
+    ],
+    [
+     18.7706612,
+     0.6006381,
+     0.5999709
+    ],
+    [
+     18.8992274,
+     0.6006006,
+     0.6000272
+    ],
+    [
+     19.0277935,
+     0.6010095,
+     0.5994138
+    ],
+    [
+     19.1563597,
+     0.6009504,
+     0.5995025
+    ],
+    [
+     19.2849259,
+     0.600873,
+     0.5996185
+    ],
+    [
+     19.4134921,
+     0.6007973,
+     0.5997322
+    ],
+    [
+     19.5420582,
+     0.6006789,
+     0.5999098
+    ],
+    [
+     19.6706244,
+     0.6005864,
+     0.6000486
+    ],
+    [
+     19.7991906,
+     0.6005998,
+     0.6000283
+    ],
+    [
+     19.9277568,
+     0.6007202,
+     0.5998478
+    ],
+    [
+     20.0563229,
+     0.6006599,
+     0.5999383
+    ]
+   ],
+   "energy_moved_by": -8.43769498715119e-15,
+   "seconds_per_step": 3.0238541833621913,
+   "seconds_to_the_end": 943.4425052090037,
+   "scatter": 0.0012909944487358056,
+   "carried_at_the_most": 56203,
+   "carried_in_all": 89487511,
+   "budget": 959,
+   "counted": {
+    "collisions": 374410074.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1200032.2884615385,
+   "level": 0.6003712340411598,
+   "flight": 0.6006598510027686,
+   "turning": 0.5999383085987341,
+   "time_of_the_difference": 1.2904091847350165,
+   "time_of_the_turning": 2.1506819745583607,
+   "looks_fitted": 22,
+   "seconds_of_the_run": 1166.6628396690003,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  },
+  {
+   "block": "M4",
+   "what": "cold",
+   "flow": "rest",
+   "contestant": "hdsmc-3-6",
+   "copies": 10,
+   "per_cell": 500,
+   "zeta": 2.4,
+   "cost": 1,
+   "gas": "carbon-dioxide",
+   "kelvin": 1000.0,
+   "trial": 1800.0,
+   "time": 20.0,
+   "every": 0.1,
+   "long_step": true,
+   "particles": 1000000,
+   "cells": 2000,
+   "gas_of_the_flow": "carbon dioxide at 1000 kelvin, every collision followed",
+   "time_step": 0.06428308631288483,
+   "id": "M4-129",
+   "seed": 1,
+   "way": "unwaited 1",
+   "ways": {
+    "slots": 8.129871000000094,
+    "packed": 6.995864227000311,
+    "cells": 45.693199913999706,
+    "tested": 6.045504061999964,
+    "unwaited 0.6": 2.7103548069999306,
+    "unwaited 0.8": 2.404485899000065,
+    "unwaited 1": 2.2122810790006042,
+    "unwaited 1.2": 2.324921018999703
+   },
+   "steps": 312,
+   "looks_of": [
+    "time",
+    "flight",
+    "turning"
+   ],
+   "looks": [
+    [
+     0.0,
+     1.0006187,
+     0.0
+    ],
+    [
+     0.1285662,
+     0.9534576,
+     0.0707417
+    ],
+    [
+     0.2571323,
+     0.9133784,
+     0.1308605
+    ],
+    [
+     0.3856985,
+     0.879029,
+     0.1823846
+    ],
+    [
+     0.5142647,
+     0.8492056,
+     0.2271197
+    ],
+    [
+     0.6428309,
+     0.8233585,
+     0.2658903
+    ],
+    [
+     0.771397,
+     0.800352,
+     0.3004001
+    ],
+    [
+     0.8999632,
+     0.7802607,
+     0.330537
+    ],
+    [
+     1.0285294,
+     0.7624611,
+     0.3572365
+    ],
+    [
+     1.1570956,
+     0.746821,
+     0.3806965
+    ],
+    [
+     1.2856617,
+     0.7328625,
+     0.4016343
+    ],
+    [
+     1.4142279,
+     0.72051,
+     0.420163
+    ],
+    [
+     1.5427941,
+     0.7092227,
+     0.437094
+    ],
+    [
+     1.6713602,
+     0.6991967,
+     0.4521331
+    ],
+    [
+     1.7999264,
+     0.6903216,
+     0.4654457
+    ],
+    [
+     1.9284926,
+     0.681897,
+     0.4780826
+    ],
+    [
+     2.0570588,
+     0.6746839,
+     0.4889023
+    ],
+    [
+     2.1856249,
+     0.6678412,
+     0.4991663
+    ],
+    [
+     2.3141911,
+     0.6621442,
+     0.5077118
+    ],
+    [
+     2.4427573,
+     0.6566477,
+     0.5159566
+    ],
+    [
+     2.5713235,
+     0.6519174,
+     0.523052
+    ],
+    [
+     2.6998896,
+     0.6474931,
+     0.5296884
+    ],
+    [
+     2.8284558,
+     0.6435735,
+     0.5355679
+    ],
+    [
+     2.957022,
+     0.6398889,
+     0.5410948
+    ],
+    [
+     3.0855881,
+     0.63645,
+     0.546253
+    ],
+    [
+     3.2141543,
+     0.6332555,
+     0.5510449
+    ],
+    [
+     3.3427205,
+     0.6305859,
+     0.5550493
+    ],
+    [
+     3.4712867,
+     0.6278991,
+     0.5590794
+    ],
+    [
+     3.5998528,
+     0.6257127,
+     0.562359
+    ],
+    [
+     3.728419,
+     0.6237078,
+     0.5653664
+    ],
+    [
+     3.8569852,
+     0.6218999,
+     0.5680782
+    ],
+    [
+     3.9855514,
+     0.6200959,
+     0.5707843
+    ],
+    [
+     4.1141175,
+     0.618336,
+     0.5734241
+    ],
+    [
+     4.2426837,
+     0.6169201,
+     0.575548
+    ],
+    [
+     4.3712499,
+     0.6153836,
+     0.5778527
+    ],
+    [
+     4.499816,
+     0.6142551,
+     0.5795454
+    ],
+    [
+     4.6283822,
+     0.6129719,
+     0.5814702
+    ],
+    [
+     4.7569484,
+     0.6120737,
+     0.5828175
+    ],
+    [
+     4.8855146,
+     0.6111303,
+     0.5842327
+    ],
+    [
+     5.0140807,
+     0.6103377,
+     0.5854216
+    ],
+    [
+     5.1426469,
+     0.6095572,
+     0.5865923
+    ],
+    [
+     5.2712131,
+     0.6089671,
+     0.5874774
+    ],
+    [
+     5.3997793,
+     0.6082148,
+     0.5886059
+    ],
+    [
+     5.5283454,
+     0.6076474,
+     0.5894569
+    ],
+    [
+     5.6569116,
+     0.6072109,
+     0.5901118
+    ],
+    [
+     5.7854778,
+     0.6066413,
+     0.5909661
+    ],
+    [
+     5.9140439,
+     0.6061659,
+     0.5916793
+    ],
+    [
+     6.0426101,
+     0.6058103,
+     0.5922126
+    ],
+    [
+     6.1711763,
+     0.6052378,
+     0.5930714
+    ],
+    [
+     6.2997425,
+     0.604785,
+     0.5937506
+    ],
+    [
+     6.4283086,
+     0.6044385,
+     0.5942703
+    ],
+    [
+     6.5568748,
+     0.6041357,
+     0.5947246
+    ],
+    [
+     6.685441,
+     0.6037761,
+     0.5952639
+    ],
+    [
+     6.8140071,
+     0.6035074,
+     0.5956669
+    ],
+    [
+     6.9425733,
+     0.603484,
+     0.5957022
+    ],
+    [
+     7.0711395,
+     0.6033501,
+     0.5959029
+    ],
+    [
+     7.1997057,
+     0.603044,
+     0.5963621
+    ],
+    [
+     7.3282718,
+     0.6026343,
+     0.5969767
+    ],
+    [
+     7.456838,
+     0.6025463,
+     0.5971087
+    ],
+    [
+     7.5854042,
+     0.6023275,
+     0.5974368
+    ],
+    [
+     7.7139704,
+     0.6021796,
+     0.5976587
+    ],
+    [
+     7.8425365,
+     0.601992,
+     0.5979401
+    ],
+    [
+     7.9711027,
+     0.6019042,
+     0.5980717
+    ],
+    [
+     8.0996689,
+     0.6018255,
+     0.5981898
+    ],
+    [
+     8.228235,
+     0.6018537,
+     0.5981476
+    ],
+    [
+     8.3568012,
+     0.602044,
+     0.5978621
+    ],
+    [
+     8.4853674,
+     0.6018801,
+     0.598108
+    ],
+    [
+     8.6139336,
+     0.601732,
+     0.5983301
+    ],
+    [
+     8.7424997,
+     0.6016784,
+     0.5984105
+    ],
+    [
+     8.8710659,
+     0.601682,
+     0.598405
+    ],
+    [
+     8.9996321,
+     0.601568,
+     0.5985761
+    ],
+    [
+     9.1281983,
+     0.601536,
+     0.5986241
+    ],
+    [
+     9.2567644,
+     0.6017742,
+     0.5982668
+    ],
+    [
+     9.3853306,
+     0.6017189,
+     0.5983498
+    ],
+    [
+     9.5138968,
+     0.601547,
+     0.5986075
+    ],
+    [
+     9.6424629,
+     0.6014389,
+     0.5987698
+    ],
+    [
+     9.7710291,
+     0.6014414,
+     0.5987659
+    ],
+    [
+     9.8995953,
+     0.6013554,
+     0.598895
+    ],
+    [
+     10.0281615,
+     0.6013077,
+     0.5989665
+    ],
+    [
+     10.1567276,
+     0.6010718,
+     0.5993204
+    ],
+    [
+     10.2852938,
+     0.6013514,
+     0.598901
+    ],
+    [
+     10.41386,
+     0.6013762,
+     0.5988637
+    ],
+    [
+     10.5424262,
+     0.6015224,
+     0.5986445
+    ],
+    [
+     10.6709923,
+     0.6012664,
+     0.5990284
+    ],
+    [
+     10.7995585,
+     0.601044,
+     0.5993621
+    ],
+    [
+     10.9281247,
+     0.6008295,
+     0.5996838
+    ],
+    [
+     11.0566908,
+     0.6006763,
+     0.5999137
+    ],
+    [
+     11.185257,
+     0.6006747,
+     0.599916
+    ],
+    [
+     11.3138232,
+     0.6006737,
+     0.5999176
+    ],
+    [
+     11.4423894,
+     0.6005839,
+     0.6000522
+    ],
+    [
+     11.5709555,
+     0.6009943,
+     0.5994366
+    ],
+    [
+     11.6995217,
+     0.6010777,
+     0.5993116
+    ],
+    [
+     11.8280879,
+     0.6008173,
+     0.5997021
+    ],
+    [
+     11.9566541,
+     0.6006596,
+     0.5999386
+    ],
+    [
+     12.0852202,
+     0.6006877,
+     0.5998965
+    ],
+    [
+     12.2137864,
+     0.6008037,
+     0.5997225
+    ],
+    [
+     12.3423526,
+     0.6007488,
+     0.5998049
+    ],
+    [
+     12.4709187,
+     0.6006763,
+     0.5999136
+    ],
+    [
+     12.5994849,
+     0.6007616,
+     0.5997856
+    ],
+    [
+     12.7280511,
+     0.6005942,
+     0.6000368
+    ],
+    [
+     12.8566173,
+     0.6007153,
+     0.5998551
+    ],
+    [
+     12.9851834,
+     0.6004905,
+     0.6001923
+    ],
+    [
+     13.1137496,
+     0.6005998,
+     0.6000285
+    ],
+    [
+     13.2423158,
+     0.6006346,
+     0.5999762
+    ],
+    [
+     13.370882,
+     0.600723,
+     0.5998435
+    ],
+    [
+     13.4994481,
+     0.6005524,
+     0.6000995
+    ],
+    [
+     13.6280143,
+     0.6003546,
+     0.6003962
+    ],
+    [
+     13.7565805,
+     0.6003897,
+     0.6003436
+    ],
+    [
+     13.8851466,
+     0.6004981,
+     0.600181
+    ],
+    [
+     14.0137128,
+     0.600679,
+     0.5999095
+    ],
+    [
+     14.142279,
+     0.6009846,
+     0.5994511
+    ],
+    [
+     14.2708452,
+     0.6007652,
+     0.5997803
+    ],
+    [
+     14.3994113,
+     0.6007335,
+     0.5998278
+    ],
+    [
+     14.5279775,
+     0.6009513,
+     0.5995012
+    ],
+    [
+     14.6565437,
+     0.6009344,
+     0.5995264
+    ],
+    [
+     14.7851099,
+     0.6006714,
+     0.5999209
+    ],
+    [
+     14.913676,
+     0.6006099,
+     0.6000132
+    ],
+    [
+     15.0422422,
+     0.6006433,
+     0.5999631
+    ],
+    [
+     15.1708084,
+     0.6009144,
+     0.5995564
+    ],
+    [
+     15.2993745,
+     0.6008375,
+     0.5996719
+    ],
+    [
+     15.4279407,
+     0.6007171,
+     0.5998524
+    ],
+    [
+     15.5565069,
+     0.6006222,
+     0.5999948
+    ],
+    [
+     15.6850731,
+     0.6005692,
+     0.6000743
+    ],
+    [
+     15.8136392,
+     0.6008908,
+     0.5995918
+    ],
+    [
+     15.9422054,
+     0.6008571,
+     0.5996424
+    ],
+    [
+     16.0707716,
+     0.600858,
+     0.5996411
+    ],
+    [
+     16.1993378,
+     0.6006766,
+     0.5999131
+    ],
+    [
+     16.3279039,
+     0.6006125,
+     0.6000093
+    ],
+    [
+     16.4564701,
+     0.6005309,
+     0.6001317
+    ],
+    [
+     16.5850363,
+     0.6005548,
+     0.6000959
+    ],
+    [
+     16.7136024,
+     0.6005698,
+     0.6000734
+    ],
+    [
+     16.8421686,
+     0.6005442,
+     0.6001118
+    ],
+    [
+     16.9707348,
+     0.6006619,
+     0.5999353
+    ],
+    [
+     17.099301,
+     0.6007653,
+     0.5997802
+    ],
+    [
+     17.2278671,
+     0.6005887,
+     0.600045
+    ],
+    [
+     17.3564333,
+     0.6005808,
+     0.6000569
+    ],
+    [
+     17.4849995,
+     0.6005705,
+     0.6000723
+    ],
+    [
+     17.6135656,
+     0.6004523,
+     0.6002497
+    ],
+    [
+     17.7421318,
+     0.6004751,
+     0.6002154
+    ],
+    [
+     17.870698,
+     0.6004993,
+     0.6001792
+    ],
+    [
+     17.9992642,
+     0.6006515,
+     0.5999509
+    ],
+    [
+     18.1278303,
+     0.6006383,
+     0.5999707
+    ],
+    [
+     18.2563965,
+     0.6007516,
+     0.5998007
+    ],
+    [
+     18.3849627,
+     0.6007882,
+     0.5997458
+    ],
+    [
+     18.5135289,
+     0.6007758,
+     0.5997644
+    ],
+    [
+     18.642095,
+     0.6008388,
+     0.5996699
+    ],
+    [
+     18.7706612,
+     0.6009818,
+     0.5994553
+    ],
+    [
+     18.8992274,
+     0.6007735,
+     0.5997679
+    ],
+    [
+     19.0277935,
+     0.6002386,
+     0.6005702
+    ],
+    [
+     19.1563597,
+     0.6003181,
+     0.600451
+    ],
+    [
+     19.2849259,
+     0.6000989,
+     0.6007797
+    ],
+    [
+     19.4134921,
+     0.600213,
+     0.6006086
+    ],
+    [
+     19.5420582,
+     0.6002738,
+     0.6005174
+    ],
+    [
+     19.6706244,
+     0.6000964,
+     0.6007835
+    ],
+    [
+     19.7991906,
+     0.60014,
+     0.600718
+    ],
+    [
+     19.9277568,
+     0.6004282,
+     0.6002858
+    ],
+    [
+     20.0563229,
+     0.6005336,
+     0.6001277
+    ]
+   ],
+   "energy_moved_by": -8.43769498715119e-15,
+   "seconds_per_step": 2.712480756169836,
+   "seconds_to_the_end": 846.2939959249888,
+   "scatter": 0.0012909944487358056,
+   "carried_at_the_most": 32759,
+   "carried_in_all": 80551676,
+   "budget": 800,
+   "counted": {
+    "collisions": 374407406.0,
+    "not_made": 0.0,
+    "over_the_longest_step": 0.0
+   },
+   "counted_in_a_thousand": 0.0,
+   "collisions_per_step": 1200023.7371794872,
+   "level": 0.6003712340411598,
+   "flight": 0.6005335613388801,
+   "turning": 0.6001277430945667,
+   "time_of_the_difference": 1.2944280935897379,
+   "time_of_the_turning": 2.1573801559828967,
+   "looks_fitted": 22,
+   "seconds_of_the_run": 1089.8831836460004,
+   "card": "NVIDIA H100 80GB HBM3, 81559 MiB, 620.70.10"
+  }
+ ],
+ "checks_made": 132,
+ "checks_failed": 0,
+ "seconds_of_the_checks": 1376.652860879898,
+ "seconds": 6184.9324469566345
+}

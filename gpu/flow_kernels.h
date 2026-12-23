@@ -21,6 +21,11 @@
  * gas is so many copies of the flow side by side, which never meet: the
  * particles of a copy keep to their stretch of the arrays. That is how a
  * flow that changes in time is averaged, too.
+ *
+ * A third flow is a stream past a cylinder, in two dimensions. There `x`
+ * is the place along the stream and `z` the place across it, the velocity
+ * is along x, across it and along the cylinder, and the particles are not
+ * the same ones from step to step (below).
  */
 
 #ifdef HDSMC_CUDA
@@ -37,6 +42,8 @@
 #define FOR_THE_WALLS 0x57414C4Cu
 #define FOR_WHAT_IS_OWED 0x4F574544u
 #define FOR_THE_ROUNDS 0x524F554Eu
+#define FOR_THE_STREAM 0x5354524Du
+#define FOR_THE_TURNING 0x5455524Eu
 
 /* The numbers of a flow, as the kernels are given them. */
 #define SHAPE 0
@@ -63,10 +70,29 @@
 #define WIDTHS 21
 #define OF_THE_FIRST_KIND 23
 #define DRIFTS 24
+/* Of a stream past a cylinder alone (below). */
+#define CENTRE 26
+#define RADIUS 27
+#define STRETCH 28
+#define PER_STRETCH 29
+#define CANDIDATES 30
+#define DEPTH 31
+#define STARTED 32
 
 /* The shape of the gap. */
 #define PLANES 0
 #define CYLINDERS 1
+#define PAST_A_CYLINDER 2
+
+/* Whether the flow is a stream past a cylinder. As with the force of a
+ * table (kernels.h), a graphics processor has kernels for it alone. */
+#if !defined(HDSMC_CUDA)
+#define IS_A_STREAM(flow) ((int)(flow)[SHAPE] == PAST_A_CYLINDER)
+#elif defined(HDSMC_STREAM)
+#define IS_A_STREAM(flow) 1
+#else
+#define IS_A_STREAM(flow) 0
+#endif
 
 /* A wall, or the ends of the axis. */
 #define PERIODIC 0
@@ -83,8 +109,10 @@
 #define TWO_KINDS_APART 6
 #define TURNING 7
 #define AS_GIVEN 8
+#define STREAMING 9
 
-/* The numbers of a scheme: which it is (0 for Bird's, else the order),
+/* The numbers of a scheme: which it is (0 for Bird's, the order for
+ * H-DSMC, and STAGES and the order for the stages of Runge and Kutta),
  * the collision fraction of a cell of the mean volume for each particle
  * that counts in it, the parts that a step is made in, and the shares of
  * the groups as polynomials of the collision fraction (four numbers for
@@ -94,7 +122,8 @@
  * between two cylinders, which are not of one volume: how many lie across
  * the gap, where the first begins, how wide they are, and the radius of
  * the middle of the gap. PER_CELL is the particles of a cell of the mean
- * volume. */
+ * volume. Where RINGS is below nothing the cells are of any volume, and
+ * from ROOMS on the mean volume over that of each cell is given. */
 #define SCHEME 0
 #define FRACTION 1
 #define PARTS 2
@@ -105,6 +134,8 @@
 #define WIDTH_OF_A_RING 18
 #define MIDDLE_OF_THE_GAP 19
 #define PER_CELL 20
+#define ROOMS 21
+#define STAGES 10
 
 /* What a cell keeps from step to step: what its rounds are owed, what is
  * counted of it, and the mean of the particles that it has held. */
@@ -139,7 +170,41 @@ DEV u32 place_in_a_copy(const double *x, const double *z, u64 particle, const do
     return across;
 }
 
+/* ---- A stream past a cylinder. ----
+ *
+ * The axis of the cylinder is at the place nothing, and the stream comes
+ * along x at the speed AMPLITUDE. The flow below is the mirror image of
+ * the flow above, so only the upper half is kept: a particle that has
+ * flown to the lower half is put at its mirror image. The gas is followed
+ * out to a circle about the cylinder, whose centre may lie downstream of
+ * its axis, so that less of the undisturbed stream is followed in front.
+ *
+ * The cells lie along rays from the axis, ALONG of them over the half
+ * turn, and ACROSS cells on a ray from the wall to the circle. They are
+ * thin at the wall and grow outwards: at the share s of the way along its
+ * ray a place is in the cell log(1 + s STRETCH) PER_STRETCH.
+ *
+ * The particles that are outside the circle lie in one cell more, after
+ * the others, where nothing collides. They are the store that the stream
+ * takes its new particles from, and the number in the arrays is always
+ * the same. */
+DEV u32 cell_past_a_cylinder(double x, double y, const double *flow) {
+    u32 across = (u32)flow[ACROSS], along = (u32)flow[ALONG];
+    double from = flow[FROM], centre = flow[CENTRE], radius = flow[RADIUS];
+    if (!((x - centre) * (x - centre) + y * y < radius * radius)) return across * along;
+    double r = sqrt(x * x + y * y);
+    double sine = centre * y / r;
+    double ray = centre * x / r + sqrt(radius * radius - sine * sine) - from;
+    double share = (r - from) / ray;
+    u32 column = (u32)(atan2(y, x) / 3.141592653589793 * (double)along);
+    u32 row = share > 0.0 ? (u32)(log(1.0 + share * flow[STRETCH]) * flow[PER_STRETCH]) : 0;
+    if (column >= along) column = along - 1;
+    if (row >= across) row = across - 1;
+    return column * across + row;
+}
+
 DEV u32 cell_at(const double *x, const double *z, u64 particle, const double *flow) {
+    if (IS_A_STREAM(flow)) return cell_past_a_cylinder(x[particle], z[particle], flow);
     u32 of_a_copy = (u32)flow[ACROSS] * (u32)flow[ALONG];
     return (u32)(particle / (u64)flow[PER_COPY]) * of_a_copy + place_in_a_copy(x, z, particle, flow);
 }
@@ -151,6 +216,22 @@ DEV void two_normal(u32 a, u32 b, u32 c, u32 d, double *first, double *second) {
     *first = radius * cos(angle);
     *second = radius * sin(angle);
 }
+
+#ifdef HDSMC_MOLECULES
+/* The turning of a molecule of a gas at a temperature (kernels.h): any
+ * direction as likely, and half its square the energy of a rod that turns
+ * two ways. `width` is the square root of the temperature, and `q` and
+ * `p` are random numbers. */
+DEV void turning_drawn(double *t, double width, const u32 *q, const u32 *p) {
+    double size = width * sqrt(-2.0 * log(1.0 - uniform(q[0], q[1])));
+    double cosine = 2.0 * uniform(q[2], q[3]) - 1.0;
+    double sine = sqrt(1.0 - cosine * cosine);
+    double angle = 6.283185307179586 * uniform(p[0], p[1]);
+    t[0] = size * cosine;
+    t[1] = size * sine * cos(angle);
+    t[2] = size * sine * sin(angle);
+}
+#endif
 
 /* ---- The start. ----
  *
@@ -164,10 +245,17 @@ DEV void two_normal(u32 a, u32 b, u32 c, u32 d, double *first, double *second) {
  * drifts along x at a speed of its own. TWO_KINDS_APART has the first
  * kind in the lower half of the gap and the second in the upper.
  *
+ * STREAMING has the whole gas move along x at one speed, for a stream
+ * that runs onto a wall and sends a shock wave back through itself.
+ *
  * AS_GIVEN is the start of the flows between two cylinders: `given` holds,
  * for each ring across the gap, the share of the particles in the rings
  * up to it, the velocity of the gas around the axis and its thermal
  * speed, as the equations of a gas give them.
+ *
+ * Molecules that turn (kernels.h) start with the turning of the
+ * temperature of the place, and with that of the temperature one in a gas
+ * of two temperatures.
  */
 DEV void start_of_a_flow(double *x, double *z, unsigned char *kinds, double *velocities,
                          u64 particle, const double *flow, const double *given, u32 k0, u32 k1) {
@@ -175,6 +263,26 @@ DEV void start_of_a_flow(double *x, double *z, unsigned char *kinds, double *vel
     philox((u32)particle, (u32)(particle >> 32), FOR_THE_START_OF_A_FLOW, 0, k0, k1, r);
     philox((u32)particle, (u32)(particle >> 32), FOR_THE_START_OF_A_FLOW, 1, k0, k1, q);
     philox((u32)particle, (u32)(particle >> 32), FOR_THE_START_OF_A_FLOW, 2, k0, k1, p);
+    if (IS_A_STREAM(flow)) {
+        /* The stream everywhere in the half circle but in the cylinder,
+         * and the other particles in the store. */
+        double far = flow[RADIUS] * sqrt(uniform(p[0], p[1]));
+        double angle = 3.141592653589793 * uniform(p[2], p[3]);
+        double px = flow[CENTRE] + far * cos(angle), py = far * sin(angle), spare_one;
+        two_normal(r[0], r[1], r[2], r[3], velocities + OF_A_PARTICLE * particle, velocities + OF_A_PARTICLE * particle + 1);
+        two_normal(q[0], q[1], q[2], q[3], velocities + OF_A_PARTICLE * particle + 2, &spare_one);
+        velocities[OF_A_PARTICLE * particle] += flow[AMPLITUDE];
+#ifdef HDSMC_MOLECULES
+        u32 t4[4], t5[4];
+        philox((u32)particle, (u32)(particle >> 32), FOR_THE_START_OF_A_FLOW, 4, k0, k1, t4);
+        philox((u32)particle, (u32)(particle >> 32), FOR_THE_START_OF_A_FLOW, 5, k0, k1, t5);
+        turning_drawn(velocities + OF_A_PARTICLE * particle + 3, 1.0, t4, t5);
+#endif
+        int outside = (double)particle >= flow[STARTED] || px * px + py * py < flow[FROM] * flow[FROM];
+        x[particle] = outside ? flow[CENTRE] + 2.0 * flow[RADIUS] : px;
+        z[particle] = outside ? 0.0 : py;
+        return;
+    }
     int profile = (int)flow[PROFILE];
     int cylinders = (int)flow[SHAPE] == CYLINDERS;
     double length = flow[LENGTH], from = flow[FROM];
@@ -224,7 +332,7 @@ DEV void start_of_a_flow(double *x, double *z, unsigned char *kinds, double *vel
     if (at >= from + length) at = cylinders ? from + length : from;
     if (at < from) at = from;
 
-    double *v = velocities + 3 * particle;
+    double *v = velocities + OF_A_PARTICLE * particle;
     double spare;
     two_normal(r[0], r[1], r[2], r[3], v, v + 1);
     two_normal(q[0], q[1], q[2], q[3], v + 2, &spare);
@@ -234,6 +342,19 @@ DEV void start_of_a_flow(double *x, double *z, unsigned char *kinds, double *vel
         v[2] *= width;
     }
     double across = (at - from) / length;
+#ifdef HDSMC_MOLECULES
+    {
+        u32 t4[4], t5[4];
+        philox((u32)particle, (u32)(particle >> 32), FOR_THE_START_OF_A_FLOW, 4, k0, k1, t4);
+        philox((u32)particle, (u32)(particle >> 32), FOR_THE_START_OF_A_FLOW, 5, k0, k1, t5);
+        double warmth = width;
+        if (profile == A_SLOPE_OF_TEMPERATURE) {
+            double low = flow[LOW_WIDTH] * flow[LOW_WIDTH], high = flow[HIGH_WIDTH] * flow[HIGH_WIDTH];
+            warmth *= sqrt(low + (high - low) * across);
+        }
+        turning_drawn(v + 3, warmth, t4, t5);
+    }
+#endif
     if (profile == SHEARED) v[1] += flow[AMPLITUDE] * (across - 0.5);
     if (profile == A_WAVE) v[1] += flow[AMPLITUDE] * sin(6.283185307179586 * across);
     if (profile == TWO_TEMPERATURES) {
@@ -251,6 +372,7 @@ DEV void start_of_a_flow(double *x, double *z, unsigned char *kinds, double *vel
         v[2] *= warmth;
     }
     if (profile == TWO_KINDS_ADRIFT) v[0] += flow[DRIFTS + kind];
+    if (profile == STREAMING) v[0] += flow[AMPLITUDE];
     if (profile == TURNING) v[1] += flow[AMPLITUDE] * at;
     if (profile == AS_GIVEN) v[1] += given[3 * place_across(at, flow) + 1];
     x[particle] = at;
@@ -271,7 +393,10 @@ DEV void start_of_a_flow(double *x, double *z, unsigned char *kinds, double *vel
  *
  * The low wall of a gap between planes may send a share of the particles
  * that meet it as a beam instead: straight into the gas at one speed, with
- * next to no velocity along the wall. `sent` counts them. */
+ * next to no velocity along the wall. `sent` counts them.
+ *
+ * A molecule that turns (kernels.h) leaves the wall with the turning of
+ * the temperature of the wall; one of a beam keeps its own. */
 DEV void sent_back(double *v, int high, double into, int kind, u64 particle, u32 hits,
                    const double *flow, u32 step, u32 k0, u32 k1, u32 *sent) {
     u32 r[4], q[4];
@@ -291,6 +416,12 @@ DEV void sent_back(double *v, int high, double into, int kind, u64 particle, u32
     v[0] = into * width * sqrt(-2.0 * log(1.0 - uniform(q[0], q[1])));
     v[1] = flow[high ? HIGH_SPEED : LOW_SPEED] + width * along;
     v[2] = width * across;
+#ifdef HDSMC_MOLECULES
+    u32 t0[4], t1[4];
+    philox((u32)particle, 2 * hits, FOR_THE_WALLS ^ FOR_THE_TURNING, step, k0, k1, t0);
+    philox((u32)particle, 2 * hits + 1, FOR_THE_WALLS ^ FOR_THE_TURNING, step, k0, k1, t1);
+    turning_drawn(v + 3, flow[high ? HIGH_WIDTH : LOW_WIDTH], t0, t1);
+#endif
 }
 
 /* ---- Flight between two planes: one particle for a time step. ----
@@ -301,7 +432,7 @@ DEV void flight_between_planes(double *x, double *velocities, int kind, u64 part
                                const double *flow, double time_step, u32 step, u32 k0, u32 k1,
                                u32 *sent) {
     double length = flow[LENGTH];
-    double *v = velocities + 3 * particle;
+    double *v = velocities + OF_A_PARTICLE * particle;
     double at = x[particle];
     if ((int)flow[LOW_END] == PERIODIC) {
         double to = at + v[0] * time_step;
@@ -366,7 +497,7 @@ DEV void flight_between_cylinders(double *x, double *z, double *velocities, int 
                                   const double *flow, double time_step, u32 step, u32 k0, u32 k1,
                                   u32 *sent) {
     double inner = flow[FROM], outer = inner + flow[LENGTH];
-    double *v = velocities + 3 * particle;
+    double *v = velocities + OF_A_PARTICLE * particle;
     double r = x[particle];
     int layers = flow[ALONG] > 1.0;
     double h = layers ? z[particle] : 0.0;
@@ -424,9 +555,151 @@ DEV void flight_between_cylinders(double *x, double *z, double *velocities, int 
     if (layers) z[particle] = h;
 }
 
-/* Flight for a time step, and the cell that the particle ends in. */
+/* ---- Flight past a cylinder. ----
+ *
+ * What the wall is given is added up in `surface`, for each column of
+ * cells: the particles that met it; the momentum that they gave it into
+ * the wall, and along it from the front to the rear; the energy; and the
+ * momentum along the stream.
+ *
+ * New particles come in as they would from a gas outside that is at rest
+ * in the stream and has no end. At the end of a step such a gas would
+ * have its particles anywhere inside the circle, with the velocities of
+ * the stream, and those of them that were outside a step before are the
+ * ones that came in. So the first particles of the store, CANDIDATES of
+ * them, are each put at a place within DEPTH of the circle, as many as
+ * the stream would have there, with a velocity of the stream; and one
+ * that was inside a step before goes back to the store, since it is there
+ * already. `inside` is the particles that were not in the store.
+ *
+ * A particle that the wall has sent back cannot meet it again in the same
+ * flight. */
+#define SURFACE 5
+
+DEV u32 moved_past_a_cylinder(double *x, double *z, double *velocities, u64 particle, u64 inside,
+                              const double *flow, double time_step, u32 step, u32 k0, u32 k1,
+                              double *surface) {
+    double *v = velocities + OF_A_PARTICLE * particle;
+    double from = flow[FROM], centre = flow[CENTRE], radius = flow[RADIUS];
+    u32 store = (u32)flow[ACROSS] * (u32)flow[ALONG];
+    if (time_step > 0.0 && particle >= inside) {
+        u64 number = particle - inside;
+        if ((double)number >= flow[CANDIDATES]) return store;
+        u32 p[4], r[4], q[4], s[4];
+        philox((u32)particle, 0, FOR_THE_STREAM, step, k0, k1, p);
+        philox((u32)particle, 1, FOR_THE_STREAM, step, k0, k1, r);
+        philox((u32)particle, 2, FOR_THE_STREAM, step, k0, k1, q);
+        philox((u32)particle, 3, FOR_THE_STREAM, step, k0, k1, s);
+        /* The last of them stands for what is over a whole number. */
+        if (uniform(s[0], s[1]) >= flow[CANDIDATES] - (double)number) return store;
+        double low = radius - flow[DEPTH];
+        double far = sqrt(low * low + (radius * radius - low * low) * uniform(p[0], p[1]));
+        double angle = 3.141592653589793 * uniform(p[2], p[3]);
+        double px = far * cos(angle), py = far * sin(angle);
+        double w[3], spare;
+        two_normal(r[0], r[1], r[2], r[3], w, w + 1);
+        two_normal(q[0], q[1], q[2], q[3], w + 2, &spare);
+        w[0] += flow[AMPLITUDE];
+        double bx = px - w[0] * time_step, by = py - w[1] * time_step;
+        if (bx * bx + by * by < radius * radius) return store;
+        x[particle] = centre + px;
+        z[particle] = py;
+        v[0] = w[0];
+        v[1] = w[1];
+        v[2] = w[2];
+#ifdef HDSMC_MOLECULES
+        u32 t4[4], t5[4];
+        philox((u32)particle, 4, FOR_THE_STREAM, step, k0, k1, t4);
+        philox((u32)particle, 5, FOR_THE_STREAM, step, k0, k1, t5);
+        turning_drawn(v + 3, 1.0, t4, t5);
+#endif
+        return cell_past_a_cylinder(x[particle], z[particle], flow);
+    }
+    double px = x[particle], py = z[particle], left = time_step;
+    double toward = px * v[0] + py * v[1];
+    if (time_step > 0.0 && toward < 0.0) {
+        double planar = v[0] * v[0] + v[1] * v[1], beyond = px * px + py * py - from * from;
+        double under = toward * toward - planar * beyond;
+        double t = under >= 0.0 ? beyond / (sqrt(under) - toward) : left;
+        if (t < 0.0) t = 0.0;
+        if (t < left) {
+            px += v[0] * t;
+            py += v[1] * t;
+            double r = sqrt(px * px + py * py);
+            double nx = px / r, ny = py / r;
+            px = from * nx;
+            py = from * ny;
+            double tx = py >= 0.0 ? ny : -ny, ty = py >= 0.0 ? -nx : nx;
+            double came = v[0] * nx + v[1] * ny, slid = v[0] * tx + v[1] * ty;
+            double energy = planar + v[2] * v[2], along_the_stream = v[0];
+            double out = -came, along = slid, spare;
+            if ((int)flow[LOW_END] != SPECULAR) {
+                u32 r4[4], q[4];
+                philox((u32)particle, 0, FOR_THE_WALLS, step, k0, k1, r4);
+                philox((u32)particle, 1, FOR_THE_WALLS, step, k0, k1, q);
+                two_normal(r4[0], r4[1], r4[2], r4[3], &along, &spare);
+                along *= flow[LOW_WIDTH];
+                v[2] = flow[LOW_WIDTH] * spare;
+                out = flow[LOW_WIDTH] * sqrt(-2.0 * log(1.0 - uniform(q[0], q[1])));
+#ifdef HDSMC_MOLECULES
+                u32 t0[4], t1[4];
+                philox((u32)particle, 0, FOR_THE_WALLS ^ FOR_THE_TURNING, step, k0, k1, t0);
+                philox((u32)particle, 1, FOR_THE_WALLS ^ FOR_THE_TURNING, step, k0, k1, t1);
+                turning_drawn(v + 3, flow[LOW_WIDTH], t0, t1);
+#endif
+            }
+            v[0] = out * nx + along * tx;
+            v[1] = out * ny + along * ty;
+            u32 columns = (u32)flow[ALONG];
+            u32 column = (u32)(atan2(fabs(py), px) / 3.141592653589793 * (double)columns);
+            double *row = surface + SURFACE * (column < columns ? column : columns - 1);
+            ADD_AT_ONCE(row, 1.0);
+            ADD_AT_ONCE(row + 1, out - came);
+            ADD_AT_ONCE(row + 2, slid - along);
+            ADD_AT_ONCE(row + 3, 0.5 * (energy - v[0] * v[0] - v[1] * v[1] - v[2] * v[2]));
+            ADD_AT_ONCE(row + 4, along_the_stream - v[0]);
+            left -= t;
+        }
+    }
+    px += v[0] * left;
+    py += v[1] * left;
+    if (py < 0.0) {
+        py = -py;
+        v[1] = -v[1];
+    }
+    x[particle] = px;
+    z[particle] = py;
+    return cell_past_a_cylinder(px, py, flow);
+}
+
+/* What a cell of a stream holds, added to its row of a table: its
+ * particles, the three sums of their velocity, those of the squares, and
+ * that of the product of the first two. One thread for a cell. */
+#define LOOKED 8
+
+DEV void look_into_a_cell(const double *velocities, const u32 *starts, u64 cell, double *table) {
+    double s[LOOKED];
+    for (int m = 0; m < LOOKED; m++) s[m] = 0.0;
+    for (u64 i = starts[cell]; i < starts[cell + 1]; i++) {
+        const double *v = velocities + OF_A_PARTICLE * i;
+        for (int a = 0; a < 3; a++) {
+            s[1 + a] += v[a];
+            s[4 + a] += v[a] * v[a];
+        }
+        s[7] += v[0] * v[1];
+    }
+    s[0] = (double)(starts[cell + 1] - starts[cell]);
+    for (int m = 0; m < LOOKED; m++) table[LOOKED * cell + m] += s[m];
+}
+
+/* Flight for a time step, and the cell that the particle ends in.
+ * `inside` and `surface` are for a stream past a cylinder. */
 DEV u32 moved(double *x, double *z, const unsigned char *kinds, double *velocities, u64 particle,
-              const double *flow, double time_step, u32 step, u32 k0, u32 k1, u32 *sent) {
+              const double *flow, double time_step, u32 step, u32 k0, u32 k1, u32 *sent,
+              u64 inside, double *surface) {
+    if (IS_A_STREAM(flow))
+        return moved_past_a_cylinder(x, z, velocities, particle, inside, flow, time_step, step, k0,
+                                     k1, surface);
     int kind = flow[KINDS_IN_THE_FLOW] > 1.0 ? kinds[particle] : 0;
     if ((int)flow[SHAPE] == CYLINDERS)
         flight_between_cylinders(x, z, velocities, kind, particle, flow, time_step, step, k0, k1,
@@ -449,9 +722,12 @@ DEV u32 moved(double *x, double *z, const unsigned char *kinds, double *velociti
  * are of the beam, which are those with the speed of the beam to the last
  * bit; the cosine of pi times the place of the particle counted in
  * particles of its copy, from nothing at the low end to one at the high,
- * for two gases that mix; and nothing. Between two cylinders: the angular
- * momentum of a unit of mass, r v_theta; r v_r v_theta, which is what
- * carries it across the gap; and r^2.
+ * for two gases that mix; and nothing. For molecules that turn
+ * (kernels.h), which are of one kind, the last two are the energy of
+ * the turning times the first component of the velocity, and the energy
+ * of the turning, half the square of it. Between
+ * two cylinders: the angular momentum of a unit of mass, r v_theta;
+ * r v_r v_theta, which is what carries it across the gap; and r^2.
  *
  * The particles of a cell are side by side, so a thread adds to a row
  * once and seldom more. */
@@ -475,7 +751,7 @@ DEV void sums_of_the_rows(const double *x, const double *z, const unsigned char 
             for (int m = 0; m < MOMENTS; m++) s[m] = 0.0;
             now = row;
         }
-        const double *v = velocities + 3 * i;
+        const double *v = velocities + OF_A_PARTICLE * i;
         double rest = v[1] * v[1] + v[2] * v[2];
         s[0] += 1.0;
         s[1] += v[0];
@@ -499,6 +775,11 @@ DEV void sums_of_the_rows(const double *x, const double *z, const unsigned char 
                                 within * (double)(starts[cell + 1] - starts[cell]);
                 s[9] += cos(3.141592653589793 * before / (double)per_copy);
             }
+#ifdef HDSMC_MOLECULES
+            double turning = 0.5 * (v[3] * v[3] + v[4] * v[4] + v[5] * v[5]);
+            s[9] += v[0] * turning;
+            s[10] += turning;
+#endif
         }
     }
     if (now != 0xFFFFFFFFu)
@@ -519,9 +800,23 @@ DEV void first_component_in_the_cells(const double *x, const double *z, const do
             sum = 0.0;
             now = cell;
         }
-        sum += velocities[3 * i];
+        sum += velocities[OF_A_PARTICLE * i];
     }
     if (now != 0xFFFFFFFFu) ADD_AT_ONCE(of_the_cells + now, sum);
+}
+
+/* ---- The velocities of the particles by their place. ----
+ *
+ * A table of counts, over all the copies: `across` columns of the width
+ * how[1] from the place how[0], and in each `bins` of the width how[3]
+ * from the velocity how[2], of the component how[4] of the velocity. What
+ * falls outside is left out. */
+DEV void count_by_place_and_velocity(double x, const double *v, const double *how, u32 across,
+                                     u32 bins, u32 *table) {
+    double column = floor((x - how[0]) / how[1]);
+    double bin = floor((v[(int)how[4]] - how[2]) / how[3]);
+    if (column < 0.0 || bin < 0.0 || column >= (double)across || bin >= (double)bins) return;
+    ADD_AT_ONCE(table + (u64)column * bins + (u64)bin, 1u);
 }
 
 /* ---- The collisions of a cell. ----
@@ -538,9 +833,11 @@ DEV void first_component_in_the_cells(const double *x, const double *z, const do
  * and those of two particles of the group 1.
  */
 /* The volume of a cell of the mean volume over that of the cell: one
- * between two planes, and between two cylinders the radius of the middle
- * of the gap over that of the middle of the ring. */
+ * between two planes, between two cylinders the radius of the middle of
+ * the gap over that of the middle of the ring, and past a cylinder as it
+ * is given. */
 DEV double room_of_a_cell(u64 cell, const double *scheme) {
+    if (scheme[RINGS] < 0.0) return scheme[ROOMS + cell];
     u64 rings = (u64)scheme[RINGS];
     if (rings == 0) return 1.0;
     double middle = scheme[FIRST_RING] + ((double)(cell % rings) + 0.5) * scheme[WIDTH_OF_A_RING];
@@ -557,6 +854,17 @@ DEV void wanted_by_a_cell(u64 n, u64 cell, const double *scheme, const double *k
     double zeta = scheme[FRACTION] * room_of_a_cell(cell, scheme) * counted / scheme[PARTS];
     if (order == 0) {
         wanted[0] = 0.5 * (double)n * zeta;
+        return;
+    }
+    if (order >= STAGES) {
+        /* A round has as many pairs as a step of Nanbu's scheme makes of
+         * the part of the gas that takes it. */
+        if (zeta > 1.0 + 1e-12) *over = 1;
+        double part = (double)n / (order == STAGES + 2 ? 2.0 : 6.0);
+        wanted[0] = 0.5 * part * zeta;
+        wanted[1] = wanted[0];
+        wanted[2] = part;
+        if (order == STAGES + 3) wanted[3] = 4.0 * wanted[0];
         return;
     }
     if (zeta > 2.0 / (order + 1) * (1.0 + 1e-12)) *over = 1;
@@ -584,6 +892,10 @@ DEV void wanted_by_a_cell(u64 n, u64 cell, const double *scheme, const double *k
  * the cell makes what it is to, and no more of it than MOST_OWED: what is
  * over that was never made, and is counted.
  *
+ * For the stages of Runge and Kutta (below) `made` is the pairs of the
+ * first round, those of the second, the particles of the part that makes
+ * the two, and the pairs of the third round.
+ *
  * `made` is then the pairs of the first round, the pairs of the second,
  * the pairs of the groups 0 and 2 in the third, and the pairs of the
  * third. Returns the collisions of the part. */
@@ -599,7 +911,16 @@ DEV u32 plan_of_a_cell(u64 n, u64 cell, const double *scheme, double *kept, u32 
     u64 whole[4];
     for (int k = 0; k < 4; k++) whole[k] = w[k] > 0.0 ? (u64)w[k] : 0;
     double each[4] = {1.0, 1.0, 1.0, 1.0};
-    if (n >= 2) {
+    if (order >= STAGES && n >= 2) {
+        /* The part that makes two steps, and what it and the part about it
+         * have room for. */
+        u64 most = order == STAGES + 2 ? n : n / 4;
+        each[2] = 0.0;
+        m[2] = whole[2] < most ? whole[2] : most;
+        m[0] = whole[0] < m[2] / 2 ? whole[0] : m[2] / 2;
+        m[1] = whole[1] < m[2] / 2 ? whole[1] : m[2] / 2;
+        if (order == STAGES + 3) m[3] = whole[3] < 2 * m[2] ? whole[3] : 2 * m[2];
+    } else if (n >= 2) {
         if (order == 0) {
             m[0] = whole[0];
         } else {
@@ -636,7 +957,7 @@ DEV u32 plan_of_a_cell(u64 n, u64 cell, const double *scheme, double *kept, u32 
     made[0] = (u32)m[0];
     made[1] = (u32)(order == 3 ? 2 * m[1] : m[1]);
     made[2] = (u32)m[2];
-    made[3] = (u32)(m[2] + m[3]);
+    made[3] = (u32)(order >= STAGES ? m[3] : m[2] + m[3]);
     return (u32)collisions;
 }
 
@@ -731,6 +1052,46 @@ DEV u32 bits_of_a_cell(u64 n) {
     return bits < 2 ? 2 : bits;
 }
 
+/* ---- The stages of Runge and Kutta, made of Nanbu's steps. ----
+ *
+ * A scheme of the order 2 or 3 to be held against H-DSMC (layout.py,
+ * `Stages`). The order 2 sets half of the cell aside, and the other half
+ * makes two steps of Nanbu's scheme. The order 3 sets a third aside; a
+ * quarter of the rest makes two steps, and then all of the rest makes one.
+ * The part that makes two steps is the first `made[2]` places of the
+ * random order of the cell, and the rest of those that are not set aside
+ * the places after it, four times as many in all.
+ *
+ * Each step is a plain one: its pairs are drawn from all of its part, so
+ * the part is put in an order of its own for it, whatever the step before
+ * made of it. Two particles that have met may meet again, as they may in
+ * two steps of Nanbu's scheme, about once in as many pairs as the part has
+ * particles. */
+DEV u64 place_in_a_stage(int order, int round, u64 place, const u32 *made, const u32 *keys) {
+    if (round == 1) return place;
+    u64 part = round == 2 ? made[2] : 4 * (u64)made[2];
+    u32 bits = bits_of_a_cell(part);
+    u32 own[MOST_ROUNDS];
+    keys_of_the_order(splitmix((((u64)keys[0] << 32) | keys[1]) + (u64)(order + round)), bits, own);
+    return order_of(place, part, bits, own);
+}
+
+/* The two particles of a pair of a round, by their places in the cell as
+ * its particles lie. */
+DEV void members_of_a_pair(int order, int round, u64 s, const u32 *made, u64 n, u32 bits,
+                           const u32 *keys, u64 *first, u64 *second) {
+    u64 a, b;
+    if (order >= STAGES) {
+        u64 pairs = round == 1 ? made[0] : (round == 2 ? made[1] : made[3]);
+        a = place_in_a_stage(order, round, s, made, keys);
+        b = place_in_a_stage(order, round, pairs + s, made, keys);
+    } else {
+        places_of_a_pair(order, round, s, made, &a, &b);
+    }
+    *first = order_of(a, n, bits, keys);
+    *second = order_of(b, n, bits, keys);
+}
+
 /* The key of the order of a cell in one part of a step. */
 DEV u64 key_of_a_cell(u64 key, u32 part, u64 cell) {
     return splitmix(splitmix(key + part) ^ splitmix(cell));
@@ -740,9 +1101,8 @@ DEV void pair_in_a_cell(double *velocities, const unsigned char *kinds, u64 star
                         int round, u64 s, const u32 *made, u32 cell, u32 part, u32 step, u32 k0,
                         u32 k1, const double *gas) {
     u64 a, b;
-    places_of_a_pair(order, round, s, made, &a, &b);
-    collide_in_a_gas(velocities, kinds, start + order_of(a, n, bits, keys),
-                     start + order_of(b, n, bits, keys), (u32)s, cell,
+    members_of_a_pair(order, round, s, made, n, bits, keys, &a, &b);
+    collide_in_a_gas(velocities, kinds, start + a, start + b, (u32)s, cell,
                      FOR_THE_ROUNDS + round + 4 * part, step, k0, k1, gas);
 }
 
@@ -751,9 +1111,8 @@ DEV int test_in_a_cell(const double *velocities, const unsigned char *kinds, u64
                        u32 bits, const u32 *keys, int order, int round, u64 s, const u32 *made,
                        u32 cell, u32 part, u32 step, u32 k0, u32 k1, const double *gas) {
     u64 a, b;
-    places_of_a_pair(order, round, s, made, &a, &b);
-    return passes_the_test(velocities, kinds, start + order_of(a, n, bits, keys),
-                           start + order_of(b, n, bits, keys), (u32)s, cell,
+    members_of_a_pair(order, round, s, made, n, bits, keys, &a, &b);
+    return passes_the_test(velocities, kinds, start + a, start + b, (u32)s, cell,
                            FOR_THE_ROUNDS + round + 4 * part, step, k0, k1, gas);
 }
 
@@ -879,7 +1238,7 @@ DEV void test_of_a_packed_thread(const double *velocities, const unsigned char *
 
 typedef struct {
     u32 first, second, c0, c1, c2, turn_of_first, turn_of_second, state;
-    PATH path;
+    PATH_OF_A_PAIR path;
 } CARRIED;
 
 /* The two particles of a pair of a round, by its thread among the pairs
@@ -902,9 +1261,9 @@ DEV void particles_of_a_packed_thread(const u32 *starts, const u32 *made, const 
     u32 keys[MOST_ROUNDS];
     keys_of_the_order(key_of_a_cell(key, part, cell), bits, keys);
     u64 a, b;
-    places_of_a_pair(order, round, s, made + 4 * cell, &a, &b);
-    *first = start + order_of(a, n, bits, keys);
-    *second = start + order_of(b, n, bits, keys);
+    members_of_a_pair(order, round, s, made + 4 * cell, n, bits, keys, &a, &b);
+    *first = start + a;
+    *second = start + b;
     *number = (u32)s;
     *of = (u32)cell;
 }
@@ -962,7 +1321,7 @@ DEV void pair_for_a_while(double *velocities, const unsigned char *kinds, const 
     particles_of_a_packed_thread(starts, made, before, thread, cells, order, round, key, part,
                                  &first, &second, &s, &cell);
     u32 c2 = FOR_THE_ROUNDS + round + 4 * part;
-    PATH path;
+    PATH_OF_A_PAIR path;
     path.begun = 0;
     if (collide_for_a_while(velocities, kinds, first, second, s, cell, c2, step, k0, k1, gas,
                             &path, budget))
@@ -1014,7 +1373,7 @@ DEV void rounds_of_a_cell(double *velocities, const unsigned char *kinds, const 
         if (plan_of_a_cell(n, cell, scheme, kept + KEPT * cell, made) == 0) continue;
         u32 keys[MOST_ROUNDS];
         keys_of_the_order(key_of_a_cell(key, part, cell), bits, keys);
-        for (int round = 1; round <= order; round++) {
+        for (int round = 1; round <= order % STAGES; round++) {
             u32 pairs = pairs_of_a_round(round, made);
             for (u32 s = 0; s < pairs; s++)
                 pair_in_a_cell(velocities, kinds, start, n, bits, keys, order, round, s, made,
@@ -1100,3 +1459,60 @@ DEV void collision_of_bird_in_a_gas(double *velocities, const unsigned char *kin
     collide_in_a_gas(velocities, kinds, first[pair], second[pair], (u32)pair, (u32)(pair >> 32),
                      FOR_THE_COLLISIONS_OF_BIRD, step, k0, k1, gas);
 }
+
+#ifdef HDSMC_MOLECULES
+/* ---- For the checks of molecules that turn (molecule_checks.py). ----
+ *
+ * The energy of two molecules and what acts on them, by the function that
+ * the paths use: nine numbers in, the centre of the first as the second
+ * sees it and the two axes, and ten out, the energy, the push on the
+ * first, and the two sums that the twists are made of (kernels.h). */
+DEV void pull_for_the_checks(const double *places, u64 t, const double *gas, double *out) {
+    const double *p = places + 9 * t;
+    double *o = out + 10 * t;
+    o[0] = pull_of_two_molecules(gas + FORCE, p, p + 3, p + 6, gas[REACH] * gas[REACH], o + 1, o + 4, o + 7);
+}
+
+/* A path from where it is given, by the function that the collisions
+ * use: the eighteen numbers of a path in and out, and the energy that
+ * the length of its steps is taken from. Its steps are written down,
+ * under nothing if it is not at its end. */
+DEV void path_for_the_checks(double *states, const double *energies, u64 t, const double *gas,
+                             int budget, int *steps) {
+    PATH_OF_TWO path;
+    double *s = states + 18 * t;
+    for (int k = 0; k < 3; k++) {
+        path.r[k] = s[k];
+        path.v[k] = s[3 + k];
+        path.a[k] = s[6 + k];
+        path.b[k] = s[9 + k];
+        path.wa[k] = s[12 + k];
+        path.wb[k] = s[15 + k];
+    }
+    path.n = 0;
+    path.begun = 1;
+    int ended = follow_two_molecules(&path, energies[t], gas, budget);
+    for (int k = 0; k < 3; k++) {
+        s[k] = path.r[k];
+        s[3 + k] = path.v[k];
+        s[6 + k] = path.a[k];
+        s[9 + k] = path.b[k];
+        s[12 + k] = path.wa[k];
+        s[15 + k] = path.wb[k];
+    }
+    steps[t] = ended ? path.n : -path.n;
+}
+
+/* The particles 2p and 2p + 1 as the pair p: put to the test of the gas,
+ * and made if it passes, by the function that the schemes use. The steps
+ * of its path are written down, nothing for a pair that was turned down. */
+DEV void pair_for_the_checks(double *velocities, const unsigned char *kinds, u64 p, u32 k0, u32 k1,
+                             const double *gas, int *steps) {
+    PATH_OF_TWO path;
+    path.begun = 0;
+    path.n = 0;
+    collide_for_a_while(velocities, kinds, 2 * p, 2 * p + 1, (u32)p, (u32)(p >> 32), 7, 0, k0, k1,
+                        gas, &path, -1);
+    steps[p] = path.begun ? path.n : 0;
+}
+#endif

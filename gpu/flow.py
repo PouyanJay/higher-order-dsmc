@@ -42,10 +42,10 @@ from backends import TESTED, splitmix
 from gases import ArgonAndHelium, maxwell_molecules
 from layout import left_by_a_step, series_of_the_shares
 
-PLANES, CYLINDERS = 0, 1
+PLANES, CYLINDERS, PAST_A_CYLINDER = 0, 1, 2
 PERIODIC, DIFFUSE, SPECULAR = 0, 1, 2
 AT_REST, SHEARED, A_WAVE, TWO_TEMPERATURES, A_SLOPE_OF_TEMPERATURE = 0, 1, 2, 3, 4
-TWO_KINDS_ADRIFT, TWO_KINDS_APART, TURNING, AS_GIVEN = 5, 6, 7, 8
+TWO_KINDS_ADRIFT, TWO_KINDS_APART, TURNING, AS_GIVEN, STREAMING = 5, 6, 7, 8, 9
 
 # The gas of the first flows: Maxwell molecules, of the viscosity 2, whose
 # stress relaxes in the time 2 and whose heat flux in the time 3.
@@ -189,6 +189,21 @@ def shear_wave(copies, per_cell, zeta, gas=None):
     )
 
 
+def shorter_shear_wave(copies, per_cell, zeta, gas=None):
+    """The shear wave in half its length, with cells as wide: it dies in a
+    quarter of the time, for a gas whose collisions cost much. The
+    correction for the length of the wave (`Wave`) is larger then: 1.6 in
+    a hundred for nitrogen whose molecules are followed, where it is 0.4
+    for the longer wave. Its heat flux is that of rods, by the rule of
+    Eucken (gases.py), and the rest of it is that of a gas whose molecules
+    do not turn, so it is itself not exact there."""
+    gas = gas or maxwell_molecules()
+    return Gap(
+        "the shorter shear wave", 50.0, 250, copies, per_cell, zeta, (PERIODIC, 0.0, 1.0),
+        (PERIODIC, 0.0, 1.0), A_WAVE, 0.6, gas=gas, hottest=HEATED,
+    )
+
+
 def wall_set_in_motion(copies, per_cell, zeta, gas=None):
     gas = gas or maxwell_molecules()
     return Gap(
@@ -261,15 +276,22 @@ def gas_at_rest(copies, layers, per_cell, zeta, low, high, gas=None, flies=True)
 
 FLOWS = {
     "shear": sheared_gas, "wave": shear_wave, "wall": wall_set_in_motion,
-    "slow": gas_sheared_half_as_fast, "heat": heated_gas,
+    "slow": gas_sheared_half_as_fast, "heat": heated_gas, "shorter-wave": shorter_shear_wave,
 }
 
 
 # ------------------------------------------------------------ contestants
 
 
+# What a scheme of the stages of Runge and Kutta is told by: this and its
+# order (flow_kernels.h).
+STAGES = 10
+
+
 def what_it_is(name):
-    """A contestant as (order, parts): the order 0 is Bird's scheme."""
+    """A contestant as (which, parts). Which it is, is 0 for Bird's scheme,
+    the order for H-DSMC and Nanbu's, and `STAGES` and the order for the
+    stages of Runge and Kutta made of Nanbu's steps."""
     if name.startswith("bird"):
         return 0, 1
     if name == "nanbu":
@@ -283,13 +305,25 @@ def what_it_is(name):
         if order > 3:
             raise ValueError("the cells of a flow are laid out for the orders 1 to 3")
         return order, numbers[1] if len(numbers) > 1 else 1
+    if name.startswith("stages-"):
+        # "stages-3-4" is the third order by stages, a step in four parts.
+        numbers = [int(x) for x in name[7:].split("-")]
+        if numbers[0] not in (2, 3):
+            raise ValueError("the stages are those of the orders 2 and 3")
+        return STAGES + numbers[0], numbers[1] if len(numbers) > 1 else 1
     raise ValueError("no contestant is called " + name)
 
 
 def longest_step(name):
     """The longest collision fraction that a cell of the contestant takes."""
-    order, parts = what_it_is(name)
-    return math.inf if order == 0 else parts * 2.0 / (order + 1)
+    which, parts = what_it_is(name)
+    return math.inf if which == 0 else parts * longest_part(which)
+
+
+def longest_part(which):
+    """The longest collision fraction of one part of a step: that of
+    Nanbu's scheme where the rounds are steps of it."""
+    return 1.0 if which >= STAGES else 2.0 / (which + 1)
 
 
 def numbers_of_a_scheme(name, gap):
@@ -297,15 +331,17 @@ def numbers_of_a_scheme(name, gap):
     order, parts = what_it_is(name)
     counted = gap.per_cell - 1 if getattr(gap, "every_particle_counts", False) else gap.per_cell
     numbers = [float(order), gap.fraction / counted, float(parts)]
-    series = series_of_the_shares(order) if order else []
+    series = series_of_the_shares(order) if 0 < order < STAGES else []
     for j in (1, 2, 3):
         row = list(series[j]) if j < len(series) else []
         numbers.extend(row + [0.0] * (4 - len(row)))
-    rings = gap.layers if gap.shape == CYLINDERS else 0
+    rings = {PLANES: 0, CYLINDERS: gap.layers, PAST_A_CYLINDER: -1}[gap.shape]
     numbers.extend([
         float(gap.averaged), float(rings), gap.start, gap.width, gap.start + 0.5 * gap.length,
         float(gap.per_cell),
     ])
+    if gap.shape == PAST_A_CYLINDER:
+        numbers.extend(gap.rooms)
     return numbers
 
 
@@ -348,6 +384,7 @@ class BirdInAFlow:
 class RoundsInAFlow:
     """H-DSMC of the orders 1 to 3 in the cells of a flow; the order 1 is
     Nanbu's scheme, and `parts` makes a step in that many shorter ones.
+    With `STAGES` in its order it is the stages of Runge and Kutta.
 
     By "slots" the pairs of a round are made at once over all the cells,
     one thread to a pair, each cell with as many threads as the cell of
@@ -386,7 +423,7 @@ class RoundsInAFlow:
             backend.plan()
             if clock:
                 clock("plan")
-            for number, column in zip(range(1, self.order + 1), (0, 1, 3)):
+            for number, column in zip(range(1, self.order % STAGES + 1), (0, 1, 3)):
                 if self.by == "packed":
                     total = backend.pairs_before(column)
                     if total:
@@ -525,6 +562,17 @@ def totals(sums):
     }
 
 
+def turning_of(sums):
+    """Of a gas of molecules that turn (kernels.h): the temperature of its
+    flight about no velocity, that of its turning, and its energy for
+    each particle, of the flight and the turning together. A rod flies
+    three ways and turns two."""
+    n = sum(row[0] for row in sums)
+    flight = sum(row[4] + row[5] for row in sums) / n
+    turning = sum(row[10] for row in sums) / n
+    return {"flight": flight / 3.0, "turning": turning, "energy": 0.5 * flight + turning}
+
+
 def viscosity_of_the_sheared_gas(sums, before, gap, looks):
     """The viscosity of the gas, over that of the theory, from the sums of
     the layers added up over `looks` looks at the steady flow: `sums` as
@@ -608,7 +656,11 @@ class Wave:
         self.steps = int(math.ceil(self.until / gap.time_step))
 
     def _warmth(self, height):
-        return 1.0 + (self.start**2 - height**2) / 6.0
+        # A quarter of the square of the height is the energy of the wave
+        # for each particle. Atoms hold it three ways, and molecules that
+        # turn (kernels.h) five.
+        ways = 10.0 if getattr(self.gap.gas, "turns", False) else 6.0
+        return 1.0 + (self.start**2 - height**2) / ways
 
     def look(self, step, height):
         if height <= 0.0:
@@ -631,10 +683,11 @@ class Wave:
 def left_of(name, zeta, rate):
     """What one step of a contestant leaves of a quantity that relaxes
     `rate` times as fast as the particles collide."""
-    order, parts = what_it_is(name)
-    if order == 0:
+    which, parts = what_it_is(name)
+    if which == 0:
         return math.exp(-rate * zeta)
-    return left_by_a_step(order, zeta / parts, rate) ** parts
+    # The stages of an order leave what H-DSMC of that order leaves.
+    return left_by_a_step(which % STAGES, zeta / parts, rate) ** parts
 
 
 def coefficient_by_the_step(name, zeta, rate):

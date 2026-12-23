@@ -42,6 +42,14 @@ The classic schemes let the time step of the collisions set their accuracy. H-DS
 
 The solver will run five methods side by side on every test: an exact answer or a reference run, Bird's DSMC, Nanbu's scheme, and H-DSMC of the second and third order.
 
+## The paper
+
+The journal paper is in [paper](paper), in two versions. The second, *Accurate collisions from independent pairs: high-order direct simulation Monte Carlo on GPUs*, is the one being written ([paper/tex/main-2.pdf](paper/tex/main-2.pdf)). Beyond the tests above, it holds shock waves in argon and in nitrogen against the measurements of Alsmeyer, the flow of argon around a cylinder at Mach 10 against published results and against SPARTA, and molecules that turn: nitrogen and carbon dioxide, each by its own force from quantum mechanics. The results of those runs are in [results/gpu](results/gpu) ([results/README.md](results/README.md)). [paper/README.md](paper/README.md) says what is where, and [paper/BUILD.md](paper/BUILD.md) how the paper is built.
+
+## Licence
+
+MIT ([LICENSE](LICENSE)).
+
 ## Article
 
 [A high-order Monte Carlo algorithm for the direct simulation of Boltzmann equation](https://pouyan.ai/publications/high-order-dsmc), at pouyan.ai.

@@ -144,3 +144,20 @@ The same folder holds what was run for the paper (the folder `paper`): the shock
 | `path-lengths.json` | How many steps the paths of 400 000 colliding pairs of argon take, made on a laptop by `path_lengths.py` |
 
 Every file has the card, the versions, the 92 checks as they came out on that card before its runs, and then its runs. A run has its contestant and its gas; the seconds of each of its three sets of timed steps (`sets`) and the least of them for one step (`seconds_per_step`); the time the host took to lay a step out, which is not in those (`host_seconds_per_step`); the parts of a step; for Bird's scheme in batches the way that was the fastest and the number of batches; and after each of its first steps the stress and the heat flux that were left, beside what the scheme is to leave by Eq. (34), what its own layout leaves, and what the Boltzmann equation leaves. `timed_on_a_part` marks the runs of Bird's scheme with one thread to a cell that would have taken more than 15 seconds a step: a part of a step was timed and scaled to the whole.
+
+The same folder holds the molecules that turn, nitrogen and carbon dioxide, each by its own force from quantum mechanics (Hellmann 2013 and 2014), whose collisions are followed along their path: blocks M1 to M12 of `molecule_matrix.py` of the folder `gpu`, with Bird's scheme in batches and the orders 2 and 3 (`gpu/README.md`, "Molecules that turn"). Every file has the checks that its card made before its runs (105 in the first files of nitrogen, 132 in the rest), and then its runs. A run says its block, its gas, its temperature and what it measured (`what`). The paper reads these files with `paper/second/molecules.py`, which names the six timings that it leaves out and why.
+
+| File | What was run |
+|---|---|
+| `molecules-M1-H100-1e+06.json`, `molecules-CO2-M1M2-H100-1e+06.json` | Block M1, one collision: pairs of nitrogen and of carbon dioxide at 300 and 6000 K, with the energy before and after |
+| `molecules-M2-H100-4e+05.json`, `molecules-CO2-M1M2-H100-4e+05.json` | Block M2: how many steps the paths of colliding pairs take, at 300, 1000 and 6000 K |
+| `molecules-M3-tenth-H100-1e+06.json`, `-1`, `-2`, `molecules-CO2-M3-300K-H100-1e+06.json`, `-1000K` | Block M3, the gas at rest: a million molecules, whose flight and turning are to stay at one temperature |
+| `molecules-M4-H100-1e+06-0.json`, `-1`, `molecules-M4-3000K-H100-1e+06-0.json`, `-1`, `molecules-CO2-M4-300K-H100-1e+06.json`, `-300K-rest`, `-1000K`, `-2000K` | Block M4, the turning cold at first: how the temperature of the turning comes up to that of the flight |
+| `molecules-M5-300K-H100-1e+06.json`, `-1000K` | Block M5, the viscosity of nitrogen by a shear wave, at 300 and 1000 K, for Bird's scheme and the order 3 |
+| `molecules-M6-mach2.0-H100-1e+06.json`, `-mach6.1` | Block M6, shock waves in nitrogen at Mach 2.0 and 6.1, with the profiles of the density and of the two temperatures, against Alsmeyer (1976) |
+| `molecules-M9M11-H100-1e+06.json`, `-1e+07`, `molecules-M9M10-again-H100-1e+07.json`, `molecules-CO2-M9-a-H100-1e+07.json`, `-b`, `-again` | Blocks M9 (the size of the gas) and M11 (each idea of the step alone): the timings of a whole step. The files marked `again` hold the runs made again after the trial of the ways of Bird's scheme ran out of time in the first ones |
+| `molecules-M10-small-H100-1e+07.json`, `-large` | Block M10: the timings in cells of 50 and of 50 000 |
+| `molecules-M12-H100-1e+07.json` | Block M12: the timings of nitrogen at 6000 K |
+| `molecules-H100-checks-stopped.txt` | The first checks of the molecules on a card, stopped by hand after 24 minutes, as the card printed them |
+
+The folder `molecule-matrix` holds the state of the whole matrix as it was followed: which runs are done and which were dropped (`status.json`), notes on what each block found (`notes.json`), and a page that shows both (`index.html`, written by `gpu/molecule_status.py`).

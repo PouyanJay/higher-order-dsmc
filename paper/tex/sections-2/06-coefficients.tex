@@ -11,9 +11,11 @@ Take a gas that is sheared. While the particles fly, the shear builds up a stres
   \label{eq:formula}
 \end{equation}
 The argument does not ask what the flux is made of. It holds for the stress, the heat flux and the drift of one gas through another, and so for the viscosity, the heat conduction and the diffusion. What a method is enters through one number, the share $r$ that its collision step leaves. For Bird's scheme $r=\e^{-x}$. For the order $m$ it is $r_m(x)$ of \cref{eq:share-left}. Put into \cref{eq:formula} they give
+% Page make-up: the four lines below may part at the foot of a page (\displaybreak[1] allows it, it does not force it),
+% so the page before them does not stretch to hold them whole.
 \begin{align}
-  \text{Bird's scheme:}&\quad 1+\frac{x^2}{12}+\dots \label{eq:bird-coefficient}\\[3pt]
-  \text{Nanbu's scheme:}&\quad 1-\frac x2 \label{eq:nanbu-coefficient}\\[3pt]
+  \text{Bird's scheme:}&\quad 1+\frac{x^2}{12}+\dots \label{eq:bird-coefficient}\displaybreak[1]\\[3pt]
+  \text{Nanbu's scheme:}&\quad 1-\frac x2 \label{eq:nanbu-coefficient}\displaybreak[1]\\[3pt]
   \text{order 2:}&\quad 1+\frac{x^2}{4-2x} \label{eq:second-coefficient}\\[3pt]
   \text{order $m$:}&\quad 1+\frac{x^2}{12}+(-1)^m\frac{x^m}{(m+1)!}+\dots \label{eq:m-coefficient}
 \end{align}

@@ -1,57 +1,131 @@
-# higher-order-dsmc
+<div align="center">
 
-A solver for the high-order direct simulation Monte Carlo method (H-DSMC) for rarefied gas flows, and the tests that show what the order of its collision step is worth.
+<img src="paper/figures-2/idea.png" width="820" alt="Eight particles in three stacks of sheets. In Bird's scheme a pair waits for the earlier pairs of its two particles, which takes seven turns. In Nanbu's scheme no particle is in two pairs, in one turn. H-DSMC makes the collisions in three rounds of separate pairs." />
 
-**Status: the eight steps of the article's tests are built, and the eight steps that come after them**, on what the method is for ([build-plan.md](build-plan.md), Section 10). The collision step of H-DSMC is in [crates/hdsmc](crates/hdsmc), in full for one gas in one cell: any order, Maxwell molecules, hard spheres and variable hard spheres, with its checks against the exact answers of Section 2.9 of the article, in cells of a hundred thousand particles and in cells of four. In small cells, and at the longest step of an order, the step does four things that the article does not describe; [build-plan.md](build-plan.md) says what they are and why (Section 3, and the first of the open decisions). A cell can be too small for its order. The step does not refuse it: it counts, the tally of a run adds the counts up, and a run that counted more than one in a thousand collisions is failed. The two schemes it is compared with, Bird's DSMC and Nanbu's scheme, are in [crates/baselines](crates/baselines), written apart from it and checked against the same exact answers. The fifteen tests are in [crates/tests](crates/tests). The six of a single cell (Tests 1 to 4, 7 and 14) and the beam through a slab of gas (Test 8) run in a browser as they do on a laptop, to the last digit: [crates/browser](crates/browser) compiles them to a WebAssembly kernel, and [web](web) is the TypeScript that loads it, runs a test off the main thread, and hands a page the result. The gas between two planes, with its walls and both ways of taking flight and collisions in turn, is in the solver ([crates/hdsmc/src/planes.rs](crates/hdsmc/src/planes.rs)), and on it stand the viscosity, the heat conduction and the wall set in motion (Tests 5, 6 and 10), which take minutes and are run ahead of time: their results are in [results](results). The gas between two cylinders, followed along the radius alone or along the radius and the axis, is in the solver too ([crates/hdsmc/src/cylinders.rs](crates/hdsmc/src/cylinders.rs)), and on it stand the torque between two cylinders and the vortices that form between them when the inner one turns fast enough (Tests 9 and 11), which take hours. The step is carried over to a mixture of gases too ([crates/hdsmc/src/mixture.rs](crates/hdsmc/src/mixture.rs); the derivation is in [build-plan.md](build-plan.md), Section 3, and in Section 3.3 of the article): every gas of a cell is given one rate of collision, after which the mixture is one gas of particles that carry the name of their gas, and the probabilities, the counts and the longest step of the article hold as they are. On it stand the drift of argon through helium, a mixture spun up in a cylinder, and two gases left to mix (Tests 7, 12 and 13). The collisions of a step can be made on several processors at once ([crates/hdsmc/src/side_by_side.rs](crates/hdsmc/src/side_by_side.rs)): within a round of H-DSMC no particle is in two pairs, so the pairs of a round do not wait for one another, and a seed gives the same gas on any number of processors. Test 15 times that step in one cell of millions of particles, against Bird's scheme on one processor and against Bird's scheme on the same processors, with its pairs sorted into batches that are made at once ([crates/baselines/src/bird_in_batches.rs](crates/baselines/src/bird_in_batches.rs)). On a laptop the second order is 2.6 to 3.1 times as fast as the first of these and 7 to 40% faster than the second, and slower than it in a cell of fewer than a million particles ([build-plan.md](build-plan.md), Section 7). Beyond the article, the time relaxed Monte Carlo method of Pareschi and Russo is a baseline too ([crates/baselines/src/time_relaxed.rs](crates/baselines/src/time_relaxed.rs)), built from two later texts of its authors, and two tests set it and the exact weights beside H-DSMC at steps of up to five mean collision times (Tests 16 and 17). At the steps that H-DSMC takes it is nearer than the time relaxed method of the same order, in one cell and from a quarter of a mean collision time on in a flow; the time relaxed method goes on to longer steps, where its viscosity is that of the step and not of the gas; and the exact weights, which are H-DSMC with every term kept, give what Bird's scheme gives ([build-plan.md](build-plan.md), Section 7, what step 9 shows). That the collision step is of the order $m$ is proved, in [error-bound.md](error-bound.md): one step is off by a known constant times $\zeta^{m+1}$ at the most and a fixed time by a constant times $\zeta^m$, for any gas whose collision rate has a bound. Test 18 checks it for the orders 1 to 5, from the probabilities of the solver and with particles, which show the error of the first three orders in the stress and are on the exact answer to a part in $10^5$ for the fourth and fifth ([build-plan.md](build-plan.md), Section 7, what step 10 shows). Whether the method carries over to charged particles is worked out in [charged-particles.md](charged-particles.md). It does, as a scheme: what the schemes of plasma physics make of a plasma is a gas whose pairs all collide at one rate ([crates/hdsmc/src/charged.rs](crates/hdsmc/src/charged.rs)), and every collision step takes it. But that gas is itself off the plasma by the first order of the time for which a pair is kept, which no collision step removes, and at the same cost H-DSMC is not nearer the plasma than the schemes of Takizuka and Abe and of Nanbu: Test 19 measures it, and finds that how the angle of a collision is drawn counts for far more than the method ([build-plan.md](build-plan.md), Section 7, what step 11 shows). The collision step alone is also run on a graphics processor, as an experiment in a folder of its own that the crates know nothing of ([gpu](gpu); it needs Python, a C compiler and CuPy). On an H100, with a hundred million to a billion particles in one cell, a step of H-DSMC of the second or third order takes a third of the time of Bird's scheme made in batches that give Bird's gas to the last bit, with an error at two mean collision times that is under the scatter of a billion particles from the third order at a step of a quarter on. Nanbu's scheme is as fast, since the speed is that of making pairs in rounds, and far less accurate; cut into the 160 steps that make it as accurate, it is 9% slower with a billion particles and 39 times slower where a collision is costly and a step holds a hundred thousand of them. In many cells H-DSMC is 1.4 to 2.0 times as fast as Bird's scheme at an equal step, and with a costly collision and ten million of them a step nothing is ahead ([build-plan.md](build-plan.md), Section 7, what step 12 shows; the numbers are in [results/gpu](results/gpu)). A second experiment in the same folder runs a whole flow on the card, with its flight, its walls and its cells, for three flows of the solver with up to two billion particles; it gives the numbers of the solver's Tests 5 and 10. There a whole step of the third order is 1.3 to 1.5 times as fast as the faster of Bird's two ways in cells of 500 particles and more, with the collisions twice as fast and the rest of the step shared by all, and level with it in cells of 50; and in a flow the third order is as accurate as Bird's scheme and not more, since both pay for flight and collisions taken in turn. Before the runs 1.5 times was fixed as a win and 1.15 to 1.5 as a modest lead ([build-plan.md](build-plan.md), Section 7, what step 13 shows). A third part of the folder runs the gases and the flows that the second left out, with a billion particles: hard spheres, variable hard spheres, variable soft spheres (which the solver does not have) and argon with helium, in the heated gas, the beam, the drift and the mixing of two gases, the gas between two cylinders with its rings of vortices, and the mixture spun up, of Tests 5 to 9 and 11 to 13. They give the solver's numbers, for Bird's scheme and for the third order alike, to two parts in a thousand or nearer. In speed a whole step of the third order is 1.0 to 1.3 times as fast as the faster Bird in cells of 500 to 2500 particles, less than in the second experiment where pairs are turned down or a step has two flights, 2.1 to 2.2 times where a step is its collisions alone, and behind in the cells of 42 particles of the vortices ([build-plan.md](build-plan.md), Section 7, what step 14 shows). A fourth part asks whether the lead of a costly collision holds when the cost is real: argon by the force of Lennard-Jones, each collision followed along its path, with up to a hundred million particles. The gas has the viscosity of its theory for Bird's scheme and for the third order alike. The third order is 1.2 to 1.9 times as fast as Bird's scheme at an equal step and level with it at equal accuracy, because its longest step is counted in the pairs that are asked, of which a real force has many, and Bird's scheme takes a step eight times as long with the same viscosity; the second order is 1.3 to 1.5 times as fast ([build-plan.md](build-plan.md), Section 7, what step 15 shows). A fifth part completes the way H-DSMC is computed for such a gas: a step of the flow is made as several collision steps with one flight, and the rounds do not wait for their slowest collision, with the gas left bit for bit. The third order is then 1.4 to 1.9 times as fast as Bird's scheme in batches at the viscosity of Bird's scheme, and the second order 1.4 to 2.3 times ([build-plan.md](build-plan.md), Section 7, what step 16 shows). [build-plan.md](build-plan.md) says what will be built, in what order, and how it will be checked.
+# H-DSMC
 
-To run the checks, with [Rust](https://www.rust-lang.org/tools/install) installed:
+**Gas collisions that are accurate and independent at once, so a GPU can make them side by side.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-2e6cca?style=flat-square)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-stable-000000?style=flat-square&logo=rust&logoColor=white)](rust-toolchain.toml)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](paper/pyproject.toml)
+[![CUDA](https://img.shields.io/badge/GPU-CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)](gpu)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat-square)](paper/tex/main-2.pdf)
+
+</div>
+
+A gas too thin for the equations of fluid flow is simulated as particles that fly and, within small
+cells, collide. On a GPU the flight is easy and the collisions are the hard part: in the standard
+scheme, Bird's, the collisions of a cell wait for one another. H-DSMC, the high-order direct simulation
+Monte Carlo method, makes the collisions of a time step in a few rounds of independent pairs. This
+repository holds its solver, the experiments on GPUs, every result, and the paper.
+
+## How it works
+
+1. **Rounds.** The collisions of a step are made in $m$ rounds. Within a round no particle is in two
+   pairs, so every pair of a round can be made at once.
+2. **More than one collision.** A particle that has collided in one round can collide again in the
+   next. How many particles each round takes, and from which, has a closed form for any order $m$.
+3. **On a GPU.** The rounds are laid out beforehand, a long step is made in parts, and no round waits
+   for the slowest collision of the one before.
+
+What that gives, and what it is held against:
+
+| | |
+|---|---|
+| Order | Any order $m$ in $m$ rounds. The error of one step is at most a known constant times $\zeta^{m+1}$, where $\zeta$ is the collision fraction of the step ([error-bound.md](error-bound.md)) |
+| Cost | Every order makes the same number of collisions as the classic schemes |
+| Gases | Maxwell molecules, hard spheres, variable hard and soft spheres, mixtures of argon and helium; argon, nitrogen and carbon dioxide by their forces from quantum mechanics, each collision followed along its path |
+| Flows | One cell, a sheared gas, a heated gas, a wall set in motion, shock waves, the flow past a cylinder at Mach 10, vortices between two cylinders, a spun mixture |
+| Compared with | Bird's DSMC (one thread to a cell, and in batches), Nanbu's scheme, the time relaxed Monte Carlo method, and [SPARTA](https://github.com/sparta/sparta) |
+
+The method is specified by the article
+[A high-order Monte Carlo algorithm for the direct simulation of Boltzmann equation](https://pouyan.ai/publications/high-order-dsmc).
+
+## Where it stands
+
+The numbers are those of the paper, each read from the files of [results](results). The times were
+measured on an H100.
+
+| | |
+|---|---|
+| Order of the collision step | proved for every order; the particles show the orders 1 to 4 |
+| Viscosity, heat conduction, diffusion | one formula says what the time step does to them: 293 of 301 values measured in ten flows are within one percentage point of it |
+| Collisions alone | about three times as fast as Bird's scheme in batches, with up to a billion particles |
+| A whole flow, cheap collision | about 1.3 times as fast in cells of 500 particles and more |
+| Shock waves in argon, Mach 2 to 9 | the density is the measured one to 0.5 to 0.8% of its rise, with nothing fitted; reached 1.25 to 2.0 times as fast as by Bird's scheme |
+| Nitrogen and carbon dioxide | the gas of Bird's scheme, within or near the scatter of single runs, 2.1 to 2.5 times as fast as his scheme at its fastest step |
+| Beside SPARTA | the step of a sheared gas is 2.8 to 3.4 times as fast with many cells; most of that is owed to the code, not to the method |
+| Not gained | accuracy: the scheme is as accurate as Bird's, not more. It gains little or nothing in small cells with cheap collisions |
+| Charged particles | the method carries over as a scheme, and at the same cost it is not nearer the plasma than the schemes of Takizuka and Abe and of Nanbu ([charged-particles.md](charged-particles.md)) |
+
+[build-plan.md](build-plan.md) has what each step of the work showed, and [gpu/README.md](gpu/README.md)
+what each experiment on a GPU found.
+
+## Quick start
+
+The solver, with [Rust](https://www.rust-lang.org/tools/install):
 
 ```bash
-cargo test
+cargo test                                 # the checks of the solver and its baselines
+cargo run --release -p hdsmc-tests -- 1    # Test 1 of the article, its result as JSON
 ```
 
-To run a test of the article and get its result as JSON (here Test 1, a beam into a gas at rest):
-
-```bash
-cargo run --release -p hdsmc-tests -- 1
-```
-
-Every number of a test can be set by its name, and the result written to a file (here the viscosity of hard spheres, for two methods at two steps):
+Every number of a test can be set by its name, and the result written to a file:
 
 ```bash
 cargo run --release -p hdsmc-tests -- 5 --gas hard-spheres --methods bird,hdsmc-2 --steps 0.1,0.3 --out viscosity.json
 ```
 
-To build the kernel for the browser and check it against the native build, with [Node](https://nodejs.org) installed (see [web/README.md](web/README.md)):
+The GPU experiments, checked on a laptop (Python and a C compiler) and run on a rented card through
+[Modal](https://modal.com):
+
+```bash
+python3 gpu/flow_checks.py 2000000 1000000              # the checks of a flow on a laptop, about a minute
+modal run gpu/flow_modal.py --what checks --card L4     # the same checks on a card
+```
+
+No run is made on a card unless every check passes there first. [gpu/README.md](gpu/README.md)
+describes each experiment, how it is run and what it found.
+
+The paper, with [uv](https://docs.astral.sh/uv) and TeX Live ([paper/BUILD.md](paper/BUILD.md)):
+
+```bash
+cd paper
+uv sync && sh second/make.sh    # every figure and table, from the result files
+cd tex && latexmk -pdf -interaction=nonstopmode -halt-on-error main-2.tex
+```
+
+The tests of one cell and the beam through a slab of gas also run in a browser, to the last digit of the native build, with
+[Node](https://nodejs.org) ([web/README.md](web/README.md)):
 
 ```bash
 cd web && npm install && npm run build && npm test
 ```
 
-## The method and the tests
+The solver gives the same gas for the same seed on any machine and any number of processors. Times
+belong to the machine that they were measured on, and a flow made again on a GPU has its numbers within
+their scatter, not digit for digit.
 
-Both are set out in full in the article:
+## Layout
 
-**[A high-order Monte Carlo algorithm for the direct simulation of Boltzmann equation](https://pouyan.ai/publications/high-order-dsmc)**
+| | |
+|---|---|
+| `crates/hdsmc` | The solver: the collision step of any order, gases and mixtures, the gas between two planes and between two cylinders |
+| `crates/baselines` | Bird's DSMC, Bird's scheme in batches, Nanbu's scheme and the time relaxed Monte Carlo method, written apart from the solver |
+| `crates/tests` | The nineteen tests and their command line runner |
+| `crates/browser`, `web` | The WebAssembly kernel and the TypeScript that runs a test in a page |
+| `gpu` | The experiments on GPUs: the kernels in CUDA and in C, the flows, the checks made before every run, and the inputs of SPARTA |
+| `results` | Every result as its run wrote it ([results/README.md](results/README.md)) |
+| `paper` | The paper, its figures and tables and the programs that draw them ([paper/README.md](paper/README.md)) |
+| `build-plan.md`, `error-bound.md`, `charged-particles.md` | What was built and what it showed, the proof of the order, and the method for charged particles |
 
-Section 2 of the article derives the method. Section 3 sets out fifteen tests, from a single collision step with an exact answer to vortices between two cylinders. This repository will hold the code that runs those tests, and the results that the article shows.
+## Paper
 
-## In short
+*Accurate collisions from independent pairs: high-order direct simulation Monte Carlo on GPUs*,
+Pouyan Jahangiri. The manuscript is [paper/tex/main-2.pdf](paper/tex/main-2.pdf), with its supplement
+in [paper/tex/supplement-2.pdf](paper/tex/supplement-2.pdf).
 
-The classic schemes let the time step of the collisions set their accuracy. H-DSMC carries the series in the time step further: within one step a particle may carry the outcome of two, three or more collisions, each kind with its own probability, and a method of order $m$ follows the collision equation to the $m$th order in the step, at the same number of collisions as the classic schemes.
+## License
 
-The solver will run five methods side by side on every test: an exact answer or a reference run, Bird's DSMC, Nanbu's scheme, and H-DSMC of the second and third order.
-
-## The paper
-
-The journal paper is in [paper](paper), in two versions. The second, *Accurate collisions from independent pairs: high-order direct simulation Monte Carlo on GPUs*, is the one being written ([paper/tex/main-2.pdf](paper/tex/main-2.pdf)). Beyond the tests above, it holds shock waves in argon and in nitrogen against the measurements of Alsmeyer, the flow of argon around a cylinder at Mach 10 against published results and against SPARTA, and molecules that turn: nitrogen and carbon dioxide, each by its own force from quantum mechanics. The results of those runs are in [results/gpu](results/gpu) ([results/README.md](results/README.md)). [paper/README.md](paper/README.md) says what is where, and [paper/BUILD.md](paper/BUILD.md) how the paper is built.
-
-## Licence
-
-MIT ([LICENSE](LICENSE)).
-
-## Article
-
-[A high-order Monte Carlo algorithm for the direct simulation of Boltzmann equation](https://pouyan.ai/publications/high-order-dsmc), at pouyan.ai.
-
-The article is the specification for this code.
+[MIT](LICENSE)

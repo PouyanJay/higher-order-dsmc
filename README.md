@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="paper/figures-2/idea.png" width="820" alt="Eight particles in three stacks of sheets. In Bird's scheme a pair waits for the earlier pairs of its two particles, which takes seven turns. In Nanbu's scheme no particle is in two pairs, in one turn. H-DSMC makes the collisions in three rounds of separate pairs." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/idea-dark.png" />
+  <img src="docs/idea-light.png" width="820" alt="Eight particles in three stacks of sheets. In Bird's scheme a pair waits for the earlier pairs of its two particles, which takes seven turns. In Nanbu's scheme no particle is in two pairs, in one turn. H-DSMC makes the collisions in three rounds of separate pairs." />
+</picture>
 
 # H-DSMC
 

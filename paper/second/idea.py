@@ -22,6 +22,9 @@ STEP, UNDER = 0.80, 0.145
 # The more collisions lie behind a particle, the darker it is.
 SHADES = ["#ffffff", PERI[2], PERI[3], PERI[4], PERI[5], PERI[6], PERI[6], PERI[6]]
 TURN, RISE = -80, 19
+# How much of the scene the eye sees, and how it is lit.
+WIDE_SEEN, HIGH_SEEN = 14.6, 7.0
+SAMPLES, LEVEL, SHADE = 300, -0.42, 0.95
 
 
 def stack(s, rounds, move):
@@ -45,7 +48,9 @@ def stack(s, rounds, move):
                 s.bar(at[i] + (0, 0, z), at[i] + (0, 0, z + STEP), 0.0065, PERI[4], thread)
 
 
-def main():
+def scene():
+    """The three stacks, the eye that looks at them, and what stands by
+    each: its rounds, its name, the line under it and its turns."""
     s = Scene()
     # The stacks stand side by side as the eye sees them.
     side = np.array([-np.sin(np.radians(TURN)), np.cos(np.radians(TURN)), 0.0])
@@ -55,25 +60,34 @@ def main():
     moves = [k * 4.92 * side for k in range(3)]
     for (rounds, *_), move in zip(schemes, moves):
         stack(s, rounds, move)
-    wide, high = 14.6, 7.0
-    camera = Camera(np.array((1.44, 0.58, 2.76)) + 4.70 * side, TURN, RISE, high, (3000, int(3000 * high / wide)))
-    figure = plt.figure(figsize=(FULL, FULL * high / wide))
-    axis = figure.add_axes([0, 0, 1, 1])
-    see = show(axis, s.drawn(camera, samples=300, level=-0.42, shade=0.95), camera)
+    camera = Camera(np.array((1.44, 0.58, 2.76)) + 4.70 * side, TURN, RISE, HIGH_SEEN, (3000, int(3000 * HIGH_SEEN / WIDE_SEEN)))
+    return s, camera, schemes, moves
+
+
+def written(axis, see, schemes, moves, ink=INK, soft=SOFT):
+    """The names, the lines under them and the turns, as type."""
     for (rounds, name, under, turns), move in zip(schemes, moves):
         low, over = LOW + move[:2], HIGH + move[:2]
         last = (len(rounds) - 1) * STEP
         top = see((low[0], over[1], last))[1]
         middle = 0.5 * (see((*low, 0))[0] + see((*over, 0))[0])
         lines = 1 + under.count("\n")
-        words(axis, name, (middle, top + 0.058 + 0.041 * lines), size=SIZE + 2.4)
-        words(axis, under, (middle, top + 0.034 + 0.0185 * (lines - 1)), SOFT, SIZE - 0.2, linespacing=1.15)
+        words(axis, name, (middle, top + 0.058 + 0.041 * lines), ink, size=SIZE + 2.4)
+        words(axis, under, (middle, top + 0.034 + 0.0185 * (lines - 1)), soft, SIZE - 0.2, linespacing=1.15)
         left, foot, head = see((*low, 0))[0] - 0.035, see((*low, -UNDER))[1], see((*low, last))[1]
         if len(rounds) > 1:
-            arrow(axis, (left, foot), (left, head + 0.05), INK, 0.8, size=6.5)
-            words(axis, turns, (left - 0.024, 0.5 * (foot + head + 0.05)), rotation=90)
+            arrow(axis, (left, foot), (left, head + 0.05), ink, 0.8, size=6.5)
+            words(axis, turns, (left - 0.024, 0.5 * (foot + head + 0.05)), ink, rotation=90)
         else:
-            words(axis, turns, (left - 0.010, foot + 0.055), rotation=90)
+            words(axis, turns, (left - 0.010, foot + 0.055), ink, rotation=90)
+
+
+def main():
+    s, camera, schemes, moves = scene()
+    figure = plt.figure(figsize=(FULL, FULL * HIGH_SEEN / WIDE_SEEN))
+    axis = figure.add_axes([0, 0, 1, 1])
+    see = show(axis, s.drawn(camera, samples=SAMPLES, level=LEVEL, shade=SHADE), camera)
+    written(axis, see, schemes, moves)
     save(figure, "idea")
 
 

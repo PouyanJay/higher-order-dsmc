@@ -11,7 +11,7 @@ The journal paper on H-DSMC, in two versions. Every number in it is read from th
 | Folder or file | What it holds |
 |---|---|
 | `tex` | The LaTeX of both versions, the bibliography of each (`references.bib`, `references-2.bib`), the built papers, and the sum sign of version two (`symsum.*`, made by `second/sum_sign.py`) |
-| `second` | The programs of version two: one for each figure, the tables, the look of the figures (`look.py`), the drawings of solids (`light.py` and `light.c`), and the checks of what the text derives (`knudsen_check.py`, `derivation_check.py`, `carry_check.py`, `longest_step_check.py`, `relaxed_conditions.py`) |
+| `second` | The programs of version two: one for each figure, the tables, the look of the figures (`look.py`), the drawings of solids (`light.py` and `light.c`), the drawing at the head of the repository's readme (`idea_page.py`, which writes into `../docs`), and the checks of what the text derives (`knudsen_check.py`, `derivation_check.py`, `carry_check.py`, `longest_step_check.py`, `relaxed_conditions.py`) |
 | `second/higher_rounds` | The search for schemes of rounds of independent pairs at higher orders, and the readings of its two claims (its own readme) |
 | `figures`, `figures-2` | The figures of the two versions, as PDF and PNG |
 | `data` | Every speed measured on a graphics processor, in one table (`speeds.csv`, `speeds.md`, written by `speeds.py`) |

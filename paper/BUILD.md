@@ -39,7 +39,7 @@ Version one is drawn by `uv run python figure_<name>.py` for each of its figures
 
 | File | Pages | Bytes | Built | SHA-256 |
 |---|---|---|---|---|
-| `tex/main-2.pdf` | 48 | 8014039 | 2026-12-23 12:23 | `7180401f50514745da9f9566f40bef3d7df675eb94f791ca7bcd3ae490f0a7f2` |
+| `tex/main-2.pdf` | 47 | 8013936 | 2026-12-24 00:29 | `eb170d8c5943ca0e5d745b07febf4210736eca1e3c09c44ce5868c5287c383c0` |
 | `tex/supplement-2.pdf` | 6 | 393320 | 2026-12-19 22:22 | `601373238ba1d4e967187ed60de48aa0b2d464523e12a8e2348cd6cace3e162b` |
 | `tex/main.pdf` | 36 | 10396233 | 2026-12-15 23:10 | `0e71fecdd2ce80d6a7e53b25d0b105dadcef7ec1e77beca3c7b0002e8a5ff5b7` |
 | `tex/supplement.pdf` | 4 | 311592 | 2026-12-15 23:10 | `abe6ac0f99e6b977155291b80a6c759660e76470b7550d9ad247e7a1362549d4` |

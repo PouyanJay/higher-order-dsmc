@@ -122,8 +122,11 @@
  * between two cylinders, which are not of one volume: how many lie across
  * the gap, where the first begins, how wide they are, and the radius of
  * the middle of the gap. PER_CELL is the particles of a cell of the mean
- * volume. Where RINGS is below nothing the cells are of any volume, and
- * from ROOMS on the mean volume over that of each cell is given. */
+ * volume. SETTLED, where it is not nothing, has every cell begin with its
+ * plan settled (settle_a_cell, below); at nothing a cell begins as it did
+ * in every run made before the switch was there, to the last bit. Where
+ * RINGS is below nothing the cells are of any volume, and from ROOMS on
+ * the mean volume over that of each cell is given. */
 #define SCHEME 0
 #define FRACTION 1
 #define PARTS 2
@@ -134,7 +137,8 @@
 #define WIDTH_OF_A_RING 18
 #define MIDDLE_OF_THE_GAP 19
 #define PER_CELL 20
-#define ROOMS 21
+#define SETTLED 21
+#define ROOMS 22
 #define STAGES 10
 
 /* What a cell keeps from step to step: what its rounds are owed, what is
@@ -145,6 +149,9 @@
 #define MADE 6
 #define AVERAGE 7
 #define MOST_OWED 4.0
+/* The plans that a cell makes without its gas before its first step, where
+ * it begins settled. */
+#define SETTLING 64
 
 /* The sums of a row of the table of what is measured. */
 #define MOMENTS 11
@@ -899,7 +906,7 @@ DEV void wanted_by_a_cell(u64 n, u64 cell, const double *scheme, const double *k
  * `made` is then the pairs of the first round, the pairs of the second,
  * the pairs of the groups 0 and 2 in the third, and the pairs of the
  * third. Returns the collisions of the part. */
-DEV u32 plan_of_a_cell(u64 n, u64 cell, const double *scheme, double *kept, u32 *made) {
+DEV u32 plan_from_what_is_owed(u64 n, u64 cell, const double *scheme, double *kept, u32 *made) {
     double w[4];
     int over;
     wanted_by_a_cell(n, cell, scheme, kept, w, &over);
@@ -961,9 +968,55 @@ DEV u32 plan_of_a_cell(u64 n, u64 cell, const double *scheme, double *kept, u32 
     return (u32)collisions;
 }
 
+/* ---- A cell that begins settled. ----
+ *
+ * What a cell is owed, once it has made some steps, is not a random part
+ * of each thing on its own. In a cell of fewer than about a hundred
+ * particles the third round can pair no more of the groups 0 and 2 than
+ * four for every family that the second round made, and in many a step
+ * the second round makes none: so the cell stands owed more than half a
+ * pair of them (0.86 of a pair at 50 particles and a collision fraction of
+ * 0.4), and a cell that begins owed a random part of one makes too few in
+ * its first step (0.71 of the 1.07 that it is to) and makes them up in the
+ * steps after. Nothing is lost, but the gas is behind by about 0.03 of a
+ * step from then on.
+ *
+ * So a cell that begins settled makes its plan SETTLING times over with
+ * the particles that it holds when it is first planned with two or more,
+ * and no gas is touched: it is then owed what it would be after as many
+ * steps at that number. None of this is counted, and the mean of what the
+ * cell has held is left as it was. Until then the cell is marked by what
+ * its first round is owed, which is kept below nothing (it is never so
+ * otherwise): -1 less the random part.
+ *
+ * Where a round is to make less than about a hundredth of a pair in a
+ * step the cell is not quite settled by then, but there it stands owed
+ * within 0.04 of a pair of the half that it begins with. */
+DEV void settle_a_cell(u64 n, u64 cell, const double *scheme, double *kept) {
+    double counted[4] = {kept[NOT_MADE], kept[OVER_THE_LONGEST], kept[MADE], kept[AVERAGE]};
+    u32 made[4];
+    for (int s = 0; s < SETTLING; s++) {
+        plan_from_what_is_owed(n, cell, scheme, kept, made);
+        kept[AVERAGE] = counted[3];
+    }
+    kept[NOT_MADE] = counted[0];
+    kept[OVER_THE_LONGEST] = counted[1];
+    kept[MADE] = counted[2];
+}
+
+DEV u32 plan_of_a_cell(u64 n, u64 cell, const double *scheme, double *kept, u32 *made) {
+    if (kept[0] < 0.0 && n >= 2) {
+        kept[0] = -kept[0] - 1.0;
+        settle_a_cell(n, cell, scheme, kept);
+    }
+    return plan_from_what_is_owed(n, cell, scheme, kept, made);
+}
+
 /* A cell begins owed a random part of each thing that it makes, so that
- * its first step is right on average too, and the cells do not all make
- * a rare collision in the same step. */
+ * the cells do not all make a rare collision in the same step, and so
+ * that its first step is right on average too: which it is in a cell of
+ * about a hundred particles or more, and in a smaller one where the cell
+ * begins settled (above). */
 DEV void owed_at_the_start(double *kept, u64 cell, const double *scheme, u32 k0, u32 k1) {
     u32 r[4], q[4];
     philox((u32)cell, (u32)(cell >> 32), FOR_WHAT_IS_OWED, 0, k0, k1, r);
@@ -976,6 +1029,7 @@ DEV void owed_at_the_start(double *kept, u64 cell, const double *scheme, u32 k0,
     kept[OVER_THE_LONGEST] = 0.0;
     kept[MADE] = 0.0;
     kept[AVERAGE] = scheme[PER_CELL] / room_of_a_cell(cell, scheme);
+    if (scheme[SETTLED] > 0.0) kept[0] = -1.0 - kept[0];
 }
 
 DEV u32 pairs_of_a_round(int round, const u32 *made) {

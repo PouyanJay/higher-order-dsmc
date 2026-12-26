@@ -159,5 +159,6 @@ The same folder holds the molecules that turn, nitrogen and carbon dioxide, each
 | `molecules-M10-small-H100-1e+07.json`, `-large` | Block M10: the timings in cells of 50 and of 50 000 |
 | `molecules-M12-H100-1e+07.json` | Block M12: the timings of nitrogen at 6000 K |
 | `molecules-H100-checks-stopped.txt` | The first checks of the molecules on a card, stopped by hand after 24 minutes, as the card printed them |
+| `settled-checks-laptop.txt` | The checks of a cell that begins settled, as `python3 gpu/settled_checks.py` printed them on a laptop: no card, and no run of the paper |
 
 The folder `molecule-matrix` holds the state of the whole matrix as it was followed: which runs are done and which were dropped (`status.json`), notes on what each block found (`notes.json`), and a page that shows both (`index.html`, written by `gpu/molecule_status.py`).

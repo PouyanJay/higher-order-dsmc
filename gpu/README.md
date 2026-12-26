@@ -159,6 +159,7 @@ wave of Test 5, and the wall set in motion of Test 10.
 | `flow_backends.py` | `FlowGpu` and `FlowCpu`: the backends of `backends.py` with what a flow adds. |
 | `flow.py` | The flows, the contestants, and what is measured: the viscosity from the sheared gas and from the shear wave, the momentum that a sliding wall gives the gas, each beside what the solver's tests hold it against. |
 | `flow_checks.py` | The checks of a flow, which come before any of its timings. |
+| `settled_checks.py` | The checks of a cell that begins settled (below), which no run of the paper did. |
 | `flow_experiment.py` | The runs of the experiment and how one run is made. |
 | `flow_modal.py` | The experiment on the graphics processors of Modal. |
 | `flow_analysis.py` | The tables, from what the runs gave. |
@@ -257,6 +258,61 @@ The 135 checks (the 92 of the still gas and 43 of the flow) are made on
 the card before its runs, and no run is made if one fails. The 364 runs
 take 70 minutes of H100 cards, shared out among 17 of them, and 4 of a
 B200, which was five and a half dollars when they were made.
+
+## A cell that begins settled
+
+A cell carries from step to step the parts of pairs that it could not make
+in whole numbers. In every run of the paper a cell begins owed a random
+part of each thing that it makes. In a cell of fewer than about a hundred
+particles that is not what the cell stands owed once it has made some
+steps: the third round can pair no more of the groups 0 and 2 than four
+for every family that the second round made, so those pairs wait, and the
+cell stands owed more than half a pair of them. Such a cell makes too few
+of them in its first step and makes them up in the few steps
+after. Nothing is lost. The gas is behind by about 0.03 of a step from
+then on, which a flow that is measured once it has settled does not see.
+
+| Particles in a cell, and the step | Pairs of the groups 0 and 2 that a step is to make | Made in the first step, as the cells began | Made in the first step, settled |
+| --- | --- | --- | --- |
+| 20, at 0.3 | 0.1800 | 0.0406 | 0.1806 |
+| 42, at 0.3 | 0.3780 | 0.1787 | 0.3772 |
+| 50, at 0.4 | 1.0667 | 0.7116 | 1.0673 |
+| 100, at 0.3 | 0.9000 | 0.8990 | 0.9004 |
+| 500, at 0.3 | 4.5000 | 4.4999 | 4.4999 |
+
+With the switch on, a cell makes its plan 64 times over, without its gas,
+at the first step that it holds two particles or more, and is then owed
+what it would be after as many steps (`settle_a_cell` in
+`flow_kernels.h`). It costs nothing in the steps after. The switch is off
+unless it is asked for: with it off a gas is what it was in every run of
+the paper, to the last bit, and with it on every gas is another gas of the
+same kind, Bird's too. No run of the paper was made again with it.
+
+On a laptop, the checks of it (half a minute), and the checks of a flow
+with every cell settled:
+
+```bash
+python3 gpu/settled_checks.py
+```
+
+```bash
+HDSMC_SETTLED_START=1 python3 gpu/flow_checks.py 2000000 1000000
+```
+
+On Modal, `--settled` asks for it, for the checks and for the runs:
+
+```bash
+modal run gpu/flow_modal.py --what checks --card L4 --settled
+```
+
+The table is from `results/gpu/settled-checks-laptop.txt`, which is what
+the first command printed: 200 000 cells of each size, on the laptop's
+kernels. In a gas of two temperatures that flies, four million particles
+in cells of 50 at the step 0.4, the third order leaves after five steps
+0.37027 of the stress as its cells began and 0.36772 settled, which is
+0.69 parts in a hundred less, with a scatter of 0.12 over eight seeds.
+This is of Maxwell molecules on a laptop. It has not been run on a card,
+and no flow has been measured with it.
 
 ## What the flow found
 

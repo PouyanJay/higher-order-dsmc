@@ -73,6 +73,7 @@ def work(job):
 
     import checks
     import cylinder_checks
+    import flow
     import flow_checks
     import flow_experiment
     import gas_checks
@@ -83,6 +84,9 @@ def work(job):
     import stream_checks
     from backends import Gpu
     from flow_backends import FlowGpu
+
+    # Whether the cells begin settled (flow.py): the checks too.
+    flow.SETTLED_START = bool(job.get("settled"))
 
     def make(particles):
         cupy.get_default_memory_pool().free_all_blocks()
@@ -324,9 +328,12 @@ def main(
     gases_of_the_runs: str = "",
     ids: str = "",
     trial: float = 0.0,
+    settled: bool = False,
 ):
     """`fewer` makes every gas that many times smaller, by its copies or,
-    where it has one copy, by its cells: for a trial on a small card."""
+    where it has one copy, by its cells: for a trial on a small card.
+    `settled` has every cell begin with its plan settled (flow.py), which
+    no run of the paper did."""
     sys.path.insert(0, HERE)
     import flow
     import flow_experiment
@@ -344,6 +351,7 @@ def main(
         "seconds_at_the_most": NO_RUN_AFTER,
         "matrix": matrix,
         "long_checks": long_checks,
+        "settled": settled,
     }
     if what == "checks":
         jobs = {"checks": dict(common, label=name + "-checks", runs=[])}
@@ -402,6 +410,11 @@ def main(
                 run["particles"], run["cells"] = gap.particles, gap.cells
         if most_particles:
             runs = [run for run in runs if run["particles"] <= most_particles]
+        # A run whose cells begin settled says so in what it leaves, and is
+        # not taken for one kept from a call without it.
+        if settled:
+            for run in runs:
+                run["settled"] = True
         parts = {pair.split(":")[0]: int(pair.split(":")[1]) for pair in split.split(",") if pair}
         if matrix in ("second", "path", "shock", "stream", "molecules"):
             # Every job makes the checks first, so the runs of the second

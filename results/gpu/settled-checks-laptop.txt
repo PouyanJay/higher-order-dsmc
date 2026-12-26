@@ -1,0 +1,31 @@
+ok    cells of 20 at the step 0.3, settled: the first step makes 2.2807, 0.4505, 0.1806, 0.0901 collisions of its rounds, of the 2.2800, 0.4500, 0.1800, 0.0900 that it is to
+ok    cells of 20 at the step 0.3: from the third step on both make what they are to (2.2801, 0.4500, 0.1791, 0.0900 as they began, 2.2801, 0.4500, 0.1800, 0.0901 settled), and nothing is never made
+ok    cells of 20 at the step 0.3, settled: nothing of the settling is counted (3.0020 collisions a cell counted after the first step, which made 3.0020)
+ok    cells of 20 at the step 0.3, as they began: the first step pairs 0.0406 of the groups 0 and 2, 0.23 of what it is to
+ok    cells of 42 at the step 0.3, settled: the first step makes 4.7878, 0.9432, 0.3772, 0.1893 collisions of its rounds, of the 4.7880, 0.9450, 0.3780, 0.1890 that it is to
+ok    cells of 42 at the step 0.3: from the third step on both make what they are to (4.7879, 0.9450, 0.3780, 0.1890 as they began, 4.7880, 0.9450, 0.3780, 0.1890 settled), and nothing is never made
+ok    cells of 42 at the step 0.3, settled: nothing of the settling is counted (6.2976 collisions a cell counted after the first step, which made 6.2976)
+ok    cells of 42 at the step 0.3, as they began: the first step pairs 0.1787 of the groups 0 and 2, 0.47 of what it is to
+ok    cells of 50 at the step 0.4, settled: the first step makes 7.0676, 1.3356, 1.0673, 0.5322 collisions of its rounds, of the 7.0667, 1.3333, 1.0667, 0.5333 that it is to
+ok    cells of 50 at the step 0.4: from the third step on both make what they are to (7.0666, 1.3335, 1.0668, 0.5334 as they began, 7.0666, 1.3333, 1.0665, 0.5333 settled), and nothing is never made
+ok    cells of 50 at the step 0.4, settled: nothing of the settling is counted (10.0028 collisions a cell counted after the first step, which made 10.0028)
+ok    cells of 50 at the step 0.4, as they began: the first step pairs 0.7116 of the groups 0 and 2, of the 1.0667 that it is to (flow_kernels.h has 0.71 of 1.07), and a settled cell stands owed 0.858 of a pair of them (0.86 there)
+ok    cells of 100 at the step 0.3, settled: the first step makes 11.3982, 2.2503, 0.9004, 0.4491 collisions of its rounds, of the 11.4000, 2.2500, 0.9000, 0.4500 that it is to
+ok    cells of 100 at the step 0.3: from the third step on both make what they are to (11.4000, 2.2499, 0.9000, 0.4500 as they began, 11.4000, 2.2499, 0.9000, 0.4500 settled), and nothing is never made
+ok    cells of 100 at the step 0.3, settled: nothing of the settling is counted (14.9980 collisions a cell counted after the first step, which made 14.9980)
+ok    cells of 100 at the step 0.3, as they began: the first step pairs 0.8990 of the groups 0 and 2, 0.999 of what it is to: these cells had no need of it
+ok    cells of 500 at the step 0.3, settled: the first step makes 57.0000, 11.2515, 4.4999, 2.2502 collisions of its rounds, of the 57.0000, 11.2500, 4.5000, 2.2500 that it is to
+ok    cells of 500 at the step 0.3: from the third step on both make what they are to (57.0000, 11.2501, 4.5000, 2.2500 as they began, 57.0000, 11.2501, 4.5000, 2.2500 settled), and nothing is never made
+ok    cells of 500 at the step 0.3, settled: nothing of the settling is counted (75.0015 collisions a cell counted after the first step, which made 75.0015)
+ok    cells of 500 at the step 0.3, as they began: the first step pairs 4.4999 of the groups 0 and 2, 1.000 of what it is to: these cells had no need of it
+ok    bird-cells, cells of 50 at the step 0.4, settled: the first step makes 10.0000 and 0.0000 of the 10.0000 and 0.0000 that it is to
+ok    nanbu, cells of 50 at the step 0.4, settled: the first step makes 10.0000 and 0.0000 of the 10.0000 and 0.0000 that it is to
+ok    hdsmc-2, cells of 50 at the step 0.4, settled: the first step makes 6.0000 and 4.0000 of the 6.0000 and 4.0000 that it is to
+ok    stages-3, cells of 50 at the step 0.4, settled: the first step makes 1.6685 and 1.6678 of the 1.6667 and 1.6667 that it is to
+ok    the switch off leaves what a cell is owed at its start a random part of each thing, and on it marks the cell by -1 less that of its first round, and changes nothing else
+ok    a cell that holds no particle or one waits, with nothing changed, and settles at the first step that it holds two or more
+ok    settled, a sheared gas in cells of 50: hdsmc-3 by slots and hdsmc-3 by packed and hdsmc-3 by cells leave the same gas after 8 steps, to the last bit
+ok    settled, a sheared gas in cells of 50: hdsmc-3-4 by slots and hdsmc-3-4 by cells leave the same gas after 8 steps, to the last bit
+ok    settled, a sheared gas in cells of 50: bird-cells and bird-batches leave the same gas after 8 steps, to the last bit
+ok    a gas of two temperatures that flies, 4000000 particles in cells of 50 at the step 0.4, 8 seeds: after 5 steps the third order leaves 0.37027 of the stress as its cells began and 0.36772 settled, 0.69 parts in a hundred less (scatter 0.12), where its step is to leave 0.36774 in a cell of many particles; Bird's scheme leaves 0.36647
+30 checks, 0 failed

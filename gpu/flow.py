@@ -37,6 +37,7 @@ and the number that it holds at a step sets the collisions that it makes.
 """
 
 import math
+import os
 
 from backends import TESTED, splitmix
 from gases import ArgonAndHelium, maxwell_molecules
@@ -59,6 +60,12 @@ WIDTH_OF_A_CELL = 0.2
 # The solver heats the bound of a gas between walls by this, for the gas
 # that the shear warms (test_5.rs).
 HEATED = 1.1
+
+# Whether every cell begins with its plan settled (flow_kernels.h,
+# settle_a_cell). It is off unless it is asked for: with it off a gas is
+# what it was in every run of the paper, to the last bit. On the laptop it
+# is asked for by HDSMC_SETTLED_START=1, and on Modal by `--settled`.
+SETTLED_START = os.environ.get("HDSMC_SETTLED_START", "") == "1"
 
 # How Bird's batches can be made, as (sift, blind, gather); see `Gpu`.
 # With `TESTED` for the last, the pairs of a batch that the test of the
@@ -338,7 +345,7 @@ def numbers_of_a_scheme(name, gap):
     rings = {PLANES: 0, CYLINDERS: gap.layers, PAST_A_CYLINDER: -1}[gap.shape]
     numbers.extend([
         float(gap.averaged), float(rings), gap.start, gap.width, gap.start + 0.5 * gap.length,
-        float(gap.per_cell),
+        float(gap.per_cell), 1.0 if SETTLED_START else 0.0,
     ])
     if gap.shape == PAST_A_CYLINDER:
         numbers.extend(gap.rooms)

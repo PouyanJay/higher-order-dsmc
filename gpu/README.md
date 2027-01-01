@@ -228,6 +228,30 @@ Tests 5 and 10:
   third order, whose longest step is 0.5, is run at 0.4 where the others
   are run at 0.5.
 
+### Local step bounds
+
+After flight and sorting, the flow solver checks every cell with at least
+two particles before it schedules any pairs. The number of collision
+substeps in a scheme name is a minimum. The solver increases it for the
+whole domain until each local fraction per substep is at most
+`2/(m+1)` for order `m` of H-DSMC, or 1 for Nanbu and the stage methods.
+It uses the same cell volumes as the planner. With occupancy averaging,
+the larger of the previous mean and current count bounds all intermediate
+means. Particle positions, the transport interval and accumulated
+residuals are preserved. Bird's method does not use this check.
+
+`Flow.counted()` reports `max_substeps` and `steps_with_extra_substeps`
+for round-based methods. When extra substeps occur, fixed-count analytical
+predictions describe the nominal schedule only. The check adds a reduction
+and synchronization on a GPU. It does not validate a gas's collision-rate
+majorant or guarantee that all requested pairs are available.
+
+Run `python3 gpu/test_flow_subcycling.py` for small deterministic checks.
+The archived flow timings used fixed counts at revision `673adfda`.
+They do not measure the cost of this check. Use revision `28a8dab` for
+the original initialization study. The historical stress fixture in
+`settled_checks.py` keeps its original one-part schedule for that test only.
+
 ## To run the flow
 
 On a laptop, the checks (twenty seconds; with the shear wave, a minute):
@@ -284,9 +308,8 @@ With the switch on, a cell makes its plan 64 times over, without its gas,
 at the first step that it holds two particles or more, and is then owed
 what it would be after as many steps (`settle_a_cell` in
 `flow_kernels.h`). It costs nothing in the steps after. The switch is off
-unless it is asked for: with it off a gas is what it was in every run of
-the paper, to the last bit, and with it on every gas is another gas of the
-same kind, Bird's too. No run of the paper was made again with it.
+by default, as it was for the flow benchmarks. The initialization switch
+does not disable the local step bound.
 
 On a laptop, the checks of it (half a minute), and the checks of a flow
 with every cell settled:

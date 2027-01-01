@@ -149,6 +149,13 @@ __global__ void k_flow_owed(double *kept, u64 cells, const double *scheme, u32 k
     if (t < cells) owed_at_the_start(kept + KEPT * t, t, scheme, k0, k1);
 }
 
+__global__ void k_flow_parts(const u32 *starts, const double *kept, u64 cells,
+                             const double *scheme, u32 *parts) {
+    u64 t = THREAD;
+    if (t < cells)
+        parts[t] = parts_for_a_cell(starts[t + 1] - starts[t], t, scheme, kept + KEPT * t);
+}
+
 __global__ void k_flow_plan(const u32 *starts, double *kept, u32 *made, u64 cells,
                             const double *scheme) {
     u64 t = THREAD;

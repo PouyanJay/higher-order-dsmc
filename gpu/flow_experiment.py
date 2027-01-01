@@ -266,6 +266,9 @@ def _counted(f, out):
         out["budget"] = f.scheme.budget
     counted = f.counted()
     out["counted"] = counted
+    if counted.get("steps_with_extra_substeps", 0):
+        # The closed-form predictions use the named scheme's fixed count.
+        out["fixed_step_predictions_are_nominal"] = True
     made = max(counted["collisions"], 1.0)
     out["counted_in_a_thousand"] = 1000.0 * (counted["not_made"] + counted["over_the_longest_step"]) / (made + counted["not_made"])
     out["collisions_per_step"] = counted["collisions"] / max(f.steps, 1)

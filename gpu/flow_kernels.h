@@ -851,6 +851,29 @@ DEV double room_of_a_cell(u64 cell, const double *scheme) {
     return scheme[MIDDLE_OF_THE_GAP] / middle;
 }
 
+/* Bound the whole collision interval before allocating any pairs. Flight
+ * is over, so n stays fixed. With averaging, every substep moves the mean
+ * towards n without passing it. Include both endpoints in the bound.
+ * The largest unsigned value signals invalid input to the host. */
+DEV u32 parts_for_a_cell(u64 n, u64 cell, const double *scheme, const double *kept) {
+    if (n < 2) return 1;
+    int order = (int)scheme[SCHEME];
+    double counted = (double)(n - 1);
+    if (scheme[AVERAGED] > 0.0) {
+        double previous = kept[AVERAGE];
+        if (!(previous >= 0.0)) return 0xffffffffu;
+        counted = previous > (double)n ? previous : (double)n;
+    }
+    double whole = scheme[FRACTION] * room_of_a_cell(cell, scheme) * counted;
+    double limit = order >= STAGES ? 1.0 : 2.0 / (order + 1);
+    double ratio = whole / limit;
+    if (!(ratio >= 0.0 && ratio <= 0x3fffffffu)) return 0xffffffffu;
+    u32 parts = ratio > 1.0 ? (u32)ratio : 1u;
+    /* Test the division used by the planner, including at an exact endpoint. */
+    if (whole / (double)parts > limit) parts++;
+    return parts;
+}
+
 DEV void wanted_by_a_cell(u64 n, u64 cell, const double *scheme, const double *kept, double *wanted,
                           int *over) {
     for (int k = 0; k < 4; k++) wanted[k] = 0.0;

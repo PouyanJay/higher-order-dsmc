@@ -87,6 +87,7 @@ class FlowCpu(Cpu):
         """What the functions of the library give back."""
         self.lib.k_make.restype = ctypes.c_uint64
         self.lib.k_flow_most.restype = ctypes.c_uint32
+        self.lib.k_flow_parts.restype = ctypes.c_uint32
         self.lib.k_flow_before.restype = ctypes.c_uint64
         self.lib.k_flow_kept.restype = ctypes.c_double
         self.lib.k_flow_plan_of_one.restype = ctypes.c_uint32
@@ -200,9 +201,13 @@ class FlowCpu(Cpu):
 
     def set_scheme(self, numbers):
         self.scheme = (ctypes.c_double * len(numbers))(*numbers)
+        self.active_parts = int(numbers[2])
         self.lib.k_flow_owed(
             self.kept, self._u64(self.cells), self.scheme, self._u32(self.k0), self._u32(self.k1)
         )
+
+    def required_parts(self):
+        return int(self.lib.k_flow_parts(self.starts, self.kept, self._u64(self.cells), self.scheme))
 
     def plan(self):
         self.lib.k_flow_plan(self.starts, self.kept, self.made, self._u64(self.cells), self.scheme)
@@ -620,7 +625,7 @@ class FlowGpu(Gpu):
     SOURCES = Gpu.SOURCES + ("flow_kernels.h", "flow_cuda.cu")
     KERNELS = Gpu.KERNELS + (
         "flow_start", "flow_move", "flow_scatter", "flow_sums", "flow_in_the_cells", "flow_owed",
-        "flow_plan", "flow_round", "flow_round_packed", "flow_cells", "flow_pairs_of_bird",
+        "flow_parts", "flow_plan", "flow_round", "flow_round_packed", "flow_cells", "flow_pairs_of_bird",
         "flow_cells_of_bird", "flow_make", "flow_marked", "flow_turned_down", "flow_round_tested",
         "flow_round_of_the_passed", "flow_round_asked", "flow_round_unwaited",
         "flow_carried", "flow_let_go", "flow_velocities", "flow_look",
@@ -774,10 +779,20 @@ class FlowGpu(Gpu):
 
     def set_scheme(self, numbers):
         self.scheme = self.cp.asarray(self.np.array(numbers, dtype=self.np.float64))
+        self.active_parts = int(numbers[2])
         self._launch(
             "flow_owed", self.cells, self.kept, self.np.uint64(self.cells), self.scheme,
             self.np.uint32(self.k0), self.np.uint32(self.k1),
         )
+
+    def required_parts(self):
+        # Borrow the prefix-sum workspace until the next round. Keep before[0] zero.
+        parts = self.before[1:]
+        self._launch(
+            "flow_parts", self.cells, self.starts, self.kept, self.np.uint64(self.cells),
+            self.scheme, parts,
+        )
+        return int(parts.max())
 
     def plan(self):
         self._launch(

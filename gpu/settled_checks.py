@@ -199,10 +199,17 @@ def check_the_stress(report, particles, steps=5, zeta=0.4, per_cell=50, seeds=8)
     `steps` steps, as its cells began and settled, from the same gas. Of
     two million particles at the least: with fewer the scatter of the gas
     is as large as what is looked for."""
+    # This regression specifically measures the historical one-part schedule
+    # of Supplement S9. Changing its partition would change the quantity tested.
+    # Confine that fixture to this diagnostic, never a production Flow backend.
+    class HistoricalStressFixture(FlowCpu):
+        def required_parts(self):
+            return 1
+
     layers = 200
     copies = max(1, max(particles, 2000000) // (layers * per_cell))
     gap = flow.gas_of_two_temperatures(copies, layers, per_cell, zeta)
-    backend = FlowCpu(gap.particles)
+    backend = HistoricalStressFixture(gap.particles)
     before = flow.SETTLED_START
     left = {}
     for name, settled in (("bird-batches", False), ("hdsmc-3", False), ("hdsmc-3", True)):

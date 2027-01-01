@@ -62,8 +62,8 @@ WIDTH_OF_A_CELL = 0.2
 HEATED = 1.1
 
 # Whether every cell begins with its plan settled (flow_kernels.h,
-# settle_a_cell). It is off unless it is asked for: with it off a gas is
-# what it was in every run of the paper, to the last bit. On the laptop it
+# settle_a_cell). It is off by default, as in the paper. The substep
+# bound is enforced independently of this option. On the laptop it
 # is asked for by HDSMC_SETTLED_START=1, and on Modal by `--settled`.
 SETTLED_START = os.environ.get("HDSMC_SETTLED_START", "") == "1"
 
@@ -293,6 +293,8 @@ FLOWS = {
 # What a scheme of the stages of Runge and Kutta is told by: this and its
 # order (flow_kernels.h).
 STAGES = 10
+# Each collision substep uses four consecutive random stream identifiers.
+MAX_PARTS = (1 << 30) - 1
 
 
 def what_it_is(name):
@@ -309,7 +311,7 @@ def what_it_is(name):
         # "hdsmc-3-6" is the third order with a step made in six parts.
         numbers = [int(x) for x in name[6:].split("-")]
         order = numbers[0]
-        if order > 3:
+        if not 1 <= order <= 3:
             raise ValueError("the cells of a flow are laid out for the orders 1 to 3")
         return order, numbers[1] if len(numbers) > 1 else 1
     if name.startswith("stages-"):
@@ -337,6 +339,12 @@ def numbers_of_a_scheme(name, gap):
     """The scheme as the kernels are given it (flow_kernels.h)."""
     order, parts = what_it_is(name)
     counted = gap.per_cell - 1 if getattr(gap, "every_particle_counts", False) else gap.per_cell
+    if not 1 <= parts <= MAX_PARTS or counted <= 0:
+        raise ValueError("invalid substep count or reference occupancy")
+    if not math.isfinite(gap.fraction) or gap.fraction < 0:
+        raise ValueError("collision fraction must be finite and nonnegative")
+    if not math.isfinite(gap.averaged) or (gap.averaged != 0 and gap.averaged < 1):
+        raise ValueError("occupancy averaging requires at least one step")
     numbers = [float(order), gap.fraction / counted, float(parts)]
     series = series_of_the_shares(order) if 0 < order < STAGES else []
     for j in (1, 2, 3):
@@ -421,12 +429,20 @@ class RoundsInAFlow:
     def collide(self, step, clock=None):
         backend = self.backend
         key = splitmix(splitmix(self.seed) ^ step)
+        # Use one count across the domain, recomputed after every flight.
+        # Changing PARTS in place preserves the residuals and the running means.
+        parts = max(self.parts, backend.required_parts())
+        if parts > MAX_PARTS:
+            raise ValueError("invalid local collision fraction or too many substeps")
+        if parts != backend.active_parts:
+            backend.scheme[2] = float(parts)
+            backend.active_parts = parts
         if self.by == "cells":
             backend.rounds_by_cell(key, step, self.cost)
             if clock:
                 clock("collide")
             return
-        for part in range(self.parts):
+        for part in range(parts):
             backend.plan()
             if clock:
                 clock("plan")
@@ -489,6 +505,8 @@ class Flow:
             self.scheme = rounds_in_a_way(backend, cost, seed, order, parts, how or "slots", gap.gas)
         self.steps = 0
         self.sent = 0
+        self.steps_with_extra_parts = 0
+        self.max_parts = 0
 
     def _fly(self, tag, clock, time_step=None):
         self.backend.move(tag, clock, time_step)
@@ -508,6 +526,10 @@ class Flow:
         if between:
             between()
         self.scheme.collide(self.steps, clock)
+        if isinstance(self.scheme, RoundsInAFlow):
+            self.max_parts = max(self.max_parts, self.backend.active_parts)
+            if self.backend.active_parts > self.scheme.parts:
+                self.steps_with_extra_parts += 1
         if after:
             after()
         if gap.halves:
@@ -517,11 +539,15 @@ class Flow:
         """The collisions made, those never made, and those of cells that
         were over the longest step of their order."""
         backend = self.backend
-        return {
+        counts = {
             "collisions": backend.kept_in_all(6),
             "not_made": backend.kept_in_all(4),
             "over_the_longest_step": backend.kept_in_all(5),
         }
+        if isinstance(self.scheme, RoundsInAFlow):
+            counts["max_substeps"] = self.max_parts
+            counts["steps_with_extra_substeps"] = self.steps_with_extra_parts
+        return counts
 
 
 # --------------------------------------------------------------- measured

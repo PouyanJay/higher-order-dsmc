@@ -83,6 +83,15 @@ void k_flow_owed(double *kept, u64 cells, const double *scheme, u32 k0, u32 k1) 
     for (u64 t = 0; t < cells; t++) owed_at_the_start(kept + KEPT * t, t, scheme, k0, k1);
 }
 
+u32 k_flow_parts(const u32 *starts, const double *kept, u64 cells, const double *scheme) {
+    u32 most = 1;
+    for (u64 t = 0; t < cells; t++) {
+        u32 parts = parts_for_a_cell(starts[t + 1] - starts[t], t, scheme, kept + KEPT * t);
+        if (parts > most) most = parts;
+    }
+    return most;
+}
+
 void k_flow_plan(const u32 *starts, double *kept, u32 *made, u64 cells, const double *scheme) {
     for (u64 t = 0; t < cells; t++)
         plan_of_a_cell(starts[t + 1] - starts[t], t, scheme, kept + KEPT * t, made + 4 * t);
